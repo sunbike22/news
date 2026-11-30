@@ -1653,6 +1653,9 @@ button.fu-i{cursor:pointer}.fu-i.on{border-color:var(--accent-btn,var(--accent))
 .ph-trip{margin-top:6px;text-align:center}.rm-gift{position:absolute;right:-4px;top:-8px;font-size:20px;animation:rmzz 1.6s ease-in-out infinite}.rm-note{position:absolute;right:6px;bottom:6px;max-width:60%;background:rgba(255,255,255,.9);color:#3a2a14;border-radius:10px;padding:3px 8px;font-size:12px;line-height:1.4;z-index:3}
 .rm-say.rm-say-r{left:auto;right:0;transform:none;bottom:60px}
 .pf-top{display:flex;align-items:center;gap:12px;margin:4px 0 8px}.pf-av{position:relative;flex:none;border:0;background:none;padding:0;line-height:0;color:inherit}button.pf-av{cursor:pointer}.pf-av.eat svg{animation:rmhop .5s}.pf-ghost svg{filter:brightness(0);opacity:.22}
+/* 暗い画面では、黒いシルエットが背景にとけて見えなくなるので白いシルエットに(2026-12-01) */
+:root[data-theme="dark"] .pf-ghost svg{filter:brightness(0) invert(1);opacity:.32}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pf-ghost svg{filter:brightness(0) invert(1);opacity:.32}}
 .pf-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}.pf-tx small{color:var(--muted);font-size:.86rem;line-height:1.6}.pf-tx .bar{height:10px;border-radius:5px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
 .pf-say{align-self:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:4px 10px}
 .pf-trip{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface2)}.pf-trip.back{background:var(--accent-soft)}.pf-trip .fchip{align-self:flex-start}
@@ -2926,7 +2929,7 @@ function renderSearch(){ sLim=20;
 // 解説の一覧の印: ● まだ読んでいない / 🆕 読んだあとに動いた(2026-11-02)
 function exMark(k,e){ const r=(ME.readEx||{})[k]; const u=mdIso(e.updated); if(!r) return `<span class="exm unread">● 未読</span>`; if(u&&u>r) return `<span class="exm new">🆕 続きあり</span>`; return ""; }
 function exRow(k,e){ return `<button class="exrow" data-ex="${k}"><span class="exr-i" style="background:var(--g-${e.g}-s)" aria-hidden="true">${e.icon}</span><span class="exr-t"><b>${esc(e.name)}</b><small>${esc(e.updated)}更新・⏱️${e.min}分 ${exMark(k,e)}</small></span><span class="exr-go" aria-hidden="true">›</span></button>`; }
-function exCard(k,e){ return `<button class="excard" data-ex="${k}">${ILL[k]?`<span class="ico ill">${ILL[k]}</span>`:`<span class="ico" style="background:var(--g-${e.g}-s)">${e.icon}</span>`}<span><span class="st ${e.status}">${e.status==="live"?"🔥 いま動いている":"✅ 決着"}</span> <span class="hint">・${esc(e.updated)}更新・⏱️${e.min}分</span> ${exMark(k,e)}<h3>${esc(e.name)}</h3><p>${esc(e.now)}</p></span></button>`; }
+function exCard(k,e){ return `<button class="excard" data-ex="${k}">${ILL[k]?`<span class="ico ill">${ILL[k]}</span>`:`<span class="ico" style="background:var(--g-${e.g}-s)">${e.icon}</span>`}<span><span class="st ${e.status}">${e.status==="live"?"🔥 いま動いている":"✅ 決着"}</span> <span class="hint">${esc(e.updated)}更新・⏱️${e.min}分</span> ${exMark(k,e)}<h3>${esc(e.name)}</h3><p>${esc(e.now)}</p></span></button>`; }
 // 💡 解説の一覧(2026-11-02 に見直し): 新しく動いた順。📬 追っている → 🔥 最近動いた4本(大きなカード)→ そのほか(1行ずつ)→ 💤 7日以上動きなし(閉じる)→ ✅ 決着(閉じる)
 const EX_BIG=4, EX_QUIET=7;
 function exListHTML(E){ const age=e=>{ const u=mdIso(e.updated); return u?Math.round((Date.parse(TODAY)-Date.parse(u))/864e5):99; };
@@ -3090,7 +3093,7 @@ function exParas(t){ // 「。」で文を分ける。ただし「(…。…)」
   const P=[]; for(let i=0;i<S.length;i+=2) P.push(S.slice(i,i+2).join(""));
   return P.map(x=>`<p class="ex-p">${exTxt(x)}</p>`).join(""); }
 // 🔎 ひと目でわかる(2026-11-10): 解説にすでに書いてあること(最新の流れ・出てくる人・次の山場・わたしへの影響)を、絵の札で1枚に
-function glanceHTML(e){ const T=e.timeline||[]; const last=T[T.length-1]; const nx=(e.next||[])[0]; const us=(e.us||[])[0]; const C=(e.cast||[]).slice(0,4);
+function glanceHTML(e){ const T=e.timeline||[]; const last=T[T.length-1]; const NX=e.next||[]; const nx=NX.find(x=>!/^\s*✅/.test(String(x)))||NX[0]; /* 「つぎ」には、まだ終わっていない(✅でない)予定を出す(2026-12-01) */ const us=(e.us||[])[0]; const C=(e.cast||[]).slice(0,4);
   const row=(ic,l,body)=>`<div class="gl-r"><span class="gl-ic" aria-hidden="true">${ic}</span><div class="gl-b"><b class="gl-l">${l}</b>${body}</div></div>`;
   const R=[last&&row("📅","いま",`<span class="gl-t"><em>${esc(last[0])}</em> ${exTxt(last[1])}</span>`),
     C.length&&row("👥","だれ",`<span class="gl-cast">${C.map(c=>`<span class="gl-c">${c[0]} ${esc(c[1])}</span>`).join("")}</span>`),
@@ -4983,7 +4986,7 @@ function knTop(n){ return Object.entries((ME.pet||{}).kn||{}).filter(([g])=>GN[g
 function pqQs(){ const p=petInit(); const top=knTop(3).map(x=>x[0]); const since=isoAdd(TODAY,-3); let pool=NEWS.filter(n=>n.ok&&n.d>=since&&n.h); const pg=pool.filter(n=>top.includes(n.g)); if(pg.length>=6) pool=pg;
   const rx=/[一-龠々]{2,}|[ァ-ヴー]{3,}/g; const r=seeded("pq"+TODAY+(p.gen||1)); const kata=t=>/^[ァ-ヴー]+$/.test(t);
   const all=[...new Set(NEWS.filter(n=>n.d>=since).flatMap(n=>n.h.match(rx)||[]))]; const Q=[];
-  for(const n of [...pool].sort(()=>r()-.5)){ if(Q.length>=3) break; const h=n.h; const toks=(h.match(rx)||[]).filter(t=>t.length<=8&&h.split(t).length===2); if(!toks.length) continue; const ans=[...toks].sort((a,b)=>b.length-a.length)[0];
+  for(const n of [...pool].sort(()=>r()-.5)){ if(Q.length>=3) break; const h=n.h; const toks=(h.match(rx)||[]).filter(t=>t.length<=8&&h.split(t).length===2&&!h.includes("・"+t)&&!h.includes(t+"・")); if(!toks.length) continue; /* 「・」でつないだ名前(チェック・ポイント)の半分は□にしない(2026-12-01) */ const ans=[...toks].sort((a,b)=>b.length-a.length)[0];
     const pl=all.filter(t=>t!==ans&&!h.includes(t)&&!t.includes(ans)&&!ans.includes(t)&&kata(t)===kata(ans)&&Math.abs(t.length-ans.length)<=2); if(pl.length<3) continue;
     const o=[...pl].sort(()=>r()-.5).slice(0,3); const a=Math.floor(r()*4); o.splice(a,0,ans); Q.push({h:h.replace(ans,"□".repeat(Math.min(ans.length,4))),o,a,n}); }
   return Q; }
@@ -5486,7 +5489,7 @@ function menuItems(){ const fun=FUN.map(f=>[f[1],f[2],"fun:"+f[0]]);
     ["⚙️ 設定・使い方",[["🔠","文字の大きさ・画面の色","fn:pop"],["🧩","ページの形をえらぶ","fn:forms"],["🎨","色・こまかい並び","fn:look"],["🧭","下のボタンを選ぶ","fn:tabs"],["🔊","読み上げの声・速さ","set:sound"],["💗","好きなこと・気になるジャンル","set:me"],["🔔","お知らせ(朝・夕方)","set:app"],["📲","スマホの画面にボタンを置く","fn:install"],["💾","記録をとっておく・移す","set:data"],["📖","使い方ガイド","fn:help"],["🔰","はじめての案内","fn:onboard"]]]]; }
 function openMenu(){ const sh=document.getElementById("sheet"); const M=menuItems();
   sh.innerHTML=`<div class="bar"><div class="wrap"><button class="iconbtn" id="mnx">← もどる</button><span class="ttl">☰ メニュー(ぜんぶの機能)</span></div></div>
-  <div class="wrap body mn"><input id="mnQ" type="search" placeholder="🔎 やりたいことを入れる(例: クイズ・文字・地図)" aria-label="機能をさがす" autocomplete="off">
+  <div class="wrap body mn"><input id="mnQ" type="search" placeholder="🔎 ことばで探す(例: クイズ・地図)" aria-label="機能をさがす" autocomplete="off">
     ${M.map(([ttl,items])=>`<section class="mn-sec"><h3>${esc(ttl)}</h3><div class="mn-grid">${items.map(([ic,nm,act,g])=>`<button class="mn-it" data-act="${esc(act)}" data-nm="${esc(nm)}"><span class="mn-ic" aria-hidden="true"${g?` style="color:var(--g-${g})"`:""}>${ic}</span><span class="mn-nm">${esc(nm)}</span></button>`).join("")}</div></section>`).join("")}
     <div class="hint" id="mnNone" hidden>見つかりませんでした。右下の「💬」で聞くこともできます。</div></div>`;
   sh.hidden=false; sh.scrollTop=0; document.body.style.overflow="hidden";
@@ -6235,7 +6238,7 @@ function fillQs(){ const rx=/[一-龠々]{2,}|[ァ-ヴー]{3,}/g; const r=seeded
   const all=[...new Set([...D.top10.map(n=>n.s||n.title||""),...D.three.map(t=>t.t||t.title||"")].flatMap(h=>h.match(rx)||[]))];
   const Q=[]; const order=D.top10.map((n,i)=>[n,i]).filter(([n])=>n.title).sort(()=>r()-.5);
   for(const [n,i] of order){ if(Q.length>=3) break; const h=n.s||n.title;
-    const toks=(h.match(rx)||[]).filter(t=>t.length<=8&&h.split(t).length===2); if(!toks.length) continue;
+    const toks=(h.match(rx)||[]).filter(t=>t.length<=8&&h.split(t).length===2&&!h.includes("・"+t)&&!h.includes(t+"・")); if(!toks.length) continue; /* 「・」でつないだ名前(チェック・ポイント)の半分は□にしない(2026-12-01) */
     const ans=toks.find(t=>GW.some(g=>g&&(g===t||(t.length>=3&&g.includes(t)))))||[...toks].sort((a,b)=>b.length-a.length)[0];
     const pool=all.filter(t=>t!==ans&&!h.includes(t)&&!t.includes(ans)&&!ans.includes(t)&&kata(t)===kata(ans)&&Math.abs(t.length-ans.length)<=2);
     if(pool.length<3) continue; const o=[...pool].sort(()=>r()-.5).slice(0,3); const a=Math.floor(r()*4); o.splice(a,0,ans);
