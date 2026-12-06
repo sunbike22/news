@@ -1677,6 +1677,7 @@ button.fu-i{cursor:pointer}.fu-i.on{border-color:var(--accent-btn,var(--accent))
 
 /* 🎭 キャラクター性(2026-12-06) */
 .feel-chip{background:var(--surface2)}
+.ph-link{margin-top:6px;font-size:.88rem}
 .pet-live .p-eye{transform-box:fill-box;transform-origin:center;animation:pblink 5.5s infinite}
 .pet-live>svg{transform-origin:50% 92%;animation:pbreath 3.4s ease-in-out infinite}
 @keyframes pblink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
@@ -4350,13 +4351,14 @@ function petDream(){ const p=petInit(); if(p.dreamDay===TODAY) return p.dream||"
   const r=seeded("dream"+TODAY+petName()); const n=L[Math.floor(r()*L.length)]; const kw=kwOf(n);
   const T=["の海でおよいでたら、目がさめちゃった。","と追いかけっこする夢だった。","の会議に、ぼくも出席してたんだ。","がふわふわの雲になって空にうかんでた。","のニュースを、ぼくが読み上げてたよ。"];
   p.dream=`ゆうべ「${kw}」${T[Math.floor(r()*T.length)]}(きのうのニュースより)`; p.dreamDay=TODAY; saveMe(); return p.dream; }
-function petLine(mood,st){ return pv(petLine0(mood,st)); }
+let PL_LINK=null;
+function petLine(mood,st){ PL_LINK=null; return pv(petLine0(mood,st)); }
 function petLine0(mood,st){ const n=petName(); const mi=new Date().getMinutes();
   if(st.i>0&&mood!=="sulk"&&mi%5===1){ const w=D.weather; if(w&&relDay(w.iso)==="今日"&&/雨/.test(w.sky)) return "きょうは雨だって。傘、わすれないでね☔"; if(w&&relDay(w.iso)==="今日"&&/雪/.test(w.sky)) return "雪だ! 外は寒いから、あたたかくしてね⛄"; }
   if(st.i>0&&mood!=="sulk"&&mi%5===3&&D.three&&D.three[0]) return `きょうは「${D.three[0].title}」が気になるな。いっしょに読もう?`;
   if(st.i>0&&isMonthBd()) return `きょうはぼくの${bdMonths()}か月の誕生日なんだ! いつもいっしょに読んでくれてありがとう🎂`; if(st.i>0&&ppToday()&&new Date().getMinutes()%2===0) return current==="my"?"あっ、ぽっぽが絵はがきを持ってきてくれたよ! 下のボタンで受けとってね📮":"あっ、ハトの郵便屋さん「ぽっぽ」が来てる! マイのページで絵はがきを受けとってね📮"; if(st.i>0 && (ME.pet||{}).dreamDay!==TODAY && new Date(Date.now()+9*3600e3).getUTCHours()<12){ const d=petDream(); if(d) return "ふぁ〜あ。"+d; } if(st.i>0 && (ME.pet||{}).dreamDay===TODAY && (ME.pet||{}).dream && mood!=="happy" && new Date().getMinutes()%3===0) return (ME.pet||{}).dream;
   if(st.i===0) return mood==="happy"?`たまごがあたたかい…もうすぐ生まれそう!`:`たまごの中から音がする。ニュースを読むと、たまごから何かが生まれるよ。`;
-  { const fe=petFeel(); if(st.i>0&&mi%5===4){ const r=qaRef(); if(r) return r; }
+  { const fe=petFeel(); if(st.i>0&&mi%5===4){ const r=qaRef(); if(r){ PL_LINK=QA_LAST&&QA_LAST.link; return r; } }
     if(fe==="sleepy") return ["ふぁ〜あ…ねむくなってきた。きょうも おつかれさま","すやすや…はっ、ねてないよ!","夜は ほどほどにね。おやすみ前に ひと息"][mi%3];
     if(fe==="bored") return ["ねえねえ、なにか して遊ぼう?","たいくつ〜。きょうのニュース、いっしょに見ない?","ひまだなあ…。ボールで遊びたいな"][mi%3];
     if(fe==="excited") return ["きょうは たのしいこと いっぱい!","わくわくが止まらない!","もっと遊ぼう! それとも ニュース読む?"][mi%3]; }
@@ -4836,14 +4838,15 @@ function careRefresh(){ const e=document.getElementById("ptCare"); if(e) e.inner
 function petHeroHTML(){ const p=petInit(); const st=petStage(); const mood=petMood(); const egg=st.i===0;
   return `<section class="card pet-home" aria-label="ペット">
     <div class="ph-head"><span class="ph-nm"><b>${esc(petName())}</b><span class="chip">${esc(st.name)}${st.i>=5&&petStar()?" "+"⭐".repeat(petStar()):""}</span>${petTitle()?`<span class="chip ttl-chip">${petTitle()[1]} ${esc(petTitle()[0])}</span>`:""}${petPersona()?`<span class="chip">🎭 ${esc(petPersona())}</span>`:""}${egg?"":feelChip()}</span><span class="ph-acts">${egg?"":`<button class="fchip" data-pprof="1">📇 プロフィール</button>`}<button class="fchip" id="petRename">✏️ 名前</button>${helpBtn("pet","育て方")}</span></div>
-    ${roomStageHTML()}${roomEditHTML()}
+    ${roomStageHTML()}
+    <div class="rm-tools ph-tools"><button class="fchip pet-feed" data-feed="1" ${p.food>0?"":"disabled"}>🍙 ごはん <b id="petFood">${p.food}</b>こ・あげる</button><button class="fchip" data-rplay="pet">🤚 なでる</button>${egg?"":`<button class="fchip" data-rplay="ball">⚽ ボール</button><button class="fchip" data-rplay="snack">🍪 おやつ</button>${tricksGot().length?`<button class="fchip" data-rplay="trick">✨ わざ</button>`:""}`}</div>
+    ${roomEditHTML()}
     ${friendOn()&&tripState().s==="out"?`<div class="hint ph-trip">🎒 ${esc(friendName())}は「${esc(tripDest(tripState().t.dest)[2])}」へ おつかい中(あと${tripLeft(tripState().left)})</div>`:""}
-    <div class="ph-say"><span aria-hidden="true">💬</span><span>${esc(petLine(mood,st))}</span></div>
+    <div class="ph-say"><span aria-hidden="true">💬</span><span>${esc(petLine(mood,st))}${PL_LINK?`<br>${qaLinkBtn(PL_LINK)}`:""}</span></div>
     ${memBanner()}
     <div class="bar" role="img" aria-label="そだち ${st.xp}"><i style="width:${Math.round(st.prog*100)}%"></i></div>
     <div class="hint ph-xp">そだち <b>${st.xp}</b>${st.next?` ・ 「${esc(st.next[1])}」まで あと${st.next[0]-st.xp}`:petStar()<STARS.length?` ・ ⭐${petStar()?petStar()+" ":""}${petStar()+1}つめの星まで あと${STARS[petStar()]-st.xp}`:" ・ ⭐5 さいこうの星!"} ・ 💞 なかよし <b data-rmlove="1">${petLove()}</b></div>
     ${nextGoalHTML()}
-    <div class="rm-tools ph-tools"><button class="fchip pet-feed" data-feed="1" ${p.food>0?"":"disabled"}>🍙 ごはん <b id="petFood">${p.food}</b>こ・あげる</button><button class="fchip" data-rplay="pet">🤚 なでる</button>${egg?"":`<button class="fchip" data-rplay="ball">⚽ ボール</button><button class="fchip" data-rplay="snack">🍪 おやつ</button>${tricksGot().length?`<button class="fchip" data-rplay="trick">✨ わざ</button>`:""}`}</div>
   </section>`; }
 function petCareHTML(){ const p=petInit(); const st=petStage(); const acc=petTopGenre(); const rows=careRows(); const done=rows.filter(r=>r.includes('pt-row done')).length;
   return `${qaCardHTML()}<section class="card" aria-label="きょうのおせわ"><div class="sec-h"><h2>🍙 きょうのおせわ</h2><span class="sub">すんだもの ${done}/${rows.length}</span></div>
@@ -5265,7 +5268,23 @@ function qaAns(id){ const q=QA.find(x=>x[0]===id); const r=(ME.qa||{})[id]; retu
 function qaToday(){ const st=petStage(); if(st.i===0) return null; ME.qa=ME.qa||{}; const S=ME.qaDay; if(S&&S.d===TODAY) return QA.find(q=>q[0]===S.id)||null;
   const un=QA.filter(q=>!ME.qa[q[0]]); const q=un.length?un[0]:[...QA].sort((a,b)=>String(ME.qa[a[0]].d).localeCompare(String(ME.qa[b[0]].d)))[0];
   ME.qaDay={d:TODAY,id:q[0]}; saveMe(); return q; }
-function qaRef(){ const A=Object.keys(ME.qa||{}).filter(id=>QA.find(q=>q[0]===id)); if(!A.length) return null; const id=A[Math.floor(Math.random()*A.length)]; const q=QA.find(x=>x[0]===id); return q[3].replace(/\{a\}/g,qaAns(id)); }
+// 2026-12-06: 答えにつながるニュースがあれば、そのニュースへ行けるボタン(持ち主から「秋の話をするなら記事に飛べるように」)
+const SEASON_NOW=()=>["冬","冬","春","春","春","夏","夏","夏","秋","秋","秋","冬"][+TODAY.slice(5,7)-1];
+const QA_LINK={
+  season:a=>{ const s=["春","夏","秋","冬"][a]; return s===SEASON_NOW()?{w:{春:["桜","花見","春"],夏:["花火","猛暑","夏"],秋:["紅葉","秋"],冬:["雪","クリスマス","冬"]}[s],l:`${s}のニュース`}:null; },
+  newsg:a=>({g:["pol","soc","spo","sci"][a]}), sport:a=>a<3?{g:"spo"}:null, subject:a=>[null,null,{g:"sci"},{g:"pol"}][a],
+  travel:()=>({g:"trip"}), snack:()=>({g:"food"}), drink:()=>({g:"food"}), holiday:a=>a===0?{g:"trip"}:a===1?{g:"life"}:null,
+  dogcat:a=>a<3?{w:["ペット","動物園","犬","猫"],l:"どうぶつのニュース"}:null, animal:()=>({w:["動物園","水族館","ペット"],l:"どうぶつのニュース"}),
+  dream:a=>a===0?{w:["宇宙","ロケット","探査"],l:"宇宙のニュース"}:null, time:()=>null };
+function qaLink(id){ const r=(ME.qa||{})[id]; const f=QA_LINK[id]; if(!r||!f) return null; const L=f(r.a); if(!L) return null; const since=isoAdd(TODAY,-6); const R=NEWS.filter(n=>n.d>=since&&n.h);
+  if(L.g){ const c=R.filter(n=>n.g===L.g).length; return c?{k:"g:"+L.g,l:`${GN[L.g]}のニュース`,c}:null; }
+  for(const w of L.w){ const c=R.filter(n=>n.h.includes(w)).length; if(c) return {k:"w:"+w,l:L.l,c}; } return null; }
+let QA_LAST=null;
+function qaRef(){ const A=Object.keys(ME.qa||{}).filter(id=>QA.find(q=>q[0]===id)); if(!A.length) return null; const withL=A.filter(id=>qaLink(id)); const pool=withL.length&&Math.random()<.7?withL:A;
+  const id=pool[Math.floor(Math.random()*pool.length)]; const q=QA.find(x=>x[0]===id); const a=qaAns(id); let t=q[3];
+  if(id==="season") t=a===SEASON_NOW()?"{a}が好きって言ってたよね。いまは{a}だね! {a}らしいニュースも いっしょに読もう!":"{a}が好きって言ってたよね。{a}が来るのが、たのしみだね!";
+  t=t.replace(/\{a\}/g,a); QA_LAST={t,link:qaLink(id)}; return t; }
+function qaLinkBtn(L){ return L?`<button class="fchip ph-link" data-qalink="${esc(L.k)}">📰 ${esc(L.l)}を見る(${L.c}本)</button>`:""; }
 function qaCardHTML(){ const q=qaToday(); if(!q) return ""; const done=(ME.qa||{})[q[0]]&&ME.qa[q[0]].d===TODAY; const nm=esc(petName());
   return `<section class="card qa-card" id="qaCard" aria-label="きょうのしつもん"><div class="sec-h"><h2>💬 ${nm}からの しつもん</h2><span class="sub">1日1つ</span></div>
     <div class="qa-q"><span class="qa-av" aria-hidden="true">${petSVG(petStage().i,done?"happy":"",null,56,petWear())}</span><span class="qa-b">${esc(pv(q[1]))}</span></div>
@@ -5393,7 +5412,8 @@ document.addEventListener("click",ev=>{ const t=ev.target;
   const qa=t.closest("[data-qa]"); if(qa){ const [id,i]=qa.dataset.qa.split(":"); ME.qa=ME.qa||{}; ME.qa[id]={a:+i,d:TODAY}; saveMe(); adv("qa"); petLoveAdd(1);
     const box=document.getElementById("qaCard"); if(box) box.outerHTML=qaCardHTML(); return; }
   const mo=t.closest("[data-memo]"); if(mo){ openMemory(mo.dataset.memo); return; }
-  const pf=t.closest("[data-pprof]"); if(pf){ openProfile(); return; } });
+  const pf=t.closest("[data-pprof]"); if(pf){ openProfile(); return; }
+  const ql=t.closest("[data-qalink]"); if(ql){ const k=ql.dataset.qalink; if(k.startsWith("g:")) openGenre(k.slice(2)); else { sState.q=k.slice(2); shCloseAll(); go("search"); } return; } });
 
 function formSecHTML(){ const st=petStage(); const f=petForm(); const nx=formFor(); const seen=formSeenList(); const kd=st.i>0?petKind():"maru";
   return `<section class="card" aria-label="すがた"><div class="sec-h"><h2>🌟 すがた</h2><span class="sub">名人になると変わる</span></div>
@@ -6625,6 +6645,7 @@ function openShimen(){ const sh=document.getElementById("sheet"); const w=D.weat
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-shimen]"); if(!b) return; e.preventDefault(); openShimen(); });
 // ===== お知らせ(新しくなったところ)。機能を足したら、いちばん上に1つ足す =====
 const UPDATES=[
+  {id:"2026-12-06d",d:"2026-12-06",t:"🐣 ペットのページで ボタンがすぐ見えるように",L:["ごはん・なでる・ボール・おやつ・わざのボタンを、部屋のすぐ下に移しました(ひとことや思い出のお知らせで下に押し出されていました)。","ペットが しつもんの答えを話題にするとき、関係するニュースがあれば「📰 ◯◯のニュースを見る」ボタンが出て、そのまま読めます。季節の話は、いまの季節に合わせた言い方にしました。"]},
   {id:"2026-12-06c",d:"2026-12-06",t:"🎅 サンタ帽の見た目などを直しました",L:["サンタ帽を、頭に沿った白いふち・先がたれた形に作り直しました。","ほかに: 部屋の大きい家具がたなに重ならないように、「きょうの小さな知らせ」の説明が細く折り返していたのを1行下に、ペットのクイズ・しつもんの選択肢を見やすく、思い出の一覧で新しい思い出に「見る」が出るように。"]},
   {id:"2026-12-06b",d:"2026-12-06",t:"🎭 ペットが もっと 生き生きと",L:["📇 プロフィール(口ぐせ・自分のよび方を選べる/なかよしで ひみつが わかる)、💬 1日1つの しつもん(答えを覚えて話題にする)、気分で顔が変わり、さわる場所で反応がちがう(長押しで ぎゅー)。","🎞️ いっしょに7日・30日などの思い出イベント、🌟 名人になるときの5つのすがた、📔 ペット自身のことばの日記と たより、🎉 連続記録のお祝い(7日で とんがりぼうし)。まばたき・吹き出し・走ってくる など動きも増えました。"]},
   {id:"2026-12-06a",d:"2026-12-06",t:"❄️ 雪の演出をひかえめにしました",L:["雪が多くて読みにくいという声を受けて、雪の数を3分の1にし、画面のいちばん上(タイトルのあたり)だけに降るようにしました。ニュースの文の上には降りません。","まったく出したくないときは、着せかえの「空の演出」を「出さない」にすると消えます。"]},
@@ -7885,7 +7906,7 @@ document.addEventListener("click",ev=>{ const x=ev.target.closest("[data-alx]");
 document.addEventListener("keydown",ev=>{ if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches(".al-band[data-quake]")){ ev.preventDefault(); openQuake(); } });
 try{ loadAlerts(); setInterval(()=>{ if(document.visibilityState==="visible") loadAlerts(); },3*60*1000); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") loadAlerts(); }); }catch(_){}
 // テスト用の手がかり(localhost で動かしたときだけ。本番では出さない)
-if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.NW_TEST={friendSVG,FR_COLORS,FR_ACC,TRIP_DEST,tripState,tripClaim,petTabGo,openSettings,TH,TH_RULES,thumbOf,NEWS_ALL:()=>NEWS,genreArt,stopSpeak,openEx,openForms,applyForm,openGenre,openMenu,setGo,ttsPlan,ttsKey,listenText,sayQueue,openRadio,bgmStart,ttsChunks,ttsClean,bestJaVoice,openHelp,placeOf,localCard,get NEWS(){return NEWS;},petSVG,PET_KINDS,PET_COLORS,petColorsFor,WEAR,petStage,petXP,petKind,petHall,petName,petRestart,get ME(){return ME;},get LOOK(){return LOOK;},TOPIC_GROUPS,FUN,SECS,openFun,openEx,fillQs,hhNews,ktQs,serialChapters,go,openLife,trendWords,openShimen};
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.NW_TEST={qaLink,qaRef,qaLinkBtn,qaLast:()=>QA_LAST,pv,friendSVG,FR_COLORS,FR_ACC,TRIP_DEST,tripState,tripClaim,petTabGo,openSettings,TH,TH_RULES,thumbOf,NEWS_ALL:()=>NEWS,genreArt,stopSpeak,openEx,openForms,applyForm,openGenre,openMenu,setGo,ttsPlan,ttsKey,listenText,sayQueue,openRadio,bgmStart,ttsChunks,ttsClean,bestJaVoice,openHelp,placeOf,localCard,get NEWS(){return NEWS;},petSVG,PET_KINDS,PET_COLORS,petColorsFor,WEAR,petStage,petXP,petKind,petHall,petName,petRestart,get ME(){return ME;},get LOOK(){return LOOK;},TOPIC_GROUPS,FUN,SECS,openFun,openEx,fillQs,hhNews,ktQs,serialChapters,go,openLife,trendWords,openShimen};
 const h=(location.hash||"").slice(1);
 if(h==="quake"){ go("today"); setTimeout(openQuake,50); } else if(h==="shimen"){ go("today"); setTimeout(openShimen,50); } else if(D.explainers[h]){ go("explain"); openEx(h); }
 else if(h.startsWith("t=")) openTHash(h);
