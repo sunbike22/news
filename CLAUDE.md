@@ -422,3 +422,15 @@
 - 🏅 かざり `DECO`(部屋のかべ・たなのマスに置ける。4こまで `R.deco`・`decoShow`)。服を7つ足した(owlhood・feather・goggles・piyohood・bandana・beanie・beret。7種類×段階で絵を見た)。
 - **進み具合の棒は、`#sheet` の中では `.bar` を使わない**(`.sheet .bar` が上の帯のスタイルになる)。`.zk-bar` を使う。
 - 2026-11-25: data.js の markets の行のあいだのカンマが1つ抜けて「きょう」がエラーで止まっていた → アプリは配列でない行を捨てる。`health.js` も見る。
+
+## 🎭 ペットのキャラクター性(2026-12-06・持ち主から「キャラをもっと魅力的に、ゲームやアプリを参考に」)
+- 参考: どうぶつの森(口ぐせ)・Finch(しつもん・日記)・たまごっち/ニンテンドッグス(気分・さわる)・育成ゲーム(思い出)・ポケモン(すがたの分かれ)・Duolingo(連続のお祝い。**休んでも責めない**)。
+- 🗣️ `pv(文)`: ペットのせりふを、その子の一人称 `p.me1`(「ぼく」を置きかえ)と口ぐせ `p.gobi`(最後の文の終わり)にする。**ペットのせりふを画面に出すときは `pv()` を通す**(`petLine`・`helloLines`・部屋の `say`・手紙・日記・思い出・しつもん)。ほかのキャラのせりふには使わない。
+- 📇 `openProfile`(`[data-pprof]`): 口ぐせ `GOBI_OPT`+自分で決める(`gobiClean` 6文字)・一人称 `ME1_OPT`・種類ごとの `PET_PROF`(なかよし `PROF_LV` で少しずつ)・覚えていること(しつもんの答え。「わすれて」で消せる)。
+- 💬 しつもん `QA`(20こ・1日1つ `ME.qaDay`・答え `ME.qa{id:{a,d}}`。全部答えたら古い順にもう一度)。`qaRef()` が答えを話題にする。**センシティブな話題(健康・お金・家族の事情など)は聞かない**。
+- 💭 気分 `petFeel()`→`FEEL`(happy/excited/sleepy/miss/hungry/bored)。`petMood()` は顔の名前(happy/wow/sleepy/bored/"")を返す。**すねた顔(sulk)はもう使わない**(何日あいても「おかえり」)。部屋のペットは さわる場所(`TOUCH`: head/cheek/belly/nose)と長押し(ぎゅー)で反応。
+- 🎞️ 思い出 `MEMS`(その子ごと `p.mem{id:{d,s,c,w,l}}`)。条件がそろうと部屋の下に `memBanner`、見ると記録(なかよし+2)。`openScene` は会話の場面の共通の画面。
+- 🌟 すがた `PET_FORMS`(はかせ・けんきゅう家・アスリート・アーティスト・たびびと)。名人になったとき `formCheck` が `p.look.form` に入れる(look に入れるので、殿堂・アルバムにも残る)。`petSVG` は段階5以上で `formParts`(光・胸のしるし・きらきら)。`ME.formSeen`。
+- 📔 日記 `diaryHTML`/`diaryDay`(`ME.adv.log` から1日ずつペットのことばで)。💌 たより=`letterHTML`(きろくタブにも `letterLogHTML`)。
+- 🎉 連続のお祝い `streakCheck`(`STREAK_MS`、`ME.adv.skc`。はじめて動いたときは昔の記録でお祝いしない)・`celebrate()`(#celeb)。7日=服 party、30/100/365=かざり `sk:◯◯`。
+- 🐾 動き: まばたき `.p-eye`・息 `.pet-live`、部屋で 💭 吹き出し(`emote`)・おどる・ふりむく、その日はじめて開くと はしから走ってくる(`p.greetDay`)。動きを減らす設定では止める。
