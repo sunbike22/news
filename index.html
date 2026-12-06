@@ -1703,6 +1703,14 @@ button.fu-i{cursor:pointer}.fu-i.on{border-color:var(--accent-btn,var(--accent))
 .cb-conf i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:cbfall 2.6s linear infinite}@keyframes cbfall{to{transform:translateY(110vh) rotate(540deg)}}
 @media (prefers-reduced-motion: reduce){.pet-live .p-eye,.pet-live>svg,.cb-pet.dance svg,.mem-top.new .mem-pet{animation:none}}
 
+
+/* 🏝️ ペットのしま(2026-12-06 深夜) */
+#islBody>section>.zk-bar,#twBox>.zk-bar{display:block;margin:4px 0}
+.isl-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.isl-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:6px;border-radius:16px;background:#5aa9d8;max-width:460px;margin:0 auto 8px;touch-action:manipulation}
+.isl-c{position:relative;aspect-ratio:1;border:0;border-radius:6px;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden}
+.isl-o{font-size:clamp(20px,6.2vw,30px);line-height:1}.isl-p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}.isl-p svg{display:block;width:78%;height:auto}
+.isl-pal{margin-bottom:8px}.isl-sw{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:4px;vertical-align:-2px;border:1px solid rgba(0,0,0,.25)}.isl-lock{opacity:.7;border-style:dashed}
 /* 🏘️ まいにち町(2026-12-06 夜) */
 .town-tabs{margin-bottom:10px}
 .fs-pond{height:120px;border-radius:16px;background:linear-gradient(#bfe6ff,#6fb7e8);display:flex;align-items:center;justify-content:center;border:2px solid #4a90c2;overflow:hidden}
@@ -4523,7 +4531,7 @@ function bindRoom(){ const room=document.getElementById("room"); if(!room) retur
   if(!egg&&!still&&skyTOD()==="morning"&&petInit().amDay!==TODAY){ setTimeout(()=>{ if(!alive()) return; petInit().amDay=TODAY; saveMe(); pi.classList.add("tk-stretch"); say("ふわぁ〜、おはよう!",2200); setTimeout(()=>pi.classList.remove("tk-stretch"),1600); },900); }
   const love=()=>{ const p=petInit(); if(p.loveDay!==TODAY){ p.loveDay=TODAY; p.loveN=0; } if(p.loveN<LOVE_DAY){ p.loveN++; p.love=petLove()+1; saveMe(); adv("love"); document.querySelectorAll("[data-rmlove]").forEach(e=>e.textContent=p.love); } careRefresh(); };
   const hearts=()=>{ for(let i=0;i<3;i++){ const h=document.createElement("span"); h.className="rm-heart"; h.textContent="💗"; h.style.left=(25+i*25)+"%"; h.style.animationDelay=(i*.12)+"s"; pet.appendChild(h); setTimeout(()=>h.remove(),1300); } };
-  const LINES=egg?["…コトコト","(あったかい…)","もうすぐ会えるよ"]:["えへへ","くすぐったい!","もっとなでて〜","きょうも読もうね","ふわぁ〜","すき!",...(PERSONA_L[petPersona()]||[]),...(skyTOD()==="night"?["ねむくなってきた…","おやすみの時間だね"]:[])];
+  const LINES=egg?["…コトコト","(あったかい…)","もうすぐ会えるよ"]:[...taughtLines(),"えへへ","くすぐったい!","もっとなでて〜","きょうも読もうね","ふわぁ〜","すき!",...(PERSONA_L[petPersona()]||[]),...(skyTOD()==="night"?["ねむくなってきた…","おやすみの時間だね"]:[])];
   const pat=()=>{ if(busy) return; if(skyTOD()==="night") petFlag("nightpat"); pet.classList.remove("zz","hop"); void pet.offsetWidth; pet.classList.add("hop"); setTimeout(()=>pet.classList.remove("hop"),550);
     if(!egg) face("happy",2200); hearts(); say(LINES[Math.floor(Math.random()*LINES.length)]); love(); };
   // 👆 さわる場所で反応がちがう(頭=なでなで・ほっぺ=ぷに・おなか=くすぐったい・まん中=はなちょん・長押し=ぎゅー)
@@ -4852,7 +4860,7 @@ function careListHTML(){ return `<ul class="pt-list">${careRows().join("")}</ul>
 function careRefresh(){ const e=document.getElementById("ptCare"); if(e) e.innerHTML=careListHTML(); }
 function petHeroHTML(){ const p=petInit(); const st=petStage(); const mood=petMood(); const egg=st.i===0;
   return `<section class="card pet-home" aria-label="ペット">
-    <div class="ph-head"><span class="ph-nm"><b>${esc(petName())}</b><span class="chip">${esc(st.name)}${st.i>=5&&petStar()?" "+"⭐".repeat(petStar()):""}</span>${petTitle()?`<span class="chip ttl-chip">${petTitle()[1]} ${esc(petTitle()[0])}</span>`:""}${petPersona()?`<span class="chip">🎭 ${esc(petPersona())}</span>`:""}${egg?"":feelChip()}</span><span class="ph-acts">${egg?"":`<button class="fchip" data-pprof="1">📇 プロフィール</button>`}<button class="fchip" id="petRename">✏️ 名前</button>${helpBtn("pet","育て方")}</span></div>
+    <div class="ph-head"><span class="ph-nm"><b>${esc(petName())}</b><span class="chip">${esc(st.name)}${st.i>=5&&petStar()?" "+"⭐".repeat(petStar()):""}</span>${petTitle()?`<span class="chip ttl-chip">${petTitle()[1]} ${esc(petTitle()[0])}</span>`:""}${petPersona()?`<span class="chip">🎭 ${esc(petPersona())}</span>`:""}${egg?"":feelChip()}</span><span class="ph-acts">${egg?"":`<button class="fchip" data-pprof="1">📇 プロフィール</button><button class="fchip" data-island="">🏝️ しま</button>`}<button class="fchip" id="petRename">✏️ 名前</button>${helpBtn("pet","育て方")}</span></div>
     ${roomStageHTML()}
     <div class="rm-tools ph-tools"><button class="fchip pet-feed" data-feed="1" ${p.food>0?"":"disabled"}>🍙 ごはん <b id="petFood">${p.food}</b>こ・あげる</button><button class="fchip" data-rplay="pet">🤚 なでる</button>${egg?"":`<button class="fchip" data-rplay="ball">⚽ ボール</button><button class="fchip" data-rplay="snack">🍪 おやつ</button>${tricksGot().length?`<button class="fchip" data-rplay="trick">✨ わざ</button>`:""}`}</div>
     ${roomEditHTML()}
@@ -5017,7 +5025,7 @@ function bindPet(){
 function advA(){ ME.adv=ME.adv||{}; const A=ME.adv; A.log=A.log||{}; A.st=A.st||{}; A.wk=A.wk||{}; A.got=A.got||{}; A.bl=A.bl||{}; A.ev=A.ev||{}; A.story=+A.story||0; return A; }
 function isoAdd(iso,n){ return new Date(Date.parse(iso)+n*864e5).toISOString().slice(0,10); }
 // その日にしたことを数える(45日分だけ残す)。数えたあと、少し待ってから ごほうびを確かめる
-function adv(k,n){ try{ townEarn(k,n); }catch(_){} try{ const A=advA(); const L=A.log[TODAY]=A.log[TODAY]||{}; L[k]=(L[k]||0)+(n||1); const old=isoAdd(TODAY,-45); Object.keys(A.log).forEach(d=>{ if(d<old) delete A.log[d]; }); saveMe(); clearTimeout(adv.t); adv.t=setTimeout(()=>{ try{ advCheck(true); }catch(_){} },700); }catch(_){} }
+function adv(k,n){ try{ townEarn(k,n); xpEarn(k,n); }catch(_){} try{ const A=advA(); const L=A.log[TODAY]=A.log[TODAY]||{}; L[k]=(L[k]||0)+(n||1); const old=isoAdd(TODAY,-45); Object.keys(A.log).forEach(d=>{ if(d<old) delete A.log[d]; }); saveMe(); clearTimeout(adv.t); adv.t=setTimeout(()=>{ try{ advCheck(true); }catch(_){} },700); }catch(_){} }
 function advSum(k,f,t){ let s=0; Object.entries(advA().log).forEach(([d,L])=>{ if(d>=f&&d<=t) s+=+(L[k]||0); }); return s; }
 // ニュースのページを開いた(同じニュースは1日1回だけ数える)
 function advNv(n){ try{ const A=advA(); const k=nkey(n); if(!A.nv||A.nv.d!==TODAY) A.nv={d:TODAY,k:[]}; if(A.nv.k.includes(k)) return; A.nv.k.push(k); if(A.nv.k.length>80) A.nv.k.shift(); knAdd(n.g,1); adv("g:"+n.g); adv("nv"); }catch(_){} }
@@ -5467,11 +5475,11 @@ const VISITORS=[["neko","🐈","のらねこの タマ",()=>true,"ひなたで �
   ["tento","🐞","てんとうむしの ナナ",()=>decoShow().some(k=>/sh:(rainbow|mush)/.test(k)),"かざりの上を おさんぽしていきました。","にじ か きのこのかざりを置くと…",0],["panda","🐼","パンダの ランラン",T=>T.floor>=15,"塔の うわさを 聞いて来たそうです。","ことばの塔を 15かいまで のぼると…",1],
   ["kitsune","🦊","たびの きつね コンタ",T=>Object.keys(T.sec).length>=3,"ひみつの においが する、と言っていました。","ひみつを 3つ見つけると…",1],["hakucho","🦢","はくちょうの シラユキ",T=>Object.keys(T.fish).length>=10,"つりの名人に 会いに来たそうです。","さかなを 10種類 つると…",1]];
 function visToday(){ const T=townT(); if(T.vD&&T.vD.d===TODAY) return T.vD.ids; const r=seeded("vis"+TODAY+(ME.days[0]||"")); const ids=[];
-  VISITORS.forEach(v=>{ let ok=false; try{ ok=v[3](T); }catch(_){} if(ok&&ids.length<2&&r()<(v[6]?0.2:0.3)) ids.push(v[0]); });
+  VISITORS.forEach(v=>{ let ok=false; try{ ok=v[3](T); }catch(_){} if(ok&&ids.length<2&&r()<(v[6]?0.2:0.3)+0.03*stat("kind")) ids.push(v[0]); });
   T.vD={d:TODAY,ids}; ids.forEach(id=>{ T.vis[id]=(T.vis[id]||0)+1; const v=VISITORS.find(x=>x[0]===id); T.ac+=v[6]?8:3; T.tot+=v[6]?8:3; }); saveMe(); if(Object.keys(T.vis).length>=5) secGet("vis5"); return ids; }
 function townDaily(){ if(!ME.days||!ME.days.length) return; const T=townT(); const h=townHour();
   if(T.lgD!==TODAY){ T.lgD=TODAY; T.ac+=3; T.tot+=3; saveMe(); const ids=visToday(); if(ids.length){ const nm=ids.map(id=>VISITORS.find(v=>v[0]===id)).map(v=>v[1]+v[2]).join(" と "); toast(`🏡 るすの間に ${nm}が 来ていました(マイ → ペット → 🏘️ まち)`); } }
-  if(h<4) secGet("night"); if(h===4||h===5) secGet("dawn"); if(townRainy()) secGet("rain"); try{ if(isMonthBd()) secGet("bd"); const g=(ME.pet||{}).gobi; if(g&&!GOBI_OPT.includes(g)) secGet("gobi"); }catch(_){} }
+  try{ if(jobState().s==="back") toast(`💼 ${petName()}が おしごとから帰っています(🏝️ しま → 💼 おしごと)`); }catch(_){} if(h<4) secGet("night"); if(h===4||h===5) secGet("dawn"); if(townRainy()) secGet("rain"); try{ if(isMonthBd()) secGet("bd"); const g=(ME.pet||{}).gobi; if(g&&!GOBI_OPT.includes(g)) secGet("gobi"); }catch(_){} }
 setTimeout(()=>{ try{ townDaily(); }catch(_){} },4200);
 
 // ---- 🎣 つり(どうぶつの森ふう。「❗」が出たら すぐ「ひく!」。時間・天気で つれるものがかわる) ----
@@ -5480,16 +5488,16 @@ const FISH=[["funa","🐟","フナ",1,()=>true,2,"いつでも"],["medaka","🐠
   ["ika","🦑","イカ",2,()=>skyTOD()==="night",6,"夜"],["kaeru","🐸","アマガエル",2,()=>townRainy(),6,"雨の日"],["iruka","🐬","イルカ",3,()=>skyTOD()==="morning",12,"朝だけ"],["same","🦈","サメ",3,()=>skyTOD()==="night",15,"夜だけ"],
   ["kujira","🐳","クジラ",3,()=>townT().floor>=10,15,"ことばの塔を10かい のぼった人だけ"],["crown","👑","しずんだ王かん",3,()=>Object.keys(townT().fish).length>=8,30,"8種類つった人だけ"]];
 let FS=null;
-function fsLeft(){ const T=townT(); if(!T.cD||T.cD.d!==TODAY) T.cD={d:TODAY,n:0}; const L=((ME.adv||{}).log||{})[TODAY]||{}; return 3+Math.min(5,(+L.nv||0)+(+L.ex||0))-T.cD.n; }
+function fsLeft(){ const T=townT(); if(!T.cD||T.cD.d!==TODAY) T.cD={d:TODAY,n:0}; const L=((ME.adv||{}).log||{})[TODAY]||{}; return 3+Math.floor(stat("vit")/2)+Math.min(5,(+L.nv||0)+(+L.ex||0))-T.cD.n; }
 function fsDraw(S){ const box=document.getElementById("fsPond"); if(!box) return; const st=S?S.st:"idle"; const left=fsLeft();
   const msg={idle:left>0?"しずかな池です。":"きょうは もう つれません。ニュースを読むと、なげられる回数がふえます。",wait:"…… まだ。「❗」が出るまで まってね",bite:"❗ いまだ!",early:"あっ、早すぎた! にげられました。",miss:"おそかった…。にげられました。",got:""}[st];
   box.innerHTML=`<div class="fs-pond${st==="bite"?" bite":""}${st==="wait"?" wait":""}"><span class="fs-bob" aria-hidden="true">${st==="got"?S.fish[1]:st==="bite"?"❗":"🎣"}</span></div>
     <p class="fs-msg" aria-live="assertive">${st==="got"?`<b>${S.fish[1]} ${esc(S.fish[2])}が つれた!</b>${S.isNew?" ✨はじめて!":""} 🌰+${S.fish[5]}`:esc(msg)}</p>
     ${st==="wait"||st==="bite"?`<button class="fchip pet-feed fs-btn" data-fs="pull">⬆️ ひく!</button>`:`<button class="fchip pet-feed fs-btn" data-fs="cast" ${left>0?"":"disabled"}>🎣 なげる(のこり${Math.max(0,left)}回)</button>`}`; }
 function fsCast(){ if(FS||fsLeft()<=0) return; townT().cD.n++; saveMe(); FS={st:"wait"}; fsDraw(FS);
-  FS.t=setTimeout(()=>{ if(!FS) return; const pool=FISH.filter(f=>{ try{ return f[4](); }catch(_){ return false; } }); const wt=f=>[0,60,24,6][f[3]]; let x=Math.random()*pool.reduce((a,f)=>a+wt(f),0); let f=pool[0]; for(const c of pool){ x-=wt(c); if(x<=0){ f=c; break; } }
+  FS.t=setTimeout(()=>{ if(!FS) return; const pool=FISH.filter(f=>{ try{ return f[4](); }catch(_){ return false; } }); const lk=stat("luck"); const wt=f=>[0,60,24*(1+.1*lk),6*(1+.25*lk)][f[3]]; let x=Math.random()*pool.reduce((a,f)=>a+wt(f),0); let f=pool[0]; for(const c of pool){ x-=wt(c); if(x<=0){ f=c; break; } }
     FS.fish=f; FS.st="bite"; fsDraw(FS); try{ navigator.vibrate&&navigator.vibrate(60); }catch(_){}
-    FS.t=setTimeout(()=>{ if(FS&&FS.st==="bite"){ FS=null; fsDraw({st:"miss"}); } },f[3]===3?800:f[3]===2?1050:1350); },1400+Math.random()*2600); }
+    FS.t=setTimeout(()=>{ if(FS&&FS.st==="bite"){ FS=null; fsDraw({st:"miss"}); } },(f[3]===3?800:f[3]===2?1050:1350)*(1+.08*stat("dex"))); },1400+Math.random()*2600); }
 function fsPull(){ if(!FS) return; clearTimeout(FS.t); if(FS.st==="wait"){ FS=null; fsDraw({st:"early"}); return; }
   const f=FS.fish; FS=null; const T=townT(); const isNew=!T.fish[f[0]]; T.fish[f[0]]=(T.fish[f[0]]||0)+1; saveMe(); acAdd(f[5]); adv("fish"); fsDraw({st:"got",fish:f,isNew});
   if(f[0]==="boot") secGet("boot"); if(f[3]===3) secGet("rare"); const z=document.getElementById("fsZukan"); if(z) z.innerHTML=fsZukanHTML(); }
@@ -5497,11 +5505,12 @@ function fsZukanHTML(){ const T=townT(); return FISH.map(f=>{ const n=T.fish[f[0
 
 // ---- 🗼 ことばの塔(1かいずつ のぼる。5かいごとに「かんもん」=3問つづけて正解。1日ハート3つ) ----
 const TW_MAX=50; let TW_K=0, TW_B=0;
-function twHp(){ const T=townT(); if(!T.hp||T.hp.d!==TODAY) T.hp={d:TODAY,n:3}; return T.hp; }
+function twHp(){ const T=townT(); if(!T.hp||T.hp.d!==TODAY) T.hp={d:TODAY,n:twHpMax()}; return T.hp; }
+function twHpMax(){ return 3+Math.floor(stat("wis")/3); }
 function twQ(floor,k){ const W=D.glossary.filter(w=>w[0]&&w[2]&&w[2].length>8); if(W.length<6) return null; const r=seeded("tw"+floor+"/"+k+TODAY); const sh=[...W].sort(()=>r()-.5); const t=sh[0]; const rev=(floor+k)%2===0; const sm=x=>x[2].split("。")[0]+"。";
   const o=sh.slice(1,4).concat([t]).sort(()=>r()-.5); return {q:rev?`「${sm(t)}」 これは どのことば?`:`「${t[0]}」の意味は どれ?`,o:o.map(x=>rev?x[0]:sm(x)),a:o.indexOf(t)}; }
 function twDraw(note){ const box=document.getElementById("twBox"); if(!box) return; const T=townT(); const hp=twHp(); const fl=T.floor+1; const boss=fl%5===0;
-  const head=`<div class="tw-head"><b>${T.floor>=TW_MAX?"🏆 いちばん上!":`いま ${T.floor}かい → つぎは ${fl}かい${boss?"(かんもん)":""}`}</b><span aria-label="ハート ${hp.n}">${"❤️".repeat(hp.n)}${"🤍".repeat(3-hp.n)}</span></div><span class="zk-bar"><i style="width:${Math.round(T.floor/TW_MAX*100)}%"></i></span>`;
+  const head=`<div class="tw-head"><b>${T.floor>=TW_MAX?"🏆 いちばん上!":`いま ${T.floor}かい → つぎは ${fl}かい${boss?"(かんもん)":""}`}</b><span aria-label="ハート ${hp.n}">${"❤️".repeat(Math.max(0,hp.n))}${"🤍".repeat(Math.max(0,twHpMax()-hp.n))}</span></div><span class="zk-bar"><i style="width:${Math.round(T.floor/TW_MAX*100)}%"></i></span>`;
   if(T.floor>=TW_MAX){ box.innerHTML=head+`<p class="hint">${TW_MAX}かいを のぼりきりました。おめでとう! 💎 ちえの宝石は 部屋にかざれます。</p>`; return; }
   if(hp.n<=0){ box.innerHTML=head+`${note||""}<p class="hint">きょうのハートが なくなりました。つづきは また あした!</p>`; return; }
   const q=twQ(fl,TW_K); if(!q){ box.innerHTML=head+`<p class="hint">問題を作れませんでした。</p>`; return; }
@@ -5537,7 +5546,7 @@ let TOWNTAB="bbs";
 const TOWN_TABS=[["bbs","📋","けいじばん"],["fish","🎣","つり"],["tower","🗼","ことばの塔"],["shop","🛒","おみせ"],["vis","🏡","お客さん"],["sec","🤫","ひみつ"]];
 function townBody(){ const T=townT(); const k=TOWNTAB;
   if(k==="bbs") return bbsHTML();
-  if(k==="fish") return `<div id="fsPond"></div><div class="hint">「🎣 なげる」→ うきが「❗」になったら、すぐ「⬆️ ひく!」。早すぎても おそすぎても にげられます。1日3回+きょう読んだニュース・解説の数(5回まで)。つれると 🌰どんぐり。</div><h3 class="pt-h">📖 さかな図鑑 <small>${Object.keys(T.fish).length}/${FISH.length}</small></h3><div class="zk-kinds" id="fsZukan">${fsZukanHTML()}</div><div class="hint">時間や天気で、つれるものが かわります。</div>`;
+  if(k==="fish") return `<div id="fsPond"></div><div class="hint">「🎣 なげる」→ うきが「❗」になったら、すぐ「⬆️ ひく!」。早すぎても おそすぎても にげられます。1日3回+きょう読んだニュース・解説の数(5回まで)+💪げんき。つれると 🌰どんぐり。</div><h3 class="pt-h">📖 さかな図鑑 <small>${Object.keys(T.fish).length}/${FISH.length}</small></h3><div class="zk-kinds" id="fsZukan">${fsZukanHTML()}</div><div class="hint">時間や天気で、つれるものが かわります。</div>`;
   if(k==="tower") return `<div id="twBox"></div><div class="hint">ことば辞典のクイズに正解すると、1かいずつ のぼれます(🌰+2)。5かいごとの「かんもん」は 3問つづけて正解(🌰+10)。まちがえるとハートが1つへり、3つなくなると また あした。10・25・50かいで 部屋のかざり。</div>`;
   if(k==="shop"){ const S=shopToday(); const A=advA(); const own=SHOP.filter(s=>A.got[s[0]]).length; return `<div class="hint">きょうの しなもの(毎日かわります)。買ったものは「🏠 へや」の「🏅 ごほうびの かざり」から部屋に置けます。</div>
     ${S.length?`<ul class="pt-list">${S.map(s=>careRow(s[1],esc(s[2]),`🌰 ${s[3]}こ`,`<button class="fchip${T.ac>=s[3]?" pet-feed":""}" data-shop="${s[0]}">${T.ac>=s[3]?"買う":`あと${s[3]-T.ac}`}</button>`,false)).join("")}</ul>`:`<div class="hint">ぜんぶ買いました! すごい!</div>`}
@@ -5551,13 +5560,109 @@ function townDraw(){ if(FS){ clearTimeout(FS.t); FS=null; } const box=document.g
 function petTownHTML(){ const T=townT(); try{ visToday(); }catch(_){}
   return `<section class="card" id="townCard" aria-label="まいにち町"><div class="sec-h"><h2>🏘️ まいにち町</h2><span class="sub">🌰 どんぐり <b data-acn="1">${T.ac}</b></span></div>
     <div class="chips town-tabs">${TOWN_TABS.map(([k,ic,l])=>`<button class="fchip" data-town="${k}" aria-pressed="${TOWNTAB===k}">${ic} ${l}</button>`).join("")}</div>
-    <div id="townBox">${townBody()}</div></section>`; }
+    <div id="townBox">${townBody()}</div></section>
+  <section class="card" aria-label="ペットのしま"><div class="sec-h"><h2>🏝️ ペットのしま</h2><span class="sub">レベル ${petLv()} ・ ${esc(islRank()[1])}</span></div><div class="hint">しまを自由に作る・レベルを上げてスキルをふる・おしごとに出す・ことばを教える。</div><div class="rm-tools"><button class="fchip pet-feed" data-island="isl">🏝️ しまへ行く</button><button class="fchip" data-island="grow">💪 そだてる${statFree()>0?` (ポイント${statFree()})`:""}</button><button class="fchip" data-island="job">💼 おしごと${jobState().s==="back"?" 🎁":""}</button><button class="fchip" data-island="say">💬 ことば</button></div></section>`; }
 document.addEventListener("click",ev=>{ const t=ev.target;
   const tb=t.closest("[data-town]"); if(tb){ TOWNTAB=tb.dataset.town; townDraw(); return; }
   const fs=t.closest("[data-fs]"); if(fs){ fs.dataset.fs==="cast"?fsCast():fsPull(); return; }
   const sh=t.closest("[data-shop]"); if(sh){ shopBuy(sh.dataset.shop); return; }
   const lk=t.closest("[data-bbslk]"); if(lk){ const T=townT(); const id=+lk.dataset.bbslk; if(!T.lk||T.lk.d!==TODAY) T.lk={d:TODAY,ids:[]}; const i=T.lk.ids.indexOf(id); if(i>=0) T.lk.ids.splice(i,1); else { T.lk.ids.push(id); T.lkE=T.lkE&&T.lkE.d===TODAY?T.lkE:{d:TODAY,ids:[]}; if(!T.lkE.ids.includes(id)){ T.lkE.ids.push(id); acAdd(1); } }
     saveMe(); lk.setAttribute("aria-pressed",String(i<0)); lk.textContent=(i<0?"❤️":"🤍")+" いいね"; if(T.lk.ids.length>=bbsPosts().length) secGet("like"); } });
+
+// ===== 🏝️ ペットのしま(2026-12-06 深夜・持ち主から「自由度を高く・なんでもできる・新しいページ・ゲーム/育成要素を」) =====
+// 新しいページ openIsland(): 🏝️ しまづくり(マスに自由に置く)・💪 そだてる(レベルとスキルポイントを自由にふる)・💼 おしごと(放置)・💬 ことばを教える(自由なせりふ)。
+// 記録は ME.town(スマホの中だけ)。そだち(petXP)・ごはんのルールは変えない。レベルは まいにち町の遊びだけに効く。
+const ISL_W=7, ISL_N=49;
+const ISL_GROUND=[["g","草","#9bd37a"],["s","すな","#f0dfa0"],["w","水","#7cc4ee"],["r","道","#c9c2b4"],["n","雪","#f2f6fa"]];
+const ISL_OBJ=[["tree","🌳","木",0],["pine","🌲","もみの木",0],["tulip","🌷","花",0],["house","🏠","いえ",0],["palm","🌴","ヤシの木",8],["cactus","🌵","サボテン",8],["sun","🌻","ひまわり",8],["mush","🍄","きのこ",10],["tent","⛺","テント",12],["home2","🏡","にわつきの家",15],
+  ["boat","⛵","ヨット",20],["shop","🏪","おみせ",20],["school","🏫","学校",25],["fount","⛲","ふんすい",25],["train","🚂","きしゃ",30],["shrine","⛩️","とりい",30],["circus","🎪","サーカス",35],["wheel","🎡","かんらんしゃ",40],["volc","🌋","火山",45],["tower","🗼","タワー",50],["castle","🏰","おしろ",60],
+  ["horse","🎠","メリーゴーランド",0,5],["coaster","🎢","ジェットコースター",0,10],["rocket","🚀","ロケット",0,15],["rainbow","🌈","にじ",0,20]];
+const ISL_RANK=[[0,"むじんとう"],[8,"キャンプ場"],[25,"小さな村"],[50,"にぎやかな町"],[90,"ゆめの都"]];
+function islT(){ const T=townT(); if(!T.isl||!Array.isArray(T.isl.g)||T.isl.g.length!==ISL_N){ const g=Array(ISL_N).fill("g"); [0,6,42,48].forEach(i=>g[i]="w"); T.isl={g,o:{},pet:24,un:{}}; } T.isl.o=T.isl.o||{}; T.isl.un=T.isl.un||{}; return T.isl; }
+function islScore(){ const I=islT(); const ks=Object.values(I.o); return ks.length+new Set(ks).size*3; }
+function islRank(){ const s=islScore(); let r=ISL_RANK[0]; ISL_RANK.forEach(x=>{ if(s>=x[0]) r=x; }); return r; }
+function islObjOk(o){ const I=islT(); if(o[4]) return petLv()>=o[4]; return !o[3]||!!I.un[o[0]]; }
+
+// ---- 💪 レベルとスキル(自由にふれる・1日1回 ふりなおせる) ----
+const XP_EARN={nv:2,ex:4,word:2,pq:2,tale:5,qa:3,game:2,walk:2,cook:2,card:2,fish:3,tower:5,feed:2,love:1,job:0};
+const PSTATS=[["wis","🧠","かしこさ","3ごとに ことばの塔のハート+1"],["dex","🎯","きよう","つりの「❗」が長くなる(1ごとに+8%)"],["vit","💪","げんき","2ごとに つりの回数+1"],["kind","💗","やさしさ","お客さんが 来やすくなる"],["luck","🍀","うん","めずらしい さかなが かかりやすくなる"]];
+const STAT_MAX=10;
+function petLvOf(xp){ let l=1; while(xp>=10*l*(l+1)/2*1.5&&l<60) l++; return l; }
+function petLv(){ return petLvOf(+townT().xp||0); }
+function lvNeed(l){ return Math.ceil(10*l*(l+1)/2*1.5); }
+function stat(k){ return +((townT().stat||{})[k])||0; }
+function statFree(){ const S=townT().stat||{}; return petLv()-1-Object.values(S).reduce((a,b)=>a+(+b||0),0); }
+function xpAdd(n){ if(!n) return; const T=townT(); const b=petLv(); T.xp=(+T.xp||0)+n; saveMe(); const a=petLv(); if(a>b){ toast(`⬆️ ${petName()}が レベル${a}に! スキルポイント +${a-b}(🏝️ しま → 💪 そだてる)`); if(a>=10) secGet("lv10"); } }
+function xpEarn(k,n){ const v=XP_EARN[k]; if(!v) return; const T=townT(); if(!T.xD||T.xD.d!==TODAY) T.xD={d:TODAY,n:0}; const add=Math.min(v*(n||1),80-T.xD.n); if(add>0){ T.xD.n+=add; xpAdd(add); } }
+
+// ---- 💼 おしごと(ペットが出かけて、時間がたつと 🌰と けいけんちを持って帰る。1つずつ) ----
+const JOBS=[["paper","📰","しんぶん配達",1,{},5,6],["lib","📚","としょかんの おてつだい",2,{wis:2},12,14],["bake","🥐","パンやさんの おてつだい",3,{dex:3},18,20],["guide","🎣","つりの あんない",4,{vit:3},24,26],["nurse","🌷","花だんの おせわ",4,{kind:3},24,26],["hunt","💎","たからさがし",6,{luck:4},40,36],["mayor","🏛️","町長の おてつだい",8,{wis:5,kind:5},60,55]];
+function jobState(){ const T=townT(); const j=T.job; if(!j) return {s:"idle"}; const J=JOBS.find(x=>x[0]===j.id); if(!J){ T.job=null; return {s:"idle"}; } const left=j.at+J[3]*3600e3-Date.now(); return left>0?{s:"out",J,left}:{s:"back",J}; }
+function jobOk(J){ return Object.entries(J[4]).every(([k,v])=>stat(k)>=v); }
+
+// ---- 💬 ことばを教える(自由なせりふ。6つまで・24文字まで。このスマホの中だけ) ----
+function sayClean(s){ return String(s||"").replace(/[<>&"'`\\]/g,"").replace(/\s+/g," ").trim().slice(0,24); }
+function taughtLines(){ try{ return (townT().say||[]).filter(Boolean); }catch(_){ return []; } }
+
+// ---- ページ ----
+let ISL_TAB="isl", ISL_TOOL="o:tree";
+function islGridHTML(){ const I=islT(); const st=petStage(); let h="";
+  for(let i=0;i<ISL_N;i++){ const g=ISL_GROUND.find(x=>x[0]===I.g[i])||ISL_GROUND[0]; const o=ISL_OBJ.find(x=>x[0]===I.o[i]); const pet=I.pet===i;
+    h+=`<button class="isl-c" data-islc="${i}" style="background:${g[2]}" aria-label="マス${i+1} ${g[1]}${o?" "+o[2]:""}${pet?" ペット":""}">${o?`<span class="isl-o">${o[1]}</span>`:""}${pet?`<span class="isl-p">${petSVG(st.i,"happy",null,30,petWear())}</span>`:""}</button>`; }
+  return h; }
+function islBody(){ const T=townT(); const I=islT(); const nm=esc(petName()); const k=ISL_TAB;
+  if(k==="isl"){ const r=islRank(); const nx=ISL_RANK.find(x=>x[0]>islScore());
+    return `<section class="card"><div class="sec-h"><h2>🏝️ ${nm}のしま</h2><span class="sub">${esc(r[1])}</span></div>
+      <div class="isl-grid" id="islGrid">${islGridHTML()}</div>
+      <div class="hint" id="islInfo">にぎわい ${islScore()}${nx?` ・ 「${esc(nx[1])}」まで あと${nx[0]-islScore()}`:" ・ いちばん上のランクです!"}</div>
+      <h3 class="pt-h">🖌️ えらんで、マスを押す</h3>
+      <div class="chips isl-pal">${ISL_GROUND.map(g=>`<button class="fchip" data-islt="g:${g[0]}" aria-pressed="${ISL_TOOL==="g:"+g[0]}"><i class="isl-sw" style="background:${g[2]}"></i>${g[1]}</button>`).join("")}<button class="fchip" data-islt="pet" aria-pressed="${ISL_TOOL==="pet"}">🐾 ${nm}を置く</button><button class="fchip" data-islt="erase" aria-pressed="${ISL_TOOL==="erase"}">🧽 けす</button></div>
+      <div class="chips isl-pal">${ISL_OBJ.map(o=>{ const ok=islObjOk(o); return `<button class="fchip${ok?"":" isl-lock"}" data-islt="o:${o[0]}" aria-pressed="${ISL_TOOL==="o:"+o[0]}">${o[1]} ${ok?esc(o[2]):o[4]?`レベル${o[4]}`:`🌰${o[3]}`}</button>`; }).join("")}</div>
+      <div class="hint">地面(草・すな・水・道・雪)をぬって、木や たてものを 好きなだけ置けます。🌰のついたものは、はじめの1回だけ どんぐりで手に入れると、そのあとは何こでも置けます。レベルのついたものは「💪 そだてる」のレベルで開きます。</div>
+      <div class="rm-tools"><button class="fchip" id="islClear">↺ まっさらにする</button></div></section>`; }
+  if(k==="grow"){ const lv=petLv(), xp=+T.xp||0, a=lvNeed(lv-1)*(lv>1?1:0), b=lvNeed(lv), free=statFree();
+    return `<section class="card"><div class="sec-h"><h2>💪 ${nm}を そだてる</h2><span class="sub">レベル ${lv}</span></div>
+      <span class="zk-bar"><i style="width:${Math.round((xp-a)/(b-a)*100)}%"></i></span><div class="hint">けいけんち ${xp} ・ つぎのレベルまで あと${b-xp} ・ のこりスキルポイント <b>${free}</b></div>
+      <ul class="pt-list">${PSTATS.map(s=>{ const v=stat(s[0]); return `<li class="pt-row"><span class="pt-ic" aria-hidden="true">${s[1]}</span><span class="pt-tx"><b>${s[2]} ${v}</b><small>${s[3]}</small><span class="zk-bar"><i style="width:${v/STAT_MAX*100}%"></i></span></span><span class="pt-r"><button class="fchip${free>0&&v<STAT_MAX?" pet-feed":""}" data-stat="${s[0]}" ${free>0&&v<STAT_MAX?"":"disabled"} aria-label="${s[2]}を1上げる">＋</button></span></li>`; }).join("")}</ul>
+      <div class="rm-tools"><button class="fchip" id="statReset" ${T.rsD===TODAY||!Object.keys(T.stat||{}).length?"disabled":""}>↺ ふりなおす(1日1回)</button></div>
+      <div class="hint">けいけんちは、ニュースや解説を読む・ことばを調べる・つり・ことばの塔・おしごと などで たまります(読んだり遊んだりの分は 1日80まで)。レベルが上がるたびに スキルポイントが1つ。どれを のばすかは 自由です。<br>このレベルは「まいにち町」と「しま」の遊びに効きます。ニュース名人までの そだち・ごはんは 今までどおりです。</div></section>`; }
+  if(k==="job"){ const js=jobState();
+    return `<section class="card"><div class="sec-h"><h2>💼 おしごと</h2><span class="sub">1つずつ</span></div>
+      ${js.s==="out"?`<div class="tw-note">${js.J[1]} ${nm}は「${esc(js.J[2])}」に 行っています(あと${tripLeft(js.left)})。アプリを閉じていても 進みます。</div>`:js.s==="back"?`<div class="tw-note">${js.J[1]} ${nm}が「${esc(js.J[2])}」から帰ってきました! <button class="fchip pet-feed" id="jobClaim">🎁 受けとる(🌰${js.J[5]}・けいけんち${js.J[6]})</button></div>`:""}
+      <ul class="pt-list">${JOBS.map(J=>{ const ok=jobOk(J); const req=Object.entries(J[4]).map(([s,v])=>`${PSTATS.find(x=>x[0]===s)[2]}${v}`).join("・"); return careRow(J[1],esc(J[2]),`${J[3]}時間 ・ 🌰${J[5]} ・ けいけんち${J[6]}${req?` ・ ひつよう: ${req}`:""}`,js.s==="idle"?`<button class="fchip${ok?" pet-feed":""}" data-job="${J[0]}" ${ok?"":"disabled"}>${ok?"たのむ":"🔒"}</button>`:"",false); }).join("")}</ul>
+      <div class="hint">${nm}に おしごとを たのむと、時間がたったあとに 🌰どんぐりと けいけんちを持って帰ります。スキルを のばすと、できる おしごとが ふえます。おしごと中も、部屋では いつもどおり遊べます。</div></section>`; }
+  const L=T.say||[];
+  return `<section class="card"><div class="sec-h"><h2>💬 ことばを教える</h2><span class="sub">${L.length}/6</span></div>
+    <div class="setrow"><input id="sayIn" maxlength="24" placeholder="れい: きょうも いい日!" style="flex:1;min-width:0"><button class="fchip pet-feed" id="sayAdd" ${L.length>=6?"disabled":""}>教える</button></div>
+    ${L.length?`<ul class="pt-list">${L.map((t,i)=>careRow("💬",esc(pv(t)),"",`<button class="fchip" data-saydel="${i}">わすれて</button>`,false)).join("")}</ul>`:`<div class="hint">まだ 教えたことばは ありません。</div>`}
+    <div class="hint">${nm}に 好きなことばを 教えると、「きょう」のあいさつや 部屋で ときどき 言ってくれます(口ぐせも つきます)。24文字まで・6つまで。このスマホの中だけに しまいます。</div></section>`; }
+function islDraw(){ const b=document.getElementById("islBody"); if(!b) return; b.innerHTML=islBody(); document.querySelectorAll("[data-isltab]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.isltab===ISL_TAB))); const ac=document.querySelectorAll("[data-acn]"); ac.forEach(e=>e.textContent=townT().ac); }
+function openIsland(tab){ if(tab) ISL_TAB=tab; islT(); const sh=document.getElementById("sheet");
+  sh.innerHTML=`<div class="bar"><div class="wrap"><button class="iconbtn" id="islx" aria-label="もどる">← もどる</button><span class="ttl">🏝️ ペットのしま</span></div></div><div class="wrap body">
+    <div class="isl-top"><div class="chips">${[["isl","🏝️ しま"],["grow","💪 そだてる"],["job","💼 おしごと"],["say","💬 ことば"]].map(([k,l])=>`<button class="fchip" data-isltab="${k}" aria-pressed="${ISL_TAB===k}">${l}</button>`).join("")}</div><span class="hint">🌰 <b data-acn="1">${townT().ac}</b></span></div>
+    <div id="islBody">${islBody()}</div></div>`;
+  sh.querySelector("#islx").onclick=()=>{ sh.hidden=true; sh.innerHTML=""; document.body.style.overflow=""; if(current==="my") go("my",{keepScroll:true}); };
+  sh.hidden=false; sh.scrollTop=0; document.body.style.overflow="hidden"; track("/island/"+ISL_TAB,"ペットのしま"); }
+function islCell(i){ const I=islT(); const T=townT(); const t=ISL_TOOL;
+  if(t==="erase") delete I.o[i]; else if(t==="pet"){ I.pet=i; delete I.o[i]; } else if(t.startsWith("g:")){ I.g[i]=t.slice(2); } else { const o=ISL_OBJ.find(x=>"o:"+x[0]===t); if(!o||!islObjOk(o)) return; if(I.pet===i) return; I.o[i]=o[0]; }
+  saveMe(); const g=document.getElementById("islGrid"); if(g) g.innerHTML=islGridHTML(); const nx=ISL_RANK.find(x=>x[0]>islScore()); const info=document.getElementById("islInfo"); if(info) info.textContent=`にぎわい ${islScore()}${nx?` ・ 「${nx[1]}」まで あと${nx[0]-islScore()}`:" ・ いちばん上のランクです!"}`;
+  if(islScore()>=50) secGet("isl"); }
+document.addEventListener("click",ev=>{ const t=ev.target;
+  const op=t.closest("[data-island]"); if(op){ openIsland(op.dataset.island||null); return; }
+  const tb=t.closest("[data-isltab]"); if(tb){ ISL_TAB=tb.dataset.isltab; islDraw(); return; }
+  const c=t.closest("[data-islc]"); if(c){ islCell(+c.dataset.islc); return; }
+  const tl=t.closest("[data-islt]"); if(tl){ const k=tl.dataset.islt; if(k.startsWith("o:")){ const o=ISL_OBJ.find(x=>"o:"+x[0]===k); const T=townT(); const I=islT();
+      if(o&&!islObjOk(o)){ if(o[4]){ toast(`🔒 「${o[2]}」は レベル${o[4]}で 置けるようになります(いま レベル${petLv()})`); return; }
+        if(T.ac<o[3]){ toast(`🌰 どんぐりが あと${o[3]-T.ac}こ たりません`); return; } T.ac-=o[3]; I.un[o[0]]=1; saveMe(); toast(`${o[1]} 「${o[2]}」を手に入れました。何こでも置けます`); } }
+    ISL_TOOL=k; islDraw(); return; }
+  if(t.closest("#islClear")){ const I=islT(); if(!Object.keys(I.o).length){ toast("まだ 何も置いていません"); return; } I.o={}; saveMe(); toast("↺ 置いたものを かたづけました(地面は そのまま)"); islDraw(); return; }
+  const sb=t.closest("[data-stat]"); if(sb){ const T=townT(); if(statFree()<=0) return; T.stat=T.stat||{}; const k=sb.dataset.stat; if((+T.stat[k]||0)>=STAT_MAX) return; T.stat[k]=(+T.stat[k]||0)+1; saveMe(); islDraw(); return; }
+  if(t.closest("#statReset")){ const T=townT(); if(T.rsD===TODAY) return; T.stat={}; T.rsD=TODAY; saveMe(); toast("↺ スキルポイントを もどしました。もう一度 ふれます"); islDraw(); return; }
+  const jb=t.closest("[data-job]"); if(jb){ const T=townT(); const J=JOBS.find(x=>x[0]===jb.dataset.job); if(!J||T.job||!jobOk(J)) return; T.job={id:J[0],at:Date.now()}; saveMe(); toast(`${J[1]} ${petName()}が「${J[2]}」に 出かけました(${J[3]}時間)`); islDraw(); return; }
+  if(t.closest("#jobClaim")){ const T=townT(); const js=jobState(); if(js.s!=="back") return; T.job=null; T.jobs=(+T.jobs||0)+1; saveMe(); acAdd(js.J[5]); xpAdd(js.J[6]); toast(`🎁 おつかれさま! 🌰+${js.J[5]} ・ けいけんち+${js.J[6]}`); if(T.jobs>=5) secGet("job"); islDraw(); return; }
+  if(t.closest("#sayAdd")){ const T=townT(); const inp=document.getElementById("sayIn"); const v=sayClean(inp&&inp.value); if(!v){ toast("ことばを 入れてね"); return; } T.say=T.say||[]; if(T.say.length>=6) return; T.say.push(v); saveMe(); secGet("say"); islDraw(); return; }
+  const sd=t.closest("[data-saydel]"); if(sd){ const T=townT(); (T.say||[]).splice(+sd.dataset.saydel,1); saveMe(); islDraw(); return; } });
+SECRETS.push(["lv10","⬆️","レベル10","ペットのレベルを 10まで上げると…"],["isl","🏙️","町づくり名人","しまを「にぎやかな町」にすると…"],["job","💼","はたらきもの","おしごとを 5回 たのむと…"],["say","💬","はじめての ことば","ペットに ことばを 教えると…"]);
 
 // おせわの一覧のボタン(描きなおしても効くように、ここでまとめて拾う)
 document.addEventListener("click",ev=>{ const c=ev.target.closest("[data-care]"); if(!c) return; const k=c.dataset.care; const room=document.getElementById("room");
@@ -5883,7 +5988,7 @@ function menuItems(){ const fun=FUN.map(f=>[f[1],f[2],"fun:"+f[0]]);
     ["🗂️ ジャンルから読む",genreOrder().map(g=>[ROOM[g]||"●",GN[g],"g:"+g])],
     ["🔊 聞く",[["🔊","今日のニュースを聞く","fn:listen"],["🌙","寝る前ラジオ","fun:radio"],["▶️","1分で見る","fun:play"]]],
     ["🎮 あそぶ・まなぶ",fun.filter(f=>!/^fun:(radio|play)$/.test(f[2]))],
-    ["🐣 ペット",[["🏠",petName()+"のへや","pet:care"],["👕","きがえ(服・色・もよう)","pet:wear"],["🎨","部屋のもようがえ","pet:room"],["🎮","ペットとあそぶ(ボール・ことば合わせ・おさんぽ・料理・わざ)","pet:play"],["🐥","なかま(ともだち・おつかい・名刺)","pet:friends"],["📔","日記・そだちのきろく","pet:log"],["🗺️","ぼうけん(手帳・おはなし・キャラのきずな・イベント)","pet:adv"],["🏘️","まいにち町(つり・ことばの塔・おみせ・お客さん・ひみつ・けいじばん)","pet:town"],["💬","ペットからの しつもん","pet:care"],["🎞️","ペットとの思い出・すがた・日記","pet:log"],["✏️","あなたの呼び名","fn:nick"]]],
+    ["🐣 ペット",[["🏠",petName()+"のへや","pet:care"],["👕","きがえ(服・色・もよう)","pet:wear"],["🎨","部屋のもようがえ","pet:room"],["🎮","ペットとあそぶ(ボール・ことば合わせ・おさんぽ・料理・わざ)","pet:play"],["🐥","なかま(ともだち・おつかい・名刺)","pet:friends"],["📔","日記・そだちのきろく","pet:log"],["🗺️","ぼうけん(手帳・おはなし・キャラのきずな・イベント)","pet:adv"],["🏘️","まいにち町(つり・ことばの塔・おみせ・お客さん・ひみつ・けいじばん)","pet:town"],["🏝️","ペットのしま(しまづくり・レベルとスキル・おしごと・ことばを教える)","island"],["💬","ペットからの しつもん","pet:care"],["🎞️","ペットとの思い出・すがた・日記","pet:log"],["✏️","あなたの呼び名","fn:nick"]]],
     ["🛟 防災・天気",[["🛟","地震・津波・警報","fn:quake"],["☔","雨雲の動き","fn:radar"],["🗺️","家のまわりの危ない場所","fn:bmap"]]],
     ["⚙️ 設定・使い方",[["🔠","文字の大きさ・画面の色","fn:pop"],["🧩","ページの形をえらぶ","fn:forms"],["🎨","色・こまかい並び","fn:look"],["🧭","下のボタンを選ぶ","fn:tabs"],["🔊","読み上げの声・速さ","set:sound"],["💗","好きなこと・気になるジャンル","set:me"],["🔔","お知らせ(朝・夕方)","set:app"],["📲","スマホの画面にボタンを置く","fn:install"],["💾","記録をとっておく・移す","set:data"],["📖","使い方ガイド","fn:help"],["🔰","はじめての案内","fn:onboard"]]]]; }
 function openMenu(){ const sh=document.getElementById("sheet"); const M=menuItems();
@@ -5899,6 +6004,7 @@ function openMenu(){ const sh=document.getElementById("sheet"); const M=menuItem
     if(t==="tab"){ close(); if(v==="my") MYTAB="pet"; go(v); window.scrollTo(0,0); }
     else if(t==="g"){ openGenre(v); }
     else if(t==="pet"){ close(); petTabGo(v); if(v==="care") window.scrollTo(0,0); }
+    else if(t==="island"){ openIsland("isl"); }
     else if(t==="fun"){ openFun(v); }
     else if(t==="set"){ close(); setGo(v); }
     else if(t==="fn"){ const F={shimen:()=>openShimen(),listen:()=>{ close(); speak(listenText()); toast("🔊 読み上げています(止めるときは「きょう」の🔊ボタン)"); },nick:()=>openNick(),quake:()=>openQuake(),radar:()=>openRadar(),bmap:()=>openBMap("flood"),
@@ -5957,7 +6063,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-nick]")){ e.pr
 function helloGreet(){ const h=new Date(Date.now()+9*3600e3).getUTCHours(); return h<4?"夜ふかしさんだね🌙":h<10?"おはよう!":h<17?"こんにちは!":h<22?"こんばんは!":"今日もおつかれさま🌙"; }
 function helloLinesBase(){ const st=petStage(); if(st.i===0) return ["コトコト…たまごがゆれた!","(なかで、なにかが動いた気がする…)","あたたかいね。ニュースを読むと、もうすぐ生まれるよ"];
   return ["えへへ、くすぐったい!","いっしょに読むと、ニュースってこわくないね","きょうの3行だけでも読めたら、えらい!","わからないことばは、点線をタップしてね","ぼく、きのうより ちょっと賢くなった気がする!","クイズに正解すると、ごはんがもらえるんだ🍙","おすすめは「💡 解説」。むずかしい話もやさしくなるよ"]; }
-function helloLines(){ const L=helloLinesBase(); const ps=petPersona(); const w=petWish(); let K=[]; try{ const t=knTop(1)[0]; if(t&&knLv(t[1])>=2) K=[`${GN[t[0]]}のニュースなら、ちょっと くわしくなったよ!`]; const tn=taleNext(); if(tn.s==="ready") K.push("新しい おはなしが あるよ。マイの「🗺️ ぼうけん」で読もう!"); }catch(_){} const Q=(()=>{ try{ const r=qaRef(); return r?[r]:[]; }catch(_){ return []; } })(); return [...L,...K,...Q,...(ps?(PERSONA_L[ps]||[]).map(x=>`(${ps}) ${x}`):[]),...(w&&!w.done?["おねがいがあるの。"+w.txt]:[])].map(pv); }
+function helloLines(){ const L=helloLinesBase(); const ps=petPersona(); const w=petWish(); let K=[]; try{ const t=knTop(1)[0]; if(t&&knLv(t[1])>=2) K=[`${GN[t[0]]}のニュースなら、ちょっと くわしくなったよ!`]; const tn=taleNext(); if(tn.s==="ready") K.push("新しい おはなしが あるよ。マイの「🗺️ ぼうけん」で読もう!"); }catch(_){} const Q=(()=>{ try{ const r=qaRef(); return r?[r]:[]; }catch(_){ return []; } })(); return [...L,...K,...Q,...taughtLines(),...(ps?(PERSONA_L[ps]||[]).map(x=>`(${ps}) ${x}`):[]),...(w&&!w.done?["おねがいがあるの。"+w.txt]:[])].map(pv); }
 function helloCard(){ if(LOOK.mascot===false) return ""; const st=petStage(); const mood=petMood(); const acc=petTopGenre(); const p=petInit();
   return `<section class="hello" aria-label="${esc(petName())}のあいさつ"><button class="hello-av pet-live" data-hello="0" aria-label="${esc(petName())}をなでる">${petSVG(st.i,mood,acc&&PET_ACC[acc][0],68,petWear()||"newsboy")}</button>
     <div class="hello-b"><b class="hello-h">${nickName()?`<span class="hello-nick">${esc(nickCall())}</span>、`:""}${esc(helloGreet())}</b><span class="hello-t">${esc(petLine(mood,st))}</span>
@@ -6782,6 +6888,7 @@ function openShimen(){ const sh=document.getElementById("sheet"); const w=D.weat
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-shimen]"); if(!b) return; e.preventDefault(); openShimen(); });
 // ===== お知らせ(新しくなったところ)。機能を足したら、いちばん上に1つ足す =====
 const UPDATES=[
+  {id:"2026-12-06f",d:"2026-12-06",t:"🏝️ 新しいページ「ペットのしま」",L:["ペットの名前の横の「🏝️ しま」から。7×7のマスに、地面・木・たてものを 好きなだけ置いて 自分だけの しまを作れます(25種類)。","💪 レベルとスキル(5つの力に自由にポイントをふる → つり・塔・お客さんが有利に)、💼 おしごと(放っておくと🌰を持って帰る)、💬 ペットに好きなことばを教える。ひみつも4つ増えました。"]},
   {id:"2026-12-06e",d:"2026-12-06",t:"🏘️ 「まいにち町」が できました",L:["マイ → ペットに「🏘️ まち」のボタン。🎣 つり(さかな図鑑14種類・時間や天気でかわる)、🗼 ことばの塔(50かい)、🛒 日がわりのおみせ、🏡 るすの間に来るお客さん(12ひき)、📋 なかまの けいじばん。","🌰 どんぐりを集めて 部屋のかざりを買えます(ニュースを読むと もらえます。お金では買えません)。アプリのあちこちに 🤫 ひみつ(14こ)も かくれています。ヒントは「ひみつ」で。"]},
   {id:"2026-12-06d",d:"2026-12-06",t:"🐣 ペットのページで ボタンがすぐ見えるように",L:["ごはん・なでる・ボール・おやつ・わざのボタンを、部屋のすぐ下に移しました(ひとことや思い出のお知らせで下に押し出されていました)。","ペットが しつもんの答えを話題にするとき、関係するニュースがあれば「📰 ◯◯のニュースを見る」ボタンが出て、そのまま読めます。季節の話は、いまの季節に合わせた言い方にしました。"]},
   {id:"2026-12-06c",d:"2026-12-06",t:"🎅 サンタ帽の見た目などを直しました",L:["サンタ帽を、頭に沿った白いふち・先がたれた形に作り直しました。","ほかに: 部屋の大きい家具がたなに重ならないように、「きょうの小さな知らせ」の説明が細く折り返していたのを1行下に、ペットのクイズ・しつもんの選択肢を見やすく、思い出の一覧で新しい思い出に「見る」が出るように。"]},
@@ -6996,7 +7103,7 @@ const HELP=[
   ["ex","💡","解説ページの読み方",["大きな話題を1つずつ、やさしく説明するページです。上から読めば全体がわかります。","<b>ひとことで言うと</b>…まずここだけ読めば大まかにわかります。","<b>目次</b>を押すと、その場所に飛びます。","<b>🙋 わたしたちへの影響</b>…くらしにどう関係するか。","<b>📅 流れ</b>…これまでに起きたことの年表。<b>🔭 これから</b>…次に注目する日。","<b>🔔 続きを追う</b>を押すと、新しい動きがあったとき「きょう」でお知らせします。","<b>💬 話しながら読む</b>・<b>📖 連載で読む</b>…同じ中身を、会話や1日1話の形で読めます。","画面を<b>左右にすべらせる</b>と、前後の解説に移ります。"]],
   ["manga","🎨","4コマの見かた",["解説の中身を、4つのコマで説明するマンガです。","左にいるのは<b>あなたのペット</b>(名札はペットの名前)。ニュースにくわしくない生徒で、わたしたちと同じ立場で質問します。","右の<b>🦉 ホー先生</b>がやさしく答えます。","上から<b>①はてな? → ②なにがあった? → ③どうなるの? → ④これから</b>の順に読みます。","いちばん下の<b>📝 ホー先生の黒板</b>が、まとめです。"]],
   ["listen","🔊","聞く・読み上げ",["<b>🔊 聞く</b>のボタンで、文を読み上げます。もう一度押すと止まります。","速さ・声の高さ・声の種類は、<b>マイ → ⚙️設定 →「🔊 読み上げの速さと声」</b>で変えられます。","声の種類は「📱 スマホの声」「🐣 ずんだもん」「🐾 ペットの声」から選べます。🐾 は、いま育てている子の種類で声が変わります(たまごの間はスマホの声)。キャラの声は、前もって作った声を読みこむので、1分で約0.3MBの通信がかかります。まだ声のない文はスマホの声で読みます。","読み方がおかしいことばは、<b>「🗣️ 読み方がおかしいときは →」</b>から、このスマホで直したり、作った人に知らせたりできます。","<b>🌙 寝る前ラジオ</b>(おたのしみ)は、3分でニュースを耳で聞けます。うしろの音は「オルゴール・波の音・音なし」から選べます。"]],
-  ["pet","🐣","ペットの育て方",["ペットはニュースといっしょに育ちます。「きょう」のいちばん上で出むかえてくれます。押すと、なでられてひとことが変わります。はじめはたまごで、何が生まれるかはお楽しみです。","<b>🧠 クイズ</b>に正解すると🍙ごはんがもらえます。ごはんをあげたり、毎日開いたり、解説を読んだりすると育ちます。","名前は<b>マイ → 🐣 ペット の「✏️ 名前」</b>で変えられます。変えた名前は4コマなどにも出ます。","<b>マイ → 🐣 ペット</b>は、上に部屋(ペットがいる所)、その下に5つのボタンがあります。<b>🍙 おせわ</b>=きょうできること(🙏 おねがい も)、<b>🎮 あそぶ</b>=とくいわざ・ボールキャッチ・ことば合わせ・おさんぽ・ごはんづくり、<b>👕 きがえ</b>=服・色・もよう、<b>🏠 へや</b>=テーマセット・壁紙・床・ラグ・大きい家具・窓のけしき・季節のかざり・絵はがきの額・庭、<b>🐥 なかま</b>=ともだち・なかまの家(部屋に呼べる)・絵はがきの地図・ペットの名刺、<b>📔 きろく</b>=成長アルバム・日記・ノート・図鑑・そだち、<b>🗺️ ぼうけん</b>=もうすぐもらえるもの・ぼうけん手帳・季節のイベント・おはなし・キャラのきずな。","<b>📇 プロフィール</b>で 口ぐせ(せりふの最後につくことば)と 自分のよび方を選べます。好きなもの・ひみつは なかよしが深まると わかります。<b>💬 しつもん</b>は1日1つ。答えは このスマホの中だけで、ペットが あとで話題にします(プロフィールで「わすれて」もできます)。部屋のペットは、頭・ほっぺ・おなか・まん中をさわると反応がちがい、長押しで ぎゅー。気分(ねむい・たいくつ・わくわく)で顔が変わりますが、お世話をしなくても弱ったり しかったりしません。<b>🎞️ 思い出</b>は、いっしょに7日・30日・100日などで生まれる特別な場面(きろくで見返せます)。名人になるとき、いっしょに読んだジャンルで<b>🌟 5つのすがた</b>のどれかになります。連続で開いた日が7・30・100日などになると お祝い。","<b>🏘️ まち</b>=まいにち町。📋 けいじばん(なかまの つぶやき・作り話)、🎣 つり(「❗」が出たら すぐ「ひく!」。時間や天気で つれるものがかわる)、🗼 ことばの塔(ことばのクイズで1かいずつ。1日ハート3つ)、🛒 おみせ(日がわり。🌰どんぐりで部屋のかざり)、🏡 お客さん(るすの間に どうぶつが来る)、🤫 ひみつ(かくれた しかけを さがす)。🌰どんぐりは ニュースを読む・つり・塔などで もらえます(お金では買えません・そだちには関係しません)。","<b>🎯 つぎの目標</b>(部屋の下)に、いちばん近いごほうびと あと何回かが出ます。<b>📒 ぼうけん手帳</b>は毎週月曜に5つの目標が出て、1つできるとスタンプ💮、ぜんぶで🍙×3。スタンプがたまると かざりや服がもらえます。<b>📖 おはなし</b>は1日1話。<b>🤝 きずな</b>は ホー先生(解説を読む)・ポリー(世界一周のことば)・ぽっぽ(絵はがき)・ともだち(ごはん・おつかい)と深まり、レベル3でかざり・6で服・10で手紙。<b>🧠 ニュース力</b>は いっしょに読んだジャンルを覚え、ペットがクイズを出します。名人になったあとも⭐の星が5つまで増え、なかまの家の先ぱいから わざを ならえます。","<b>📸 成長アルバム</b>は、育って次の姿になった日に自動で1まい残ります(何段も一度に育っても、ぜんぶ)。なかまの家に行った子も、アルバムを持っていきます。前から育った子には、あとから思い出のアルバムを作りました。","<b>🐥 ともだち</b>は、ごはんで育ちます。1日1回<b>🎒 おつかい</b>をたのむと、1時間くらいでもどって、おみやげを1つ持ってきます。おみやげは部屋にかざれます。ともだちの色・かざりも選べます。","<b>🪑 部屋の物を並べかえる</b>(部屋の下のボタン)を押すと、部屋に点線のマスが出ます。動かしたい物を押してから、置きたいマスか、入れかえたい物を押します。窓と額は かべ、大きい家具は床のおく、そのほかは かべとたなに置けます。「↺ おまかせで並べる」で元の並びにもどります。","服・部屋・色は、育つと選べるものが増えます。ごはんやお世話をしなくても、困ることはありません。"]],
+  ["pet","🐣","ペットの育て方",["ペットはニュースといっしょに育ちます。「きょう」のいちばん上で出むかえてくれます。押すと、なでられてひとことが変わります。はじめはたまごで、何が生まれるかはお楽しみです。","<b>🧠 クイズ</b>に正解すると🍙ごはんがもらえます。ごはんをあげたり、毎日開いたり、解説を読んだりすると育ちます。","名前は<b>マイ → 🐣 ペット の「✏️ 名前」</b>で変えられます。変えた名前は4コマなどにも出ます。","<b>マイ → 🐣 ペット</b>は、上に部屋(ペットがいる所)、その下に5つのボタンがあります。<b>🍙 おせわ</b>=きょうできること(🙏 おねがい も)、<b>🎮 あそぶ</b>=とくいわざ・ボールキャッチ・ことば合わせ・おさんぽ・ごはんづくり、<b>👕 きがえ</b>=服・色・もよう、<b>🏠 へや</b>=テーマセット・壁紙・床・ラグ・大きい家具・窓のけしき・季節のかざり・絵はがきの額・庭、<b>🐥 なかま</b>=ともだち・なかまの家(部屋に呼べる)・絵はがきの地図・ペットの名刺、<b>📔 きろく</b>=成長アルバム・日記・ノート・図鑑・そだち、<b>🗺️ ぼうけん</b>=もうすぐもらえるもの・ぼうけん手帳・季節のイベント・おはなし・キャラのきずな。","<b>📇 プロフィール</b>で 口ぐせ(せりふの最後につくことば)と 自分のよび方を選べます。好きなもの・ひみつは なかよしが深まると わかります。<b>💬 しつもん</b>は1日1つ。答えは このスマホの中だけで、ペットが あとで話題にします(プロフィールで「わすれて」もできます)。部屋のペットは、頭・ほっぺ・おなか・まん中をさわると反応がちがい、長押しで ぎゅー。気分(ねむい・たいくつ・わくわく)で顔が変わりますが、お世話をしなくても弱ったり しかったりしません。<b>🎞️ 思い出</b>は、いっしょに7日・30日・100日などで生まれる特別な場面(きろくで見返せます)。名人になるとき、いっしょに読んだジャンルで<b>🌟 5つのすがた</b>のどれかになります。連続で開いた日が7・30・100日などになると お祝い。","<b>🏝️ しま</b>(名前の横のボタン)=新しいページ。🏝️ しまづくり(地面や たてものを選んでマスを押す・何こでも置ける)、💪 そだてる(けいけんちでレベルが上がり、スキルポイントを かしこさ・きよう・げんき・やさしさ・うん に自由にふる。1日1回ふりなおせる)、💼 おしごと(時間がたつと🌰と けいけんちを持って帰る)、💬 ことばを教える(好きなせりふを6つまで)。<b>🏘️ まち</b>=まいにち町。📋 けいじばん(なかまの つぶやき・作り話)、🎣 つり(「❗」が出たら すぐ「ひく!」。時間や天気で つれるものがかわる)、🗼 ことばの塔(ことばのクイズで1かいずつ。1日ハート3つ)、🛒 おみせ(日がわり。🌰どんぐりで部屋のかざり)、🏡 お客さん(るすの間に どうぶつが来る)、🤫 ひみつ(かくれた しかけを さがす)。🌰どんぐりは ニュースを読む・つり・塔などで もらえます(お金では買えません・そだちには関係しません)。","<b>🎯 つぎの目標</b>(部屋の下)に、いちばん近いごほうびと あと何回かが出ます。<b>📒 ぼうけん手帳</b>は毎週月曜に5つの目標が出て、1つできるとスタンプ💮、ぜんぶで🍙×3。スタンプがたまると かざりや服がもらえます。<b>📖 おはなし</b>は1日1話。<b>🤝 きずな</b>は ホー先生(解説を読む)・ポリー(世界一周のことば)・ぽっぽ(絵はがき)・ともだち(ごはん・おつかい)と深まり、レベル3でかざり・6で服・10で手紙。<b>🧠 ニュース力</b>は いっしょに読んだジャンルを覚え、ペットがクイズを出します。名人になったあとも⭐の星が5つまで増え、なかまの家の先ぱいから わざを ならえます。","<b>📸 成長アルバム</b>は、育って次の姿になった日に自動で1まい残ります(何段も一度に育っても、ぜんぶ)。なかまの家に行った子も、アルバムを持っていきます。前から育った子には、あとから思い出のアルバムを作りました。","<b>🐥 ともだち</b>は、ごはんで育ちます。1日1回<b>🎒 おつかい</b>をたのむと、1時間くらいでもどって、おみやげを1つ持ってきます。おみやげは部屋にかざれます。ともだちの色・かざりも選べます。","<b>🪑 部屋の物を並べかえる</b>(部屋の下のボタン)を押すと、部屋に点線のマスが出ます。動かしたい物を押してから、置きたいマスか、入れかえたい物を押します。窓と額は かべ、大きい家具は床のおく、そのほかは かべとたなに置けます。「↺ おまかせで並べる」で元の並びにもどります。","服・部屋・色は、育つと選べるものが増えます。ごはんやお世話をしなくても、困ることはありません。"]],
   ["plan","📅","予定と予測",["<b>📅 予定</b>…これから決まっている日(選挙・発表・値上げなど)。","<b>🎯 予測</b>…Claude(AI)が「こうなりそう」と考えたもの。あたるとは限りません。","あなたも<b>予想</b>して、答え合わせができます。"]],
   ["search","🔎","さがす・地図・数字",["<b>🔎 さがす</b>…ことばやジャンルで、これまでのニュースを探せます。","<b>🗺️ 地図</b>…ニュースがどこで起きたか。2本の指で大きくできます。","<b>📈 数字</b>…日経平均・円・原油のグラフと、くらしの便利。","地図と数字は、「さがす」の上のボタンから開けます。"]],
   ["bousai","🛟","防災",["天気カードの<b>「🛟 防災」</b>で、地震・津波・警報・雨雲・にげる場所が見られます。","地震や警報は<b>気象庁の発表</b>をそのまま出しています。","ゆれる前の速報は、スマホの<b>緊急速報(エリアメール)</b>で受けとるのが正式な方法です。"]],
