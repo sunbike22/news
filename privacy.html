@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>プライバシーについて — まいにちニュース帳</title>
+<title>記録の守り方 — まいにちニュース帳</title>
 <style>
 :root{--bg:#eef1f4;--surface:#fff;--ink:#141b2d;--muted:#5a6478;--line:#d9dee6;--accent:#3b5bff}
 @media (prefers-color-scheme: dark){:root{--bg:#0e1320;--surface:#171d2c;--ink:#e8ecf4;--muted:#9aa4b8;--line:#2a3247;--accent:#8aa0ff}}
@@ -15,24 +15,68 @@ h2{font-size:1.1rem;margin-top:28px}
 section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin-top:12px}
 a{color:var(--accent)}
 small{color:var(--muted)}
+ul{padding-left:1.2em}
+li{margin:4px 0}
+.big{border-left:4px solid var(--accent);padding-left:12px;margin:12px 0;font-weight:700}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--bg);white-space:nowrap}
 </style>
 </head>
 <body>
 <main>
-<h1>🔒 プライバシーについて<br><small>まいにちニュース帳</small></h1>
+<h1>🔒 記録の守り方<br><small>まいにちニュース帳</small></h1>
 <p>このアプリは、だれでも安心して使えるように、<b>あなたの情報をできるだけ集めない</b>作りにしています。</p>
+
+<div class="big">名前・メールアドレス・電話番号・住所を入れる所はありません。会員とうろくもありません。</div>
 
 <section>
 <h2>📱 記録はあなたのスマホの中だけ</h2>
-<p>ペット・連続日数・調べたことば・保存したニュースとメモなどの記録は、あなたのスマホ(ブラウザ)の中だけに保存されます。作った人のサーバーには送られません。</p>
+<p>次のものは、<b>あなたのスマホ(ブラウザ)の中だけ</b>に保存されます。作った人のサーバーには送られません。ほかの人にも見えません。</p>
+<ul>
+<li>連続日数・開いた日・読んだ解説・クイズの結果・調べたことば</li>
+<li>保存したニュースとメモ、手書きのメモ</li>
+<li>ペット、ともだち、部屋、しま、まち、どんぐり、ぼうけんの記録</li>
+<li>気になるジャンル、好きなこと、くらしの立場、わたしの街(都道府県の名前だけ)</li>
+<li>呼び名、文字の大きさ、画面の色、下のタブの並びなどの設定</li>
+<li>わが家の計算機・もしも計算機に入れた金額</li>
+<li>読んだニュースの数、さいきんさがしたことば</li>
+</ul>
+<p>スマホの「閲覧履歴やデータを消す」をすると、記録も消えます。アプリの マイ → ⚙️設定 →「📦 記録をとっておく」で、ファイルに残しておけます。</p>
+<p>記録をぜんぶ消したいときは、マイ → ⚙️設定 の「記録をすべて消す」からできます。</p>
+</section>
+
+<section>
+<h2>📤 外に送るもの</h2>
+<p>このアプリが外へ送るのは、次のものだけです。作った人に届くのは、あなたが「📮 作った人に知らせる」で入れた文だけです。</p>
+<table>
+<tr><th>いつ</th><th>送るもの</th><th>送り先</th></tr>
+<tr><td>ページを開いたとき</td><td>どの画面・解説・ジャンルが開かれたかの回数だけ</td><td>GoatCounter</td></tr>
+<tr><td>「📮 作った人に知らせる」を押したとき</td><td>あなたが入れた文(読みまちがい・わかりにくい説明)だけ</td><td>ntfy</td></tr>
+<tr><td>「☁️ Googleに記録をあずける」をオンにしたとき</td><td>あなたの記録(下の欄を見てください)</td><td>あなた自身のGoogleドライブ</td></tr>
+<tr><td>「📍 いまいる所で見る」を押したとき</td><td><b>送りません。</b>いる場所は、地図を出すためにスマホの中で使うだけです</td><td>—</td></tr>
+</table>
+<p>質問文・メモ・ペットの記録・読んだニュースの記録は、どこにも送りません。右下の💬「しつもん」も、アプリの中だけで答えています。</p>
+</section>
+
+<section>
+<h2>🌏 情報を読みにいく先</h2>
+<p>ニュース・天気・地震の情報を出すために、次の所から情報を読みます。このとき、ふつうのウェブサイトを見るときと同じように、相手の所にはあなたの通信(IPアドレスなど)が届きます。これは、インターネットを使うときにはさけられないものです。</p>
+<ul>
+<li><b>GitHub</b> … ニュース・地震・警報・天気のデータ</li>
+<li><b>P2P地震情報</b> … 地震のすぐの知らせ</li>
+<li><b>気象庁・国土地理院</b> … 雨雲・ハザードマップ・避難場所の地図</li>
+<li><b>Open-Meteo</b> … わたしの街を東京以外にしたときの天気</li>
+<li><b>jsDelivr・Google Fonts</b> … グラフや地図を描く部品、見出しの文字</li>
+</ul>
 </section>
 
 <section>
 <h2>☁️ Googleドライブに保存するとき</h2>
-<p>「Googleドライブにつなぐ」を押した人だけ、記録を<b>その人自身のGoogleドライブ</b>に保存します。</p>
+<p>「Googleに記録をあずける」を押した人だけ、記録を<b>その人自身のGoogleドライブ</b>に保存します。</p>
 <ul>
 <li>使うのは、ドライブの中の「このアプリ専用の見えない場所」(appDataFolder)だけです。あなたのほかのファイルを見たり、変えたりはしません。</li>
-<li>保存される中身は、上の記録だけです。名前・メールアドレス・住所などは保存しません。</li>
+<li>保存される中身は、上の「スマホの中だけ」の記録と同じものです。</li>
 <li>作った人には、あなたの記録もGoogleアカウントの情報も届きません。</li>
 <li>「つなぐのをやめる」「ドライブの記録を消す」で、いつでもやめたり消したりできます。Googleアカウントの「サードパーティ製のアプリとサービス」からも、つながりを外せます。</li>
 </ul>
@@ -40,21 +84,28 @@ small{color:var(--muted)}
 
 <section>
 <h2>📊 よく読まれている話題の数え方</h2>
-<p>どの画面・解説・ジャンルが何回開かれたかだけを、GoatCounter という集計サービスで数えています。だれが見たかはわかりません。質問・メモ・記録は送りません。</p>
+<p>どの画面・解説・ジャンルが何回開かれたかだけを、GoatCounter という集計サービスで数えています。Cookie(クッキー)は使っていません。だれが見たかはわかりませんし、ひとりの人を追いかけることもしません。</p>
 </section>
 
 <section>
-<h2>🌏 地震・警報の情報</h2>
-<p>アプリを開いたとき、気象庁の発表を配っているサービス(GitHub・P2P地震情報)から最新の情報を読みます。このとき、ふつうのウェブサイトを見るのと同じように、相手のサービスにはあなたの通信が届きます。</p>
+<h2>🔔 お知らせ(ntfy)を受けとるとき</h2>
+<p>朝と夕方のお知らせは、ntfy というサービスの「あいことば」に登録すると受けとれます。登録するかどうかは、あなたが決められます。</p>
+<p>このあいことばは<b>だれでも登録できる</b>ものなので、作った人以外が送ったお知らせが届く可能性もあります。見おぼえのないお知らせが来たときは、アプリを開いて中身を確かめてください。</p>
+</section>
+
+<section>
+<h2>👶 お子さんが使うとき</h2>
+<p>名前や連絡先を入れる所がないので、お子さんでもそのまま使えます。「👪 読む人のタイプ」で「小学生」を選ぶと、文字が大きくなり、ふりがなが出ます。</p>
 </section>
 
 <section>
 <h2>📮 お問い合わせ</h2>
-<p>このアプリは GitHub の <a href="https://github.com/sunbike22/news">sunbike22/news</a> で公開しています。気になることがあれば、そちらからお知らせください。</p>
+<p>気になることがあれば、GitHub の <a href="https://github.com/sunbike22/news/issues">sunbike22/news の Issues</a> からお知らせください。</p>
+<p>このサイトのことは <a href="about.html">📰 このサイトについて</a> にまとめています。</p>
 </section>
 
-<p><small>最終更新 2026年10月20日</small></p>
-<p><a href="./">← まいにちニュース帳にもどる</a></p>
+<p><small>最終更新 2026年12月7日</small></p>
+<p><a href="about.html">📰 このサイトについて</a> ／ <a href="./">← まいにちニュース帳にもどる</a></p>
 </main>
 </body>
 </html>
