@@ -1935,7 +1935,7 @@ const D = window.NEWS_DATA;
     ["name","now","kid"].forEach(f=>{ if(typeof e[f]!=="string") e[f]=e[f]==null?"":String(e[f]); }); }); })();
 /* 2026-11-17: 文の中の大事なところ「**…**」(サイト更新が付ける)は、画面では蛍光ペンにする。読み上げ・画像・検索などほかの使い道では ** を消した文を使う(元の文は xM に残す) */
 (()=>{ const st=v=>typeof v==="string"?v.replace(/\*\*/g,""):v; const mk=(o,f)=>{ if(o&&typeof o[f]==="string"&&o[f].includes("**")){ o[f+"M"]=o[f]; o[f]=st(o[f]); } };
-  (D.three||[]).forEach(x=>{ mk(x,"text"); mk(x,"title"); }); (D.top10||[]).forEach(x=>{ mk(x,"text"); mk(x,"point"); mk(x,"title"); mk(x,"s"); });
+  (D.three||[]).forEach(x=>{ mk(x,"text"); mk(x,"title"); }); (D.top10||[]).forEach(x=>{ mk(x,"text"); mk(x,"point"); mk(x,"title"); mk(x,"s"); }); mk(D.number,"caption"); /* 今日の数字の説明にも ** が入る(2026-12-08 まで ** がそのまま画面に出ていた) */
   Object.values(D.explainers||{}).forEach(e=>{ if(!e) return; ["kid","now"].forEach(f=>mk(e,f));
     ["more","us"].forEach(f=>{ if(Array.isArray(e[f])&&e[f].some(v=>typeof v==="string"&&v.includes("**"))){ e[f+"M"]=e[f].slice(); e[f]=e[f].map(st); } }); }); })();
 const main = document.getElementById("main");
@@ -2682,7 +2682,7 @@ function renderToday(){
   S.quiz=D.quiz&&D.quiz.length?`<section class="card quiz" aria-label="今日のクイズ" id="quiz"></section>`:"";
   S.number=`<section class="card" aria-label="今日の数字">
       <div class="sec-h"><h2>🔢 今日の数字</h2></div>
-      <div class="bignum" style="margin-top:6px"><div class="v num">${esc(D.number.value)}<small>${esc(D.number.unit)}</small></div><p style="margin:0">${esc(D.number.caption)}</p>${perPerson()}<span class="hint">(${esc(D.number.src)})</span></div>
+      <div class="bignum" style="margin-top:6px"><div class="v num">${esc(D.number.value)}<small>${esc(D.number.unit)}</small></div><p style="margin:0">${kn(hlMk(esc(D.number.captionM||D.number.caption)))}</p>${perPerson()}<span class="hint">(${esc(D.number.src)})</span></div>
       ${marketsMini()}
     </section>`;
   // 🏁「きょう」を短く(2026-11-02): ふつうモードでは、天気・3行・ニュース10・小さな知らせ のあとに「ここまで」を置き、
