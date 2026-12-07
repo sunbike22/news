@@ -22,3 +22,4 @@ jobs:
       - run: node tools/notify.js
         env:
           FORCE: ${{ github.event.inputs.force }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}

@@ -27,6 +27,8 @@ jobs:
           mkdir -p /tmp/out
           python3 tools/fetch_alerts.py /tmp/prev.json /tmp/out/alert.json | tee /tmp/log.txt
           if grep -q '^CHANGED' /tmp/log.txt; then echo "changed=1" >> "$GITHUB_OUTPUT"; fi
+        env:
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
       - name: alerts ブランチに書く(いつも1コミットだけ)
         if: steps.run.outputs.changed == '1'
         run: |

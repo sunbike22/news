@@ -4,7 +4,7 @@
 - 特別警報・都道府県ごとの警報: 気象庁の防災情報XML(extra)
 大きなもの(震度5弱以上・津波の警報/注意報・特別警報)が新しく出たら ntfy で1通送る。同じものは2回送らない。
 使い方: python tools/fetch_alerts.py prev.json out/alert.json  → 中身が変わったら "CHANGED" と出す"""
-import json, re, sys, time, datetime, urllib.request, urllib.parse
+import json, os, re, sys, time, datetime, urllib.request, urllib.parse
 import xml.etree.ElementTree as ET
 
 UA = "Mozilla/5.0 (mainichi-news alert watcher; +https://sunbike22.github.io/news/)"
@@ -373,7 +373,12 @@ first_run = not prev
 def ntfy(title, msg, prio, tags):
     body = {"topic": TOPIC, "title": title, "message": msg + "\nくわしくは気象庁・NHKなどで確かめてください。",
             "tags": tags, "priority": prio, "click": "https://sunbike22.github.io/news/#quake"}
-    req = urllib.request.Request("https://ntfy.sh", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}, method="POST")
+    hd = {"Content-Type": "application/json"}
+    # あいことばを「持ち主だけが送れる」ようにしたとき用(Secrets に NTFY_TOKEN があれば付ける)
+    tok = os.environ.get("NTFY_TOKEN")
+    if tok:
+        hd["Authorization"] = "Bearer " + tok
+    req = urllib.request.Request("https://ntfy.sh", data=json.dumps(body).encode(), headers=hd, method="POST")
     with urllib.request.urlopen(req, timeout=15) as r:
         print("ntfy", r.status)
 

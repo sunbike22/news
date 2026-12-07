@@ -3,7 +3,7 @@
 ntfy.sh は12時間しか保存しないので、1時間ごとに読んで reports ブランチに残す(新しい300件まで)。
 使い方: fetch_reports.py 前回のreports.json 書き出し先
 """
-import json, sys, urllib.request
+import json, os, sys, urllib.request
 
 TOPIC = "mainichi-yomi-0ddaf8b5"   # index.html の RPT_TOPIC と同じ
 prev_path, out_path = sys.argv[1], sys.argv[2]
@@ -15,7 +15,12 @@ items = prev.get("items", [])
 seen = {x.get("id") for x in items}
 
 url = f"https://ntfy.sh/{TOPIC}/json?poll=1&since=13h"
-req = urllib.request.Request(url, headers={"User-Agent": "mainichi-news-reports"})
+_hd = {"User-Agent": "mainichi-news-reports"}
+# あいことばを「見る人は送れるが読めない(write-only)」にしたとき用。読むのに持ち主の鍵が要る。
+_tok = os.environ.get("NTFY_TOKEN")
+if _tok:
+    _hd["Authorization"] = "Bearer " + _tok
+req = urllib.request.Request(url, headers=_hd)
 new = 0
 try:
     with urllib.request.urlopen(req, timeout=20) as r:

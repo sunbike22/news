@@ -18,6 +18,9 @@ const body = {
   click: "https://sunbike22.github.io/news/",
   priority: 3
 };
-fetch("https://ntfy.sh", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+// あいことばを「持ち主だけが送れる」ようにしたとき用。GitHub Secrets に NTFY_TOKEN があれば付ける(なければ今までどおり)。
+const headers = { "Content-Type": "application/json" };
+if (process.env.NTFY_TOKEN) headers.Authorization = "Bearer " + process.env.NTFY_TOKEN;
+fetch("https://ntfy.sh", { method: "POST", headers, body: JSON.stringify(body) })
   .then(r => r.text().then(t => { console.log(r.status, t.slice(0, 200)); if (!r.ok) process.exit(1); }))
   .catch(e => { console.error(e); process.exit(1); });
