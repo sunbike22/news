@@ -440,6 +440,7 @@ mark{background:#ffe066;color:#141b2d;border-radius:3px;padding:0 1px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(76px + env(safe-area-inset-top,0px));bottom:auto;z-index:90;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:700;font-size:.9rem;box-shadow:0 3px 10px rgba(0,0,0,.18);animation:riseT .4s ease both;max-width:calc(100% - 32px);width:max-content;text-align:center}
 @keyframes riseT{from{opacity:0;transform:translate(-50%,18px)}to{opacity:1;transform:translateX(-50%)}} /* rise の to{transform:none} が translateX(-50%) を消して、トーストが画面の右半分に寄っていた(2026-12-04) */
 .toast.out{opacity:0;transition:opacity .5s}
+.toast.low{top:calc(124px + env(safe-area-inset-top,0px))}
 /* かんたんモード: ボタンに言葉・押しやすく */
 .listen-big{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;cursor:pointer;border-radius:var(--radius);padding:14px 16px;background:var(--accent-btn,var(--accent));color:var(--on-accent)}
 .listen-big .li{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:1.5rem;flex:none}
@@ -4152,7 +4153,7 @@ function newBadges(){ const got=[]; BADGES.forEach(b=>{ if(!ME.badges.includes(b
 const TOAST_Q=[]; let TOAST_ON=false;
 function toast(msg){ if(document.querySelector(".ob")){ setTimeout(()=>toast(msg),800); return; } TOAST_Q.push(msg); if(!TOAST_ON) toastNext(); }
 function toastNext(){ if(document.querySelector(".toast")){ setTimeout(toastNext,300); return; } const msg=TOAST_Q.shift(); if(msg===undefined){ TOAST_ON=false; return; } TOAST_ON=true;
-  const t=document.createElement("div"); t.className="toast"; t.setAttribute("role","status"); t.innerHTML=msg; document.body.appendChild(t); setTimeout(()=>t.classList.add("out"),2600); setTimeout(()=>{ t.remove(); toastNext(); },3200); }
+  const t=document.createElement("div"); t.className="toast"; try{ if(document.querySelector(".i3-wrap.game:not(.zen) .g-top")) t.classList.add("low"); }catch(_){} t.setAttribute("role","status"); t.innerHTML=msg; document.body.appendChild(t); setTimeout(()=>t.classList.add("out"),2600); setTimeout(()=>{ t.remove(); toastNext(); },3200); }
 function checkBadges(){ if(!ME.blv){ checkTiers(true); } const one=newBadges().filter(b=>!TIER_OLD.includes(b[0])); const ups=checkTiers(false); let k=0;
   one.forEach(b=>setTimeout(()=>toast(`${b[1]} バッジ「${esc(b[2])}」を手に入れました`),400+(k++)*1300));
   ups.forEach(([t,r])=>setTimeout(()=>toast(`${MEDAL[r.lv-1]} ${t[1]}「${esc(t[2])}」が レベル${r.lv} になりました!(${r.n}${t[4]})`),400+(k++)*1300)); }
@@ -6181,10 +6182,11 @@ function i3Loop(now){ const R=I3; const cv=R.r.domElement; if(!cv.isConnected){ 
   const dt=Math.min(.05,(now-R.clock)/1000); R.clock=now; const T=THREE; const I=islT(); const wrap=cv.parentNode; let dk=0; if(wrap.classList.contains("game")&&!wrap.classList.contains("zen")){ const d=wrap.querySelector(".g-dock"); dk=d?d.offsetHeight:0; } const w=wrap.clientWidth,h=wrap.clientHeight-dk; if(R.dk!==dk){ R.dk=dk; cv.style.height=dk?h+"px":""; wrap.style.setProperty("--dk",dk+"px"); } if(!w||h<40) return; if(R.w!==w||R.h!==h){ R.w=w; R.h=h; R.r.setSize(w,h,false); R.camera.aspect=w/h; R.camera.updateProjectionMatrix(); }
   const still=REDUCE_MOTION_I3(); const P=R.pet; const tt=now/1000;
   if(P){ if(P.to!=null){ P.t+=dt/.55; const [ax,az]=i3XZ(P.i),[bx,bz]=i3XZ(P.to); const k=Math.min(1,P.t); P.x=ax+(bx-ax)*k; P.z=az+(bz-az)*k; const ya=i3Top(P.i),yb=i3Top(P.to); P.y=ya+(yb-ya)*k+Math.sin(Math.PI*k)*(.22+Math.abs(yb-ya)*.3); if(k>=1){ P.prev=P.i; P.i=P.to; P.to=null; P.wait=1.2+Math.random()*3; } }
-    else { P.y=i3Top(P.i); if(!still){ P.wait-=dt; if(P.wait<=0){ const x=P.i%ISL_W,y=Math.floor(P.i/ISL_W); const c=[[1,0],[-1,0],[0,1],[0,-1]].map(d=>[x+d[0],y+d[1],d]).filter(a=>a[0]>=0&&a[1]>=0&&a[0]<ISL_W&&a[1]<ISL_W).map(a=>[a[1]*ISL_W+a[0],a[2]]).filter(a=>{ const o=I.o[a[0]]; return (I.g[a[0]]!=="w"||o==="bridge")&&(!o||o==="bridge"||o==="tulip")&&Math.abs(i3Top(a[0])-i3Top(P.i))<=.85; }); if(c.length){ const n=c[Math.floor(Math.random()*c.length)]; P.to=n[0]; P.t=0; P.hx=n[1][0]; P.hz=n[1][1]; } else P.wait=2; } } }
+    else { P.y=i3Top(P.i); if(!still){ P.wait-=dt; if(P.wait<=0){ const pb=i3Taken(null,true); const x=P.i%ISL_W,y=Math.floor(P.i/ISL_W); const c=[[1,0],[-1,0],[0,1],[0,-1]].map(d=>[x+d[0],y+d[1],d]).filter(a=>a[0]>=0&&a[1]>=0&&a[0]<ISL_W&&a[1]<ISL_W).map(a=>[a[1]*ISL_W+a[0],a[2]]).filter(a=>{ const o=I.o[a[0]]; return (I.g[a[0]]!=="w"||o==="bridge")&&(!o||o==="bridge"||o==="tulip")&&!pb.has(a[0])&&Math.abs(i3Top(a[0])-i3Top(P.i))<=.85; }); if(c.length){ const n=c[Math.floor(Math.random()*c.length)]; P.to=n[0]; P.t=0; P.hx=n[1][0]; P.hz=n[1][1]; } else P.wait=2; } } }
     let jy=0; if(P.jump>0){ P.jump-=dt; jy=Math.sin((.5-P.jump)/.5*Math.PI)*.3; }
     R.pSpr.position.set(P.x,P.y+jy,P.z); R.pSh.position.set(P.x,P.y+.02,P.z);
-    if(R.fSpr.visible){ const [fx,fz]=i3XZ(P.prev===P.i?P.i:P.prev); const tx=P.prev===P.i?fx+.38:fx, tz=P.prev===P.i?fz+.2:fz; R.fx=R.fx==null?tx:R.fx+(tx-R.fx)*Math.min(1,dt*3); R.fz=R.fz==null?tz:R.fz+(tz-R.fz)*Math.min(1,dt*3); const fy=i3Top(P.prev)+(still?0:Math.abs(Math.sin(tt*5))*.05); R.fSpr.position.set(R.fx,fy,R.fz); R.fSh.position.set(R.fx,i3Top(P.prev)+.02,R.fz); } }
+    if(R.fSpr.visible){ let ft=P.prev; let side=0; if(P.to==null&&P.prev===P.i){ const a=i3FriTile(P.i); if(a!=null) ft=a; else side=1; } R.friAt=ft;
+      const [fx,fz]=i3XZ(ft); const tx=side?fx+.38:fx, tz=side?fz+.2:fz; R.fx=R.fx==null?tx:R.fx+(tx-R.fx)*Math.min(1,dt*3); R.fz=R.fz==null?tz:R.fz+(tz-R.fz)*Math.min(1,dt*3); const fy=i3Top(ft)+(still?0:Math.abs(Math.sin(tt*5))*.05); R.fSpr.position.set(R.fx,fy,R.fz); R.fSh.position.set(R.fx,i3Top(ft)+.02,R.fz); } else R.friAt=null; }
   if(!still){ R.clouds.children.forEach(g=>{ g.position.x+=g.userData.v*dt; if(g.position.x>20) g.position.x=-20; }); R.sea.position.y=.3+Math.sin(tt*1.2)*.015; R.land.children.forEach(g=>{ if(g.userData.spins) g.userData.spins.forEach(sp=>{ sp[0].rotation[sp[1]]+=dt*sp[2]; }); if(g.userData.bob){ g.position.y=.3+Math.sin(tt*1.6+g.position.x)*.03; g.rotation.z=Math.sin(tt*1.3+g.position.z)*.05; } }); R.lights.forEach((l,i)=>{ l.intensity=1.4+Math.sin(tt*9+i*2)*.18; }); }
   if(R.curT>0){ R.curT-=dt; R.cur.material.opacity=Math.max(0,R.curT); R.cur.scale.setScalar(1+(.9-R.curT)*.5); if(R.curT<=0) R.cur.visible=false; }
   const C=R.cam; if(R.mode==="spin"&&!still) C.tth+=dt*.35; R.clouds.visible=islTod()!=="night"&&R.mode!=="top"; const e=Math.min(1,dt*7); C.th+=(C.tth-C.th)*e; C.ph+=(C.tph-C.ph)*e; C.r+=(C.tr-C.r)*e;
@@ -6209,14 +6211,29 @@ function i3Extra(){ const T=THREE; const R=I3; const I=islT();
     R.bub=i3Sprite(x=>{ x.fillStyle="rgba(255,255,255,.95)"; x.beginPath(); x.arc(48,48,44,0,7); x.fill(); x.font="52px serif"; x.textAlign="center"; x.textBaseline="middle"; x.fillText("🌰",48,52); }); R.bub.scale.set(1.3,1.3,1); R.bub.renderOrder=6; R.scene.add(R.bub); }
   const box=i3Geo("b",1,1,1); for(let i=0;i<ISL_N;i++){ if(I.g[i]==="w") continue; const x=i%ISL_W,y=Math.floor(i/ISL_W); if(![[1,0],[-1,0],[0,1],[0,-1]].some(d=>{ const a=x+d[0],b=y+d[1]; return a<0||b<0||a>=ISL_W||b>=ISL_W||I.g[b*ISL_W+a]==="w"; })) continue; const [fx,fz]=i3XZ(i); const m=new T.Mesh(box,R.foamMat); m.scale.set(1.18,.02,1.18); m.position.set(fx,.318,fz); R.land.add(m); }
   const free=[]; for(let i=0;i<ISL_N;i++) if(i3Walk(I,i)&&i!==I.pet) free.push(i);
-  R.res=R.res.filter(r=>{ const ok=i3Walk(I,r.i)&&(r.to==null||i3Walk(I,r.to)); if(!ok) R.resG.remove(r.g); return ok; });
-  const n=Math.min(islResN(),free.length); while(R.res.length>n){ R.resG.remove(R.res.pop().g); }
-  while(R.res.length<n){ const i=free[Math.floor(Math.random()*free.length)]; const g=i3Critter(ISL_RES_COL[R.res.length%ISL_RES_COL.length]); const [x,z]=i3XZ(i); const ox=(Math.random()-.5)*.4,oz=(Math.random()-.5)*.4; g.position.set(x+ox,i3Top(i),z+oz); g.rotation.y=Math.random()*6.28; R.resG.add(g); R.res.push({g,i,to:null,t:0,wait:Math.random()*4,ox,oz,jump:0}); }
-  R.bub.visible=islInc().st>0; try{ i3More(free); }catch(_){} }
+  try{ i3More(free); }catch(_){}
+  const cst=new Set(R.castAt||[]), seen=new Set();
+  R.res=R.res.filter(r=>{ const ok=i3Walk(I,r.i)&&(r.to==null||i3Walk(I,r.to))&&!cst.has(r.i)&&(r.to==null||!cst.has(r.to))&&!seen.has(r.i); if(ok) seen.add(r.i); else R.resG.remove(r.g); return ok; });
+  const open=free.filter(i=>!i3Taken().has(i));
+  const n=Math.min(islResN(),R.res.length+open.length); while(R.res.length>n){ R.resG.remove(R.res.pop().g); }
+  while(R.res.length<n&&open.length){ const i=open.splice(Math.floor(Math.random()*open.length),1)[0]; const g=i3Critter(ISL_RES_COL[R.res.length%ISL_RES_COL.length]); const [x,z]=i3XZ(i); const ox=(Math.random()-.5)*.24,oz=(Math.random()-.5)*.24; g.position.set(x+ox,i3Top(i),z+oz); g.rotation.y=Math.random()*6.28; R.resG.add(g); R.res.push({g,i,to:null,t:0,wait:Math.random()*4,ox,oz,jump:0}); }
+  R.bub.visible=islInc().st>0; }
+// だれかが立っているマス(ペット・ともだち・キャラ・住人)。1マスに1人にするために使う
+function i3Taken(skip,noPet,noFri){ const R=I3; const s=new Set(); const P=R.pet;
+  if(P&&!noPet){ s.add(P.i); if(P.to!=null) s.add(P.to); }
+  if(!noFri&&R.friAt!=null&&R.fSpr&&R.fSpr.visible) s.add(R.friAt);
+  (R.castAt||[]).forEach(i=>s.add(i));
+  (R.res||[]).forEach(r=>{ if(r===skip) return; s.add(r.i); if(r.to!=null) s.add(r.to); });
+  return s; }
+// ぴよたが立つマス: ペットの となりの あいているマス(なければ ペットと同じマスの はしに)
+function i3FriTile(i){ const R=I3; const I=islT(); const bz=i3Taken(null,false,true); const x=i%ISL_W,y=Math.floor(i/ISL_W);
+  const cand=[[1,0],[0,1],[-1,0],[0,-1]].map(d=>[x+d[0],y+d[1]]).filter(a=>a[0]>=0&&a[1]>=0&&a[0]<ISL_W&&a[1]<ISL_W).map(a=>a[1]*ISL_W+a[0])
+    .filter(j=>i3Walk(I,j)&&!bz.has(j)&&Math.abs(i3Top(j)-i3Top(i))<=.85);
+  if(!cand.length) return null; return cand.indexOf(R.friAt)>=0?R.friAt:cand[0]; }
 function i3Heart(x,y,z){ const R=I3; let h=R.hearts.find(a=>a.t<=0); if(!h){ if(R.hearts.length>=8) return; const s=i3Sprite(c=>{ c.fillStyle="#ff6b8a"; c.font="80px serif"; c.textAlign="center"; c.textBaseline="middle"; c.fillText("♥",48,52); }); s.scale.set(.4,.4,1); R.scene.add(s); h={s,t:0}; R.hearts.push(h); } h.t=1.2; h.s.position.set(x,y,z); h.s.visible=true; }
 function i3ResStep(dt,tt,still){ const R=I3; if(!R.res) return; const I=islT();
   R.res.forEach(r=>{ if(r.to!=null){ r.t+=dt/.7; const k=Math.min(1,r.t); const [ax,az]=i3XZ(r.i),[bx,bz]=i3XZ(r.to); const ya=i3Top(r.i),yb=i3Top(r.to); r.g.position.set(ax+(bx-ax)*k+r.ox,ya+(yb-ya)*k+Math.abs(Math.sin(k*Math.PI*3))*.07+Math.sin(Math.PI*k)*Math.abs(yb-ya)*.3,az+(bz-az)*k+r.oz); if(k>=1){ r.i=r.to; r.to=null; r.wait=1.5+Math.random()*5; } }
-    else { let jy=0; if(r.jump>0){ r.jump-=dt; jy=Math.sin((.4-r.jump)/.4*Math.PI)*.25; } r.g.position.y=i3Top(r.i)+Math.max(0,jy); if(!still){ r.wait-=dt; if(r.wait<=0){ const x=r.i%ISL_W,y=Math.floor(r.i/ISL_W); const c=[[1,0],[-1,0],[0,1],[0,-1]].filter(d=>{ const a=x+d[0],b=y+d[1]; if(a<0||b<0||a>=ISL_W||b>=ISL_W) return false; const j=b*ISL_W+a; return i3Walk(I,j)&&Math.abs(i3Top(j)-i3Top(r.i))<=.85; }); if(c.length&&Math.random()<.8){ const d=c[Math.floor(Math.random()*c.length)]; r.to=(y+d[1])*ISL_W+x+d[0]; r.t=0; r.g.rotation.y=Math.atan2(d[0],d[1]); } else { r.wait=2+Math.random()*3; if(Math.random()<.35) i3Heart(r.g.position.x,r.g.position.y+.5,r.g.position.z); } } } } });
+    else { let jy=0; if(r.jump>0){ r.jump-=dt; jy=Math.sin((.4-r.jump)/.4*Math.PI)*.25; } r.g.position.y=i3Top(r.i)+Math.max(0,jy); if(!still){ r.wait-=dt; if(r.wait<=0){ const bz=i3Taken(r); const x=r.i%ISL_W,y=Math.floor(r.i/ISL_W); const c=[[1,0],[-1,0],[0,1],[0,-1]].filter(d=>{ const a=x+d[0],b=y+d[1]; if(a<0||b<0||a>=ISL_W||b>=ISL_W) return false; const j=b*ISL_W+a; return i3Walk(I,j)&&!bz.has(j)&&Math.abs(i3Top(j)-i3Top(r.i))<=.85; }); if(c.length&&Math.random()<.8){ const d=c[Math.floor(Math.random()*c.length)]; r.to=(y+d[1])*ISL_W+x+d[0]; r.t=0; r.g.rotation.y=Math.atan2(d[0],d[1]); } else { r.wait=2+Math.random()*3; if(Math.random()<.35) i3Heart(r.g.position.x,r.g.position.y+.5,r.g.position.z); } } } } });
   R.hearts.forEach(h=>{ if(h.t>0){ h.t-=dt; h.s.position.y+=dt*.5; h.s.material.opacity=Math.max(0,Math.min(1,h.t*1.5)); if(h.t<=0) h.s.visible=false; } });
   if(R.bub&&R.bub.visible) R.bub.position.set(0,4.4+Math.sin(tt*2)*.12,0); if(!R.incT||tt-R.incT>30){ R.incT=tt; const st=islInc().st; if(R.bub) R.bub.visible=st>0; islIncDraw(); } }
 function i3ResTap(){ const R=I3; if(!R.res) return false; if(R.bub&&R.bub.visible&&R.ray.intersectObject(R.bub).length){ islIncGet(); return true; }
@@ -6363,7 +6380,14 @@ function i3More(free){ const T=THREE; const R=I3; const I=islT();
   if(!R.wx){ const N=140; const pos=new Float32Array(N*3); for(let k=0;k<N;k++){ pos[k*3]=(Math.random()-.5)*13; pos[k*3+1]=Math.random()*8; pos[k*3+2]=(Math.random()-.5)*13; } const g=new T.BufferGeometry(); g.setAttribute("position",new T.BufferAttribute(pos,3)); R.wx=new T.Points(g,new T.PointsMaterial({color:0xffffff,size:.09,transparent:true,opacity:.85})); R.scene.add(R.wx);
     R.cast=CAST3.map(c=>{ const sp=new T.Sprite(new T.SpriteMaterial({transparent:true,opacity:0})); sp.center.set(.5,.06); sp.scale.set(.8,.8,1); sp.visible=false; R.scene.add(sp); try{ const im=new Image(); im.onload=()=>{ const cv=document.createElement("canvas"); cv.width=cv.height=256; cv.getContext("2d").drawImage(im,0,0,256,256); const tx=new T.CanvasTexture(cv); tx.encoding=T.sRGBEncoding; sp.material.map=tx; sp.material.opacity=1; sp.material.needsUpdate=true; }; im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(c[1]().replace("<svg ","<svg xmlns=\"http://www.w3.org/2000/svg\" ")); }catch(_){} return {sp,name:c[0],line:c[2]}; }); }
   const sky=(D.weather&&D.weather.sky)||""; const snow=/雪/.test(sky), rain=/雨/.test(sky); R.wxKind=snow?"snow":rain?"rain":""; R.wx.visible=!!R.wxKind&&!REDUCE_MOTION_I3(); R.wx.material.color.setHex(snow?0xffffff:0x9fd0ff); R.wx.material.size=snow?.11:.07;
-  const r=seeded("c3"+TODAY); const who=Math.floor(r()*CAST3.length); const two=r()<.4?(who+1)%CAST3.length:-1; R.cast.forEach((c,k)=>{ const on=(k===who||k===two)&&free.length>3&&petStage().i>0; c.sp.visible=on; if(on){ const i=free[Math.floor(seeded("c3p"+TODAY+k)()*free.length)]; const [x,z]=i3XZ(i); c.sp.position.set(x+.2,i3Top(i),z-.15); } }); }
+  const r=seeded("c3"+TODAY); const who=Math.floor(r()*CAST3.length); const two=r()<.4?(who+1)%CAST3.length:-1;
+  const far=(a,b)=>Math.max(Math.abs(a%ISL_W-b%ISL_W),Math.abs(Math.floor(a/ISL_W)-Math.floor(b/ISL_W)));
+  const used=[]; R.cast.forEach((c,k)=>{ const on=(k===who||k===two)&&free.length>3&&petStage().i>0; c.sp.visible=on; if(!on) return;
+    const rr=seeded("c3p"+TODAY+k); let i=-1;
+    for(let t=0;t<40;t++){ const j=free[Math.floor(rr()*free.length)]; if(far(j,I.pet)>=2&&used.every(u=>far(j,u)>=2)){ i=j; break; } }
+    if(i<0){ const j=free.find(j=>used.indexOf(j)<0&&j!==I.pet); if(j==null){ c.sp.visible=false; return; } i=j; }
+    used.push(i); const [x,z]=i3XZ(i); c.sp.position.set(x+.2,i3Top(i),z-.15); });
+  R.castAt=used; }
 function i3WxStep(dt){ const R=I3; if(!R.wx||!R.wx.visible) return; const a=R.wx.geometry.attributes.position; const v=R.wxKind==="snow"?1.1:6; for(let k=0;k<a.count;k++){ let y=a.getY(k)-v*dt; if(y<.3) y=8; a.setY(k,y); if(R.wxKind==="snow") a.setX(k,a.getX(k)+Math.sin(y*2+k)*dt*.3); } a.needsUpdate=true; }
 function i3CastTap(){ const R=I3; if(!R.cast) return false; const c=R.cast.find(c=>c.sp.visible&&c.sp.material.map&&R.ray.intersectObject(c.sp).length); if(!c) return false; toast(`${c.name}「${c.line}」`); return true; }
 // ---- ⭐ いま できること(ペット・あそび場。場所ごとに ばらばらなので、1か所に集める) ----
@@ -7682,6 +7706,7 @@ function openShimen(){ const sh=document.getElementById("sheet"); const w=D.weat
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-shimen]"); if(!b) return; e.preventDefault(); openShimen(); });
 // ===== お知らせ(新しくなったところ)。機能を足したら、いちばん上に1つ足す =====
 const UPDATES=[
+  {id:"2026-12-09a",d:"2026-12-09",t:"🏝️ しまの キャラが かさならないように しました",L:["ペット・ぴよた・ホー先生たち・しまの住人が、同じマスに 立って かさなって見えることが ありました。1つのマスには 1人だけに しました(歩く先も、だれかが いるマスは えらびません)。","ホー先生たちの ひとことが、上の「にぎわい」の札に かぶっていたのも 直しました。"]},
   {id:"2026-12-07k",d:"2026-12-07",t:"🌰 どんぐりの ごほうびを 見分けやすくしました",L:["「🐤 しまの住人が 集めた どんぐり」と「💼 おしごとの ごほうび」は 別のごほうびです。どちらも 🎁 受けとるボタンだったので、同じものを2回もらえているように見えていました。ボタンの文を 分けました。","💼 おしごとの ごほうびは、今までどおり 1回だけです(🏝️ しま → 💼 おしごと)。受けとったあとに もう一度おしても、「もう 受けとりました」と出るようにしました。"]},
   {id:"2026-12-07j",d:"2026-12-07",t:"📰 このサイトについて・🔒 記録の守り方 のページ",L:["いちばん下に「📰 このサイトについて」を足しました。だれが作っているか・情報の決まり(✅と⚠️の意味)・気をつけていただきたいこと・使わせてもらっている出典(気象庁・国土地理院・Open-Meteo・Unsplash・VOICEVOX など)を、1まいにまとめています。","🔒「記録の守り方」を今のアプリに合わせて書き直しました。外に送るものを表にして、位置情報はどこにも送らないこと、Cookieを使っていないことも書いています。","📮 まちがいを見つけたときの知らせ方も、いちばん下から開けます。"]},
   {id:"2026-12-07i",d:"2026-12-07",t:"📅 日づけで見る・記録のグラフ・新しいニュースの知らせ",L:["📅 日づけで見る: きのう・先週など、前の日のニュースを 日づけごとに 読めます(上の帯の「📅 日づけ」・さがす・メニューから)。ジャンルで しぼれます。","📊 マイ → 記録に「この2週間と 今月」: 読んだニュースの数の グラフと、開いた日の カレンダー。","🆕 アプリを 開いたままでも、新しいニュースが入ると 上に知らせが出ます(「↻ 新しくする」)。","🔠 読むページの上の「あ 文字」を押すと、文字の大きさが すぐ変わります。🔎 さがす には「さいきん さがした ことば」。","🏝️ しま: 大きい物は 置く前に みどり(置ける)/赤(置けない)の わくが出て、もう一度 押すと 置きます。花・ベンチ・がいとう・テント・ふんすい・いちば などの形も 作り直しました。"]},
