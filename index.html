@@ -3570,7 +3570,7 @@ function renderNumbers(){
     <section class="card"><h3 style="font-size:1rem">📈 日経平均(終値・円)</h3><div class="chartbox"><canvas id="c1" aria-label="日経平均のグラフ"></canvas></div><div class="legend-note">日本の代表的な225社の株価の平均。値動きで、日本の会社の景気がざっくりわかります。</div></section>
     <section class="card"><h3 style="font-size:1rem">🛢️ NY原油(WTI・1バレルのドル)</h3><div class="chartbox"><canvas id="c3" aria-label="原油のグラフ"></canvas></div><div class="legend-note">1バレル=約159リットル。点線は100ドルの目安。</div></section>
     <section class="card"><h3 style="font-size:1rem">💴 1ドルが何円か</h3><div class="chartbox"><canvas id="c2" aria-label="円相場のグラフ"></canvas></div><div class="legend-note">数字が大きいほど円安。輸入する食べ物や燃料が高くなりやすい。</div></section>
-    <section class="card"><h3 style="font-size:1rem">🗂️ 記録したニュースのジャンル(10/11〜)</h3><div class="chartbox" style="height:240px"><canvas id="c4" aria-label="ジャンル別の件数"></canvas></div></section>
+    <section class="card"><h3 style="font-size:1rem">🗂️ 記録したニュースのジャンル(10/11〜)</h3><div class="chartbox" style="height:330px"><canvas id="c4" aria-label="ジャンル別の件数"></canvas></div></section>
     <p class="hint" style="margin:0">日付が飛んでいるのは、土日・祝日で取引がない日や、値を確認できなかった日です。</p>
     ${footer()}
   </div>`;
@@ -3588,7 +3588,7 @@ function renderNumbers(){
   mk("c2",2,css("--g-eco"),v=>v.toFixed(2)+"円");
   longChart();
   const cnt=GORDER.map(g=>NEWS.filter(n=>n.g===g && n.d>="2026-10-11").length);
-  charts.push(new Chart(document.getElementById("c4"),{type:"bar",data:{labels:GORDER.map(g=>GN[g]),datasets:[{data:cnt,backgroundColor:GORDER.map(g=>css("--g-"+g)),borderRadius:6}]},options:{indexAxis:"y",maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw+"件"}}},scales:{x:{grid:{color:line},ticks:{precision:0}},y:{grid:{display:false}}}}}));
+  charts.push(new Chart(document.getElementById("c4"),{type:"bar",data:{labels:GORDER.map(g=>GN[g]),datasets:[{data:cnt,backgroundColor:GORDER.map(g=>css("--g-"+g)),borderRadius:6}]},options:{indexAxis:"y",maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw+"件"}}},scales:{x:{grid:{color:line},ticks:{precision:0}},y:{grid:{display:false},ticks:{autoSkip:false}}}}}));
 }
 
 // ===== 長い期間のグラフ(history.json: FREDなどから毎日自動で取得) =====
@@ -5236,8 +5236,8 @@ function knTop(n){ return Object.entries((ME.pet||{}).kn||{}).filter(([g])=>GN[g
 // ペットが出すクイズ: この3日の ✅ のニュースの見出しから1語を□に(答えもまちがいも、見出しにあることばだけ)
 function pqQs(){ const p=petInit(); const top=knTop(3).map(x=>x[0]); const since=isoAdd(TODAY,-3); let pool=NEWS.filter(n=>n.ok&&n.d>=since&&n.h); const pg=pool.filter(n=>top.includes(n.g)); if(pg.length>=6) pool=pg;
   const rx=/[一-龠々]{2,}|[ァ-ヴー]{3,}/g; const r=seeded("pq"+TODAY+(p.gen||1)); const kata=t=>/^[ァ-ヴー]+$/.test(t);
-  const all=[...new Set(NEWS.filter(n=>n.d>=since).flatMap(n=>n.h.match(rx)||[]))]; const Q=[];
-  for(const n of [...pool].sort(()=>r()-.5)){ if(Q.length>=3) break; const h=n.h; const toks=(h.match(rx)||[]).filter(t=>t.length<=8&&h.split(t).length===2&&!h.includes("・"+t)&&!h.includes(t+"・")); if(!toks.length) continue; /* 「・」でつないだ名前(チェック・ポイント)の半分は□にしない(2026-12-01) */ const ans=[...toks].sort((a,b)=>b.length-a.length)[0];
+  const all=[...new Set(NEWS.filter(n=>n.d>=since).flatMap(n=>numCut(n.h).match(rx)||[]))]; const Q=[];
+  for(const n of [...pool].sort(()=>r()-.5)){ if(Q.length>=3) break; const h=n.h; const toks=(numCut(h).match(rx)||[]).filter(t=>t.length<=8&&h.split(t).length===2&&!h.includes("・"+t)&&!h.includes(t+"・")); if(!toks.length) continue; /* 「・」でつないだ名前(チェック・ポイント)の半分は□にしない(2026-12-01) */ const ans=[...toks].sort((a,b)=>b.length-a.length)[0];
     const pl=all.filter(t=>t!==ans&&!h.includes(t)&&!t.includes(ans)&&!ans.includes(t)&&kata(t)===kata(ans)&&Math.abs(t.length-ans.length)<=2); if(pl.length<3) continue;
     const o=[...pl].sort(()=>r()-.5).slice(0,3); const a=Math.floor(r()*4); o.splice(a,0,ans); Q.push({h:h.replace(ans,"□".repeat(Math.min(ans.length,4))),o,a,n}); }
   return Q; }
@@ -5623,7 +5623,8 @@ function letterLogHTML(){ const L=letterData(); if(!L) return ""; return `<secti
 // 参考: どうぶつの森(つり・日がわりのおみせ)・ねこあつめ(るすの間のお客さん)・塔をのぼるゲーム(ことばの塔)・実績の「ひみつ」・SNSのタイムライン(町のけいじばん=キャラだけ・作り話)。
 // 記録は ME.town(スマホの中だけ)。どんぐり🌰は かざりを買うだけ(お金では買えない・そだち/ごはんには関係しない)。
 function townT(){ ME.town=ME.town||{}; const T=ME.town; T.ac=+T.ac||0; T.tot=+T.tot||0; T.fish=T.fish||{}; T.vis=T.vis||{}; T.sec=T.sec||{}; T.floor=+T.floor||0; return T; }
-function acAdd(n){ const T=townT(); T.ac+=n; T.tot+=n; saveMe(); document.querySelectorAll("[data-acn]").forEach(e=>e.textContent=T.ac); if(T.tot>=200) secGet("rich"); }
+function acSync(){ const a=townT().ac; document.querySelectorAll("[data-acn]").forEach(e=>e.textContent=a); } /* 画面のどんぐりの数をそろえる(毎日+3・お客さん・ひみつ でも上の札が古いままだった。2026-12-11) */
+function acAdd(n){ const T=townT(); T.ac+=n; T.tot+=n; saveMe(); acSync(); if(T.tot>=200) secGet("rich"); }
 const AC_EARN={nv:1,ex:2,word:1,pq:1,tale:3,qa:2,game:1,walk:1,cook:1,card:1};
 function townEarn(k,n){ const v=AC_EARN[k]; if(!v) return; const T=townT(); if(!T.eD||T.eD.d!==TODAY) T.eD={d:TODAY,n:0}; const add=Math.min(v*(n||1),30-T.eD.n); if(add>0){ T.eD.n+=add; acAdd(add); } }
 const townRainy=()=>{ const w=D.weather; return !!(w&&relDay(w.iso)==="今日"&&/雨/.test(w.sky||"")); };
@@ -5633,7 +5634,7 @@ const townHour=()=>new Date(Date.now()+9*3600e3).getUTCHours();
 const SECRETS=[["night","🌙","よふかしさん","まよなかに そっと開くと…"],["dawn","🌅","はやおきさん","朝のとても早い時間に開くと…"],["rain","☔","あめの日の読者","雨の日に開くと…"],["logo","🔴","タイトルを とんとん","いちばん上のアプリの名前を 何回も押すと…"],
   ["taps","💓","なでなで名人","部屋のペットを つづけて たくさん さわると…"],["tabs","🧭","ぜんぶ見たよ","ペットのページのボタンを ぜんぶ開くと…"],["boot","👢","ながぐつ!?","つりで へんなものが つれることも…"],["rare","🐳","大もの つり","めずらしい さかなを つると…"],
   ["tower","🗼","塔の10かい","ことばの塔を 10かいまで のぼると…"],["gobi","🗣️","じぶんだけの口ぐせ","口ぐせを 自分で きめると…"],["rich","🌰","どんぐり長者","どんぐりを たくさん 集めると…"],["bd","🎂","おたんじょうび","ペットの誕生日に開くと…"],["vis5","🏡","にぎやかな家","お客さんが 5種類 来ると…"],["like","❤️","いいね名人","けいじばんの つぶやきに ぜんぶ いいねすると…"]];
-function secGet(id){ const T=townT(); const s=SECRETS.find(x=>x[0]===id); if(!s||T.sec[id]) return; T.sec[id]=TODAY; T.ac+=10; T.tot+=10; saveMe(); toast(`🤫 ひみつを見つけた!「${s[2]}」 🌰どんぐり +10`); if(TOWNTAB==="sec") townDraw(); }
+function secGet(id){ const T=townT(); const s=SECRETS.find(x=>x[0]===id); if(!s||T.sec[id]) return; T.sec[id]=TODAY; T.ac+=10; T.tot+=10; saveMe(); acSync(); toast(`🤫 ひみつを見つけた!「${s[2]}」 🌰どんぐり +10`); if(TOWNTAB==="sec") townDraw(); }
 { let lc=[], pc=[]; const seen=new Set();
   document.addEventListener("click",ev=>{ const t=ev.target; const now=Date.now();
     if(t.closest(".brand")){ lc=lc.filter(x=>now-x<4000); lc.push(now); if(lc.length>=7){ lc=[]; secGet("logo"); } }
@@ -5649,9 +5650,9 @@ const VISITORS=[["neko","🐈","のらねこの タマ",()=>true,"ひなたで �
   ["kitsune","🦊","たびの きつね コンタ",T=>Object.keys(T.sec).length>=3,"ひみつの においが する、と言っていました。","ひみつを 3つ見つけると…",1],["hakucho","🦢","はくちょうの シラユキ",T=>Object.keys(T.fish).length>=10,"つりの名人に 会いに来たそうです。","さかなを 10種類 つると…",1]];
 function visToday(){ const T=townT(); if(T.vD&&T.vD.d===TODAY) return T.vD.ids; const r=seeded("vis"+TODAY+(ME.days[0]||"")); const ids=[];
   VISITORS.forEach(v=>{ let ok=false; try{ ok=v[3](T); }catch(_){} if(ok&&ids.length<2&&r()<(v[6]?0.2:0.3)+0.03*stat("kind")) ids.push(v[0]); });
-  T.vD={d:TODAY,ids}; ids.forEach(id=>{ T.vis[id]=(T.vis[id]||0)+1; const v=VISITORS.find(x=>x[0]===id); T.ac+=v[6]?8:3; T.tot+=v[6]?8:3; }); saveMe(); if(Object.keys(T.vis).length>=5) secGet("vis5"); return ids; }
+  T.vD={d:TODAY,ids}; ids.forEach(id=>{ T.vis[id]=(T.vis[id]||0)+1; const v=VISITORS.find(x=>x[0]===id); T.ac+=v[6]?8:3; T.tot+=v[6]?8:3; }); saveMe(); acSync(); if(Object.keys(T.vis).length>=5) secGet("vis5"); return ids; }
 function townDaily(){ if(!ME.days||!ME.days.length) return; const T=townT(); const h=townHour();
-  if(T.lgD!==TODAY){ T.lgD=TODAY; T.ac+=3; T.tot+=3; saveMe(); const ids=visToday(); if(ids.length){ const nm=ids.map(id=>VISITORS.find(v=>v[0]===id)).map(v=>v[1]+v[2]).join(" と "); toast(`🏡 るすの間に ${nm}が 来ていました(マイ → ペット → 🏘️ まち)`); } }
+  if(T.lgD!==TODAY){ T.lgD=TODAY; T.ac+=3; T.tot+=3; saveMe(); acSync(); const ids=visToday(); if(ids.length){ const nm=ids.map(id=>VISITORS.find(v=>v[0]===id)).map(v=>v[1]+v[2]).join(" と "); toast(`🏡 るすの間に ${nm}が 来ていました(マイ → ペット → 🏘️ まち)`); } }
   try{ if(jobState().s==="back") toast(`💼 ${petName()}が おしごとから帰っています(🏝️ しま → 💼 おしごと)`); }catch(_){} if(h<4) secGet("night"); if(h===4||h===5) secGet("dawn"); if(townRainy()) secGet("rain"); try{ if(isMonthBd()) secGet("bd"); const g=(ME.pet||{}).gobi; if(g&&!GOBI_OPT.includes(g)) secGet("gobi"); }catch(_){} }
 setTimeout(()=>{ try{ townDaily(); }catch(_){} },4200);
 
@@ -6382,7 +6383,8 @@ function openReader(){ const sh=document.getElementById("sheet"); sh.innerHTML=`
 // A4 話してみよう(決まった問いだけ。ニュースの中身について 新しいことは言わない)
 const TALK_Q={pol:["このニュース、うちの暮らしに 関係ありそう?","自分が決める人だったら、どうする?"],eco:["この話、うちの買い物に 関係ありそう?","ねだんが変わったら、何を くふうする?"],soc:["同じことが 近くで起きたら、どうする?","だれかに 知らせたほうが いい話かな?"],it:["この道具・サービス、使ってみたい?","べんりなことと、気をつけることは 何だろう?"],intl:["この国が どこにあるか、地図で さがしてみよう。","日本と にているところ・ちがうところは?"],spo:["このスポーツ、やったこと・見たこと ある?","おうえんしたい 選手や チームは?"],sci:["どうして そうなるのか、ふしぎに思ったことは?","この発見で、くらしは どう変わりそう?"],ent:["この作品、見てみたい? どんな話だと思う?","さいきん おもしろかった 本・映画・ゲームは?"],fas:["このはやり、すき? きらい?","お気に入りの服は どれ?"],home:["うちの部屋で まねできそうなことは?","かたづけたい場所は どこ?"],food:["これ、食べてみたい? 作ってみたい?","うちの とくいな 料理は?"],life:["うちでも やってみたいことは?","まいにちの中で 変えてみたい しゅうかんは?"],trip:["ここに 行ってみたい? だれと 行きたい?","さいきん 行って よかった場所は?"]};
 // B2 おさらい1問(見出しの ことばだけで作る)・B3 ことば・B4 だれに関係・B5 前後
-function nvWords(h){ return (String(h).match(/[一-龥々]{2,5}|[ァ-ヶー]{3,8}/g)||[]).filter(w=>!/^(きょう|日本|今日|発表|開始|予定)$/.test(w)); }
+function numCut(h){ return String(h||"").replace(/([0-9０-９])([年月日人件円社回週分時割億万千個本枚台度歳期目点])/g,"$1$2\u0001"); } /* 数字のあとの助数詞のうしろで切る(「5年続けて」から「年続」を拾わない。2026-12-11) */
+function nvWords(h){ return (numCut(h).match(/[一-龥々]{2,5}|[ァ-ヶー]{3,8}/g)||[]).filter(w=>!/^(きょう|日本|今日|発表|開始|予定)$/.test(w)); }
 function nvQuizHTML(n){ try{ const W=nvWords(n.h); if(!W.length) return ""; const r=seeded("nq"+nkey(n)); const ans=W[Math.floor(r()*W.length)]; const pool=[...new Set(NEWS.filter(x=>x!==n&&x.d===n.d).flatMap(x=>nvWords(x.h)))].filter(w=>w!==ans&&!n.h.includes(w)); if(pool.length<3) return ""; const opts=[ans]; while(opts.length<4){ const w=pool.splice(Math.floor(r()*pool.length),1)[0]; if(w) opts.push(w); } opts.sort(()=>r()-.5);
     const done=(rdR().q||{})[nkey(n)]; return `<div class="nvq" data-nvq="${esc(ans)}"><b>🧩 おさらい1問</b><p>${esc(n.h.replace(ans,"□□"))}</p><div class="chips">${opts.map(o=>`<button class="fchip" data-nvqa="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="hint nvq-r">${done?"✓ 前に 正解しました":"□□ に入る ことばは どれ?(見出しに出てきた ことばです)"}</div></div>`; }catch(_){ return ""; } }
 function nvExtraHTML(n){ try{ const t=n.h; const who=LIFE.filter(([k])=>k!=="all"&&LIFE_RX[k]&&LIFE_RX[k].test(t)).slice(0,4); const all=LIFE_RX.all&&LIFE_RX.all.test(t);
@@ -7659,7 +7661,7 @@ document.getElementById("sheet").addEventListener("sheetback",()=>{ const L=docu
 // 答えも、ちがう選択肢も、今日のほかの見出しにあることばだけを使う(作ったことばは入れない)
 function fillQs(){ const rx=/[一-龠々]{2,}|[ァ-ヴー]{3,}/g; const r=seeded("fill"+TODAY); const GW=D.glossary.map(g=>g[0].replace(/\(.*?\)/g,""));
   const kata=t=>/^[ァ-ヴー]+$/.test(t);
-  const all=[...new Set([...D.top10.map(n=>n.s||n.title||""),...D.three.map(t=>t.t||t.title||"")].flatMap(h=>h.match(rx)||[]))];
+  const all=[...new Set([...D.top10.map(n=>n.s||n.title||""),...D.three.map(t=>t.t||t.title||"")].flatMap(h=>numCut(h).match(rx)||[]))];
   const Q=[]; const order=D.top10.map((n,i)=>[n,i]).filter(([n])=>n.title).sort(()=>r()-.5);
   for(const [n,i] of order){ if(Q.length>=3) break; const h=n.s||n.title;
     const toks=(h.match(rx)||[]).filter(t=>t.length<=8&&h.split(t).length===2&&!h.includes("・"+t)&&!h.includes(t+"・")); if(!toks.length) continue; /* 「・」でつないだ名前(チェック・ポイント)の半分は□にしない(2026-12-01) */
@@ -7780,7 +7782,7 @@ document.addEventListener("click",e=>{ const box=e.target.closest("#ktBox"); if(
 // ===== 🔥 いま増えていることば(この2日の見出しに、その前の7日よりよく出ることば。記録から数えるだけ) =====
 const TREND_STOP=new Set(["日本","政府","発表","開始","予定","今日","明日","前年","全国","東京","方針","検討","可能","影響","問題","発生","対応","記録","結果","会見","関係","今年","来年","世界","大会","選手","試合","公開","発売","億円","兆円","万円","以上","以下","最大","初め","見通","会社","企業","国内","海外","市場","状況","理由","必要","一部","全体","前日","午前","午後","時点","注意","確認","呼びかけ","ニュース","オンライン"]);
 function trendWords(n){ const rx=/[一-龠々]{1,4}[ァ-ヴー]{3,9}|[一-龠々]{2,6}|[ァ-ヴー]{3,9}|(?<![A-Za-z])[A-Z]{2,5}(?![A-Za-z])/g; const d2=dayShift(TODAY,-1), d9=dayShift(TODAY,-8);
-  const R={},B={}; NEWS.forEach(x=>{ if(x.d<d9) return; const T=new Set((x.h||"").match(rx)||[]); T.forEach(t=>{ if(TREND_STOP.has(t)) return; if(x.d>=d2) R[t]=(R[t]||0)+1; else B[t]=(B[t]||0)+1; }); });
+  const R={},B={}; NEWS.forEach(x=>{ if(x.d<d9) return; const T=new Set(numCut(x.h).match(rx)||[]); T.forEach(t=>{ if(TREND_STOP.has(t)) return; if(x.d>=d2) R[t]=(R[t]||0)+1; else B[t]=(B[t]||0)+1; }); });
   let L=Object.keys(R).filter(t=>R[t]>=2&&R[t]/2>=1.5*((B[t]||0)/7)+.5).map(t=>[t,R[t]/2-(B[t]||0)/7,R[t]]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
   const out=[]; for(const x of L){ if(out.some(o=>o[0].includes(x[0])||x[0].includes(o[0]))) continue; out.push(x); if(out.length>=(n||8)) break; } return out; }
 
