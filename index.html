@@ -5652,7 +5652,7 @@ function visToday(){ const T=townT(); if(T.vD&&T.vD.d===TODAY) return T.vD.ids; 
   VISITORS.forEach(v=>{ let ok=false; try{ ok=v[3](T); }catch(_){} if(ok&&ids.length<2&&r()<(v[6]?0.2:0.3)+0.03*stat("kind")) ids.push(v[0]); });
   T.vD={d:TODAY,ids}; ids.forEach(id=>{ T.vis[id]=(T.vis[id]||0)+1; const v=VISITORS.find(x=>x[0]===id); T.ac+=v[6]?8:3; T.tot+=v[6]?8:3; }); saveMe(); acSync(); if(Object.keys(T.vis).length>=5) secGet("vis5"); return ids; }
 function townDaily(){ if(!ME.days||!ME.days.length) return; const T=townT(); const h=townHour();
-  if(T.lgD!==TODAY){ T.lgD=TODAY; T.ac+=3; T.tot+=3; saveMe(); acSync(); const ids=visToday(); if(ids.length){ const nm=ids.map(id=>VISITORS.find(v=>v[0]===id)).map(v=>v[1]+v[2]).join(" と "); toast(`🏡 るすの間に ${nm}が 来ていました(マイ → ペット → 🏘️ まち)`); } }
+  if(T.lgD!==TODAY){ T.lgD=TODAY; T.ac+=3; T.tot+=3; saveMe(); acSync(); const ids=visToday(); let egg=false; try{ egg=petStage().i===0; }catch(_){} if(ids.length&&ME.days.length>=2&&!egg){ /* はじめての日・たまごの間は「るすの間に…」と言わない(まち の入口も たまごの間は出ない) */ const nm=ids.map(id=>VISITORS.find(v=>v[0]===id)).map(v=>v[1]+v[2]).join(" と "); toast(`🏡 るすの間に ${nm}が 来ていました(マイ → ペット → 🏘️ まち)`); } }
   try{ if(jobState().s==="back") toast(`💼 ${petName()}が おしごとから帰っています(🏝️ しま → 💼 おしごと)`); }catch(_){} if(h<4) secGet("night"); if(h===4||h===5) secGet("dawn"); if(townRainy()) secGet("rain"); try{ if(isMonthBd()) secGet("bd"); const g=(ME.pet||{}).gobi; if(g&&!GOBI_OPT.includes(g)) secGet("gobi"); }catch(_){} }
 setTimeout(()=>{ try{ townDaily(); }catch(_){} },4200);
 
