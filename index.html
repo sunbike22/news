@@ -1753,7 +1753,23 @@ button.fu-i{cursor:pointer}.fu-i.on{border-color:var(--accent-btn,var(--accent))
 .ac-pill{margin-left:auto;min-height:36px;padding:4px 12px;border-radius:999px;border:2px solid #b9853a;background:#fff3d6;color:#4a3210;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;white-space:nowrap}.ac-pill b{font-size:1.1em}
 .pz-ac{display:flex;justify-content:flex-end;margin:-4px 0 8px}
 .isl-play{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;margin:4px 0 8px;border:0;border-radius:14px;background-color:#1f6f8f;background-image:linear-gradient(135deg,#1f6f8f,#2b7a4f);color:#fff;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.2)}.isl-play:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
-.isl-exp{margin:8px 0;padding:10px 12px;border-radius:12px;border:2px solid var(--line);font-size:.9rem;display:grid;gap:6px}.ix-row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}.ix-row .zk-bar{grid-column:1/-1}
+.vil-ic{width:2.1em;height:2.1em;border-radius:50%;background:var(--vc,#8ab);display:inline-flex;align-items:center;justify-content:center;font-size:1.15rem;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+.vil-r{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink,var(--accent));font-size:.84rem}
+.isl-exp{margin:8px 0;padding:10px 12px;border-radius:12px;border:2px solid var(--line);font-size:.9rem;display:grid;gap:6px}
+.isl-exp.ok{border-color:var(--accent-ink,var(--accent));background:var(--accent-soft)}
+.isl-exp.ok .hint,.isl-exp.ok .ix-left{color:var(--accent-ink,var(--accent))}
+.ix-size{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ix-size span{display:inline-flex;align-items:center;gap:4px}
+.ix-now,.ix-nx{padding:2px 10px;border-radius:10px;background:var(--surface2);font-size:.86rem}
+.ix-nx{background:var(--accent-soft);color:var(--accent-ink,var(--accent))}
+.ix-left{flex:1 1 100%;min-width:0;color:var(--muted);font-size:.86rem}
+.isl-play .ip-t{display:flex;flex-direction:column;align-items:flex-start;line-height:1.35}
+.isl-play .ip-t small{font-weight:600;font-size:.8rem;opacity:.92}
+.isl-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
+.isl-two>div{min-width:0;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:.86rem}
+.isl-two b{display:block;margin-bottom:2px}
+.isl-two small{color:var(--muted);line-height:1.6}
+@media(max-width:400px){.isl-two{grid-template-columns:1fr}}.ix-row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}.ix-row .zk-bar{grid-column:1/-1}
 .g-top,.g-dock,.g-undo,.g-menu{display:none}
 .i3-wrap.game{position:fixed;inset:0;z-index:300;height:auto;margin:0;border-radius:0}
 .i3-wrap.game:not(.zen) .g-top{display:flex;flex-wrap:wrap;gap:6px;position:absolute;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top,0px));align-items:center;pointer-events:none}.g-top>*{pointer-events:auto}
@@ -1768,6 +1784,10 @@ button.fu-i{cursor:pointer}.fu-i.on{border-color:var(--accent-btn,var(--accent))
 .g-it .g-e{font-size:25px;line-height:1.1}.g-it .g-l{font-size:13px;font-weight:700;line-height:1.25;text-align:center}.g-it .g-cost{display:block;font-size:13px}
 .g-it[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.g-it[aria-pressed="true"] *{color:inherit}.g-it.lock{border-style:dashed}.g-it.lock .g-e{opacity:.55}
 .g-sw{display:block;width:30px;height:30px;border-radius:8px;border:2px solid rgba(0,0,0,.3)}
+.g-quick{display:flex;gap:6px;margin-bottom:6px;overflow-x:auto;padding-bottom:2px;touch-action:pan-x}
+.g-q{flex:1 1 0;min-width:72px;min-height:44px;padding:0 8px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.g-q[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-ink,var(--accent));border-color:var(--accent-ink,var(--accent))}
+.g-q:disabled{opacity:.45}
 .g-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
 .g-tabs button{min-height:50px;padding:2px 0;border-radius:12px;border:2px solid transparent;background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;word-break:keep-all}.g-tabs button span{font-size:20px}
 .g-tabs button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-ink,var(--accent));border-color:var(--accent-ink,var(--accent))}
@@ -5897,7 +5917,7 @@ function islInfoText(){ const s=islScore(); const nx=ISL_RANK.find(x=>x[0]>s); r
 function islToolText(){ const t=ISL_TOOL; const nm=petName();
   if(t==="look") return "👀 いまは 見るだけ。作るときは 下の「地面」「しぜん」などを 押してね";
   if(t==="pick") return "① すぐ下の ならびから 使うものを えらんでね";
-  if(t==="erase") return "🧽 けす → 消したい ものを押す"; if(t==="pet") return `🐾 ${nm}を置く → 立たせたい マスを押す`; if(t==="up") return "⬆️ 高くする → マスを押すたびに 1だん高く"; if(t==="down") return "⬇️ 低くする → マスを押すたびに 1だん低く"; if(t==="rot") return "🔁 むきを変える → 回したい ものを押す"; if(t==="gather") return "⛏️ あつめる → 木か 岩を押すと ざいりょうが出る(1日6こ)";
+  if(t==="erase") return "🧽 けす → 消したい ものを押す"; if(t==="pet") return `🐾 ${nm}を置く → 立たせたい マスを押す`; if(t==="up") return "⬆️ 高くする → マスを押すたびに 1だん高く"; if(t==="down") return "⬇️ 低くする → マスを押すたびに 1だん低く"; if(t==="rot") return "🔁 むきを変える → 回したい ものを押す"; if(t==="gather") return `⛏️ あつめる → 木か 岩を押すと ざいりょうが出る(1日${6+vilBonus().mat}こ)`;
   if(t.startsWith("g:")){ const g=ISL_GROUND.find(x=>x[0]===t.slice(2)); return `🌱 地面を「${g?g[1]:""}」にぬる → マスを押す`; }
   const o=ISL_OBJ.find(x=>"o:"+x[0]===t); if(!o) return ""; const sz=islSz(o[0]); return sz>1?`${o[1]} ${o[2]}(${sz}×${sz}マス)を置く → 平らで あいている所の 左上の マスを押す`:`${o[1]} ${o[2]}を置く → 置きたい マスを押す`; }
 function islGridHTML(){ const I=islT(); const st=petStage(); let h="";
@@ -5909,24 +5929,26 @@ function islPalHTML(){ const I=islT(); const k=ISL_PAL; const chip=(t,l,x)=>`<bu
   if(k==="auto") return `<div class="chips isl-pal">${ISL_THEMES.map(t=>`<button class="fchip" data-islgen="${t[0]}">${t[1]} ${t[2]}</button>`).join("")}</div><div class="hint">テーマを押すと、しまの形・高さ・地面を おまかせで作ります(同じテーマでも 押すたびに ちがう形)。置いてあった物は もちものに もどります。気に入らなければ「↩ ひとつ前にもどす」で もどせます。そこから 自由に 作りかえてください。</div>`;
   if(k==="sky") return `<div class="chips isl-pal">${ISL_TODS.map(t=>`<button class="fchip" data-isltod="${t[0]}" aria-pressed="${(I.tod||"auto")===t[0]}">${t[1]} ${t[2]}</button>`).join("")}</div><div class="hint">空の時間を えらべます。夜は、まどや がいとう・たき火に 明かりが つきます。</div>`;
   return `<div class="chips isl-pal">${(ISL_CAT_OF[k]||[]).map(id=>{ const o=ISL_OBJ.find(x=>x[0]===id); if(!o) return ""; const ok=islObjOk(o); return chip("o:"+o[0],`${o[1]} ${islSz(o[0])>1?`[${islSz(o[0])}×${islSz(o[0])}] `:""}${!ok?(o[5]?`📖${esc(GN[o[5][0]])}${o[5][1]}本`:`レベル${o[4]}`):esc(o[2])+(islHave(o[0])?` ×${islHave(o[0])}`:` 🌰${islPrice(o)}`)}`,ok&&islHave(o[0])?"":" isl-lock"); }).join("")}</div>`; }
-function islMainHTML(){ const I=islT(); const nm=esc(petName()); const r=islRank(); const v=islView(); if(v!=="3d") ISL_GAME=0; else if(!ISL_GAME&&(ISL_TOOL==="look"||ISL_TOOL==="pick")) ISL_TOOL="o:tree"; const chip=(t,l)=>`<button class="fchip" data-islt="${t}" aria-pressed="${ISL_TOOL===t}">${l}</button>`;
+function islMainHTML(){ const I=islT(); try{ vilSync(); }catch(_){} const nm=esc(petName()); const r=islRank(); const v=islView(); if(v!=="3d") ISL_GAME=0; else if(!ISL_GAME&&(ISL_TOOL==="look"||ISL_TOOL==="pick")) ISL_TOOL="o:tree"; const chip=(t,l)=>`<button class="fchip" data-islt="${t}" aria-pressed="${ISL_TOOL===t}">${l}</button>`;
   return `<section class="card"><div class="sec-h"><h2>🏝️ ${nm}のしま</h2><span class="sub" id="islRankT">${esc(r[1])}</span></div>
+    <div id="islExp">${islExpHTML()}</div>
     ${I3.fail?`<div class="hint">このスマホでは 3Dが 動かなかったので、平らな地図で 表示しています。</div>`:`<div class="seg i3-vsw"><button data-islview="3d" aria-pressed="${v==="3d"}">🧊 3Dで見る</button><button data-islview="flat" aria-pressed="${v==="flat"}">🗺️ 平らな地図</button></div>`}
     ${v==="3d"?`<div class="i3-wrap${ISL_GAME?" game":""}" id="i3Wrap" data-tod="${islTod()}"><div class="i3-load" id="i3Load">🏝️ しまを よういしています…</div>
       <div class="i3-ctl"><button data-i3="l" aria-label="左に回す">↺</button><button data-i3="r" aria-label="右に回す">↻</button><button data-i3="in" aria-label="近づく">＋</button><button data-i3="out" aria-label="はなれる">−</button></div><div class="i3-say" id="i3Say" hidden></div><div class="i3-zbar"><button data-i3zen="0">✕ もどる</button><button data-i3wave="1" aria-pressed="false">🌊 波の音</button></div>${gHudHTML()}</div>
-      <button class="isl-play" data-islgame="1"><span aria-hidden="true">🎮</span> 大きな画面で しまを つくる</button>
+      <button class="isl-play" data-islgame="1"><span aria-hidden="true">🎮</span><span class="ip-t">大きな画面で しまを つくる<small>地面・木・たてものを 置く / けす / むきを変える</small></span></button>
+      <div class="isl-two"><div><b>🧊 この ページ</b><small>ながめる・住人・じょうほう・はくぶつかん・ひろげる</small></div><div><b>🎮 大きな画面</b><small>画面いっぱいで しまを つくる。上の「← しまのページ」で ここに もどります</small></div></div>
       <div class="chips i3-cams" aria-label="見る向き">${[["iso","🎥 ななめ"],["top","⬇️ うえから"],["side","↔️ よこから"],["pet",`🐾 ${nm}の目線`],["spin","🔄 ぐるっと回る"]].map(([k,l])=>`<button class="fchip" data-i3cam="${k}" aria-pressed="${(I3.mode||"iso")===k}">${l}</button>`).join("")}<button class="fchip" data-i3zen="1">🌙 のんびり ながめる</button></div>
       <div class="hint">指で なぞると 回せます。2本指で 近づく・はなれる。${nm}や 住人を押すと 反応します。うかんでいる 🌰 を押すと 受けとれます。</div>`
     :`<div class="isl-grid${ISL_W>9?" big":""}" id="islGrid" style="grid-template-columns:repeat(${ISL_W},minmax(0,1fr))">${islGridHTML()}</div>`}
     <div class="hint" id="islInfo">${islInfoText()}</div><div class="isl-inc" id="islInc">${islIncHTML()}</div><div class="isl-inc" id="islQ">${islQHTML()}</div>${islNewsHTML()}${islEventHTML()}
-    <div id="islEval">${islEvalHTML()}</div><div id="islExp">${islExpHTML()}</div>
-    ${v==="3d"?`<div class="hint">しまを作るときは、上の「🎮 大きな画面で しまを つくる」を押します。画面いっぱいの しまで、下の ならびから えらんで → マスを押すだけ。</div>`:`<h3 class="pt-h">🖌️ つくる</h3>
+    <div id="islEval">${islEvalHTML()}</div>
+    ${v==="3d"?`<div class="hint">しまを作るときは、上の「🎮 大きな画面で しまを つくる」を押します。下の ならびから えらんで → マスを押すだけ。よく使う <b>🧽 けす・🔁 むき・⛏️ あつめる</b>は、大きな画面の いちばん下に いつも出ています。</div>`:`<h3 class="pt-h">🖌️ つくる</h3>
     <div class="i3-now" id="islNow">${islNowHTML()}</div>
     <div class="chips isl-pal">${chip("pet",`🐾 ${nm}を置く`)}${chip("rot","🔁 むきを変える")}${chip("erase","🧽 けす")}${chip("gather","⛏️ あつめる")}</div>
     <div class="chips isl-cats" aria-label="置くものの種類">${ISL_CATS.map(c=>`<button class="fchip" data-islpal="${c[0]}" aria-pressed="${ISL_PAL===c[0]}">${c[1]} ${c[2]}</button>`).join("")}</div>
     <div id="islPal">${islPalHTML()}</div>
     <div class="rm-tools"><button class="fchip" id="islUndo" ${I3.undo?"":"disabled"}>↩ ひとつ前にもどす</button><button class="fchip" id="islClear">↺ 置いたものを かたづける</button></div>`}
-    <div class="hint">しまは いま ${ISL_W}×${ISL_W}マス(ニュースを読んで しまを にぎやかにすると、15×15まで ひろげられます)。地面をぬる・高さを変える・木や たてものを 好きなだけ置く・むきを変える、が自由にできます。物は 🌰どんぐりで 1こずつ買い、買った数だけ 置けます。どかすと もちものに もどります。レベルのついたものは「💪 そだてる」のレベルで 買えるようになります。</div></section>`; }
+    <div class="hint">しまは いま ${ISL_W}×${ISL_W}マス。地面をぬる・高さを変える・木や たてものを 好きなだけ置く・むきを変える、が自由にできます。物は 🌰どんぐりで 1こずつ買い、買った数だけ 置けます。どかすと もちものに もどります。レベルのついたものは「💪 そだてる」のレベルで 買えるようになります。</div></section>${vilCardHTML()}`; }
 // ---- 🎮 しまの大きな画面・どんぐりの数・しまを ひろげる(2026-12-07 午後) ----
 const G_TABS=[["look","👀","見る"],["gnd","🌱","地面"],["nat","🌳","しぜん"],["bld","🏠","たてもの"],["fun","🎡","あそび"],["tool","🧰","どうぐ"]];
 function gStatText(){ const F=islFree(); return `🏝️ にぎわい ${islScore()} ・ あき ${F.free}マス`; }
@@ -5946,10 +5968,14 @@ function gMenuHTML(){ const I=islT();
     <h4>🕐 空の時間</h4><div class="chips">${ISL_TODS.map(t=>`<button class="fchip" data-isltod="${t[0]}" aria-pressed="${(I.tod||"auto")===t[0]}">${t[1]} ${t[2]}</button>`).join("")}</div>
     <h4>そのほか</h4><div class="chips"><button class="fchip" id="islPhoto">📸 写真にする</button><button class="fchip" data-i3zen="1">🌙 ボタンをかくして ながめる</button><button class="fchip" id="islClear">↺ 置いたものを かたづける</button><button class="fchip" data-islgame="0">📋 しまの じょうほう・はくぶつかんへ</button></div>`; }
 function gHudHTML(){ const T=townT();
-  return `<div class="g-top"><button class="g-b" data-islgame="0">← もどる</button><button class="g-b g-ac" data-acinfo="1">🌰 どんぐり <b data-acn="1">${T.ac}</b>こ</button><button class="g-b" data-gmenu="1">☰ メニュー</button><button class="g-b g-stat" data-gmenu="1" id="gStat">${gStatText()}</button><span id="gInc">${gIncHTML()}</span></div>
+  return `<div class="g-top"><button class="g-b" data-islgame="0">← しまのページ</button><button class="g-b g-ac" data-acinfo="1">🌰 どんぐり <b data-acn="1">${T.ac}</b>こ</button><button class="g-b" data-gmenu="1">☰ メニュー</button><button class="g-b g-stat" data-gmenu="1" id="gStat">${gStatText()}</button><span id="gInc">${gIncHTML()}</span><span id="gExp">${gExpHTML()}</span></div>
     <div class="g-menu" id="gMenu" hidden></div><button class="g-b g-undo" id="islUndo" ${I3.undo?"":"disabled"}>↩ もどす</button>
-    <div class="g-dock"><div class="g-now" id="islNow">${islNowHTML()}</div><div class="g-items" id="gItems">${gItemsHTML()}</div><div class="g-tabs">${G_TABS.map(c=>`<button data-islpal="${c[0]}" aria-pressed="${ISL_PAL===c[0]}"><span aria-hidden="true">${c[1]}</span>${c[2]}</button>`).join("")}</div></div>`; }
-function gSync(){ const it=document.getElementById("gItems"); if(it){ it.innerHTML=gItemsHTML(); const on=it.querySelector('[aria-pressed="true"]'); if(on&&on.scrollIntoView) try{ on.scrollIntoView({block:"nearest",inline:"nearest"}); }catch(_){} } const gi=document.getElementById("gInc"); if(gi) gi.innerHTML=gIncHTML(); if(I3.grid) I3.grid.visible=gGridOn(); const gm=document.getElementById("gMenu"); if(gm&&!gm.hidden) gm.innerHTML=gMenuHTML(); }
+    <div class="g-dock"><div class="g-now" id="islNow">${islNowHTML()}</div><div class="g-quick" id="gQuick">${gQuickHTML()}</div><div class="g-items" id="gItems">${gItemsHTML()}</div><div class="g-tabs">${G_TABS.map(c=>`<button data-islpal="${c[0]}" aria-pressed="${ISL_PAL===c[0]}"><span aria-hidden="true">${c[1]}</span>${c[2]}</button>`).join("")}</div></div>`; }
+// よく使う道具は、種類を切りかえなくても いつも押せる所に出す(2026-12-15・持ち主から「消す・向きを変えるが やりづらい」)
+const G_QUICK=[["erase","🧽","けす"],["rot","🔁","むき"],["gather","⛏️","あつめる"]];
+function gQuickHTML(){ return G_QUICK.map(([t,e,l])=>`<button class="g-q" data-islt="${t}" aria-pressed="${ISL_TOOL===t}"><span aria-hidden="true">${e}</span>${l==="ペット"?esc(petName()):l}</button>`).join("")+`<button class="g-q" id="gqUndo" ${I3.undo?"":"disabled"}>↩ もどす</button>`; }
+function gQuickSync(){ const q=document.getElementById("gQuick"); if(q) q.innerHTML=gQuickHTML(); }
+function gSync(){ gQuickSync(); const it=document.getElementById("gItems"); if(it){ it.innerHTML=gItemsHTML(); const on=it.querySelector('[aria-pressed="true"]'); if(on&&on.scrollIntoView) try{ on.scrollIntoView({block:"nearest",inline:"nearest"}); }catch(_){} } const gi=document.getElementById("gInc"); if(gi) gi.innerHTML=gIncHTML(); const ge=document.getElementById("gExp"); if(ge) ge.innerHTML=gExpHTML(); if(I3.grid) I3.grid.visible=gGridOn(); const gm=document.getElementById("gMenu"); if(gm&&!gm.hidden) gm.innerHTML=gMenuHTML(); }
 function gMenu(on){ const m=document.getElementById("gMenu"); if(!m) return; m.hidden=!on; m.innerHTML=on?gMenuHTML():""; if(on) m.scrollTop=0; }
 function gNote(s,ms){ const n=document.getElementById("islNow"); if(!n||!ISL_GAME) return; n.innerHTML=`<span>${esc(s)}</span>${islNowSuffix()}`; n.classList.add("ok"); clearTimeout(I3.noteT); I3.noteT=setTimeout(()=>{ const m=document.getElementById("islNow"); if(m){ m.innerHTML=islNowHTML(); m.classList.remove("ok"); } },ms||2200); }
 function islGame(on){ const w=document.getElementById("i3Wrap");
@@ -5957,15 +5983,25 @@ function islGame(on){ const w=document.getElementById("i3Wrap");
   if(w&&w.classList.contains("zen")) i3Zen(false);
   ISL_GAME=on?1:0; if(on){ ISL_TOOL="look"; ISL_PAL="look"; } else { if(ISL_TOOL==="look"||ISL_TOOL==="pick") ISL_TOOL="o:tree"; if(ISL_PAL==="look"||ISL_PAL==="tool") ISL_PAL="nat"; i3Wave(false); }
   if(w) w.classList.toggle("game",!!on); gMenu(false); islPalDraw(); setTimeout(()=>{ if(I3.cam&&(I3.mode||"iso")==="iso") I3.cam.tr=i3R(); },80);
+  if(!on){ const I=islT(); try{ const ex=document.getElementById("islExp"); if(ex) ex.innerHTML=islExpHTML(); }catch(_){}
+    setTimeout(()=>{ const c=w&&w.closest("section.card"); if(c&&c.scrollIntoView) try{ c.scrollIntoView({block:"start",behavior:"smooth"}); }catch(_){} },60);
+    if(!I.bkSeen){ I.bkSeen=1; saveMe(); toast("📋 しまのページに もどりました(住人・じょうほう・はくぶつかん・ひろげる)。また 作るときは「🎮 大きな画面で しまを つくる」"); } }
   if(on){ gHello(); track("/place/isl-game","しまの大きな画面"); } }
-function gHello(){ const I=islT(); if(I.bigLost){ toast(`🏗️ 大きい物が もっと大きく なりました(かんらんしゃは 4×4マス など)。場所が 足りなかった ${I.bigLost}こは「🎒 もちもの」に もどしました`); delete I.bigLost; saveMe(); } else if(!I.gSeen){ I.gSeen=1; saveMe(); toast("🎮 下の「地面・しぜん・たてもの…」から えらんで、しまの マスを押すと 置けます"); } }
+function gHello(){ const I=islT(); if(islExpOK()){ toast("🗺️ じょうけんが そろいました! ☰ メニュー か 上の「🗺️ しまを ひろげられます!」から ひろげられます"); return; } if(I.bigLost){ toast(`🏗️ 大きい物が もっと大きく なりました(かんらんしゃは 4×4マス など)。場所が 足りなかった ${I.bigLost}こは「🎒 もちもの」に もどしました`); delete I.bigLost; saveMe(); } else if(!I.gSeen){ I.gSeen=1; saveMe(); toast("🎮 下の「地面・しぜん・たてもの…」から えらんで、しまの マスを押すと 置けます"); } }
 function acInfo(){ const T=townT(); toast(`🌰 どんぐりは いま ${T.ac}こ。ニュースを読む・つり・しまのめぐみ などで ふえて、しまの物や おみせの かざりに 使えます`); }
 function acPill(short){ return `<button class="ac-pill" data-acinfo="1" aria-label="どんぐりの数">🌰 ${short?"":"どんぐり "}<b data-acn="1">${townT().ac}</b>こ</button>`; }
 const ISL_EXP={11:{rd:10,sc:15},13:{rd:40,sc:40,pf:3},15:{rd:100,sc:80,pf:8}};
 function islRdN(){ try{ return Object.values(rdR().g).reduce((a,b)=>a+(+b||0),0); }catch(_){ return 0; } }
 function islExp(){ islT(); const nx=ISL_SIZES[ISL_SIZES.indexOf(ISL_W)+1]; if(!nx) return null; const E=ISL_EXP[nx]; const rows=[["📖","ニュースを 読んだ数",islRdN(),E.rd,"本"],["🏝️","しまの にぎわい",islScore(),E.sc,""]]; if(E.pf){ let n=0; try{ n=Object.keys(rdR().pf).length; }catch(_){} rows.push(["🗾","読んだ 都道府県",n,E.pf,"こ"]); } return {nx,rows,ok:rows.every(r=>r[2]>=r[3])}; }
-function islExpHTML(){ const e=islExp(); if(!e) return `<div class="isl-exp"><b>🗺️ しまの広さ ${ISL_W}×${ISL_W}マス</b><div class="hint">いちばん 広い しまです!</div></div>`;
-  return `<div class="isl-exp"><b>🗺️ しまを ひろげる(いま ${ISL_W}×${ISL_W} → つぎは ${e.nx}×${e.nx}マス)</b>${e.rows.map(r=>`<div class="ix-row"><span>${r[2]>=r[3]?"✅":"⬜"} ${r[0]} ${r[1]}</span><span><b>${Math.min(r[2],r[3])}</b> / ${r[3]}${r[4]}</span><span class="zk-bar"><i style="width:${Math.min(100,Math.round(r[2]/r[3]*100))}%"></i></span></div>`).join("")}<button class="fchip${e.ok?" pet-feed":""}" data-islexp="1" ${e.ok?"":"disabled"}>${e.ok?"🗺️ しまを ひろげる!":"🔒 ぜんぶ そろうと ひろげられます"}</button></div>`; }
+function islExpHTML(){ const e=islExp(); if(!e) return `<div class="isl-exp done"><b>🗺️ しまの広さ ${ISL_W}×${ISL_W}マス(${ISL_N}マス)</b><div class="hint">いちばん 広い しまです! ここまで ひろげました。</div></div>`;
+  const left=e.rows.filter(r=>r[2]<r[3]).map(r=>`${r[0]} あと ${r[3]-r[2]}${r[4]||"こ"}`).join(" ・ ");
+  return `<div class="isl-exp${e.ok?" ok":""}"><b>🗺️ しまを ひろげる</b>
+    <div class="ix-size"><span class="ix-now">いま<b>${ISL_W}×${ISL_W}</b></span><span class="ix-ar" aria-hidden="true">→</span><span class="ix-nx">つぎ<b>${e.nx}×${e.nx}</b></span><span class="ix-left">${e.ok?"じょうけん ぜんぶ クリア!":esc(left)}</span></div>
+    ${e.rows.map(r=>`<div class="ix-row"><span>${r[2]>=r[3]?"✅":"⬜"} ${r[0]} ${r[1]}</span><span>${r[2]>=r[3]?"<b>できた</b>":`<b>${Math.min(r[2],r[3])}</b> / ${r[3]}${r[4]}`}</span><span class="zk-bar"><i style="width:${Math.min(100,Math.round(r[2]/r[3]*100))}%"></i></span></div>`).join("")}
+    <button class="fchip${e.ok?" pet-feed":""}" data-islexp="1" ${e.ok?"":"disabled"}>${e.ok?`🗺️ ${e.nx}×${e.nx}マスに ひろげる!`:"🔒 3つ そろうと ひろげられます"}</button>
+    <div class="hint">ひろげると まわりに すなはまが ふえて、置ける マスが ${e.nx*e.nx-ISL_N}マス ふえます(大きい たてものも 置けるように)。どんぐりでは ひろげられません。ニュースを読んで、しまを にぎやかにすると ひろがります。</div></div>`; }
+function islExpOK(){ try{ const e=islExp(); return !!(e&&e.ok); }catch(_){ return false; } }
+function gExpHTML(){ return islExpOK()?`<button class="g-b g-get" data-islexp="1">🗺️ しまを ひろげられます!</button>`:""; }
 function islExpand(){ const e=islExp(); if(!e||!e.ok) return; const I=islT(); const W=ISL_W,N=e.nx,d=(N-W)/2; const mv=i=>(Math.floor(i/W)+d)*N+(i%W)+d; const g=Array(N*N).fill("w"),h=Array(N*N).fill(0),o={},r={};
   for(let i=0;i<W*W;i++){ const j=mv(i); g[j]=I.g[i]; h[j]=I.g[i]==="w"?0:(I.h[i]||1); if(I.o[i]) o[j]=I.o[i][0]==="@"?"@"+mv(+I.o[i].slice(1)):I.o[i]; if(I.r[i]) r[j]=I.r[i]; }
   // まわりの海(外とつながっている水)のうち、陸のとなりを すなはまに = しまが ひとまわり大きくなる
@@ -5977,13 +6013,13 @@ function islExpand(){ const e=islExp(); if(!e||!e.ok) return; const I=islT(); co
   acAdd(10); saveMe(); try{ adv("islexp"); }catch(_){} gMenu(false); islDraw(); if(I3.cam) i3Cam(I3.mode==="top"||I3.mode==="side"?I3.mode:"iso");
   try{ celebrate("🗺️ しまが ひろがった!",`${N}×${N}マスに なりました。すなはまが ひとまわり ふえています`,"🌰 どんぐり +10"); }catch(_){ toast(`🗺️ しまが ${N}×${N}マスに ひろがりました`); } }
 function islRefresh(){ const I=islT(); if(islView()==="3d"){ if(I3.r) i3Build(); } else { const g=document.getElementById("islGrid"); if(g) g.innerHTML=islGridHTML(); }
-  const info=document.getElementById("islInfo"); if(info) info.textContent=islInfoText(); islIncDraw(); islQCheck(); const rt=document.getElementById("islRankT"); if(rt) rt.textContent=islRank()[1]; const ex=document.getElementById("islExp"); if(ex) ex.innerHTML=islExpHTML(); gStat(); const gm=document.getElementById("gMenu"); if(gm&&!gm.hidden) gm.innerHTML=gMenuHTML(); }
+  const info=document.getElementById("islInfo"); if(info) info.textContent=islInfoText(); islIncDraw(); islQCheck(); const rt=document.getElementById("islRankT"); if(rt) rt.textContent=islRank()[1]; const ex=document.getElementById("islExp"); if(ex) ex.innerHTML=islExpHTML(); const ge2=document.getElementById("gExp"); if(ge2) ge2.innerHTML=gExpHTML(); gStat(); const gm=document.getElementById("gMenu"); if(gm&&!gm.hidden) gm.innerHTML=gMenuHTML(); }
 function islPalDraw(){ I3.ghost=null; try{ i3Ghost(); }catch(_){} const p=document.getElementById("islPal"); if(p) p.innerHTML=islPalHTML(); gSync(); document.querySelectorAll("[data-islt]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.islt===ISL_TOOL))); document.querySelectorAll("[data-islpal]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.islpal===ISL_PAL))); const n=document.getElementById("islNow"); if(n){ n.innerHTML=islNowHTML(); n.classList.remove("ok"); } }
 function islCell(i){ const I=islT(); const t=ISL_TOOL; const nm=petName(); const before=JSON.stringify({g:I.g,o:I.o,h:I.h,r:I.r,pet:I.pet,inv:islInv(I)});
   if(t==="look"){ const o=ISL_OBJ.find(x=>x[0]===I.o[i]); if(o) toast(`${o[1]} ${o[2]}`); return; }
   if(t==="pick"){ toast("先に、下の ならびから 使うものを えらんでね"); return; }
   const anc=islAnc(I,i), aid=I.o[anc], abig=aid&&islSz(aid)>1;
-  if(t==="gather"){ const M=islMat(); const id=I.o[i]; const kd=["tree","pine","palm"].includes(id)?"w":["rock","berg"].includes(id)?"s":null; if(!kd){ toast("木か 岩を 押すと、ざいりょうが 集まります"); return; } if(M.n>=6){ toast("きょうは もう 6こ 集めました。また あした"); return; } M[kd]++; M.n++; saveMe(); toast(kd==="w"?"🌲 木ざい +1":"⛰️ 石 +1"); islIncDraw(); return; }
+  if(t==="gather"){ const M=islMat(); const id=I.o[i]; const kd=["tree","pine","palm"].includes(id)?"w":["rock","berg"].includes(id)?"s":null; if(!kd){ toast("木か 岩を 押すと、ざいりょうが 集まります"); return; } const lim=6+vilBonus().mat; if(M.n>=lim){ toast(`きょうは もう ${lim}こ 集めました。また あした`); return; } M[kd]++; M.n++; saveMe(); toast(kd==="w"?"🌲 木ざい +1":"⛰️ 石 +1"); islIncDraw(); return; }
   if(t==="erase"){ if(!I.o[i]){ toast("ここには 何も置いていません"); return; } islBack(I,i); }
   else if(t==="pet"){ if(I.g[i]==="w"&&I.o[i]!=="bridge"){ toast("水の上には 立てません(橋の上なら だいじょうぶ)"); return; } if(abig){ toast("大きい物の上には 立てません。あいている マスを 押してね"); return; } if(I.o[i]&&I.o[i]!=="bridge"){ islBack(I,i); } I.pet=i; I3.petReset=1; }
   else if(abig&&(t==="up"||t==="down"||t==="g:w")){ toast("大きい物の 下は 変えられません。先に「🧰 どうぐ」の 🧽 けす で どかしてね"); return; }
@@ -6009,6 +6045,7 @@ function islClick(t){
   const gm=t.closest("[data-islgame]"); if(gm){ islGame(gm.dataset.islgame==="1"); return true; }
   const mn=t.closest("[data-gmenu]"); if(mn){ gMenu(mn.dataset.gmenu==="1"&&document.getElementById("gMenu").hidden); return true; }
   if(t.closest("[data-islexp]")){ islExpand(); return true; }
+  if(t.closest("#gqUndo")){ const u=document.getElementById("islUndo"); if(u&&!u.disabled) u.click(); else toast("もどせる ものが ありません"); return true; }
   if(t.closest("[data-islincget]")){ islIncGet(); return true; }
   const tl=t.closest("[data-islt]"); if(tl){ const k=tl.dataset.islt; if(k.startsWith("o:")){ const o=ISL_OBJ.find(x=>"o:"+x[0]===k); const T=townT(); const I=islT();
       if(o&&!islNeedOk(o[0])){ const sz=islSz(o[0]), nd=ISL_NEED[o[0]]; toast(`🗺️ ${o[1]} 「${o[2]}」は ${sz}×${sz}マスの 大きな物。しまを ${nd}×${nd}マスに ひろげると 置けます(☰ メニュー →「しまを ひろげる」)`); return true; }
@@ -6233,9 +6270,9 @@ function i3Loop(now){ const R=I3; const cv=R.r.domElement; if(!cv.isConnected){ 
 // ---- 🐤 しまの住人・しまのめぐみ・ながめるモード(2026-12-07。のんびり ながめる島の遊びを参考に。絵・名前は自作) ----
 const ISL_RES_COL=["#5b7bb5","#6fb7c9","#f0a35e","#8e7cc3","#e58aa5","#7fb77e","#555b6e","#d9b44a"];
 function islResN(){ return Math.max(2,Math.min(12,2+islHomeN(),2+Math.floor(islScore()/6))); }
-function islRate(){ let b=0; try{ if((rdR().day[TODAY]||0)>=3) b=1; }catch(_){} return Math.min(5,1+Math.floor(islScore()/15))+b; }
+function islRate(){ let b=0; try{ if((rdR().day[TODAY]||0)>=3) b=1; }catch(_){} let v=0; try{ v=vilBonus().inc; }catch(_){} return Math.min(5,1+Math.floor(islScore()/15))+b+v; }
 function islInc(){ const I=islT(); const now=Date.now(); if(!I.inc||!I.inc.at) I.inc={at:now,d:TODAY,n:0}; const c=I.inc; if(c.d!==TODAY){ c.d=TODAY; c.n=0; } if(c.at>now) c.at=now; return {c,st:Math.max(0,Math.min(12,24-c.n,Math.floor((now-c.at)/36e5*islRate())))}; }
-function islIncHTML(){ const {c,st}=islInc(); return `<span>🐤 住人 <b>${islResN()}</b>ひき ・ 1時間に 🌰${islRate()}こ 集めます ・ 🌲${islMat().w} ⛰️${islMat().s}${islRate()>Math.min(5,1+Math.floor(islScore()/15))?"(きょう3本 読んだので +1)":""}</span><button class="fchip${st>0?" pet-feed":""}" id="islIncGet">🐤 住人の分を 受けとる${st>0?`(🌰${st})`:""}</button>`; }
+function islIncHTML(){ const {c,st}=islInc(); let vb={inc:0,mat:0}; try{ vb=vilBonus(); }catch(_){} return `<span>🐤 住人 <b>${islResN()}</b>ひき ・ 1時間に 🌰${islRate()}こ 集めます ・ 🌲${islMat().w} ⛰️${islMat().s}${(()=>{ const t=[]; try{ if((rdR().day[TODAY]||0)>=3) t.push("きょう3本 読んだので +1"); }catch(_){} if(vb.inc) t.push("役職で +"+vb.inc); return t.length?"("+t.join("・")+")":""; })()}</span><button class="fchip${st>0?" pet-feed":""}" id="islIncGet">🐤 住人の分を 受けとる${st>0?`(🌰${st})`:""}</button>`; }
 function islIncDraw(){ const e=document.getElementById("islInc"); if(e) e.innerHTML=islIncHTML(); const g=document.getElementById("gInc"); if(g) g.innerHTML=gIncHTML(); }
 function islIncGet(){ const {c,st}=islInc(); if(st<=0){ toast(c.n>=24?"きょうの分は ぜんぶ受けとりました。また あした":"まだ たまっていません。住人が 少しずつ 集めています"); return; } c.at=Date.now(); c.n+=st; saveMe(); acAdd(st); toast(`🌰 しまの住人が 集めた どんぐり +${st}`); islIncDraw(); if(I3.bub) I3.bub.visible=false; }
 function i3Critter(col){ const T=THREE; const g=new T.Group(); const add=(s,c,a,b,d,x,y,z)=>{ const m=new T.Mesh(i3Geo(s,a,b,d),i3Mat(c)); m.position.set(x||0,(y||0)+b/2,z||0); m.castShadow=true; g.add(m); return m; };
@@ -6252,7 +6289,8 @@ function i3Extra(){ const T=THREE; const R=I3; const I=islT();
   R.res=R.res.filter(r=>{ const ok=i3Walk(I,r.i)&&(r.to==null||i3Walk(I,r.to))&&!cst.has(r.i)&&(r.to==null||!cst.has(r.to))&&!seen.has(r.i); if(ok) seen.add(r.i); else R.resG.remove(r.g); return ok; });
   const open=free.filter(i=>!i3Taken().has(i));
   const n=Math.min(islResN(),R.res.length+open.length); while(R.res.length>n){ R.resG.remove(R.res.pop().g); }
-  while(R.res.length<n&&open.length){ const i=open.splice(Math.floor(Math.random()*open.length),1)[0]; const g=i3Critter(ISL_RES_COL[R.res.length%ISL_RES_COL.length]); const [x,z]=i3XZ(i); const ox=(Math.random()-.5)*.24,oz=(Math.random()-.5)*.24; g.position.set(x+ox,i3Top(i),z+oz); g.rotation.y=Math.random()*6.28; R.resG.add(g); R.res.push({g,i,to:null,t:0,wait:Math.random()*4,ox,oz,jump:0}); }
+  try{ vilSync(); }catch(_){}
+  while(R.res.length<n&&open.length){ const i=open.splice(Math.floor(Math.random()*open.length),1)[0]; const vl=islVil()[R.res.length]; const g=i3Critter(vl&&vl.rare?"#e3b341":ISL_RES_COL[(vl?vl.c:R.res.length)%ISL_RES_COL.length]); if(vl&&vl.rare) g.scale.setScalar(1.2); const [x,z]=i3XZ(i); const ox=(Math.random()-.5)*.24,oz=(Math.random()-.5)*.24; g.position.set(x+ox,i3Top(i),z+oz); g.rotation.y=Math.random()*6.28; R.resG.add(g); R.res.push({g,i,to:null,t:0,wait:Math.random()*4,ox,oz,jump:0}); }
   R.bub.visible=islInc().st>0; }
 // だれかが立っているマス(ペット・ともだち・キャラ・住人)。1マスに1人にするために使う
 function i3Taken(skip,noPet,noFri){ const R=I3; const s=new Set(); const P=R.pet;
@@ -6273,7 +6311,9 @@ function i3ResStep(dt,tt,still){ const R=I3; if(!R.res) return; const I=islT();
   R.hearts.forEach(h=>{ if(h.t>0){ h.t-=dt; h.s.position.y+=dt*.5; h.s.material.opacity=Math.max(0,Math.min(1,h.t*1.5)); if(h.t<=0) h.s.visible=false; } });
   if(R.bub&&R.bub.visible) R.bub.position.set(0,4.4+Math.sin(tt*2)*.12,0); if(!R.incT||tt-R.incT>30){ R.incT=tt; const st=islInc().st; if(R.bub) R.bub.visible=st>0; islIncDraw(); } }
 function i3ResTap(){ const R=I3; if(!R.res) return false; if(R.bub&&R.bub.visible&&R.ray.intersectObject(R.bub).length){ islIncGet(); return true; }
-  if(i3CastTap()) return true; const hit=R.ray.intersectObjects(R.resG.children,true)[0]; if(!hit) return false; const r=R.res.find(a=>a.g===hit.object.parent); if(!r) return false; toast(`${RES_NAMES[R.res.indexOf(r)%RES_NAMES.length]}「${RES_LINES[Math.floor(Math.random()*RES_LINES.length)]}」`); r.jump=.4; i3Heart(r.g.position.x,r.g.position.y+.5,r.g.position.z); return true; }
+  if(i3CastTap()) return true; const hit=R.ray.intersectObjects(R.resG.children,true)[0]; if(!hit) return false; const r=R.res.find(a=>a.g===hit.object.parent); if(!r) return false; const vl=islVil()[R.res.indexOf(r)]; const RL=vl?vilRole(vl.r):null;
+  const line=RL&&Math.random()<.5?RL[4]:RES_LINES[Math.floor(Math.random()*RES_LINES.length)];
+  toast(vl?`${RL[1]} ${esc(vl.n)}(${esc(RL[2])})「${esc(line)}」<br><small>✨ ${esc(RES_SKILL[vl.s%RES_SKILL.length])}</small>`:`${RES_NAMES[R.res.indexOf(r)%RES_NAMES.length]}「${line}」`); r.jump=.4; i3Heart(r.g.position.x,r.g.position.y+.5,r.g.position.z); return true; }
 function i3Zen(on){ const w=document.getElementById("i3Wrap"); if(!w) return; w.classList.toggle("zen",!!on); if(on){ gMenu(false); I3.zenPrev=I3.mode; I3.mode="spin"; if(I3.cam){ I3.cam.tph=1.08; I3.cam.tr=Math.min(34,Math.max(21,21*.69/Math.max(.3,innerWidth/innerHeight)))*i3K(); } } else { I3.mode=I3.zenPrev&&I3.zenPrev!=="spin"?I3.zenPrev:"iso"; if(I3.cam){ I3.cam.tr=i3R(); if(I3.mode==="iso") I3.cam.tph=.95; } i3Wave(false); document.querySelectorAll("[data-i3cam]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.i3cam===I3.mode))); } }
 function i3Wave(on){ if(I3.wave){ try{ I3.wave.stop(); }catch(_){} I3.wave=null; } if(on){ try{ I3.wave=bgmStart("wave"); }catch(_){} } document.querySelectorAll("[data-i3wave]").forEach(b=>b.setAttribute("aria-pressed",String(!!I3.wave))); }
 document.addEventListener("visibilitychange",()=>{ if(document.hidden&&I3.wave) i3Wave(false); });
@@ -6402,9 +6442,57 @@ document.addEventListener("click",e=>{ if(e.target.closest('[data-stgo="reader"]
 // C2 ざいりょう・C3 住人の名前と できごと・C4 はくぶつかん
 const RES_NAMES=["ころ","もち","ぷく","まめ","くり","ゆず","そら","なみ","こむぎ","あずき","ぽん","るり"];
 const RES_LINES=["いい天気だね","どんぐり、あつめてるよ","この木、すきなんだ","ニュース、きょうも 読んだ?","しまが にぎやかで うれしいな","高いところは 気持ちいいね"];
+// 🐤 村の人たち(2026-12-15・持ち主から「役職や特技、特別な存在を持たせても面白いかも」)
+// 名前・役職・特技は その子が「来たとき」に決まり、ずっと変わらない(T.isl.vil に しまう)。
+// [キー, 絵, 役職名, しまに これがあると つく, ひとこと, しまへの はたらき]
+const RES_ROLE=[["wood","🪓","木こり",["tree","pine","palm"],"森の 手入れを しているよ","⛏️ あつめる の1日の上限 +2"],
+  ["flower","🌷","花そだて",["tulip","fount"],"花に 水を やってるんだ",""],
+  ["fish","🎣","りょうし",["boat","fishhole","bridge"],"きょうは 大りょうかな",""],
+  ["shop","🛒","おみせ番",["shop","market"],"なんでも そろってるよ",""],
+  ["book","📚","としょ係",["library","school"],"しずかに 読んでってね",""],
+  ["star","🔭","星みはり",["observ","rocket","tower"],"よるの 空が すきなんだ",""],
+  ["cook","🍳","コック",["fire","tent","home2"],"いいにおい、するでしょ",""],
+  ["play","🎡","あそび係",["wheel","circus","coaster","stadium","theater","horse","train"],"きょうも にぎやかだね",""],
+  ["build","🧱","大工",["house","igloo","castle","fence"],"つぎは 何を 建てる?",""],
+  ["acorn","🌰","どんぐり係",[],"いっぱい ひろってきたよ","🌰 しまのめぐみ +1"],
+  ["guide","🧭","あんない係",[],"しまを 歩くの、すきなんだ",""]];
+const RES_SKILL=["あさおきが とくい","うたが じょうず","はやあるき","かくれんぼの 名人","おかしづくりが すき","ものしり","けん玉が できる","お花が すき","にもつ持ちが つよい","あいさつが 元気","絵が うまい","よく わらう"];
+// 特別な住人(⭐)。しまが そだつと、ふつうの子の かわりに やってくる
+const RES_RARE=[["elder","👑","しまの長老",()=>islScore()>=60,"しまの ことなら なんでも 聞いてね","🌰 しまのめぐみ +1"],
+  ["trav","🧳","たびの商人",()=>islRdN()>=60,"とおくの しまから 来たよ",""],
+  ["idol","🎈","しまの人気者",()=>islHomeN()>=8,"みんなと 遊ぶのが すきなんだ",""]];
+function islVil(){ const I=islT(); if(!Array.isArray(I.vil)) I.vil=[]; return I.vil; }
+function vilRole(k){ return RES_ROLE.find(r=>r[0]===k)||RES_RARE.find(r=>r[0]===k)||["","🐤","しまの人",[],"よろしくね",""]; }
+function vilNew(V){ const I=islT(); const used=new Set(V.map(v=>v.r)); const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const have=new Set(islObjs(I).map(e=>e[1]));
+  const rare=V.length>=3?RES_RARE.find(r=>{ if(used.has(r[0])) return false; try{ return r[3](); }catch(_){ return false; } }):null;
+  const names=RES_NAMES.filter(n=>!V.some(v=>v.n===n));
+  const nm=names.length?pick(names):RES_NAMES[V.length%RES_NAMES.length]+"々";
+  let role;
+  if(rare) role=rare[0];
+  else { const fit=RES_ROLE.filter(r=>r[3].length&&r[3].some(x=>have.has(x))&&!used.has(r[0]));
+    const gen=RES_ROLE.filter(r=>!r[3].length&&!used.has(r[0]));
+    role=pick(fit.length?fit:(gen.length?gen:RES_ROLE))[0]; }
+  return {n:nm,r:role,s:Math.floor(Math.random()*RES_SKILL.length),c:V.length%ISL_RES_COL.length,d:TODAY,rare:rare?1:0}; }
+// 住人の数(islResN)に合わせて 名ぼを ふやす・へらす。へるときは 新しい子から(古い子の名前は 変わらない)
+let VIL_NEW=[], VIL_T=0;
+function vilSync(){ const V=islVil(); const n=islResN(); let add=[]; let ch=false;
+  while(V.length>n){ V.pop(); ch=true; }
+  while(V.length<n){ const v=vilNew(V); V.push(v); add.push(v); ch=true; }
+  if(ch) saveMe();
+  if(add.length){ VIL_NEW=VIL_NEW.concat(add); clearTimeout(VIL_T); VIL_T=setTimeout(()=>{ const a=VIL_NEW; VIL_NEW=[]; if(a.length) toast(`🐤 あたらしい住人 ${a.map(v=>`${esc(v.n)}(${esc(vilRole(v.r)[2])})`).join("・")}が やってきました`); },1000); }
+  return add; }
+function vilBonus(){ const V=islVil(); let inc=0,mat=0;
+  if(V.some(v=>v.r==="acorn")) inc++; if(V.some(v=>v.r==="elder")) inc++;
+  if(V.some(v=>v.r==="wood")) mat+=2;
+  return {inc:Math.min(2,inc),mat:Math.min(2,mat)}; }
+function vilCardHTML(){ vilSync(); const V=islVil(); const b=vilBonus();
+  return `<section class="card" aria-label="村のみんな"><div class="sec-h"><h2>🐤 村のみんな</h2><span class="sub">${V.length}人</span></div>
+    <ul class="pt-list">${V.map(v=>{ const R=vilRole(v.r); return `<li class="pt-row"><span class="pt-ic vil-ic" aria-hidden="true" style="--vc:${v.rare?"#e3b341":ISL_RES_COL[v.c%ISL_RES_COL.length]}">${R[1]}</span><span class="pt-tx"><b>${esc(v.n)}${v.rare?" ⭐":""}<span class="vil-r">${esc(R[2])}</span></b><small>✨ ${esc(RES_SKILL[v.s%RES_SKILL.length])}${R[5]?` ・ <b>${esc(R[5])}</b>`:""}</small><small>「${esc(R[4])}」</small></span></li>`; }).join("")}</ul>
+    <div class="hint">住人は しまの <b>にぎわい</b>と <b>家の数</b>で ふえます(いまは ${V.length}人・さいだい12人)。役職は その子が 来たときの しまの ようすで 決まり、あとから 変わりません。⭐は 特別な住人です。${b.inc||b.mat?`<br>いまの はたらき: ${[b.inc?`🌰 しまのめぐみ +${b.inc}`:"",b.mat?`⛏️ あつめる の上限 +${b.mat}`:""].filter(Boolean).join(" ・ ")}`:""}</div></section>`; }
 const RES_ACTS=["はまべで かいがらを 見つけました","木の下で ひるねを しています","みんなに うたを 聞かせています","どんぐりの かぞえ方を れんしゅう中です","高いところから 海を ながめています","新しい道を さんぽ しています"];
 function islMat(){ const I=islT(); if(!I.mat) I.mat={w:0,s:0,d:TODAY,n:0}; if(I.mat.d!==TODAY){ I.mat.d=TODAY; I.mat.n=0; } return I.mat; }
-function islEventHTML(){ try{ const r=seeded("ie"+TODAY); const n=Math.min(islResN(),RES_NAMES.length); return `<div class="isl-inc"><span><b>🐤 きょうの できごと</b> ${RES_NAMES[Math.floor(r()*n)]}が ${RES_ACTS[Math.floor(r()*RES_ACTS.length)]}。<small class="hint">(しまの 作り話です)</small></span></div>`; }catch(_){ return ""; } }
+function islEventHTML(){ try{ const r=seeded("ie"+TODAY); const V=islVil(); const who=V.length?V[Math.floor(r()*V.length)]:null; const nm=who?`${who.n}(${vilRole(who.r)[2]})`:RES_NAMES[0]; return `<div class="isl-inc"><span><b>🐤 きょうの できごと</b> ${esc(nm)}が ${RES_ACTS[Math.floor(r()*RES_ACTS.length)]}。<small class="hint">(しまの 作り話です)</small></span></div>`; }catch(_){ return ""; } }
 function islMuseumHTML(){ const T=townT(); const R=rdR(); const pf=Object.keys(R.pf); const fishN=FISH.filter(f=>T.fish&&T.fish[f[0]]).length; let cards=0; try{ cards=Object.keys(ppCards()).length; }catch(_){}
   return `<section class="card"><div class="sec-h"><h2>🏛️ しまの はくぶつかん</h2><span class="sub">あつめたもの</span></div><div class="hint">まちで つった さかな、ニュースで読んだ 都道府県、ぽっぽの 絵はがき、読んだジャンルの しるしが ここに ならびます。</div>
     <h3 class="pt-h">🐟 さかな ${fishN}/${FISH.length}</h3><div class="chips">${FISH.map(f=>`<span class="chip">${T.fish&&T.fish[f[0]]?f[1]+" "+esc(f[2]):"❔"}</span>`).join("")}</div>
@@ -6432,6 +6520,7 @@ function todoNow(){ const L=[]; const add=(ic,t,attr)=>L.push([ic,t,attr]); cons
   tr(()=>{ if(p.food>0) add("🍙",`ごはんを あげる(${p.food}こ)`,'data-ptgo="care"'); }); tr(()=>{ if(ppToday()) add("📮","ぽっぽの 絵はがきを 受けとる",'data-ptgo="care"'); }); if(egg) return L;
   tr(()=>{ if(p.pnDay!==TODAY&&petNewsPick()) add("📰","ニュース当番の 1本を いっしょに読む",'data-ptgo="care"'); });
   tr(()=>{ if(friendOn()){ const s=tripState().s; if(s==="back") add("🎁","おつかいの おみやげを 受けとる",'data-ptgo="friends"'); else if(s==="ready") add("🎒",`${friendName()}を おつかいに 出す`,'data-ptgo="friends"'); } });
+  tr(()=>{ if(islExpOK()) add("🗺️","しまを ひろげる(じょうけんが そろいました)",'data-island=""'); });
   tr(()=>{ if(friendOn()&&tripState().s!=="out"&&seedN()>0) add("🌾",`${friendName()}に エサを あげる(🌾${seedN()}こ)`,'data-ptgo="friends"'); });
   tr(()=>{ if(taleNext().s==="ready") add("📖","おはなしの つづきを 読む",'data-ptgo="adv"'); });
   tr(()=>{ const n=fsLeft(); if(n>0) add("🎣",`まちで つり(あと${n}回)`,'data-ptgo="town"'); });
@@ -6445,7 +6534,8 @@ function todoHTML(){ const L=todoNow(); return L.length?`<ul class="pt-list">${L
 // ---- 📋 しまの おねがい(1日1つ)・📰 しまの かんばん ----
 const ISL_Q=[["tree","🌳 木を あと2本 ふやして ほしいな",I=>Object.values(I.o).filter(v=>["tree","pine","palm"].includes(v)).length,2],["flower","🌷 花を あと2つ うえて ほしいな",I=>Object.values(I.o).filter(v=>["tulip","sun"].includes(v)).length,2],["high","⛰️ 高さ3いじょうの マスを あと1つ 作って ほしいな",I=>I.h.filter(v=>v>=3).length,1],["water","💧 水のマスを あと1つ ふやして ほしいな",I=>I.g.filter(g=>g==="w").length,1],["road","🛤️ 道を あと3マス のばして ほしいな",I=>I.g.filter(g=>g==="r").length,3],["kind","🏠 しまの物の 種類を あと1つ ふやして ほしいな",I=>new Set(Object.values(I.o).filter(v=>v[0]!=="@")).size,1]];
 function islQ(){ const I=islT(); if(!I.q||I.q.d!==TODAY){ const q=ISL_Q[Math.floor(seeded("iq"+TODAY)()*ISL_Q.length)]; I.q={d:TODAY,id:q[0],base:q[2](I),done:0}; } const q=ISL_Q.find(x=>x[0]===I.q.id)||ISL_Q[0]; return {q,I,prog:Math.max(0,q[2](I)-I.q.base),need:q[3]}; }
-function islQHTML(){ const s=islQ(); return `<span><b>📋 住人の おねがい</b> ${esc(s.q[1])}</span><span class="chip">${s.I.q.done?"✓ たっせい":`${Math.min(s.prog,s.need)}/${s.need}`}</span>`; }
+function islQHTML(){ const s=islQ(); let who="住人"; try{ const V=islVil(); if(V.length){ const v=V[Math.floor(seeded("iqw"+TODAY)()*V.length)]; who=`${v.n}(${vilRole(v.r)[2]})`; } }catch(_){}
+  return `<span><b>📋 ${esc(who)}の おねがい</b> ${esc(s.q[1])}</span><span class="chip">${s.I.q.done?"✓ たっせい":`${Math.min(s.prog,s.need)}/${s.need}`}</span>`; }
 function islQCheck(){ try{ const s=islQ(); if(!s.I.q.done&&s.prog>=s.need){ s.I.q.done=1; saveMe(); acAdd(5); xpAdd(6); toast("📋 住人の おねがいを かなえました! 🌰+5"); } const e=document.getElementById("islQ"); if(e) e.innerHTML=islQHTML(); }catch(_){} }
 const SOFT_RX=/死|遺体|殺|事故|火事|火災|逮捕|容疑|戦|攻撃|爆|被害|不明|けが|重体|震度|津波/;
 function softNews(n){ return n.ok===1&&n.g!=="soc"&&!SOFT_RX.test(n.h); }
@@ -6899,7 +6989,9 @@ const WHAT=[
     ["📒","ぼうけん手帳・目標","マイ → 🐣ペット → 「ぼうけん」","スタンプ・服・かざり・🍙が もらえます","pet:adv"],
   ]],
   ["🎪 あそぶ",[
-    ["🏝️","しまを つくる","🎪 あそび場 → 🏝️ しま","物を 置くと にぎわいが 上がり、住人が ふえて 🌰を 集めます","place:isl"],
+    ["🏝️","しまを つくる","🎪 あそび場 → 🏝️ しま →「🎮 大きな画面」","物を 置くと にぎわいが 上がり、村の人が ふえて 🌰を 集めます","place:isl"],
+    ["🗺️","しまを ひろげる","🎪 あそび場 → 🏝️ しま の いちばん上","ニュースを読む・にぎわいを 上げると 9×9 → 15×15まで","place:isl"],
+    ["🐤","村の人を 見る","🎪 あそび場 → 🏝️ しま のいちばん下","役職・特技が 見られます。3Dで 押すと 話します","place:isl"],
     ["🏘️","まち(つり・塔・おみせ)","🎪 あそび場 → 🏘️ まち","🌰で 部屋や しまの かざりを 買えます","place:town"],
     ["🕹️","ミニゲーム(6つ)","🎪 あそび場 → 🕹️ ゲーム","はじめて 最後まで あそぶと 🌰+2","place:game"],
     ["✨","おたのしみ(ぜんぶ)","「きょう」の ✨ おたのしみ / ☰ メニュー","ガチャ・すごろく・世界一周など","menu"],
@@ -7809,6 +7901,8 @@ function openShimen(){ const sh=document.getElementById("sheet"); const w=D.weat
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-shimen]"); if(!b) return; e.preventDefault(); openShimen(); });
 // ===== お知らせ(新しくなったところ)。機能を足したら、いちばん上に1つ足す =====
 const UPDATES=[
+  {id:"2026-12-15a",d:"2026-12-15",t:"🐤 しまの 村の人に 役職と 特技が つきました",L:["住人 ひとりひとりに 名前・役職(木こり・りょうし・としょ係 など)・特技が つきました。役職は その子が 来たときの しまの ようすで 決まります。ときどき ⭐がつく 特別な住人も やってきます。","しまのページの いちばん下「🐤 村のみんな」で 見られます。3Dの しまで 押すと、名前と 役職で 話します。","🌰 どんぐり係 や 🪓 木こり が いると、しまの めぐみ・あつめる が 少しふえます。"]},
+  {id:"2026-12-15b",d:"2026-12-15",t:"🗺️ しまを ひろげる・🧽 けす が わかりやすくなりました",L:["「しまを ひろげる」を しまのページの いちばん上に 出しました。いまの広さ・つぎの広さ・あと いくつで ひろげられるかが ひと目で わかります。じょうけんが そろうと、大きな画面の上にも ボタンが 出ます。","よく使う 🧽 けす・🔁 むき・⛏️ あつめる を、大きな画面の いちばん下に いつも出るように しました(種類を 切りかえなくても 押せます)。","「この ページ=ながめる」「🎮 大きな画面=つくる」の ちがいも 書きました。もどるボタンは「← しまのページ」に しました。"]},
   {id:"2026-12-10c",d:"2026-12-10",t:"🧭 「どこで 何が できる?」のページを つくりました",L:["できることが ふえて わかりにくい という声が ありました。したいことから 場所へ とべる 1まいを 作りました(☰ メニューの いちばん上・設定の「こまったときは」・ペットの できること一覧 から)。","「📍 どこで」と「✨ どうなるか(もらえるもの)」も 書いてあります。上のらんで ことばで さがせます。"]},
   {id:"2026-12-10b",d:"2026-12-10",t:"🌾 ぴよた専用の エサを つくりました",L:["これまで ぴよたにも ペットの 🍙ごはんを あげていたので、すぐに なくなっていました。ぴよた用の「🌾 エサ」を 作り、ペットの ごはんは へらないように しました。","🌾 エサは、ぴよたがいる日は 毎日ひらくと 3こ、おつかいから もどると 2こ もらえます(20こまで)。あげられる所は、部屋の 🌾ボタン・マイ→ペットの「おせわ」と「なかま」です。"]},
   {id:"2026-12-10a",d:"2026-12-10",t:"🧠 今日のクイズに すぐ行けるようにしました",L:["「きょう」のいちばん上の あいさつに「🧠 きょうのクイズ」のボタンを つけました。押すと、たたまれていても ひらいて クイズまで すすみます(☰ メニューの「あそぶ・まなぶ」からも 行けます)。","もう やった日は ボタンに「2/3問 せいかい」のように 出ます。"]},
