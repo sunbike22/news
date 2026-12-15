@@ -1785,6 +1785,12 @@ button.fu-i{cursor:pointer}.fu-i.on{border-color:var(--accent-btn,var(--accent))
 .rb-sum{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}
 .wk-g{margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:12px}.wk-g small{margin-left:8px;font-size:.86rem}
 .qread{margin-top:8px}.qread summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.vl-top{display:flex;gap:12px;align-items:center}.vl-big{width:3.2em;height:3.2em;font-size:1.7rem;flex:none}.vl-n{margin:0 0 4px;font-size:1.2rem}.vl-d{margin:10px 0}
+.vl-acts{display:flex;flex-wrap:wrap;gap:8px}.vl-cols{display:flex;flex-wrap:wrap;gap:10px}
+.vl-col{width:46px;height:46px;border-radius:50%;border:3px solid var(--line);background:var(--vc,#8ab);color:#111;font-weight:700;font-size:1.1rem;cursor:pointer}.vl-col[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--surface) inset}
+.vl-more{min-height:44px;justify-self:start;text-align:left}
+.g-buy.alt{background:var(--surface);color:var(--ink);border:2px solid var(--line)}.g-buy.alt small{font-weight:700;margin-left:2px}
+.g-buys{display:flex;flex-wrap:wrap;gap:6px}.g-buys .g-buy{padding:0 12px}
 .vil-list{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 .vilc{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:6px;min-width:0;align-content:start}
 .vilc-h{display:flex;align-items:center;gap:10px}.vilc-n{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;font-size:1rem}
@@ -5828,7 +5834,7 @@ document.addEventListener("click",ev=>{ const t=ev.target;
 // ===== 🏝️ ペットのしま(2026-12-06 深夜・持ち主から「自由度を高く・なんでもできる・新しいページ・ゲーム/育成要素を」) =====
 // 新しいページ openIsland(): 🏝️ しまづくり(マスに自由に置く)・💪 そだてる(レベルとスキルポイントを自由にふる)・💼 おしごと(放置)・💬 ことばを教える(自由なせりふ)。
 // 記録は ME.town(スマホの中だけ)。そだち(petXP)・ごはんのルールは変えない。レベルは まいにち町の遊びだけに効く。
-let ISL_W=9, ISL_N=81, ISL_GAME=0; const ISL_SIZES=[9,11,13,15];
+let ISL_W=9, ISL_N=81, ISL_GAME=0; const ISL_SIZES=[9,11,13,15,17];
 const ISL_GROUND=[["g","草","#9bd37a"],["s","すな","#f0dfa0"],["w","水","#7cc4ee"],["r","道","#c9c2b4"],["n","雪","#f2f6fa"],["i","こおり","#cfeaf7"]];
 const ISL_OBJ=[["tree","🌳","木",0],["pine","🌲","もみの木",0],["tulip","🌷","花",0],["house","🏠","いえ",0],["palm","🌴","ヤシの木",8],["cactus","🌵","サボテン",8],["sun","🌻","ひまわり",8],["mush","🍄","きのこ",10],["tent","⛺","テント",12],["home2","🏡","にわつきの家",15],
   ["boat","⛵","ヨット",20],["shop","🏪","おみせ",20],["school","🏫","学校",25],["fount","⛲","ふんすい",25],["train","🚂","きしゃ",30],["shrine","⛩️","とりい",30],["circus","🎪","サーカス",35],["wheel","🎡","かんらんしゃ",40],["volc","🌋","火山",45],["tower","🗼","タワー",50],["castle","🏰","おしろ",60],
@@ -5879,13 +5885,13 @@ function islInv(I){ I=I||islT(); if(!I.inv) I.inv={}; return I.inv; }
 function islHave(id){ return islInv()[id]||0; }
 function islBack(I,i){ const a=islAnc(I,i); const id=I.o[a]; if(id&&id[0]!=="@"){ const V=islInv(I); V[id]=(V[id]||0)+1; } islDel(I,i); }
 function islInvFix(I){ if(I.v4) return; I.v4=1; const V=islInv(I); const placed=new Set(Object.values(I.o)); Object.keys(I.un||{}).forEach(id=>{ if(!placed.has(id)&&!V[id]&&ISL_OBJ.some(x=>x[0]===id)) V[id]=1; }); [["tree",3],["tulip",3],["pine",2],["rock",2],["house",1]].forEach(([id,n])=>{ V[id]=(V[id]||0)+n; }); }
-function islBuy(id){ const o=ISL_OBJ.find(x=>x[0]===id); if(!o||!islNeedOk(id)||!islObjOk(o)) return; const T=townT(); const I=islT(); const pr=islPrice(o);
-  if(T.ac<pr){ const M=islMat(); const need=Math.ceil(pr/2); if(M.w+M.s<need){ toast(`🌰 どんぐりが あと${pr-T.ac}こ たりません(「⛏️ あつめる」の ざいりょう ${need}こ でも 作れます。いま ${M.w+M.s}こ)`); return; } let k=need; const a=Math.min(M.w,k); M.w-=a; k-=a; M.s-=k; toast(`🔨 ざいりょう ${need}こで ${o[1]}「${o[2]}」を 1こ 作りました`); }
+function islBuy(id,useMat){ const o=ISL_OBJ.find(x=>x[0]===id); if(!o||!islNeedOk(id)||!islObjOk(o)) return; const T=townT(); const I=islT(); const pr=islPrice(o);
+  if(useMat||T.ac<pr){ const M=islMat(); const need=Math.ceil(pr/2); if(M.w+M.s<need){ toast(useMat?`🔨 ざいりょうが あと${need-M.w-M.s}こ たりません(「どうぐ」の ⛏️ あつめる で、木や 岩から 集められます)`:`🌰 どんぐりが あと${pr-T.ac}こ たりません(「⛏️ あつめる」の ざいりょう ${need}こ でも 作れます。いま ${M.w+M.s}こ)`); return; } let k=need; const a=Math.min(M.w,k); M.w-=a; k-=a; M.s-=k; toast(`🔨 ざいりょう ${need}こで ${o[1]}「${o[2]}」を 1こ 作りました`); }
   else { T.ac-=pr; toast(`🛍️ ${o[1]}「${o[2]}」を 1こ 買いました(🌰 −${pr})`); }
   const V=islInv(I); V[id]=(V[id]||0)+1; I3.undo=null; const ub=document.getElementById("islUndo"); if(ub) ub.disabled=true; saveMe(); document.querySelectorAll("[data-acn]").forEach(e=>e.textContent=T.ac); try{ adv("islbuy"); }catch(_){} islPalDraw(); islIncDraw(); }
-function islNowSuffix(){ const t=ISL_TOOL; if(!t.startsWith("o:")) return ""; const o=ISL_OBJ.find(x=>"o:"+x[0]===t); if(!o) return ""; const n=islHave(o[0]); return n>0?`<b class="g-have">もちもの ×${n}</b>`:`<button class="g-buy" data-islbuy="${o[0]}">🌰${islPrice(o)}こで 1こ買う</button>`; }
-function islNowHTML(){ const t=ISL_TOOL; if(t.startsWith("o:")){ const o=ISL_OBJ.find(x=>"o:"+x[0]===t); if(o&&!islHave(o[0])) return `<span>${o[1]} ${esc(o[2])}は もちものに ありません。買うと 1こ 置けます</span>${islNowSuffix()}`; } return `<span>${esc(islToolText())}</span>${islNowSuffix()}`; }
-function islBagHTML(){ const V=islInv(); const L=ISL_OBJ.filter(o=>V[o[0]]>0); return `<div class="isl-exp"><b>🎒 もちもの(まだ 置いていない物)</b><div class="hint">${L.length?L.map(o=>`${o[1]} ${esc(o[2])} ×${V[o[0]]}`).join(" ・ "):"いまは ありません。下の ならびから 買えます。"}</div><div class="hint">物は 買った数だけ 置けます。🧽 けす で どかすと、もちものに もどります(なくなりません)。</div></div>`; }
+function islNowSuffix(){ const t=ISL_TOOL; if(!t.startsWith("o:")) return ""; const o=ISL_OBJ.find(x=>"o:"+x[0]===t); if(!o) return ""; const n=islHave(o[0]); const M=islMat(); return n>0?`<b class="g-have">もちもの ×${n}</b>`:`<span class="g-buys"><button class="g-buy" data-islbuy="${o[0]}">🌰${islPrice(o)}で 買う</button><button class="g-buy alt" data-islmake="${o[0]}" title="⛏️ あつめる で 集めた ざいりょう(いま ${M.w+M.s}こ)で 作ります">🔨 ざいりょう${Math.ceil(islPrice(o)/2)}で 作る</button></span>`; }
+function islNowHTML(){ const t=ISL_TOOL; if(t.startsWith("o:")){ const o=ISL_OBJ.find(x=>"o:"+x[0]===t); if(o&&!islHave(o[0])) return `<span>${o[1]} ${esc(o[2])}: 買うか 作ると 置けます(ざいりょう いま${islMat().w+islMat().s}こ)</span>${islNowSuffix()}`; } return `<span>${esc(islToolText())}</span>${islNowSuffix()}`; }
+function islBagHTML(){ const V=islInv(); const L=ISL_OBJ.filter(o=>V[o[0]]>0); return `<div class="isl-exp"><b>🎒 もちもの(まだ 置いていない物)</b><div class="hint">${L.length?L.map(o=>`${o[1]} ${esc(o[2])} ×${V[o[0]]}`).join(" ・ "):"いまは ありません。下の ならびから 買えます。"}</div><div class="hint">物は 買った数だけ 置けます。🧽 けす で どかすと、もちものに もどります(なくなりません)。</div><div class="hint"><b>🔨 ざいりょう ${islMat().w+islMat().s}こ</b>(🌲 木ざい ${islMat().w}・⛰️ 石 ${islMat().s}): 「どうぐ」の ⛏️ あつめる で、木や 岩を 押すと 集まります。<b>物を 作る</b>(値段の 半分の数)と <b>施設の かいちく</b>に、どんぐりの かわりに 使えます。</div></div>`; }
 
 // ---- 💪 レベルとスキル(自由にふれる・1日1回 ふりなおせる) ----
 const XP_EARN={nv:2,ex:4,word:2,pq:2,tale:5,qa:3,game:2,walk:2,cook:2,card:2,fish:3,tower:5,feed:2,love:1,job:0};
@@ -5976,7 +5982,7 @@ function islInfoText(){ const s=islScore(); const nx=ISL_RANK.find(x=>x[0]>s); r
 function islToolText(){ const t=ISL_TOOL; const nm=petName();
   if(t==="look") return "👀 いまは 見るだけ。作るときは 下の「地面」「しぜん」などを 押してね";
   if(t==="pick") return "① すぐ下の ならびから 使うものを えらんでね";
-  if(t==="move") return "✋ うごかす → 動かしたい 物を押す → 置きたい マスを押す"; if(t==="erase") return "🧽 けす → 消したい ものを押す"; if(t==="pet") return `🐾 ${nm}を置く → 立たせたい マスを押す`; if(t==="up") return "⬆️ 高くする → マスを押すたびに 1だん高く"; if(t==="down") return "⬇️ 低くする → マスを押すたびに 1だん低く"; if(t==="rot") return "🔁 むきを変える → 回したい ものを押す"; if(t==="gather") return `⛏️ あつめる → 木か 岩を押すと ざいりょうが出る(1日${6+vilBonus().mat}こ)`;
+  if(t==="move") return "✋ うごかす → 動かしたい 物を押す → 置きたい マスを押す"; if(t==="erase") return "🧽 けす → 消したい ものを押す"; if(t==="pet") return `🐾 ${nm}を置く → 立たせたい マスを押す`; if(t==="up") return "⬆️ 高くする → マスを押すたびに 1だん高く"; if(t==="down") return "⬇️ 低くする → マスを押すたびに 1だん低く"; if(t==="rot") return "🔁 むきを変える → 回したい ものを押す"; if(t==="gather") return `⛏️ あつめる → 木か 岩を押す(1日${6+vilBonus().mat}こ)。ざいりょうは、物を 作る・施設の かいちくに 使えます(いま ${islMat().w+islMat().s}こ)`;
   if(t.startsWith("g:")){ const g=ISL_GROUND.find(x=>x[0]===t.slice(2)); return `🌱 地面を「${g?g[1]:""}」にぬる → マスを押す`; }
   const o=ISL_OBJ.find(x=>"o:"+x[0]===t); if(!o) return ""; const sz=islSz(o[0]); return sz>1?`${o[1]} ${o[2]}(${sz}×${sz}マス)を置く → 平らで あいている所の 左上の マスを押す`:`${o[1]} ${o[2]}を置く → 置きたい マスを押す`; }
 function islGridHTML(){ const I=islT(); const st=petStage(); let h="";
@@ -6050,7 +6056,7 @@ function islGame(on){ const w=document.getElementById("i3Wrap");
 function gHello(){ const I=islT(); if(islExpOK()){ toast("🗺️ じょうけんが そろいました! ☰ メニュー か 上の「🗺️ しまを ひろげられます!」から ひろげられます"); return; } if(I.bigLost){ toast(`🏗️ 大きい物が もっと大きく なりました(かんらんしゃは 4×4マス など)。場所が 足りなかった ${I.bigLost}こは「🎒 もちもの」に もどしました`); delete I.bigLost; saveMe(); } else if(!I.gSeen){ I.gSeen=1; saveMe(); toast("🎮 下の「地面・しぜん・たてもの…」から えらんで、しまの マスを押すと 置けます"); } }
 function acInfo(){ const T=townT(); toast(`🌰 どんぐりは いま ${T.ac}こ。ニュースを読む・つり・しまのめぐみ などで ふえて、しまの物や おみせの かざりに 使えます`); }
 function acPill(short){ return `<button class="ac-pill" data-acinfo="1" aria-label="どんぐりの数">🌰 ${short?"":"どんぐり "}<b data-acn="1">${townT().ac}</b>こ</button>`; }
-const ISL_EXP={11:{rd:10,sc:15},13:{rd:40,sc:40,pf:3},15:{rd:100,sc:80,pf:8}};
+const ISL_EXP={11:{rd:2,sc:6},13:{rd:10,sc:25,pf:1},15:{rd:30,sc:55,pf:3},17:{rd:70,sc:100,pf:8}};   // はじめは かんたん、だんだん むずかしく(2026-12-16。前は 10/15・40/40/3・100/80/8)
 function islRdN(){ try{ return Object.values(rdR().g).reduce((a,b)=>a+(+b||0),0); }catch(_){ return 0; } }
 function islExp(){ islT(); const nx=ISL_SIZES[ISL_SIZES.indexOf(ISL_W)+1]; if(!nx) return null; const E=ISL_EXP[nx]; const rows=[["💡","わかった ニュースの数",islRdN(),E.rd,"本"],["🏝️","しまの にぎわい",islScore(),E.sc,""]]; if(E.pf){ let n=0; try{ n=Object.keys(rdR().pf).length; }catch(_){} rows.push(["🗾","わかった 都道府県",n,E.pf,"こ"]); } return {nx,rows,ok:rows.every(r=>r[2]>=r[3])}; }
 function islExpHTML(){ const e=islExp(); if(!e) return `<div class="isl-exp done"><b>🗺️ しまの広さ ${ISL_W}×${ISL_W}マス(${ISL_N}マス)</b><div class="hint">いちばん 広い しまです! ここまで ひろげました。</div></div>`;
@@ -6079,10 +6085,10 @@ function islRefresh(){ const I=islT(); if(islView()==="3d"){ if(I3.r) i3Build();
   const info=document.getElementById("islInfo"); if(info) info.textContent=islInfoText(); islIncDraw(); islQCheck(); const rt=document.getElementById("islRankT"); if(rt) rt.textContent=islRank()[1]; const ex=document.getElementById("islExp"); if(ex) ex.innerHTML=islExpHTML(); const ge2=document.getElementById("gExp"); if(ge2) ge2.innerHTML=gExpHTML(); gStat(); const gm=document.getElementById("gMenu"); if(gm&&!gm.hidden) gm.innerHTML=gMenuHTML(); }
 function islPalDraw(){ if(I3.mv&&ISL_TOOL!=="o:"+I3.mv.id) I3.mv=null; I3.ghost=null; try{ i3Ghost(); }catch(_){} const p=document.getElementById("islPal"); if(p) p.innerHTML=islPalHTML(); gSync(); document.querySelectorAll("[data-islt]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.islt===ISL_TOOL))); document.querySelectorAll("[data-islpal]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.islpal===ISL_PAL))); const n=document.getElementById("islNow"); if(n){ n.innerHTML=islNowHTML(); n.classList.remove("ok"); } }
 function islCell(i){ const I=islT(); const t=ISL_TOOL; const nm=petName(); const before=JSON.stringify({g:I.g,o:I.o,h:I.h,r:I.r,pet:I.pet,inv:islInv(I)});
-  if(t==="look"){ const id=I.o[islAnc(I,i)]; if(facOf(id)){ facOpen(id); return; } const o=ISL_OBJ.find(x=>x[0]===id); if(o) toast(`${o[1]} ${o[2]}`); return; }
+  if(t==="look"){ const id=I.o[islAnc(I,i)]; if(facOf(id)){ facOpen(id); return; } const o=ISL_OBJ.find(x=>x[0]===id); if(o&&ISL_HOME[id]){ try{ vilHomes(); }catch(_){} const nm=islVil().filter(v=>v.hm===islAnc(I,i)).map(v=>v.n); toast(`${o[1]} ${esc(o[2])}: ${nm.length?esc(nm.join("・"))+"の 家":"まだ だれも 住んでいません"}(定員 ${ISL_HOME[id]}人)`); return; } if(o) toast(`${o[1]} ${o[2]}`); return; }
   if(t==="pick"){ toast("先に、下の ならびから 使うものを えらんでね"); return; }
   const anc=islAnc(I,i), aid=I.o[anc], abig=aid&&islSz(aid)>1;
-  if(t==="gather"){ const M=islMat(); const id=I.o[i]; const kd=["tree","pine","palm"].includes(id)?"w":["rock","berg"].includes(id)?"s":null; if(!kd){ toast("木か 岩を 押すと、ざいりょうが 集まります"); return; } const lim=6+vilBonus().mat; if(M.n>=lim){ toast(`きょうは もう ${lim}こ 集めました。また あした`); return; } M[kd]++; M.n++; saveMe(); toast(kd==="w"?"🌲 木ざい +1":"⛰️ 石 +1"); islIncDraw(); return; }
+  if(t==="gather"){ const M=islMat(); const id=I.o[i]; const kd=["tree","pine","palm"].includes(id)?"w":["rock","berg"].includes(id)?"s":null; if(!kd){ toast("木か 岩を 押すと、ざいりょうが 集まります"); return; } const lim=6+vilBonus().mat; if(M.n>=lim){ toast(`きょうは もう ${lim}こ 集めました。また あした`); return; } M[kd]++; M.n++; saveMe(); toast(`${kd==="w"?"🌲 木ざい +1":"⛰️ 石 +1"}(いま ざいりょう ${M.w+M.s}こ。物を 作る・施設の かいちくに、どんぐりの かわりに 使えます)`); islIncDraw(); return; }
   if(t==="move"){ if(!aid){ toast("うごかしたい 物を 押してね"); return; } const o=ISL_OBJ.find(x=>x[0]===aid); I3.mv={id:aid,rot:+I.r[anc]||0}; islBack(I,anc); ISL_TOOL="o:"+aid; I3.undo=before; saveMe(); islRefresh(); islPalDraw(); gNote(`✋ ${o?o[1]+" "+o[2]:"物"}を 持ちました → 置きたい マスを 押してね`,6000); return; }
   if(t==="erase"){ if(!I.o[i]){ toast("ここには 何も置いていません"); return; } islBack(I,i); }
   else if(t==="pet"){ if(I.g[i]==="w"&&I.o[i]!=="bridge"){ toast("水の上には 立てません(橋の上なら だいじょうぶ)"); return; } if(abig){ toast("大きい物の上には 立てません。あいている マスを 押してね"); return; } if(I.o[i]&&I.o[i]!=="bridge"){ islBack(I,i); } I.pet=i; I3.petReset=1; }
@@ -6107,6 +6113,7 @@ function islClick(t){
   const vw=t.closest("[data-islview]"); if(vw){ islT().view=vw.dataset.islview; saveMe(); islDraw(); return true; }
   const pl=t.closest("[data-islpal]"); if(pl){ ISL_PAL=pl.dataset.islpal; if(ISL_GAME) ISL_TOOL=ISL_PAL==="look"?"look":"pick"; islPalDraw(); return true; }
   const by=t.closest("[data-islbuy]"); if(by){ islBuy(by.dataset.islbuy); return true; }
+  const mk=t.closest("[data-islmake]"); if(mk){ islBuy(mk.dataset.islmake,true); return true; }
   const gm=t.closest("[data-islgame]"); if(gm){ islGame(gm.dataset.islgame==="1"); return true; }
   const mn=t.closest("[data-gmenu]"); if(mn){ gMenu(mn.dataset.gmenu==="1"&&document.getElementById("gMenu").hidden); return true; }
   if(t.closest("[data-islexp]")){ islExpand(); return true; }
@@ -6370,7 +6377,7 @@ function i3Critter(col,role){ const T=THREE; const g=new T.Group(); const add=(s
   return g; }
 function i3Walk(I,i){ const o=I.o[i]; return (I.g[i]!=="w"||o==="bridge")&&(!o||o==="bridge"||o==="tulip"); }
 function i3Sprite(draw){ const T=THREE; const c=document.createElement("canvas"); c.width=c.height=96; draw(c.getContext("2d")); const tx=new T.CanvasTexture(c); tx.encoding=T.sRGBEncoding; return new T.Sprite(new T.SpriteMaterial({map:tx,transparent:true,depthTest:false})); }
-function i3Extra(){ const T=THREE; const R=I3; const I=islT();
+function i3Extra(){ const T=THREE; const R=I3; const I=islT(); try{ vilSync(); vilHomes(); }catch(_){}
   if(!R.resG){ R.resG=new T.Group(); R.scene.add(R.resG); R.res=[]; R.hearts=[]; R.foamMat=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.5,depthWrite:false});
     R.bub=i3Sprite(x=>{ x.fillStyle="rgba(255,255,255,.95)"; x.beginPath(); x.arc(48,48,44,0,7); x.fill(); x.font="52px serif"; x.textAlign="center"; x.textBaseline="middle"; x.fillText("🌰",48,52); }); R.bub.scale.set(1.3,1.3,1); R.bub.renderOrder=6; R.scene.add(R.bub); }
   const box=i3Geo("b",1,1,1); for(let i=0;i<ISL_N;i++){ if(I.g[i]==="w") continue; const x=i%ISL_W,y=Math.floor(i/ISL_W); if(![[1,0],[-1,0],[0,1],[0,-1]].some(d=>{ const a=x+d[0],b=y+d[1]; return a<0||b<0||a>=ISL_W||b>=ISL_W||I.g[b*ISL_W+a]==="w"; })) continue; const [fx,fz]=i3XZ(i); const m=new T.Mesh(box,R.foamMat); m.scale.set(1.18,.02,1.18); m.position.set(fx,.318,fz); R.land.add(m); }
@@ -6382,7 +6389,7 @@ function i3Extra(){ const T=THREE; const R=I3; const I=islT();
   R.res=R.res.filter(r=>{ const ok=VL.includes(r.v)&&i3Walk(I,r.i)&&(r.to==null||i3Walk(I,r.to))&&!cst.has(r.i)&&(r.to==null||!cst.has(r.to))&&!seen.has(r.i); if(ok){ seen.add(r.i); r.path=null; r.plan=null; if(r.act&&!r.act.sleep){ r.act=null; i3Emo(r,null); } } else i3ResDrop(r); return ok; });
   const open=free.filter(i=>!i3Taken().has(i));
   const n=Math.min(islResN(),VL.length,R.res.length+open.length); while(R.res.length>n){ i3ResDrop(R.res.pop()); }
-  while(R.res.length<n&&open.length){ const used=new Set(R.res.map(r=>r.v)); const vl=VL.find(v=>!used.has(v)); if(!vl) break; const i=open.splice(Math.floor(Math.random()*open.length),1)[0]; const g=i3Critter(vl.rare?"#e3b341":ISL_RES_COL[(+vl.c||0)%ISL_RES_COL.length],vl.r); if(vl.rare) g.scale.setScalar(1.2); const [x,z]=i3XZ(i); const ox=(Math.random()-.5)*.24,oz=(Math.random()-.5)*.24; g.position.set(x+ox,i3Top(i),z+oz); g.rotation.y=Math.random()*6.28; R.resG.add(g); R.res.push({g,v:vl,i,to:null,t:0,wait:Math.random()*4,ox,oz,jump:0}); }
+  while(R.res.length<n&&open.length){ const used=new Set(R.res.map(r=>r.v)); const vl=VL.find(v=>!used.has(v)); if(!vl) break; const i=open.splice(Math.floor(Math.random()*open.length),1)[0]; const g=i3Critter(vl.rare?"#e3b341":ISL_RES_COL[(+vl.c||0)%ISL_RES_COL.length],vl.hat==="none"?"":(vl.hat||vl.r)); if(vl.rare) g.scale.setScalar(1.2); const [x,z]=i3XZ(i); const ox=(Math.random()-.5)*.24,oz=(Math.random()-.5)*.24; g.position.set(x+ox,i3Top(i),z+oz); g.rotation.y=Math.random()*6.28; R.resG.add(g); R.res.push({g,v:vl,i,to:null,t:0,wait:Math.random()*4,ox,oz,jump:0}); }
   try{ i3AmbBuild(); }catch(_){}
   R.bub.visible=islInc().st>0; }
 // だれかが立っているマス(ペット・ともだち・キャラ・住人)。1マスに1人にするために使う
@@ -6421,14 +6428,16 @@ function i3Around(a,id,skip){ const I=islT(); const f=islFoot(a,islSz(id))||[a];
   return out; }
 function i3ResPlan(r){ const R=I3; const I=islT(); const v=r.v||{}; const q=RES_QUIRK[(+v.q||0)%RES_QUIRK.length][0]; const w3=vilRole(v.r)[3]; const want=new Set(Array.isArray(w3)?w3:[]); /* ⭐ の 住人は 3番目が 条件の 関数 */ const tod=islTod();
   if(q==="pet"&&R.pet&&Math.random()<.45){ const g=i3Around(R.pet.i,"tulip",r); g.delete(R.pet.i); const p=g.size?i3Path(r.i,g):null; if(p&&p.length){ r.path=p; r.plan={e:"💞",t:3+Math.random()*3,at:R.pet.i}; return true; } }
-  if(q==="chat"&&R.res.length>1&&Math.random()<.45){ const o=R.res.filter(x=>x!==r&&x.to==null&&!x.sleep); if(o.length){ const b=o[Math.floor(Math.random()*o.length)]; const g=i3Around(b.i,"tulip",r); g.delete(b.i); const p=g.size?i3Path(r.i,g):null; if(p&&p.length){ r.path=p; r.plan={e:"💬",t:3+Math.random()*3,at:b.i,with:b}; return true; } } }
+  if(R.res.length>1&&Math.random()<(q==="chat"?.45:.18)){ const o=R.res.filter(x=>x!==r&&x.to==null&&!x.sleep&&!x.path); if(o.length){ let b=o[Math.floor(Math.random()*o.length)]; try{ const bd=vilBuddy(v); const br=bd&&o.find(x=>x.v===bd); if(br&&Math.random()<.6) b=br; }catch(_){} const g=i3Around(b.i,"tulip",r); g.delete(b.i); const p=g.size?i3Path(r.i,g):null; if(p&&p.length){ r.path=p; r.plan={e:"💬",t:3+Math.random()*3,at:b.i,with:b}; return true; } } }
   if(q==="high"&&Math.random()<.35){ let best=-1,bh=1.01; for(let i=0;i<ISL_N;i++){ if(i3Walk(I,i)&&(I.h[i]||1)>bh&&!i3Taken(r).has(i)){ bh=I.h[i]; best=i; } } if(best>=0){ const p=i3Path(r.i,new Set([best])); if(p&&p.length){ r.path=p; r.plan={e:"🌄",t:4+Math.random()*4,at:best}; return true; } } }
   const C=[]; islObjs(I).forEach(([a,id])=>{ let w=0; if(want.has(id)) w+=6; if(RES_USE[id]) w+=1; if(id===v.fav) w+=5; if(q==="flower"&&["tulip","sun","tree","pine","palm","mush"].includes(id)) w+=4; if((tod==="evening"||tod==="night")&&(id==="fire"||id==="lamp")) w+=4; if(tod==="morning"&&(id==="tulip"||id==="sun")) w+=1; if(w>0) C.push([a,id,w]); });
   for(let tries=0;tries<3&&C.length;tries++){ let sum=C.reduce((s,c)=>s+c[2],0), x=Math.random()*sum, pick=C[0]; for(const c of C){ x-=c[2]; if(x<=0){ pick=c; break; } }
-    const g=i3Around(pick[0],pick[1],r); const p=g.size?i3Path(r.i,g):null; if(p){ r.path=p; r.plan={e:want.has(pick[1])?(ROLE_EMO[v.r]||RES_USE[pick[1]]||"✨"):pick[1]===v.fav?"💗":(RES_USE[pick[1]]||"✨"),t:4+Math.random()*5,at:pick[0],sz:islSz(pick[1]),use:pick[1]}; return true; } C.splice(C.indexOf(pick),1); }
+    const g=i3Around(pick[0],pick[1],r); const p=g.size?i3Path(r.i,g):null; if(p){ r.path=p; r.plan={e:want.has(pick[1])?(ROLE_EMO[v.r]||RES_USE[pick[1]]||"✨"):pick[1]===v.fav?"💗":(RES_USE[pick[1]]||"✨"),t:4+Math.random()*5,at:pick[0],sz:islSz(pick[1]),use:pick[1]}; try{ const bd=vilBuddy(v); const br=bd&&R.res.find(x=>x.v===bd); if(br&&br.to==null&&!br.act&&!br.path&&!br.sleep&&Math.random()<.6){ const g2=i3Around(pick[0],pick[1],br); g2.delete(p[p.length-1]); const p2=g2.size?i3Path(br.i,g2):null; if(p2){ br.path=p2; br.plan={e:"🎵",t:r.plan.t,at:pick[0],sz:islSz(pick[1]),use:pick[1]}; } } }catch(_){} return true; } C.splice(C.indexOf(pick),1); }
   return false; }
-function i3ResHome(r){ const I=islT(); const H=islObjs(I).filter(e=>ISL_HOME[e[1]]); if(!H.length) return false; const R=I3; const k=Math.max(0,R.res.indexOf(r)); const bz=i3Taken(r);
-  if((r.homeTry||0)>=2) return false; r.homeTry=(r.homeTry||0)+1;
+function i3ResHome(r){ const I=islT(); const v=r.v||{}; const R=I3; const k=Math.max(0,R.res.indexOf(r)); const bz=i3Taken(r); let H=[];
+  if(v.hm!=null&&ISL_HOME[I.o[v.hm]]) H=[[v.hm,I.o[v.hm]]]; else { const C=islObjs(I).filter(e=>["fire","bench","lamp","tree","pine","palm"].includes(e[1])); if(C.length) H=[C[k%C.length]]; }   // 家の ない子は たき火・ベンチ・木の そば(なければ その場で)
+  if(!H.length) return false;
+  if((r.homeTry||0)>=4) return false; r.homeTry=(r.homeTry||0)+1;
   for(let t=0;t<H.length;t++){ const h=H[(k+t)%H.length]; let g=i3Around(h[0],h[1],r); let p=g.size?i3Path(r.i,g):null;
     if(!p){ g=new Set(); const [hx,hy]=[h[0]%ISL_W,Math.floor(h[0]/ISL_W)]; const sz=islSz(h[1]); for(let dy=-2;dy<sz+2;dy++) for(let dx=-2;dx<sz+2;dx++){ const a=hx+dx,b=hy+dy; if(a<0||b<0||a>=ISL_W||b>=ISL_W) continue; const j=b*ISL_W+a; if(i3Walk(I,j)&&!bz.has(j)&&j!==I.pet) g.add(j); } p=g.size?i3Path(r.i,g):null; }
     if(p){ r.path=p; r.plan={e:"💤",t:9e9,at:h[0],sz:islSz(h[1]),sleep:1}; return true; } }
@@ -6451,9 +6460,9 @@ function i3ResStep(dt,tt,still){ const R=I3; if(!R.res) return; const I=islT(); 
       if(r.path&&r.path.length){ const nx=r.path[0]; const bz=i3Taken(r); if(!i3Walk(I,nx)||Math.abs(i3Top(nx)-i3Top(r.i))>.85){ r.path=null; r.plan=null; r.wait=.5; return; }
         if(bz.has(nx)||nx===I.pet){ r.stuck=(r.stuck||0)+1; if(r.stuck>4){ r.path=null; r.plan=null; r.stuck=0; } r.wait=.5; return; }
         r.stuck=0; r.path.shift(); const x=r.i%ISL_W,y=Math.floor(r.i/ISL_W); r.to=nx; r.t=0; G.rotation.y=Math.atan2(nx%ISL_W-x,Math.floor(nx/ISL_W)-y); return; }
-      if(r.path&&!r.path.length&&r.plan){ const p=r.plan; r.path=null; r.plan=null; r.act={t:p.t,sleep:p.sleep,with:p.with}; if(p.sleep) r.sleep=1; if(p.at!=null&&!p.with) i3ResFace(r,p.at,p.sz); i3Emo(r,p.e); return; }
+      if(r.path&&!r.path.length&&r.plan){ const p=r.plan; r.path=null; r.plan=null; r.act={t:p.t,sleep:p.sleep,with:p.with}; if(p.sleep) r.sleep=1; if(p.with&&p.with.v&&!p.sleep){ const b=p.with; if(b.to==null&&!b.sleep&&!b.path&&!(b.act&&b.act.sleep)){ b.act={t:p.t,with:r}; i3Emo(b,"😊"); try{ pairAdd(r.v,b.v); }catch(_){} } } if(p.at!=null&&!p.with) i3ResFace(r,p.at,p.sz); i3Emo(r,p.e); return; }
       // つぎに 何を するか
-      if(sleepy&&!r.sleep){ if(!i3ResHome(r)){ r.act={t:9e9,sleep:1}; r.sleep=1; i3Emo(r,"💤"); } return; }
+      if(sleepy&&!r.sleep){ if(!i3ResHome(r)){ if((r.homeTry||0)<4){ r.wait=1.2; return; } r.act={t:9e9,sleep:1}; r.sleep=1; i3Emo(r,"💤"); } return; }
       if(Math.random()<(q==="slow"?.6:.8)&&i3ResPlan(r)) return;
       if(q==="hop"&&Math.random()<.5){ r.jump=.4; r.wait=1+Math.random()*2; return; }
       const bz=i3Taken(r); const x=r.i%ISL_W,y=Math.floor(r.i/ISL_W); const c=[[1,0],[-1,0],[0,1],[0,-1]].filter(d=>{ const a=x+d[0],b=y+d[1]; if(a<0||b<0||a>=ISL_W||b>=ISL_W) return false; const j=b*ISL_W+a; return i3Walk(I,j)&&!bz.has(j)&&Math.abs(i3Top(j)-i3Top(r.i))<=.85; });
@@ -6483,6 +6492,7 @@ function i3AmbStep(dt,tt){ const R=I3; if(!R.amb) return; R.amb.forEach(a=>{ con
     else if(a.k==="fly"){ const t=tt*.35+a.ph; s.position.set(a.x+Math.cos(t)*a.r,a.y+Math.sin(t*1.7)*.2,a.z+Math.sin(t*1.2)*a.r); s.material.opacity=.35+.6*Math.abs(Math.sin(tt*1.8+a.ph*3)); } }); }
 function i3ResTap(){ const R=I3; if(!R.res) return false; if(R.bub&&R.bub.visible&&R.ray.intersectObject(R.bub).length){ islIncGet(); return true; }
   if(i3CastTap()) return true; const hit=R.ray.intersectObjects(R.resG.children,true)[0]; if(!hit) return false; const r=R.res.find(a=>a.g===hit.object.parent||a.g===hit.object.parent.parent); if(!r) return false; if(r.sleep){ toast(`💤 ${esc(r.v.n)}は ねむっています…(朝に なると 起きます。「🐤 村のみんな」からは 話せます)`); return true; }
+  if(r.act&&r.act.with&&r.act.with.v&&!r.act.sleep){ const o=r.act.with; const L=pairLine(); toast(`💬 ${esc(r.v.n)}「${esc(L[0])}」<br>${esc(o.v.n)}「${esc(L[1])}」<br><small>(しまの 作り話です)</small>`); r.jump=.4; o.jump=.4; return true; }
   const k=islVil().indexOf(r.v); const tk=vilTalk(k);
   if(tk){ const RL=vilRole(tk.v.r); toast(`${RL[1]} ${esc(tk.v.n)}(${esc(RL[2])})「${esc(tk.line)}」${tk.add?`<br><small>💞 なかよし +${tk.add}</small>`:""}`); const c=document.querySelector('[aria-label="村のみんな"]'); if(c) c.outerHTML=vilCardHTML(k,tk); try{ islStartSync(); }catch(_){} }
   r.jump=.4; i3Heart(r.g.position.x,r.g.position.y+.5,r.g.position.z); return true; }
@@ -6754,7 +6764,51 @@ function vilBonus(){ const V=islVil(); let inc=0,mat=0;
   if(V.some(v=>v.r==="acorn")) inc++; if(V.some(v=>v.r==="elder")) inc++;
   if(V.some(v=>v.r==="wood")) mat+=2;
   return {inc:Math.min(2,inc),mat:Math.min(2,mat)}; }
-function vilCardHTML(sk,sr){ vilSync(); const V=islVil(); const b=vilBonus(); V.forEach(v=>vilFix(v));
+// ---- 🏠 ひとり ひとりの 家・👫 住人どうし・🐤 住人の ページ(2026-12-16・持ち主から「住人が 1つの家に 集まるのは 不自然」「住人 ひとりひとりと 会話や きせかえを」「住人どうしの かけあいを」) ----
+function islHomes(I){ I=I||islT(); return islObjs(I).filter(e=>ISL_HOME[e[1]]).map(e=>[e[0],e[1],ISL_HOME[e[1]]]); }
+// だれが どの家に 住むか(家の 定員まで。家が なくなったら ほかの あいている家へ。なければ のじゅく)
+function vilHomes(){ const I=islT(); const V=islVil(); const H=islHomes(I); const cnt={}; let ch=false;
+  V.forEach(v=>{ const h=H.find(x=>x[0]===v.hm); if(h&&(cnt[h[0]]||0)<h[2]) cnt[h[0]]=(cnt[h[0]]||0)+1; else if(v.hm!=null){ v.hm=null; ch=true; } });
+  V.forEach(v=>{ if(v.hm!=null) return; const h=H.find(x=>(cnt[x[0]]||0)<x[2]); if(h){ v.hm=h[0]; cnt[h[0]]=(cnt[h[0]]||0)+1; ch=true; } });
+  if(ch) saveMe(); return cnt; }
+function vilHomeName(v){ const I=islT(); if(v.hm==null||!ISL_HOME[I.o[v.hm]]) return ""; const o=ISL_OBJ.find(x=>x[0]===I.o[v.hm]); const m=islVil().filter(x=>x!==v&&x.hm===v.hm).map(x=>x.n); return o?`${o[1]} ${o[2]}${m.length?`(${m.join("・")}と いっしょ)`:""}`:""; }
+function vilId(v){ if(!v.id) v.id=Math.random().toString(36).slice(2,8); return v.id; }
+function pairKey(a,b){ return [vilId(a),vilId(b)].sort().join("|"); }
+// 住人どうしの なかよし(上がるだけ。1組 1日3回まで 数える)
+function pairAdd(a,b){ if(!a||!b||a===b) return; const I=islT(); I.pair=I.pair||{}; if(!I.pd||I.pd.d!==TODAY) I.pd={d:TODAY,k:{}}; const k=pairKey(a,b); if((I.pd.k[k]||0)>=3) return; I.pd.k[k]=(I.pd.k[k]||0)+1; I.pair[k]=(I.pair[k]||0)+1;
+  if(I.pair[k]===6){ try{ islHist(`${a.n}と ${b.n}が なかよしに なった`,"pair:"+k); }catch(_){} toast(`👫 ${esc(a.n)}と ${esc(b.n)}が なかよしに なりました(よく いっしょに 出かけます)`); } saveMe(); }
+function vilBuddy(v){ const P=islT().pair||{}; let best=null,bn=0; islVil().forEach(x=>{ if(x===v) return; const c=P[pairKey(v,x)]||0; if(c>bn){ bn=c; best=x; } }); return best&&bn>=6?best:null; }
+const PAIR_TALK=[["きょうは いい天気だね","ほんとだね、さんぽ びより"],["さっき {P}を 見たよ","元気そうだった?"],["おなか すいたなあ","いっしょに おやつに しよう"],["この しま、すきだなあ","わたしも。ずっと いたいね"],["あした 何して あそぶ?","かくれんぼは どう?"],["あの 花、きれいだね","水を あげに 行こうか"],["うたを つくったんだ","聞かせて 聞かせて!"],["さいきん どう?","ぼちぼちだよ。きみは?"],["きのう 星が きれいだったよ","こんやも 見えるかな"],["ねえ、ひみつ 知ってる?","えっ、なに なに?"],["その ぼうし、にあうね","えへへ、ありがとう"],["どんぐり ひろいに 行かない?","いいね、きょうそうだ!"]];
+function pairLine(){ const r=PAIR_TALK[Math.floor(Math.random()*PAIR_TALK.length)]; return [r[0].replace("{P}",petName()),r[1]]; }
+function vilNameClean(x){ return String(x||"").replace(/[<>&"'`\\\s]/g,"").slice(0,8); }
+// 🐤 住人の ページ: 話す・おやつ・色・かっこう・家・名前
+function openVil(k,side){ const V=islVil(); const v=V[k]; if(!v) return; vilFix(v); vilId(v); const cnt=vilHomes(); const I=islT(); const R=vilRole(v.r); const lv=vilLv(v); const nx=VIL_LV[lv+1]; const q=vilQuirk(v); const bd=vilBuddy(v); const H=islHomes(I); const today=v.td===TODAY; const fed=v.sd===TODAY; const ci=(+v.c||0)%ISL_RES_COL.length; const f=+v.f||0;
+  if(side) SH_SIDE=true; const sh=document.getElementById("sheet");
+  sh.innerHTML=`<div class="bar"><div class="wrap"><button class="iconbtn" id="vlx" aria-label="もどる">← もどる</button><span class="ttl">🐤 ${esc(v.n)}</span></div></div><div class="wrap body">
+    <section class="card"><div class="vl-top"><span class="vil-ic vl-big" style="--vc:${v.rare?"#e3b341":ISL_RES_COL[ci]}" aria-hidden="true">${R[1]}</span><div><h2 class="vl-n">${esc(v.n)}${v.rare?" ⭐":""} <span class="vil-r">${esc(R[2])}</span></h2><div class="vilc-m"><span>💞 <b>${VIL_LV[lv][1]}</b> ${"♥".repeat(lv)}${"♡".repeat(3-lv)}</span><span class="vilc-nx">${nx?`あと${nx[0]-f}で「${nx[1]}」`:"いちばん なかよし"}</span></div></div></div>
+      <ul class="vilc-d vl-d"><li>✨ ${esc(RES_SKILL[v.s%RES_SKILL.length])}${R[5]?` ・ <b>${esc(R[5])}</b>`:""}</li>
+        ${f>=1?`<li>🎁 すきな物: <b>${esc(vilObjName(v.fav))}</b> ${vilFavOn(v)?"(しまに あります ✓)":"(置くと よろこびます)"}</li>`:`<li>🎁 話すと すきな物が わかります</li>`}
+        ${lv>=1?`<li>🎭 ${esc(q[1])}(${esc(q[2])})</li>`:`<li>🎭 プチ個性は「ともだち」に なると わかります</li>`}
+        <li>すまい: ${vilHomeName(v)?esc(vilHomeName(v)):"まだ 家が ありません(夜は 外で ねています)。いえ・テントを 建てると 引っこします"}</li>
+        ${bd?`<li>👫 よく いっしょに いる: <b>${esc(bd.n)}</b></li>`:""}</ul>
+      <div id="vlSay"></div>
+      <h3 class="pt-h">いっしょに する</h3><div class="vl-acts"><button class="fchip${today?"":" pet-feed"}" id="vlTalk">💬 話す${today?"(なかよしは 1日1回)":""}</button><button class="fchip${fed?"":" pet-feed"}" id="vlSnack"${fed?" disabled":""}>🍪 おやつを あげる(🌰2)${fed?" ✓":""}</button><button class="fchip" id="vlName">✏️ 名前を かえる</button></div>
+      <h3 class="pt-h">🎨 色</h3><div class="vl-cols">${v.rare?`<span class="hint">⭐ の 住人は 金色の ままです。</span>`:ISL_RES_COL.map((c,i)=>`<button class="vl-col" data-vcol="${i}" aria-pressed="${ci===i}" aria-label="色 ${i+1}${ci===i?"(いまの色)":""}" style="--vc:${c}">${ci===i?"✓":""}</button>`).join("")}</div>
+      <h3 class="pt-h">🎩 かっこう</h3><div class="chips">${[["","役職の まま"],["none","なにも つけない"]].concat(RES_ROLE.map(r=>[r[0],r[1]+" "+r[2]])).map(([id,l])=>`<button class="fchip" data-vhat="${id}" aria-pressed="${(v.hat||"")===id}">${esc(l)}</button>`).join("")}</div>
+      <h3 class="pt-h">🏠 すむ家</h3>${H.length?`<div class="chips">${H.map(h=>{ const o=ISL_OBJ.find(x=>x[0]===h[1]); const n=cnt[h[0]]||0; const mine=v.hm===h[0]; return `<button class="fchip" data-vhome="${h[0]}" aria-pressed="${mine}"${n>=h[2]&&!mine?" disabled":""}>${o[1]} ${esc(o[2])} ${n}/${h[2]}人${mine?" ✓":""}</button>`; }).join("")}</div><div class="hint">夜は、えらんだ家の そばで ねます。</div>`:`<div class="hint">しまに 家が ありません。大きな画面の「たてもの」から いえ・テントを 置くと、ここで えらべます。</div>`}
+      <div class="hint">色・かっこう・家・名前は いつでも 変えられます。なかよしは 下がりません。</div></section></div>`;
+  sh.hidden=false; if(!side) sh.scrollTop=0; document.body.style.overflow="hidden";
+  const re=()=>{ saveMe(); try{ if(I3.r&&I3.r.domElement.isConnected) i3Build(); }catch(_){} const y=sh.scrollTop; openVil(k,true); sh.scrollTop=y; };
+  const say=(t,add)=>{ const b=sh.querySelector("#vlSay"); if(b) b.innerHTML=`<div class="vil-say">「${esc(t)}」${add?` <b>💞+${add}</b>`:""}</div>`; };
+  sh.querySelector("#vlx").onclick=()=>{ sh.hidden=true; sh.innerHTML=""; if(sh.hidden) document.body.style.overflow=""; const c=document.querySelector('[aria-label="村のみんな"]'); if(c) c.outerHTML=vilCardHTML(); };
+  sh.querySelector("#vlTalk").onclick=()=>{ const tk=vilTalk(k); if(tk){ const y=sh.scrollTop; openVil(k,true); sh.scrollTop=y; const b=document.querySelector("#sheet #vlSay"); if(b) b.innerHTML=`<div class="vil-say">「${esc(tk.line)}」${tk.add?` <b>💞+${tk.add}</b>`:""}</div>`; } };
+  sh.querySelector("#vlSnack").onclick=()=>{ const T=townT(); if(v.sd===TODAY) return; if(T.ac<2){ toast("🌰 どんぐりが 2こ いります"); return; } T.ac-=2; v.sd=TODAY; vilGain(v,1); saveMe(); document.querySelectorAll("[data-acn]").forEach(e=>e.textContent=T.ac); const y=sh.scrollTop; openVil(k,true); sh.scrollTop=y; const b=document.querySelector("#sheet #vlSay"); if(b) b.innerHTML=`<div class="vil-say">「おいしい! ありがとう」 <b>💞+1</b></div>`; };
+  sh.querySelector("#vlName").onclick=()=>{ const x=prompt("あたらしい 名前(8文字まで)",v.n); if(x==null) return; const nm=vilNameClean(x); if(!nm){ toast("名前を 入れてね"); return; } if(V.some(o=>o!==v&&o.n===nm)){ toast("同じ名前の 住人が います"); return; } v.n=nm; re(); };
+  sh.querySelectorAll("[data-vcol]").forEach(b=>b.onclick=()=>{ v.c=+b.dataset.vcol; re(); });
+  sh.querySelectorAll("[data-vhat]").forEach(b=>b.onclick=()=>{ if(b.dataset.vhat) v.hat=b.dataset.vhat; else delete v.hat; re(); });
+  sh.querySelectorAll("[data-vhome]").forEach(b=>b.onclick=()=>{ v.hm=+b.dataset.vhome; re(); }); }
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-vopen]"); if(!b) return; e.preventDefault(); e.stopPropagation(); openVil(+b.dataset.vopen); },true);
+function vilCardHTML(sk,sr){ vilSync(); try{ vilHomes(); }catch(_){} const V=islVil(); const b=vilBonus(); V.forEach(v=>vilFix(v));
   return `<section class="card" aria-label="村のみんな"><div class="sec-h"><h2>🐤 村のみんな</h2><span class="sub">${V.length}人</span></div>
     <ul class="vil-list">${V.map((v,k)=>{ const R=vilRole(v.r); const lv=vilLv(v); const nx=VIL_LV[lv+1]; const q=vilQuirk(v); const favOn=vilFavOn(v); const today=v.td===TODAY; const f=+v.f||0;
       return `<li class="vilc"><div class="vilc-h"><span class="vil-ic" aria-hidden="true" style="--vc:${v.rare?"#e3b341":ISL_RES_COL[v.c%ISL_RES_COL.length]}">${R[1]}</span><span class="vilc-n"><b>${esc(v.n)}${v.rare?" ⭐":""}</b><span class="vil-r">${esc(R[2])}</span></span><button class="fchip${today?"":" pet-feed"}" data-vtalk="${k}">${today?"💬 話した":"💬 話す"}</button></div>
@@ -6762,8 +6816,8 @@ function vilCardHTML(sk,sr){ vilSync(); const V=islVil(); const b=vilBonus(); V.
         ${sk===k&&sr?`<div class="vil-say">「${esc(sr.line)}」${sr.add?` <b>💞+${sr.add}</b>`:""}</div>`:""}
         <ul class="vilc-d"><li>✨ ${esc(RES_SKILL[v.s%RES_SKILL.length])}${R[5]?` ・ <b>${esc(R[5])}</b>`:""}</li>
         ${f>=1?`<li>🎁 すきな物: <b>${esc(vilObjName(v.fav))}</b> ${favOn?"(しまに あります ✓)":"(置くと よろこびます)"}</li>`:`<li class="mut">🎁 話すと すきな物が わかります</li>`}
-        ${lv>=1?`<li>🎭 ${esc(q[1])}(${esc(q[2])})</li>`:""}</ul></li>`; }).join("")}</ul>
-    <div class="hint">住人は しまの <b>にぎわい</b>と <b>家の数</b>で ふえます(いまは ${V.length}人・さいだい12人)。<b>1日1回 話す</b>と なかよしが 上がり(すきな物が しまに あると +1)、プチ個性が わかったり、おれいを もらえたりします。住人は、あなたが 置いた物を 使って くらします(ベンチに すわる・たき火に あたる・花を見る など)。${b.inc||b.mat?`<br>いまの はたらき: ${[b.inc?`🌰 しまのめぐみ +${b.inc}`:"",b.mat?`⛏️ あつめる の上限 +${b.mat}`:""].filter(Boolean).join(" ・ ")}`:""}</div></section>`; }
+        ${lv>=1?`<li>🎭 ${esc(q[1])}(${esc(q[2])})</li>`:""}<li>すまい: ${vilHomeName(v)?esc(vilHomeName(v)):"家が ありません(夜は 外で ねています)"}</li></ul><button class="linkish vl-more" data-vopen="${k}">🎨 きせかえ・おやつ・家を えらぶ →</button></li>`; }).join("")}</ul>
+    <div class="hint">住人は しまの <b>にぎわい</b>と <b>家の数</b>で ふえます(いまは ${V.length}人・さいだい12人)。<b>1日1回 話す</b>と なかよしが 上がり(すきな物が しまに あると +1)、プチ個性が わかったり、おれいを もらえたりします。住人は、あなたが 置いた物を 使って くらします(ベンチに すわる・たき火に あたる・花を見る など)。<b>家には 定員</b>が あり(いえ2人・大きな家3人・テント1人・かまくら1人・おしろ4人)、家の ない子は 夜、外で ねます。住人どうしも おしゃべりして、なかよしに なります。${b.inc||b.mat?`<br>いまの はたらき: ${[b.inc?`🌰 しまのめぐみ +${b.inc}`:"",b.mat?`⛏️ あつめる の上限 +${b.mat}`:""].filter(Boolean).join(" ・ ")}`:""}</div></section>`; }
 // ---- 🏛️ しまの施設(2026-12-15 夜・持ち主から「特別な施設を作り、そこで何かできるように。施設はミッションで増え、しまが広がると もっと増える。まちと しまは 1つに」) ----
 // [物のid, 絵, 名前, そこで できること, 行き先(menuGo), ミッションの種類, ミッションの文, いまの数, ひつような数, ちょうせんできる しまの広さ]
 // 種類: read=ニュースを読む / build=しまを作る / care=ペットのおせわ。遊びそのものは 今までどおり「まち」からも できる(施設は 近道+1日1回のおまけ)
@@ -6883,9 +6937,9 @@ const FAC_PERK={shop:"日がわりの 品が +1",fishhole:"つりの 回数 +1",
 function facL(id){ const I=islT(); if(!I.fl) I.fl={}; if(!I.fl[id]) I.fl[id]={n:0,lv:1}; return I.fl[id]; }
 function facLv(id){ return facBuilt(id)?(facL(id).lv||1):0; }
 function facPerk(id){ try{ return Math.max(0,facLv(id)-1); }catch(_){ return 0; } }
-function facUp(id){ const f=facOf(id); if(!f||!facBuilt(id)) return; const L=facL(id); const nx=FAC_LV[L.lv]; if(!nx){ toast("いちばん 上の レベルです"); return; } if(L.n<nx[0]){ toast(`あと ${nx[0]-L.n}日 かようと かいちく できます`); return; } const T=townT(); if(T.ac<nx[1]){ toast(`🌰 どんぐりが あと${nx[1]-T.ac}こ たりません`); return; }
-  T.ac-=nx[1]; L.lv++; saveMe(); acSync(); islHist(`${f[2]}を かいちくして レベル${L.lv}に した`,"fl:"+id+L.lv);
-  try{ celebrate(`${f[1]} ${f[2]}が レベル${L.lv}に!`,pv(`かいちく できたよ! ${FAC_PERK[id]||"きょうの おまけの 🌰が +1"}。見た目も 少し りっぱに なったよ。`),`🌰 −${nx[1]}`); }catch(_){ toast(`${f[1]} ${f[2]}が レベル${L.lv}に なりました`); }
+function facUp(id){ const f=facOf(id); if(!f||!facBuilt(id)) return; const L=facL(id); const nx=FAC_LV[L.lv]; if(!nx){ toast("いちばん 上の レベルです"); return; } if(L.n<nx[0]){ toast(`あと ${nx[0]-L.n}日 かようと かいちく できます`); return; } const T=townT(); let byMat=0; if(T.ac<nx[1]){ const M=islMat(); const need=Math.ceil(nx[1]/2); if(M.w+M.s<need){ toast(`🌰 どんぐりが あと${nx[1]-T.ac}こ たりません(ざいりょう ${need}こ でも かいちく できます。いま ${M.w+M.s}こ)`); return; } let kk=need; const a=Math.min(M.w,kk); M.w-=a; kk-=a; M.s-=kk; byMat=need; }
+  if(!byMat) T.ac-=nx[1]; L.lv++; saveMe(); acSync(); islHist(`${f[2]}を かいちくして レベル${L.lv}に した`,"fl:"+id+L.lv);
+  try{ celebrate(`${f[1]} ${f[2]}が レベル${L.lv}に!`,pv(`かいちく できたよ! ${FAC_PERK[id]||"きょうの おまけの 🌰が +1"}。見た目も 少し りっぱに なったよ。`),byMat?`🔨 ざいりょう −${byMat}`:`🌰 −${nx[1]}`); }catch(_){ toast(`${f[1]} ${f[2]}が レベル${L.lv}に なりました`); }
   try{ islRefresh(); }catch(_){} facDraw(); }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-facup]"); if(b){ e.preventDefault(); e.stopPropagation(); facUp(b.dataset.facup); return; } if(e.target.closest("[data-histall]")){ const I=islT(); I.histAll=I.histAll?0:1; const c=document.getElementById("histCard"); if(c) c.outerHTML=islHistHTML(); return; }
   if(e.target.closest("#islRename")){ const v=prompt("しまの名前(12文字まで)",islT().name||""); if(v!=null){ const nm=String(v).replace(/[<>&"'`]/g,"").trim().slice(0,12); const I=islT(); if(nm){ I.name=nm; islHist(`しまに「${nm}」と 名前を つけた`,"name:"+nm); } else delete I.name; saveMe(); islDraw(); } return; }
@@ -7399,9 +7453,11 @@ const WHAT=[
   ["🎪 あそぶ",[
     ["🏝️","しまを つくる","🎪 あそび場 → 🏝️ しま →「🎮 大きな画面」","物を 置くと にぎわいが 上がり、村の人が ふえて 🌰を 集めます","place:isl"],
     ["🏛️","しまに 施設を 建てる","🎪 あそび場 → 🏝️ しま →「🏛️ しまの施設」","ミッションで 施設が もらえ、建てると そこから 遊びに 行けます(1日1回 🌰+1)","fac"],
-    ["🗺️","しまを ひろげる","🎪 あそび場 → 🏝️ しま の いちばん上","ニュースを読む・にぎわいを 上げると 9×9 → 15×15まで","place:isl"],
+    ["🗺️","しまを ひろげる","🎪 あそび場 → 🏝️ しま の いちばん上","ニュースを読む・にぎわいを 上げると 9×9 → 17×17まで(はじめは すぐ、だんだん むずかしく)","place:isl"],
     ["💬","村の人と 話す","🎪 あそび場 → 🏝️ しま →「🐤 村のみんな」/ 3Dで 住人を押す","1日1回 なかよし+1(すきな物が あると +2)。プチ個性が わかり、おれいが もらえます","vil"],
     ["🔨","施設を かいちく する","🎪 あそび場 → 🏝️ しま →「🏛️ しまの施設」","5日・15日 かようと レベル2・3に(🌰20・50)。見た目と おまけが ふえます","fac"],
+    ["🐤","住人の きせかえ・おやつ・家を えらぶ","🎪 あそび場 → 🏝️ しま →「🐤 村のみんな」→「きせかえ・おやつ・家 →」","色・かっこう・すむ家・名前を 変えられます。おやつ(🌰2)で なかよし+1(1日1回)","vil"],
+    ["⛏️","ざいりょうを 集めて 使う","🎮 大きな画面 →「どうぐ」→ ⛏️ あつめる(木・岩を押す)","物を「🔨 ざいりょうで 作る」(値段の 半分の数)・施設の かいちくに、どんぐりの かわりに 使えます","place:isl"],
     ["✋","置いた物を うごかす","🎮 大きな画面の 下の「✋ うごかす」","物を押す → 置きたい マスを押す(消さなくて いい)","place:isl"],
     ["📜","しまの あゆみ・名前","🎪 あそび場 → 🏝️ しま の いちばん下","やったことが 自動で のこります。しまに 名前を つけられます","hist"],
     ["🏘️","まち(つり・塔・おみせ)","🎪 あそび場 → 🏘️ まち","🌰で 部屋や しまの かざりを 買えます","place:town"],
@@ -8159,6 +8215,8 @@ function serialCard(){ const L=Object.entries(D.explainers).filter(([k])=>serial
       return `<li><button class="sr-pick" data-serial="${k}"><span class="sr-ic">${e.icon}</span><span><b>${esc(e.name)}</b><small>${s.n>=C.length?"✅ 読み終わり":s.n?`第${s.n}話まで読んだ ・ 全${C.length}話`:`全${C.length}話`}${e.status==="done"?" ・ 一区切り":""}</small></span>${nw?`<i class="sr-new">新しい話</i>`:""}</button></li>`; }).join("")}</ul></section>`; }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-serial]"); if(!b) return; e.preventDefault(); openSerial(b.dataset.serial); });
 // もどってきたとき、連載の一覧の「第◯話まで読んだ」を新しくする
+/* しまの 3Dの 上に ほかの 画面(住人の ページ・ニュース など)を 開いて もどると、3Dが 止まったままに なっていた → もどったら 作り直して 動かす */
+document.getElementById("sheet").addEventListener("sheetback",()=>{ try{ const R=I3; if(R.r&&R.r.domElement.isConnected&&!R.run){ R.clock=performance.now(); i3Build(); R.run=true; requestAnimationFrame(i3Loop); } }catch(_){} });
 document.getElementById("sheet").addEventListener("sheetback",()=>{ const L=document.querySelector("#sheet .sr-list"); const sec=L&&L.closest("section"); if(!sec) return; const t=document.createElement("div"); t.innerHTML=serialCard(); if(t.firstElementChild) sec.replaceWith(t.firstElementChild); });
 
 // ===== 🕳️ 見出しの穴うめ(今日のニュース10の見出しの一部をかくして、先に考えてから読む) =====
@@ -8313,6 +8371,7 @@ function openShimen(){ const sh=document.getElementById("sheet"); const w=D.weat
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-shimen]"); if(!b) return; e.preventDefault(); openShimen(); });
 // ===== お知らせ(新しくなったところ)。機能を足したら、いちばん上に1つ足す =====
 const UPDATES=[
+  {id:"2026-12-15g",d:"2026-12-15",t:"🏠 住人 ひとりひとりの 家・🐤 住人の ページ・しまを ひろげやすく",L:["住人は 家の 定員どおりに 分かれて 住み、夜は 自分の 家の そばで ねます(家の ない子は 外で)。「見るだけ」で 家を押すと、だれの 家か わかります。","「🐤 村のみんな」の「きせかえ・おやつ・家を えらぶ →」で 住人の ページへ。話す・おやつ・色・かっこう・すむ家・名前を 変えられます。住人どうしも おしゃべりして なかよしに なり、いっしょに 出かけます(3Dで 話している 2人を押すと、かけあいが 読めます)。","しまは はじめの ひろげるが すぐ できるように(だんだん むずかしく・17×17まで)。⛏️ ざいりょうは、物を「🔨 作る」と 施設の かいちくに 使えます。"]},
   {id:"2026-12-15f",d:"2026-12-15",t:"💡 「開いた」ではなく「わかった」を 数えるように なりました",L:["ニュースの 見出しの下に「❓ 問い」が 出ます。読んでから「💡 答える」。1回目の 答えが 記録で、まちがえても 答えは すぐ 見せません(読んで もう一度)。","よんだ手帳・しまを ひろげる・どんぐり・読み終わりの🍙 は、開いた数や スクロールではなく「わかった」数で ふえます(今までの 記録は そのまま)。今日の3問クイズも 1回目だけが 記録です。","わかった ニュースは、2日後と その5日後に「🔁 おぼえてる?」で もう一度。思い出せたら「🧠 知識に なった」。📒 わかったノートに 話題ごとに たまります。"]},
   {id:"2026-12-15e",d:"2026-12-15",t:"🐤 しまが 生きているように(住人が 置いた物を 使います)",L:["住人が、あなたが 置いた物を 使って くらすように なりました。ベンチに すわる・たき火に あたる・花を見る・おみせに 行く、木こりは 木へ、りょうしは ヨットへ。頭の上に 何を しているかの 絵が 出ます。夜は 家の そばで ねむります。","役職ごとに ぼうしや 道具を 持ち、えんとつの けむり・ふんすいの 水・ちょうちょ・ほたる・風に ゆれる 木も 足しました。","「✋ うごかす」で、置いた物を 消さずに 動かせます。"]},
   {id:"2026-12-15d",d:"2026-12-15",t:"💞 村の人と なかよしに・🌅 きのうの しま・🏗️ 施設が 育つ",L:["村の人と 1日1回 話すと「なかよし」が 上がります。すきな物を しまに 置くと よろこび、プチ個性(せっかち・ねぼすけ など。動きも 変わります)が わかったり、おれいを もらえたりします。","その日 はじめて しまを開くと「🌅 きのうの しま」で、るすの間の できごとが 読めます(作り話です)。","施設は かよった日数で かいちくでき、レベル3まで 育ちます。いちばん下の「📜 しまの あゆみ」に やったことが 自動で のこり、しまに 名前も つけられます。"]},
@@ -9601,7 +9660,7 @@ document.addEventListener("click",ev=>{ const x=ev.target.closest("[data-alx]");
 document.addEventListener("keydown",ev=>{ if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches(".al-band[data-quake]")){ ev.preventDefault(); openQuake(); } });
 try{ loadAlerts(); setInterval(()=>{ if(document.visibilityState==="visible") loadAlerts(); },3*60*1000); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") loadAlerts(); }); }catch(_){}
 // テスト用の手がかり(localhost で動かしたときだけ。本番では出さない)
-if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.NW_TEST={CK_ITEMS,ckState,ckAnswer,ckDue,ckAuto,ckHead,ckR,openRecall,rdR,quizF,drawQuiz,vilTalk,islVil,islMorn,facL,facUp,islHist,islName,i3Path,facState,facCheck,facOpen,facDone,goQuiz,quizScore,openWhat,menuGo,seedN,seedDaily,friendFeed,WHAT,openDay,freshShow,fsCycle,islBuy,islInv,islCell,islBonus,islScore,openReader,applyReader,openReadBook,todoNow,rdR,openNews,NEWS1:()=>NEWS.find(x=>x.ok===1),openPlace,openPetMap,petSecApply,PETSEC,MG,mgStart,openIsland,islT,islView,I3,islClick,i3Cam,i3Tod,i3Build,islDraw,islTool:v=>{ ISL_TOOL=v; },islPal:v=>{ ISL_PAL=v; islDraw(); },qaLink,qaRef,qaLinkBtn,qaLast:()=>QA_LAST,pv,friendSVG,FR_COLORS,FR_ACC,TRIP_DEST,tripState,tripClaim,petTabGo,openSettings,TH,TH_RULES,thumbOf,NEWS_ALL:()=>NEWS,genreArt,stopSpeak,openEx,openForms,applyForm,openGenre,openMenu,setGo,ttsPlan,ttsKey,listenText,sayQueue,openRadio,bgmStart,ttsChunks,ttsClean,bestJaVoice,openHelp,placeOf,localCard,get NEWS(){return NEWS;},petSVG,PET_KINDS,PET_COLORS,petColorsFor,WEAR,petStage,petXP,petKind,petHall,petName,petRestart,get ME(){return ME;},get LOOK(){return LOOK;},TOPIC_GROUPS,FUN,SECS,openFun,openEx,fillQs,hhNews,ktQs,serialChapters,go,openLife,trendWords,openShimen};
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.NW_TEST={openVil,vilHomes,pairAdd,vilBuddy,islHomes,CK_ITEMS,ckState,ckAnswer,ckDue,ckAuto,ckHead,ckR,openRecall,rdR,quizF,drawQuiz,vilTalk,islVil,islMorn,facL,facUp,islHist,islName,i3Path,facState,facCheck,facOpen,facDone,goQuiz,quizScore,openWhat,menuGo,seedN,seedDaily,friendFeed,WHAT,openDay,freshShow,fsCycle,islBuy,islInv,islCell,islBonus,islScore,openReader,applyReader,openReadBook,todoNow,rdR,openNews,NEWS1:()=>NEWS.find(x=>x.ok===1),openPlace,openPetMap,petSecApply,PETSEC,MG,mgStart,openIsland,islT,islView,I3,islClick,i3Cam,i3Tod,i3Build,islDraw,islTool:v=>{ ISL_TOOL=v; },islPal:v=>{ ISL_PAL=v; islDraw(); },qaLink,qaRef,qaLinkBtn,qaLast:()=>QA_LAST,pv,friendSVG,FR_COLORS,FR_ACC,TRIP_DEST,tripState,tripClaim,petTabGo,openSettings,TH,TH_RULES,thumbOf,NEWS_ALL:()=>NEWS,genreArt,stopSpeak,openEx,openForms,applyForm,openGenre,openMenu,setGo,ttsPlan,ttsKey,listenText,sayQueue,openRadio,bgmStart,ttsChunks,ttsClean,bestJaVoice,openHelp,placeOf,localCard,get NEWS(){return NEWS;},petSVG,PET_KINDS,PET_COLORS,petColorsFor,WEAR,petStage,petXP,petKind,petHall,petName,petRestart,get ME(){return ME;},get LOOK(){return LOOK;},TOPIC_GROUPS,FUN,SECS,openFun,openEx,fillQs,hhNews,ktQs,serialChapters,go,openLife,trendWords,openShimen};
 const h=(location.hash||"").slice(1);
 if(h==="quake"){ go("today"); setTimeout(openQuake,50); } else if(h==="shimen"){ go("today"); setTimeout(openShimen,50); } else if(D.explainers[h]){ go("explain"); openEx(h); }
 else if(h.startsWith("t=")) openTHash(h);
