@@ -1765,6 +1765,26 @@ button.fu-i{cursor:pointer}.fu-i.on{border-color:var(--accent-btn,var(--accent))
 .fac-c{display:flex;flex-direction:column;gap:4px;min-width:0}.fac-c .fac-t{width:100%}
 .fac-lv{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.84rem;text-align:center}.fac-lv small{color:var(--muted)}
 .vil-say{color:var(--ink);font-weight:600;background:var(--accent-soft);border-radius:10px;padding:6px 10px;font-size:.94rem;line-height:1.6}
+.ck{border:2px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px;background:var(--surface);min-width:0;text-align:left}
+.ck.ok{border-color:var(--ok)}.ck.ng{border-style:dashed}
+.ck-l{display:inline-block;font-size:.84rem;font-weight:700;color:var(--accent-ink,var(--accent));background:var(--accent-soft);border-radius:999px;padding:2px 10px}
+.ck-q b{display:block;margin-top:6px;font-size:1.02rem;line-height:1.6;color:var(--ink)}
+.ck-o{display:grid;gap:8px}
+.ck-b{min-height:48px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;text-align:left;line-height:1.5;cursor:pointer;min-width:0}
+.ck-b:disabled{cursor:default}.ck-b.right{border-color:var(--ok);font-weight:700}.ck-b.wrong{border-style:dashed;text-decoration:line-through}
+.ck-r{font-size:.92rem;line-height:1.7;color:var(--ink)}
+.ck-read{border-left:4px solid var(--accent);padding-left:10px}.ck-read .kt{margin:6px 0 0}
+.ck-idk{justify-self:start;min-height:44px}
+.ck-tz{padding:0 10px 10px;min-width:0}.three .ck-tz{padding:0 12px 12px}
+.ck-open{width:100%;display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border-radius:12px;border:1px dashed var(--line);background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.ck-open b{flex:none;font-size:.88rem;color:var(--accent-on-surface,var(--accent));white-space:nowrap}
+.ck-tq{flex:1;min-width:0;font-size:.92rem;line-height:1.55}
+.ck-tz.done{display:flex;gap:8px;align-items:baseline;font-size:.88rem;color:var(--ink);padding:0 12px 10px}.ck-done{flex:none;font-weight:700}
+.nazo{margin:10px 0 0;padding:12px;border-radius:14px;border:2px dashed var(--line);background:var(--surface);display:grid;gap:6px;justify-items:start}.nazo b{font-size:1.05rem;line-height:1.6}.nazo small{font-size:.86rem;color:var(--ink)}
+.rc-pet{display:flex;gap:10px;align-items:center;margin:6px 0}.rc-h{margin-top:8px}
+.rb-sum{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}
+.wk-g{margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:12px}.wk-g small{margin-left:8px;font-size:.86rem}
+.qread{margin-top:8px}.qread summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 .vil-list{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 .vilc{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:6px;min-width:0;align-content:start}
 .vilc-h{display:flex;align-items:center;gap:10px}.vilc-n{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;font-size:1rem}
@@ -2588,11 +2608,12 @@ function todayStats(){ const ds=[...new Set(NEWS.map(n=>n.d))].slice(0,2); let L
 function readMin(){ const t=(D.three||[]).map(x=>x.title+x.text).join("")+(D.top10||[]).map(x=>(LOOK.len||"short")==="short"?(x.s||x.title):x.title+(x.text||"")).join(""); return Math.max(2,Math.round(t.length/450)); }
 function doneCard(){ const st=todayStats(); ME.done=ME.done||{}; const done=!!ME.done[TODAY]; const cnt=Object.keys(ME.done).length+(done?0:1);
   return `<section class="card done-c" id="doneCard" aria-label="きょうはここまで">
-    <div class="done-h"><span class="done-i" aria-hidden="true">${done?"✅":"🏁"}</span><div><b>きょうの大事なニュースは、ここまでです</b><small>${done?`読み終わり ${Object.keys(ME.done).length}日目`:"ここまで来たら、読み終わり"}。次に新しくなるのは ${esc(D.nextLabel||"次の更新")}</small></div></div>
+    <div class="done-h"><span class="done-i" aria-hidden="true">${done?"✅":"🏁"}</span><div><b>きょうの大事なニュースは、ここまでです</b><small>${done?`読み終わり ${Object.keys(ME.done).length}日目`:`きょう わかった ${rdR().day[TODAY]||0}/3本。ニュースの「💡 たしかめ」に 3本 正解すると、読み終わりです`}。次に新しくなるのは ${esc(D.nextLabel||"次の更新")}</small></div></div>
     <p class="done-t">このページは、<b>${st.outlets}社</b>の報道<b>${st.arts}本</b>を見くらべて、${st.d===st.d2?mdLabel(st.d):mdLabel(st.d)+"〜"+mdLabel(st.d2)}に記録したニュース${st.n}本(2社以上で確かめられたもの ${st.ok}本)から、上のニュース10を選んでいます。</p>
     <details class="done-more"><summary>このアプリの4つの約束(✅確かめた・終わりがある・広告なし・記録はスマホの中だけ)</summary><ul class="done-why"><li>🔍 <b>2社以上で確かめた</b>ものに✅。うわさやSNSだけの話は載せません</li><li>⏹️ <b>終わりがある</b>。下にずっと続かないので、見すぎません</li><li>🚫 <b>広告なし</b>。おすすめに広告をまぜません</li><li>🔒 <b>あなたの記録はスマホの中だけ</b>。読んだものを外に送りません</li></ul></details>
   </section>`; }
-function bindDone(){ const c=document.getElementById("doneCard"); if(!c||!("IntersectionObserver" in window)) return; ME.done=ME.done||{}; if(ME.done[TODAY]) return;
+function bindDone(){ return; /* 2026-12-15: いちばん下まで スクロールしただけでは 読み終わりに しない。rdCount が「きょう 3本 わかった」ときに 記録する */
+  const c=document.getElementById("doneCard"); if(!c||!("IntersectionObserver" in window)) return; ME.done=ME.done||{}; if(ME.done[TODAY]) return;
   const io=new IntersectionObserver(es=>{ if(!es.some(x=>x.isIntersecting)) return; io.disconnect(); if(ME.done[TODAY]) return; ME.done[TODAY]=1; const ks=Object.keys(ME.done).sort(); if(ks.length>120) delete ME.done[ks[0]]; saveMe();
     const g=petEarn("done:"+TODAY,1); toast(`🏁 きょうの大事なニュースは、読み終わりです${g?"(🍙 ごはん+1)":""}。次は ${D.nextLabel||"次の更新"} に新しくなります`); try{ track("/done","読み終わり"); }catch(_){}
     const h=c.querySelector(".done-i"); if(h) h.textContent="✅"; },{threshold:.6}); io.observe(c); }
@@ -2703,20 +2724,20 @@ function renderToday(){
   S.weather=weatherCard();
   S.three=`<section aria-label="今日の3行">
       <div class="sec-h"><h2>☀️ 今日の3行</h2>${EN?langSeg():`<span class="sub">時間がない日はここだけでOK</span>`}</div>
-      <div class="three" style="margin-top:10px">${D.three.map((x,i)=>{ const e=enOf("three",i); const en1=langMode()==="en"&&e; return `<button class="t ${x.tone}"${exLink(x.ex)}>${en1?`<h3 lang="en">${esc(e.t)}</h3><p lang="en">${esc(e.x||"")}</p><p class="jsub">${esc(x.title)}</p>`:`<h3>${kn(hlMk(esc(x.titleM||x.title)))}</h3>${threeBody(x.easy&&easyOn()?x.easy:(x.textM||x.text))}${enBlock(e)}`}${en1?`<span class="ensay" role="button" tabindex="0" data-say="${esc(e.t+". "+(e.x||""))}">🔊 English</span>`:""}${x.ex?'<span class="more">くわしく →</span>':''}</button>`; }).join("")}</div>
+      <div class="three" style="margin-top:10px">${D.three.map((x,i)=>{ const e=enOf("three",i); const en1=langMode()==="en"&&e; return `<button class="t ${x.tone}"${exLink(x.ex)}>${en1?`<h3 lang="en">${esc(e.t)}</h3><p lang="en">${esc(e.x||"")}</p><p class="jsub">${esc(x.title)}</p>`:`<h3>${kn(hlMk(esc(x.titleM||x.title)))}</h3>${threeBody(x.easy&&easyOn()?x.easy:(x.textM||x.text))}${enBlock(e)}`}${en1?`<span class="ensay" role="button" tabindex="0" data-say="${esc(e.t+". "+(e.x||""))}">🔊 English</span>`:""}${x.ex?'<span class="more">くわしく →</span>':''}</button>${ckTenHTML(x,x.tone,true)}`; }).join("")}</div>
       <button class="fchip" id="shareImg" style="margin-top:10px">🖼️ 画像にして送る</button>
     </section>`;
   S.ten=`<section aria-label="今日のニュース10">
       <div class="sec-h"><h2>📰 今日のニュース10</h2><span class="seg len-seg" role="group" aria-label="長さ">${[["short","短く"],["full","くわしく"]].map(([k,l])=>`<button data-len="${k}" aria-pressed="${(LOOK.len||"short")===k}">${l}</button>`).join("")}</span></div>
       <div class="hint rd-min">📖 ここから約${readMin()}分で、きょうの大事なニュースを読み終われます</div>
-      <div class="rd-acts"><button class="fchip" data-shimen="1">🗞️ 新聞の形で読む</button>${helpBtn("marks","✅⚠️の意味")}${ME.lifeSet?"":`<button class="fchip" data-lifeopen="1">🙋 自分に関係あるものに印</button>`}</div>
+      <div class="rd-acts"><button class="fchip" data-shimen="1">🗞️ 新聞の形で読む</button>${helpBtn("ck","❓💡 たしかめって?")}${helpBtn("marks","✅⚠️の意味")}${ME.lifeSet?"":`<button class="fchip" data-lifeopen="1">🙋 自分に関係あるものに印</button>`}</div>
       <ol class="ten${(LOOK.len||"short")==="short"?" short":""}" style="margin-top:10px">${(()=>{ TEN_USED=new Set(); return ""; })()}${t.map((n,i)=>{
         const big=i<3; const sr=srcOf(n); const nv=(!n.ex&&!n.tab&&sr&&sr.nk)?sr.nk:""; const link=n.ex||n.tab||nv; const wt=newsWeight(n); const mine=isLocal(n.title+" "+(n.text||""),sr);
         return `<li class="${big?'big':''} w${wt.lv}${mine?' mytown':''}">${pinBtn({k:"t|"+n.title,h:n.title,g:n.g,d:(NEWS[0]||{}).d,ex:n.ex},"abs")}<button class="row${link?' link':''}"${n.ex?` data-ex="${n.ex}"`:''}${n.tab?` data-tab="${n.tab}"`:''}${nv?` data-nv="${esc(nv)}"`:''} ${link?'':'tabindex="-1"'}>
           <span class="rank">${i+1}</span>
           <span>${big&&ILL[n.ill||n.ex]?`<div class="ill">${ILL[n.ill||n.ex]}</div>`:""}<span class="meta"><span class="chip ${n.g}">${GN[n.g]}</span>${topicChip(n)}${whoChip(n)}${n.ok?`<span class="badge-ok tap" role="button" tabindex="0" data-trust="${esc(n.title)}" data-ok="1" title="タップで出典">✅<small style="font-size:.82rem;font-weight:700;margin-left:2px">確認ずみ</small></span>`:`<span class="badge-one tap" role="button" tabindex="0" data-trust="${esc(n.title)}" data-ok="0" title="タップでわけ">⚠️ 1社</span>`}${mine?'<span class="heat town">🏠 あなたの街</span>':""}${wt.lv>=2?`<span class="heat" title="この3日で関連ニュース${wt.n}件">🔥</span>`:""}</span>
           ${(()=>{ const e=enOf("top10",i); if(langMode()==="en"&&e) return `<h3 lang="en">${n.icon} ${esc(e.t)}</h3>${e.x?`<p lang="en">${esc(e.x)}</p>`:""}<p class="jsub">${esc(n.title)}</p>${(e.w||[]).length?`<span class="enw">${e.w.map(([a,b])=>`<i>📘 ${esc(a)} = ${esc(b)}</i>`).join("")}</span>`:""}<span class="ensay" role="button" tabindex="0" data-say="${esc(e.t+". "+(e.x||""))}">🔊 English</span>`; return `<h3>${n.icon} <span class="tl-long">${kn(hlMk(esc(n.titleM||n.title)))}</span>${n.s?`<span class="tl-s">${kn(hlMk(esc(n.sM||n.s)))}</span>`:""}</h3>${n.point&&(LOOK.len||"short")!=="short"?`<p class="ten-pt">👉 ${kn(hlMk(esc(n.pointM||n.point)))}</p>`:""}${n.easy&&easyOn()?`<p class="kt">${keyText(n.easy)}</p><p class="hint" style="margin:2px 0 0">やさしい版</p>`:n.text?`<p class="kt">${keyText(n.textM||n.text)}</p>`:""}${enBlock(e)}`; })()}
-          ${srcLine(n)}<span class="ten-ft">${link?`<span class="more">${n.ex?'くわしい解説 →':n.tab?'グラフを見る →':'📰 くわしく →'}</span>`:''}<span class="sh-btn" role="button" tabindex="0" data-share="t:${i}" aria-label="このニュースを送る">📤 送る</span></span></span>${thumbHTML(n,i===0&&(LOOK.len||"short")==="short",TEN_USED)}</button>${n.point&&(LOOK.len||"short")==="short"?`<details class="pt"><summary>💭 ここがポイント</summary>${kn(hlMk(esc(n.pointM||n.point)))}</details>`:""}</li>`;}).join("")}</ol>
+          ${srcLine(n)}<span class="ten-ft">${link?`<span class="more">${n.ex?'くわしい解説 →':n.tab?'グラフを見る →':'📰 くわしく →'}</span>`:''}<span class="sh-btn" role="button" tabindex="0" data-share="t:${i}" aria-label="このニュースを送る">📤 送る</span></span></span>${thumbHTML(n,i===0&&(LOOK.len||"short")==="short",TEN_USED)}</button>${n.point&&(LOOK.len||"short")==="short"?`<details class="pt"><summary>💭 ここがポイント</summary>${kn(hlMk(esc(n.pointM||n.point)))}</details>`:""}${ckTenHTML(n,n.g,(LOOK.len||"short")==="short")}</li>`;}).join("")}</ol>
       ${thumbCredit(t)}
     </section>`;
   S.mood=moodCard();
@@ -2863,13 +2884,13 @@ if("serviceWorker" in navigator){ window.addEventListener("load",()=>{ navigator
 // ===== クイズ =====
 // 🔁 まちがえた問題(20問まで、同じ問題は1回)。正解したら一覧から消える。ごはんは出ない(くり返しかせぎを防ぐ)
 function quizWrongAdd(q){ ME.quizWrong=ME.quizWrong||[]; if(ME.quizWrong.some(x=>x.q===q.q)) return; ME.quizWrong.push({q:q.q,o:q.o,a:q.a,e:q.e,d:TODAY}); ME.quizWrong=ME.quizWrong.slice(-20); saveMe(); }
-function drawReview(i){ const box=document.getElementById("quiz"); if(!box) return; const W=ME.quizWrong||[];
-  if(!W.length||i>=W.length){ box.innerHTML=`<div class="qn"><span>🔁 まちがえた問題</span></div><div class="qq" style="font-size:1.1rem">${W.length?"ひととおり見ました。":"ぜんぶ正解ずみ! 🎉"}</div><button class="fchip" id="qback" style="margin-top:10px">← 今日のクイズにもどる</button>`; document.getElementById("qback").onclick=()=>{ const sc=+(store.get("nw-quiz-"+D.updated.slice(0,10))||0); drawQuiz(D.quiz.length,D.quiz.map((_,i)=>i<sc)); }; return; }
+function drawReview(i){ const box=document.getElementById("quiz"); if(!box) return; const W=(ME.quizWrong||[]).filter(x=>x.d<TODAY);
+  if(!W.length||i>=W.length){ box.innerHTML=`<div class="qn"><span>🔁 ふくしゅう(きのうまでに まちがえた問題)</span></div><div class="qq" style="font-size:1.1rem">${W.length?"ひととおり見ました。":"ぜんぶ正解ずみ! 🎉"}</div><button class="fchip" id="qback" style="margin-top:10px">← 今日のクイズにもどる</button>`; document.getElementById("qback").onclick=()=>{ const sc=+(store.get("nw-quiz-"+D.updated.slice(0,10))||0); drawQuiz(D.quiz.length,D.quiz.map((_,i)=>i<sc)); }; return; }
   const q=W[i];
   box.innerHTML=`<div class="qn"><span>🔁 まちがえた問題 ${i+1}/${W.length}</span><small class="hint">${esc(mdLabel(q.d))}の問題</small></div><div class="qq">${esc(q.q)}</div><div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><div id="qexp"></div>`;
   box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ const k=+b.dataset.k; const ok=k===q.a;
     box.querySelectorAll(".opt").forEach(x=>{ x.disabled=true; if(+x.dataset.k===q.a) x.classList.add("right"); }); if(!ok) b.classList.add("wrong");
-    if(ok){ ME.quizWrong=W.filter(x=>x!==q); saveMe(); }
+    if(ok){ ME.quizWrong=(ME.quizWrong||[]).filter(x=>x!==q); saveMe(); }
     document.getElementById("qexp").innerHTML=`<div class="exp"><b>${ok?"⭕ 正解! 一覧から消えました":"❌ もう一度あとで"}</b> ${esc(q.e)}</div><button class="fchip" id="qnext" style="margin-top:10px">${ok?"次へ →":"次へ →"}</button>`;
     document.getElementById("qnext").onclick=()=>drawReview(ok?i:i+1); }); }
 // 🧠 今日の3問クイズへ すぐ飛ぶ(ふつうモードでは「➕ ほかにも」の中にあるので、開いてから光らせる。2026-12-10)
@@ -2882,18 +2903,30 @@ function goQuiz(){ if(!(D.quiz&&D.quiz.length)){ toast("きょうは クイズ�
     if(!q.innerHTML.trim()){ try{ drawQuiz(0,[]); }catch(_){} }
     q.scrollIntoView({block:"center",behavior:"smooth"}); q.classList.add("sh-hit"); setTimeout(()=>q.classList.remove("sh-hit"),2400); },260); }
 document.addEventListener("click",e=>{ if(e.target.closest("[data-quizgo]")){ e.preventDefault(); goQuiz(); } });
-function drawQuiz(i,res){
-  const box=document.getElementById("quiz"); if(!box) return; const Q=D.quiz;
+// 今日の3問: 1回目の 答えだけ 記録(2026-12-15 深夜)。まちがえても 答えは すぐ 見せず、読んでから もう一度(2回まで)。満点と 🍙 は 1回目の 正解だけ。「もう一度」は れんしゅう(記録は 変わらない)
+function quizF(){ ME.quizF=ME.quizF||{}; const k=D.updated.slice(0,16); if(!ME.quizF[k]){ ME.quizF[k]=[]; const ks=Object.keys(ME.quizF).sort(); while(ks.length>8) delete ME.quizF[ks.shift()]; } return ME.quizF[k]; }
+function quizNews(q){ try{ const qq=gdQuery(q.q+" "+(q.e||"")); let best=-1,bs=0; D.top10.forEach((t,i)=>{ const sc=gdScore(qq,t.title+" "+(t.text||"")); if(sc>bs){ bs=sc; best=i; } }); return bs>=0.18?best:-1; }catch(_){ return -1; } }
+function drawQuiz(i,res,practice){
+  const box=document.getElementById("quiz"); if(!box) return; const Q=D.quiz; const F=quizF(); const dk=D.updated.slice(0,10);
+  if(!practice){ if(i===0&&!(res&&res.length)){ let k=0; while(k<Q.length&&F[k]!=null) k++; i=k; } res=Q.map((_,k)=>F[k]); }
   const dots=`<span class="dots">${Q.map((_,k)=>`<i class="${res[k]===true?'r':res[k]===false?'w':''}${k===i?' c':''}"></i>`).join("")}</span>`;
-  if(i>=Q.length){ const sc=res.filter(Boolean).length; store.set("nw-quiz-"+D.updated.slice(0,10),String(sc)); ME.quiz[D.updated.slice(0,10)]=Math.max(+ME.quiz[D.updated.slice(0,10)]||0,sc); saveMe(); checkBadges();
-    box.innerHTML=`<div class="qn"><span>🧠 今日の${Q.length}問クイズ</span>${dots}</div><div class="qq" style="font-size:1.3rem">${sc}問 正解! ${sc===Q.length?"🎉 満点":sc>0?"👏":"また明日!"}</div>${vsResult(sc)}<p class="hint" style="margin:0">答えはニュース10と解説にのっています。</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="fchip" id="qvs">⚔️ ${VS?"結果を送り返す":"友だちに挑戦状を送る"}</button><button class="fchip" id="qre">もう一度</button>${(ME.quizWrong||[]).length?`<button class="fchip" id="qrev">🔁 まちがえた問題(${(ME.quizWrong||[]).length})</button>`:""}<button class="fchip" id="qmore">📖 おかわりクイズ(マイ) →</button>${petInit().food>0?`<button class="fchip" data-feed="1">🍙 ×${petInit().food} ${esc(petName())}にあげる</button>`:""}</div>`;
-    document.getElementById("qvs").onclick=()=>sendChallenge(sc,Q.length); document.getElementById("qre").onclick=()=>drawQuiz(0,[]); const qrv=document.getElementById("qrev"); if(qrv) qrv.onclick=()=>drawReview(0); document.getElementById("qmore").onclick=()=>go("my"); box.querySelectorAll("[data-feed]").forEach(b=>b.onclick=()=>petFeed(b)); return; }
-  const q=Q[i];
-  box.innerHTML=`<div class="qn"><span>🧠 今日の${Q.length}問クイズ ・ ${i+1}問目</span>${dots}</div><div class="qq">${esc(q.q)}</div><div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><div id="qexp"></div>`;
+  if(i>=Q.length&&practice){ const sc=res.filter(Boolean).length; box.innerHTML=`<div class="qn"><span>🧠 れんしゅう</span>${dots}</div><div class="qq" style="font-size:1.2rem">れんしゅうは ${sc}問 正解</div><p class="hint" style="margin:0">れんしゅうでは、記録も ごはんも 変わりません。</p><button class="fchip" id="qback2" style="margin-top:10px">← 結果に もどる</button>`; document.getElementById("qback2").onclick=()=>drawQuiz(Q.length,[]); return; }
+  if(i>=Q.length){ const sc=Q.filter((_,k)=>F[k]===true).length; store.set("nw-quiz-"+dk,String(sc)); ME.quiz[dk]=Math.max(+ME.quiz[dk]||0,sc); saveMe(); checkBadges();
+    const W=ME.quizWrong||[]; const old=W.filter(x=>x.d<TODAY).length; const tdW=W.length-old;
+    box.innerHTML=`<div class="qn"><span>🧠 今日の${Q.length}問クイズ</span>${dots}</div><div class="qq" style="font-size:1.3rem">1回目で ${sc}問 正解! ${sc===Q.length?"🎉 満点":sc>0?"👏":"また明日!"}</div>${vsResult(sc)}<p class="hint" style="margin:0">記録は 1回目の 答えです。${tdW?`まちがえた ${tdW}問は、あした「🔁 ふくしゅう」に 出ます。`:"答えは ニュース10と 解説に のっています。"}</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="fchip" id="qvs">⚔️ ${VS?"結果を送り返す":"友だちに挑戦状を送る"}</button><button class="fchip" id="qre">もう一度(れんしゅう)</button>${old?`<button class="fchip" id="qrev">🔁 ふくしゅう(${old})</button>`:""}<button class="fchip" id="qmore">📖 おかわりクイズ(マイ) →</button>${petInit().food>0?`<button class="fchip" data-feed="1">🍙 ×${petInit().food} ${esc(petName())}にあげる</button>`:""}</div>`;
+    document.getElementById("qvs").onclick=()=>sendChallenge(sc,Q.length); document.getElementById("qre").onclick=()=>drawQuiz(0,[],true); const qrv=document.getElementById("qrev"); if(qrv) qrv.onclick=()=>drawReview(0); document.getElementById("qmore").onclick=()=>go("my"); box.querySelectorAll("[data-feed]").forEach(b=>b.onclick=()=>petFeed(b)); return; }
+  const q=Q[i]; const wrongs=[]; const ni=practice?-1:quizNews(q);
+  box.innerHTML=`<div class="qn"><span>🧠 今日の${Q.length}問クイズ ・ ${i+1}問目${practice?"(れんしゅう)":""}</span>${dots}</div><div class="qq">${esc(q.q)}</div><div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><div id="qexp">${practice?"":`<p class="hint" style="margin:8px 0 0">1回目の 答えが 記録に なります。</p>`}</div>`;
+  const reveal=(ok,got)=>{ box.querySelectorAll(".opt").forEach(x=>{ x.disabled=true; if(+x.dataset.k===q.a) x.classList.add("right"); });
+    document.getElementById("qexp").innerHTML=`<div class="exp"><b>${ok?(wrongs.length?"⭕ こんどは 正解(記録は 1回目の 答えです)":"⭕ 正解!"):"❌ ざんねん"}</b> ${got?`🍙 ${esc(petName())}のごはんを1つゲット! `:""}${esc(q.e)}</div><button class="fchip" id="qnext" style="margin-top:10px">${i+1<Q.length?"次の問題 →":"結果を見る →"}</button>`;
+    document.getElementById("qnext").onclick=()=>drawQuiz(i+1,res,practice); };
   box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ const k=+b.dataset.k; const ok=k===q.a;
-    box.querySelectorAll(".opt").forEach(x=>{x.disabled=true; if(+x.dataset.k===q.a) x.classList.add("right");}); if(!ok) b.classList.add("wrong");
-    res[i]=ok; if(!ok) quizWrongAdd(q); const got=ok?petEarn("q|"+TODAY+"|"+D.updated.slice(0,16)+"|"+i,1):0; document.getElementById("qexp").innerHTML=`<div class="exp"><b>${ok?"⭕ 正解!":"❌ ざんねん"}</b> ${got?`🍙 ${esc(petName())}のごはんを1つゲット! `:""}${esc(q.e)}</div><button class="fchip" id="qnext" style="margin-top:10px">${i+1<Q.length?"次の問題 →":"結果を見る →"}</button>`;
-    document.getElementById("qnext").onclick=()=>drawQuiz(i+1,res); });
+    if(practice){ res[i]=ok; if(!ok) b.classList.add("wrong"); reveal(ok,0); return; }
+    if(ok){ const first=wrongs.length===0; let got=0; if(F[i]==null){ F[i]=first; saveMe(); if(first) got=petEarn("q|"+TODAY+"|"+D.updated.slice(0,16)+"|"+i,1); } res[i]=F[i]; reveal(true,got); return; }
+    wrongs.push(k); b.classList.add("wrong"); b.disabled=true; if(F[i]==null){ F[i]=false; quizWrongAdd(q); saveMe(); } res[i]=false;
+    if(wrongs.length>=Math.min(2,q.o.length-1)){ reveal(false,0); return; }
+    const t=ni>=0?D.top10[ni]:null;
+    document.getElementById("qexp").innerHTML=`<div class="exp"><b>ちがうようです。</b> 答えは まだ 見せません。ニュースを 読んで、もう一度 えらんでね(あと1回。記録は 1回目の 答えです)。</div>${t?`<details class="qread"><summary>📄 この問題の ニュースを 読む(ニュース10の ${ni+1}位)</summary><p class="kt">${keyText(t.textM||t.text||t.title)}</p></details>`:""}`; });
 }
 
 // ===== 動くニュース(ストーリー) =====
@@ -3492,7 +3525,7 @@ function relEx(n){ const map={saudi:"サウジ・中東",tax:"消費減税",cybe
     else if(e.name&&e.name.length>=4&&n.h.includes(e.name.slice(0,4))) hit=true; else { try{ if(gdScore(gdQuery(e.name),n.h)>=0.5) hit=true; }catch(_){} }
     if(hit) out.push([k,e]); }); return out.slice(0,2); }
 function newsTrust(n){ if(n.info) return "📌 話題: 会社・団体・役所などの公式発表や、専門のサイトから集めたものです(1つの情報源)。"; if(n.ok) return "✅ 別々の報道機関が2社以上、同じ内容を伝えています。数字や日付は記事どうしをつき合わせています。"; return "⚠️ いまのところ1社だけ、または見出しだけで確かめたニュースです。ほかの社でも確かめられたら ✅ に変わります。"; }
-function openNews(n,side){ if(!n) return; try{ wishMark("g:"+n.g); }catch(_){} advNv(n); rdMark(n); if(side) SH_SIDE=true; track("/news/"+n.g,"ニュースのページ: "+GN[n.g]);
+function openNews(n,side){ if(!n) return; rdMark(n); if(side) SH_SIDE=true; track("/news/"+n.g,"ニュースのページ: "+GN[n.g]);
   const sh=document.getElementById("sheet"); const prefs=newsPrefs(n); const pl=placeOf(n); const outs=newsOuts(n.s); const rel=relNews(n); const exs=relEx(n);
   const preds=(n.p?n.p.split("・"):[]).map(id=>D.predictions.find(p=>p[0]===id)).filter(Boolean);
   const yr=n.d.slice(0,4)!==TODAY.slice(0,4)?n.d.slice(0,4)+"年 ":"";
@@ -3502,8 +3535,9 @@ function openNews(n,side){ if(!n) return; try{ wishMark("g:"+n.g); }catch(_){} a
     <header class="ex-hero" data-g="${esc(n.g)}"><div class="ex-hero-in"><span class="ex-hero-ic" aria-hidden="true">${ROOM[n.g]||"📰"}</span>
       <div><span class="ex-st">${GN[n.g]||""}</span> ${newsBadge(n,true)}${isLocal(n.h,n)?' <span class="chip">🏠 わたしの街</span>':""}<h1 class="ex-ttl nv-ttl">${esc(n.h)}</h1></div></div>
       <div class="ex-meta"><span>📅 ${yr}${esc(mdLabel(n.d))}</span>${place}${n.th?`<span>🏷️ ${esc(n.th)}</span>`:""}</div></header>
-    <div id="nvBrief"><div class="kid"><div class="l">📝 なにがあった?</div><p class="hint" style="margin:4px 0 0">概要を読み込んでいます…</p></div></div>
+    <div id="nvNazo"></div><div id="nvBrief"><div class="kid"><div class="l">📝 なにがあった?</div><p class="hint" style="margin:4px 0 0">概要を読み込んでいます…</p></div></div>
     <div class="ex-acts"><button class="fchip" id="nvSpeak">🔊 聞く</button>${exs.length?`<button class="chat-go" data-ex="${exs[0][0]}">💡 くわしい解説を読む</button>`:""}<button class="fchip" id="nvFind">🔎 このことばで探す</button></div>
+    <div id="nvCk"></div>
     <div class="blk"><h3>📣 だれが伝えた?</h3>${outs.length?`<div class="chips" style="margin-bottom:6px">${outs.map(o=>`<span class="fchip" style="pointer-events:none">${esc(o)}</span>`).join("")}</div>`:""}<p class="ex-p" style="margin:0"><span class="hint">出典:</span> ${esc(n.s||"—")}</p><p class="hint" style="margin-top:6px">${newsTrust(n)}</p></div>
     ${exs.length?`<div class="blk"><h3>💡 くわしい解説</h3><div class="exgrid">${exs.map(([k,e])=>exCard(k,e)).join("")}</div></div>`:""}
     ${rel.length>1?`<div class="blk"><h3>📅 同じ話題の記録</h3><ol class="tl nv-tl">${rel.map(x=>x===n?`<li class="now"><b>${esc(mdLabel(x.d))}</b><span class="nv-here">${esc(x.h)} <small class="hint">← このニュース</small></span></li>`:`<li><b>${esc(mdLabel(x.d))}</b><button class="linkish nv-rel" data-nv="${esc(nkey(x))}">${esc(x.h)}</button> ${newsBadge(x)}</li>`).join("")}</ol><div class="hint">同じテーマ、または見出しが似ている記録(前後2週間)です。押すとそのニュースのページへ。</div></div>`:""}
@@ -3521,7 +3555,7 @@ function openNews(n,side){ if(!n) return; try{ wishMark("g:"+n.g); }catch(_){} a
   sh.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>openEx(b.dataset.ex));
   sh.querySelectorAll(".nv-rel").forEach(b=>b.onclick=()=>{ const x=newsFind(b.dataset.nv); if(x) openNews(x,true); });
   let briefTxt=""; sh.querySelector("#nvSpeak").onclick=()=>sayJa(n.h+"。"+(briefTxt||""));
-  briefOf(n).then(b=>{ const box=sh.querySelector("#nvBrief"); if(!box) return; if(b){ briefTxt=b; const S=String(b).split(/(?<=。)/).map(x=>x.trim()).filter(Boolean);
+  briefOf(n).then(b=>{ const box=sh.querySelector("#nvBrief"); if(!box) return; setTimeout(()=>{ try{ nvCkMount(n,b); }catch(_){} },0); if(b){ briefTxt=b; const S=String(b).split(/(?<=。)/).map(x=>x.trim()).filter(Boolean);
       box.innerHTML=`<div class="kid"><div class="l">📝 なにがあった?</div><h2>${esc(S[0]||b)}</h2></div>${S.length>1?`<div class="blk" id="nv-more"><h3>💡 もう少しくわしく</h3><ol class="nv-steps">${S.slice(1).map(x=>`<li>${exTxt(x)}</li>`).join("")}</ol></div>`:""}`; try{ applyRuby(); }catch(_){} }
     else box.innerHTML=`<div class="kid"><div class="l">📝 なにがあった?</div><p class="hint" style="margin:4px 0 0">このニュースの概要は、まだ書かれていません${n.d<"2026-10-28"?"(概要は 2026年10月28日 以降の記録から順に足しています)":"(次の更新で入ります)"}。見出し・出典・同じ話題の記録・解説を見てください。</p></div>`; }); }
 // 見出しを押すと、そのニュースのページを開く(さがす・あなた向け・わたしの街・解説の関係するニュース・記録したニュースすべて)
@@ -5251,7 +5285,7 @@ const ADV_CNT={ ex:(f,t)=>advSum("ex",f,t), nv:(f,t)=>advSum("nv",f,t), word:(f,
   lang:(f,t)=>Object.values(ME.langSeen||{}).filter(d=>typeof d==="string"&&d.slice(0,10)>=f&&d.slice(0,10)<=t).length };
 
 // ---- 📒 ぼうけん手帳: 毎週5つ(読む3つ+ペット2つ)。1つできるとスタンプ1こ。ぜんぶで🍙×3 ----
-const MISSIONS=[["ex2","💡","くわしい解説を2本読む",2,"ex","r"],["nv5","📰","ニュースのページを5本開く",5,"nv","r"],["g2","📂","",2,"g","r"],["pf1","🧠","クイズで満点を1回とる",1,"perfect","r"],
+const MISSIONS=[["ex2","💡","くわしい解説を2本読む",2,"ex","r"],["nv5","📰","ニュースが 5本 わかる(💡 たしかめ)",5,"nv","r"],["g2","📂","",2,"g","r"],["pf1","🧠","クイズで満点を1回とる",1,"perfect","r"],
   ["wd3","📖","ことばを3つ調べる",3,"word","r"],["dy4","📅","アプリを4日開く",4,"days","r"],["lg3","🌍","ことばで世界一周で3語おぼえる",3,"lang","r"],["pq3","🐣","ペットのニュースクイズで3問正解",3,"pq","r",()=>petStage().i>0],
   ["fd3","🍙","ペットにごはんを3回あげる",3,"feed","p"],["lv10","💞","なかよしを10ふやす",10,"love","p"],["tr2","🎒","ともだちに おつかいを2回たのむ",2,"trip","p",()=>friendOn()],["cd3","📮","絵はがきを3まい受けとる",3,"card","p",()=>petStage().i>0],
   ["gm2","🎮","ボールキャッチか ことば合わせで2回あそぶ",2,"game","p",()=>petStage().i>0],["ck1","🍳","ごはんづくりを1回する",1,"cook","p",()=>petStage().i>0],["wk2","👣","おさんぽに2回行く",2,"walk","p",()=>petStage().i>0]];
@@ -5313,7 +5347,7 @@ function decoAuto(k){ const R=petRoom(); R.deco=R.deco||[]; if(!R.deco.includes(
 
 // ---- 🎪 季節のイベント(期間中に3つの目標。ぜんぶできると限定のかざり・服) ----
 const EVENTS=[
-  ["aki","🍁","秋の よみもの週間","11-20","12-07",[["💡","くわしい解説を3本読む",3,"ex"],["📖","ことばを5つ調べる",5,"word"],["📰","ニュースのページを8本開く",8,"nv"]],"ev:aki"],
+  ["aki","🍁","秋の よみもの週間","11-20","12-07",[["💡","くわしい解説を3本読む",3,"ex"],["📖","ことばを5つ調べる",5,"word"],["📰","ニュースが 8本 わかる(💡 たしかめ)",8,"nv"]],"ev:aki"],
   ["xmas","🎄","クリスマスの じゅんび","12-12","12-25",[["📅","アプリを5日開く",5,"days"],["🍙","ペットにごはんを5回あげる",5,"feed"],["💞","なかよしを15ふやす",15,"love"]],"w:beanie"],
   ["ny","🎍","お正月の よみはじめ","12-29","01-07",[["💡","くわしい解説を2本読む",2,"ex"],["🧠","クイズで満点を1回とる",1,"perfect"],["📮","絵はがきを3まい受けとる",3,"card"]],"ev:ny"],
   ["spring","🌸","春の おさんぽ週間","03-20","04-10",[["📅","アプリを5日開く",5,"days"],["👣","おさんぽに2回行く",2,"walk"],["📖","ことばを5つ調べる",5,"word"]],"ev:spring"],
@@ -6018,7 +6052,7 @@ function acInfo(){ const T=townT(); toast(`🌰 どんぐりは いま ${T.ac}�
 function acPill(short){ return `<button class="ac-pill" data-acinfo="1" aria-label="どんぐりの数">🌰 ${short?"":"どんぐり "}<b data-acn="1">${townT().ac}</b>こ</button>`; }
 const ISL_EXP={11:{rd:10,sc:15},13:{rd:40,sc:40,pf:3},15:{rd:100,sc:80,pf:8}};
 function islRdN(){ try{ return Object.values(rdR().g).reduce((a,b)=>a+(+b||0),0); }catch(_){ return 0; } }
-function islExp(){ islT(); const nx=ISL_SIZES[ISL_SIZES.indexOf(ISL_W)+1]; if(!nx) return null; const E=ISL_EXP[nx]; const rows=[["📖","ニュースを 読んだ数",islRdN(),E.rd,"本"],["🏝️","しまの にぎわい",islScore(),E.sc,""]]; if(E.pf){ let n=0; try{ n=Object.keys(rdR().pf).length; }catch(_){} rows.push(["🗾","読んだ 都道府県",n,E.pf,"こ"]); } return {nx,rows,ok:rows.every(r=>r[2]>=r[3])}; }
+function islExp(){ islT(); const nx=ISL_SIZES[ISL_SIZES.indexOf(ISL_W)+1]; if(!nx) return null; const E=ISL_EXP[nx]; const rows=[["💡","わかった ニュースの数",islRdN(),E.rd,"本"],["🏝️","しまの にぎわい",islScore(),E.sc,""]]; if(E.pf){ let n=0; try{ n=Object.keys(rdR().pf).length; }catch(_){} rows.push(["🗾","わかった 都道府県",n,E.pf,"こ"]); } return {nx,rows,ok:rows.every(r=>r[2]>=r[3])}; }
 function islExpHTML(){ const e=islExp(); if(!e) return `<div class="isl-exp done"><b>🗺️ しまの広さ ${ISL_W}×${ISL_W}マス(${ISL_N}マス)</b><div class="hint">いちばん 広い しまです! ここまで ひろげました。</div></div>`;
   const left=e.rows.filter(r=>r[2]<r[3]).map(r=>`${r[0]} あと ${r[3]-r[2]}${r[4]||"こ"}`).join(" ・ ");
   return `<div class="isl-exp${e.ok?" ok":""}"><b>🗺️ しまを ひろげる</b>
@@ -6520,13 +6554,105 @@ SECRETS.push(["mgall","🕹️","ゲームずき","1日で ミニゲームを �
 
 // ---- 📖 よんだ手帳(2026-12-07: ニュースを1本読むごとに しるしが残る。スマホの中だけ) ----
 const RD_TIER=[[5,"🥉"],[15,"🥈"],[30,"🥇"],[60,"💎"],[100,"👑"]];
+// ===== 💡 たしかめ(2026-12-15 深夜・持ち主から「雑に読んでも やり直せる・開くだけで ごほうびが出る。理解して読むことに 楽しさを」) =====
+// 「開いた」ではなく「わかった」(たしかめに 正解)を 数える。1回目の 答えが 記録。まちがえても 答えは すぐ 見せない(えらべるのは 2回まで)。何も 減らさない。
+const CK_ITEMS={};   // キー → {q:{q,o,a,e},g,h,th,n(記録),text,textM,ex,src:"ck"(更新のとき書いた問題)|"auto"(概要から)|"head"(見出し)}
+const CK_TRY=2;
+const CK_SAD=/死亡|死去|遺体|殺|重体|重傷|けが|負傷|亡くな|行方不明|入院|容体|訃報|自殺|虐待|性的|わいせつ|暴行/;   // つらい できごとは、自動の 問題に しない
+let CK_TOP=null;
+function ckValid(c){ return !!(c&&typeof c.q==="string"&&c.q&&Array.isArray(c.o)&&c.o.length>=2&&c.o.length<=4&&Number.isInteger(c.a)&&c.a>=0&&c.a<c.o.length); }
+function ckR(){ const R=rdR(); R.uk=R.uk||{}; if(!R.ut||R.ut.d!==TODAY) R.ut={d:TODAY,k:{}}; return R; }
+function ckKeyOf(t){ let sr=null; try{ sr=srcOf(t); }catch(_){} return (sr&&sr.nk)||("t|"+hid(t.title)); }
+function ckDay(n){ return new Date(Date.parse(TODAY)+n*864e5).toISOString().slice(0,10); }
+function ckOrder(key,q,salt){ const r=seeded("ck"+key+(salt||"")); const ix=q.o.map((_,i)=>i); for(let i=ix.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); const t=ix[i]; ix[i]=ix[j]; ix[j]=t; } return ix; }
+function ckTopItem(t,g){ let n=null; try{ const sr=srcOf(t); if(sr&&sr.nk) n=newsFind(sr.nk); }catch(_){} return {q:{q:t.ck.q,o:t.ck.o,a:t.ck.a,e:t.ck.e||""},g:g,h:t.s||t.title,th:(n&&n.th)||"",n:n,text:t.text||"",textM:t.textM||"",pt:t.pointM||t.point||"",ex:t.ex||"",src:"ck"}; }
+function ckTopMap(){ if(CK_TOP) return CK_TOP; CK_TOP={}; try{ (D.three||[]).forEach(x=>{ if(ckValid(x.ck)) CK_TOP[ckKeyOf(x)]=ckTopItem(x,x.tone); }); (D.top10||[]).forEach(t=>{ if(ckValid(t.ck)) CK_TOP[ckKeyOf(t)]=ckTopItem(t,t.g); }); }catch(_){} return CK_TOP; }
+function ckState(key){ const R=ckR(); const u=R.uk[key]; if(u&&u.f>=0) return {done:1,first:u.f===1,w:[]}; const st=R.ut.k[key]||{w:[]}; return {done:0,fail:!!st.x||!!(u&&u.f===-1&&u.d===TODAY),w:st.w||[]}; }
+function ckHTML(key,opt){ const it=CK_ITEMS[key]; if(!it) return ""; opt=opt||{}; const q=it.q; const s=ckState(key); const ord=ckOrder(key,q); const at=` data-ck="${esc(key)}" data-ckt="${opt.text?1:0}" data-cki="${opt.idk?1:0}"`;
+  const head=`<div class="ck-q"><span class="ck-l">💡 たしかめ</span><b>${esc(q.q)}</b></div>`;
+  if(s.done||s.fail){ return `<div class="ck ${s.done?"ok":"ng"}"${at}>${head}<div class="ck-o">${ord.map(i=>`<button class="ck-b${i===q.a?" right":""}" disabled>${i===q.a?"⭕ ":""}${esc(q.o[i])}</button>`).join("")}</div><div class="ck-r">${s.done?`<b>${s.first?"⭐ いっぱつで わかりました。":"💡 わかりました。"}</b>`:`<b>🔁 あした もう一度 聞きます。</b>`}${q.e?" "+esc(q.e):""}</div></div>`; }
+  const read=opt.text&&it.text?`<div class="ck-read"><span class="ck-l">📄 まず 読む</span>${it.pt?`<p class="ten-pt">👉 ${kn(hlMk(esc(it.pt)))}</p>`:""}<p class="kt">${keyText(it.textM||it.text)}</p></div>`:"";
+  return `<div class="ck"${at}>${read}${head}<div class="ck-o">${ord.map(i=>{ const w=s.w.includes(i); return `<button class="ck-b${w?" wrong":""}" data-cka="${i}"${w?" disabled":""}>${w?"✕ ":""}${esc(q.o[i])}</button>`; }).join("")}</div><div class="ck-r" aria-live="polite">${s.w.length?`<b>ちがうようです。</b>答えは まだ 見せません。もう一度 読んでから えらんでね(あと1回)。`:`読んでから えらんでね。<b>1回目の 答えが 記録</b>に なります。`}</div>${opt.idk&&(it.n||it.ex)?`<button class="linkish ck-idk" data-ckidk="${esc(key)}">🤔 わからない → くわしく 読みに行く</button>`:""}</div>`; }
+function ckTeaser(key,text){ const it=CK_ITEMS[key]; if(!it) return ""; const s=ckState(key); const at=` data-cktz="${esc(key)}" data-cktext="${text?1:0}"`;
+  if(s.done) return `<div class="ck-tz done"${at}><span class="ck-done">${s.first?"⭐":"💡"} わかった</span><span class="ck-tq">${esc(it.q.q)}</span></div>`;
+  return `<div class="ck-tz"${at}><button class="ck-open" data-ckopen="${esc(key)}"><span class="ck-tq">❓ ${esc(it.q.q)}</span><b>${s.fail?"🔁 あした":"💡 答える"}</b></button></div>`; }
+function ckTenHTML(t,g,text){ try{ if(!ckValid(t.ck)) return ""; const key=ckKeyOf(t); CK_ITEMS[key]=ckTopMap()[key]||ckTopItem(t,g); return ckTeaser(key,text); }catch(_){ return ""; } }
+function ckRefresh(key){ document.querySelectorAll("[data-ck]").forEach(b=>{ if(b.dataset.ck===key) b.outerHTML=ckHTML(key,{text:b.dataset.ckt==="1",idk:b.dataset.cki==="1"}); });
+  document.querySelectorAll(".ck-tz:not(.open)").forEach(z=>{ if(z.dataset.cktz===key) z.outerHTML=ckTeaser(key,z.dataset.cktext==="1"); });
+  const it=CK_ITEMS[key]; const rc=document.querySelector("#sheet #rdCard"); if(rc&&it&&it.n) rc.outerHTML=rdCardHTML(it.n); const nz=document.querySelector("#sheet #nvNazo"); if(nz&&ckState(key).done) nz.innerHTML=""; try{ applyRuby(); }catch(_){} }
+function ckKeep(key,it,f,days){ const R=ckR(); const old=R.uk[key]; R.uk[key]={d:TODAY,f:f,h:String(it.h||"").slice(0,80),g:it.g||"",th:it.th||"",q:{q:it.q.q,o:it.q.o,a:it.q.a,e:it.q.e||""},s:(old&&old.s)||0,nd:it.src==="head"?null:ckDay(days)};
+  const ks=Object.keys(R.uk); if(ks.length>60) ks.sort((a,b)=>R.uk[a].d<R.uk[b].d?-1:1).slice(0,ks.length-60).forEach(k=>delete R.uk[k]); }
+// 数える(前は ページを 開いたときに 数えていた)
+function rdCount(it){ const R=rdR(); const g=it.g; if(GN[g]) R.g[g]=(R.g[g]||0)+1; R.day[TODAY]=(R.day[TODAY]||0)+1; ((it.n&&it.n.pf)||[]).forEach(p=>{ if(/[都道府県]$/.test(p)&&!R.pf[p]) R.pf[p]=TODAY; });
+  const ds=Object.keys(R.day).sort(); while(ds.length>60) delete R.day[ds.shift()];
+  const c=R.g[g]; const t=RD_TIER.find(x=>x[0]===c); if(t) setTimeout(()=>toast(`${t[1]} 「${GN[g]}」のニュースが ${c}本 わかりました!`),1900);
+  if(R.day[TODAY]===3){ try{ acAdd(3); }catch(_){} ME.done=ME.done||{}; let g1=0; if(!ME.done[TODAY]){ ME.done[TODAY]=1; const ks=Object.keys(ME.done).sort(); if(ks.length>120) delete ME.done[ks[0]]; try{ g1=petEarn("done:"+TODAY,1); }catch(_){} try{ track("/done","読み終わり"); }catch(_){} }
+    setTimeout(()=>toast(`🏁 きょうの3本が わかりました。読み終わりです(🌰+3${g1?"・🍙 ごはん+1":""})`),3600); }
+  const dc=document.getElementById("doneCard"); if(dc){ try{ dc.outerHTML=doneCard(); }catch(_){} } }
+function ckUnderstood(key,it,first){ const R=ckR(); ckKeep(key,it,first?1:0,2); R.un=(+R.un||0)+1; if(first) R.u1=(+R.u1||0)+1; rdCount(it);
+  try{ knAdd(it.g,first?2:1); adv("g:"+it.g); adv("nv"); wishMark("g:"+it.g); }catch(_){}
+  let pet=""; try{ if(petStage().i>0) pet=`<br><small>${esc(petName())}「${esc(pv(SOFT_RX.test(String(it.h||""))?"…そうだったんだね。おぼえておくよ":"なるほど! おぼえたよ"))}」</small>`; }catch(_){}
+  toast(`${first?"⭐ いっぱつで わかりました":"💡 わかりました"}${pet}`); saveMe(); }
+function ckAnswer(key,idx){ const it=CK_ITEMS[key]; if(!it) return; const R=ckR(); const u=R.uk[key]; if(u&&u.f>=0) return; const st=R.ut.k[key]||(R.ut.k[key]={w:[]}); if(st.x) return;
+  if(idx===it.q.a) ckUnderstood(key,it,st.w.length===0&&!u);
+  else { if(!st.w.includes(idx)) st.w.push(idx); if(st.w.length>=Math.min(CK_TRY,it.q.o.length-1)){ st.x=1; ckKeep(key,it,-1,1); toast("🔁 答えを 出しました。あした もう一度 聞きます(何も へりません)"); } saveMe(); }
+  ckRefresh(key); }
+function ckGoRead(key){ const it=CK_ITEMS[key]; if(!it) return; if(it.n) openNews(it.n); else if(it.ex) openEx(it.ex); }
+// 概要から 自動で作る 問題(更新のときの 問題が ない ニュース用)。見出しに ない 数字 → 見出しに ない ことば → 見出しの ことば の順
+const CK_NUM=/(?:約|およそ)?[0-9０-９][0-9０-９,，.．]*(?:(?:万|億|兆)[0-9０-９,，.．]*)*(?:円|ドル|ユーロ|％|%|人|件|年ぶり|か月|カ月|ヶ月|日間|倍|社|か国|カ国|台|位|歳|キロ|トン|票|議席|点|時間|店|校|世帯|戸|便|隻)/g;
+function ckUnit(x){ return String(x).replace(/^(?:約|およそ)?[0-9０-９万億兆,，.．]+/,""); }
+function ckWords(t){ return (String(t).match(/[一-龥々]{3,}|[ァ-ヶー]{3,}/g)||[]).filter(w=>w.length<=(/^[ァ-ヶー]/.test(w)?12:7)); }   // ことばを とちゅうで 切らない
+const CK_STOP=/^(一部|影響|関係者|時刻|予定|開始|発表|今回|前回|以上|以下|場合|必要|可能|見通し|対象|結果|状態|実際|確認|最初|最大|最高|過去|現在|今後|昨年|今年|来年|午前|午後|同じ|全体|以来|内容|方針|考え|問題|理由|目的|中心|一方|期間|時点|可能性|関係|全国|各地|地域|世界|国内|海外|政府|会社|企業|社長|首相|大統領|選手|監督|チーム|ニュース)$/;
+function ckAuto(n,b){ try{ const S=String(b).split(/(?<=。)/).map(x=>x.trim()).filter(x=>x.length>=8&&!CK_SAD.test(x)); if(!S.length) return null; const r=seeded("ca"+nkey(n)); const pick=a=>a[Math.floor(r()*a.length)];
+    const B=window.NEWS_BRIEF||{}; const same=NEWS.filter(x=>x!==n&&x.g===n.g).slice(0,160).map(x=>B[nkey(x)]).filter(Boolean); const all=same.concat(Object.values(B).filter(x=>x&&x!==b).slice(0,300));
+    const take=(ans,pool)=>{ const o=[ans]; while(o.length<3&&pool.length){ const w=pool.splice(Math.floor(r()*Math.min(pool.length,8)),1)[0]; if(w&&!o.includes(w)) o.push(w); } return o; };
+    for(const sen of S){ const ms=[...new Set(sen.match(CK_NUM)||[])].filter(x=>!n.h.includes(x.replace(/^(約|およそ)/,""))&&!/^[1１](人|社|台|店|校|件)$/.test(x)); if(!ms.length) continue; const ans=pick(ms); const u=ckUnit(ans);
+      const pool=[...new Set(all.flatMap(t=>t.match(CK_NUM)||[]))].filter(x=>x!==ans&&ckUnit(x)===u&&!b.includes(x)).sort((x,y)=>Math.abs(x.length-ans.length)-Math.abs(y.length-ans.length)); if(pool.length<2) continue; const o=take(ans,pool); if(o.length<3) continue;
+      return {q:`「${sen.replace(ans,"□□")}」の □□ に 入るのは?`,o:o,a:0,e:`「${sen}」`,src:"auto"}; }
+    const order=S.length>1?S.slice(1).concat(S[0]):S; const kana=w=>/^[ァ-ヶー]+$/.test(w); const good=w=>w.length>=3&&!CK_STOP.test(w);
+    for(const sen of order){ const ws=[...new Set(ckWords(sen))].filter(w=>good(w)&&!n.h.includes(w)); if(!ws.length) continue; const ans=ws.sort((x,y)=>y.length-x.length)[0];
+      const pool=[...new Set(same.flatMap(t=>ckWords(t)))].filter(w=>good(w)&&w!==ans&&!b.includes(w)&&kana(w)===kana(ans)&&Math.abs(w.length-ans.length)<=1); if(pool.length<2) continue; const o=take(ans,pool); if(o.length<3) continue;
+      return {q:`「${sen.replace(ans,"□□")}」の □□ に 入るのは?`,o:o,a:0,e:`「${sen}」`,src:"auto"}; }
+    return null; }catch(_){ return null; } }
+function ckHead(n){ try{ const W=nvWords(n.h); if(!W.length) return null; const r=seeded("nq"+nkey(n)); const ans=W[Math.floor(r()*W.length)]; const pool=[...new Set(NEWS.filter(x=>x!==n&&x.d===n.d).flatMap(x=>nvWords(x.h)))].filter(w=>w!==ans&&!n.h.includes(w)); if(pool.length<2) return null; const o=[ans]; while(o.length<3&&pool.length){ const w=pool.splice(Math.floor(r()*pool.length),1)[0]; if(w) o.push(w); } return {q:`「${n.h.replace(ans,"□□")}」の □□ に 入るのは?`,o:o,a:0,e:"",src:"head"}; }catch(_){ return null; } }
+// ニュースのページ: 上に ❓ なぞ、概要の すぐ下に 💡 たしかめ
+function nvCkMount(n,b){ const sh=document.getElementById("sheet"); const box=sh&&sh.querySelector("#nvCk"); if(!box) return; const key=nkey(n); let it=ckTopMap()[key]||null;
+  if(!it&&!CK_SAD.test(n.h)){ const q=(b&&ckAuto(n,b))||ckHead(n); if(q) it={q:{q:q.q,o:q.o,a:q.a,e:q.e},g:n.g,h:n.h,th:n.th||"",n:n,src:q.src}; }
+  if(!it){ box.innerHTML=""; const r0=sh.querySelector("#rdCard .rd-row span:last-child"); if(r0) r0.textContent="このニュースには たしかめは ありません(つらい できごとは 問題に しません)。"; return; } if(!it.n) it.n=n; if(!it.th) it.th=n.th||""; CK_ITEMS[key]=it; const s=ckState(key);
+  const nz=sh.querySelector("#nvNazo"); if(nz) nz.innerHTML=s.done?"":`<div class="nazo"><span class="ck-l">❓ 読むと わかること</span><b>${esc(it.q.q)}</b><small>答えは、読んだあとの「💡 たしかめ」で。</small></div>`;
+  box.innerHTML=`${it.src==="ck"&&it.text?`<div class="blk"><h3>📰 きょうの まとめ(ニュース10より)</h3>${it.pt?`<p class="ten-pt">👉 ${kn(hlMk(esc(it.pt)))}</p>`:""}<p class="kt">${keyText(it.textM||it.text)}</p></div>`:""}<div class="blk" id="nvCkBlk"><h3>💡 たしかめ</h3>${ckHTML(key,{})}</div>`; try{ applyRuby(); }catch(_){} }
+// 🔁 おぼえてる?(2日後・その5日後に もう一度だけ。答えられたら ⭐ 知識に なった)
+function ckDue(){ const R=ckR(); const asked=(R.rc&&R.rc.d===TODAY)?R.rc.k:[]; return Object.keys(R.uk).filter(k=>{ const u=R.uk[k]; return u&&u.q&&u.nd&&u.nd<=TODAY&&(u.s||0)<2&&!asked.includes(k); }).sort((a,b)=>R.uk[a].nd<R.uk[b].nd?-1:1).slice(0,Math.max(0,3-asked.length)); }
+function openRecall(){ const sh=document.getElementById("sheet"); const R=ckR(); const due=ckDue(); const kn=+R.kn||0;
+  const bar=`<div class="bar"><div class="wrap"><button class="iconbtn" id="rcx" aria-label="もどる">← もどる</button><span class="ttl">🔁 おぼえてる?</span></div></div>`;
+  const fin=()=>{ sh.hidden=true; sh.innerHTML=""; document.body.style.overflow=""; try{ if(sh.hidden&&current==="today") go("today"); }catch(_){} };
+  if(!due.length){ sh.innerHTML=`${bar}<div class="wrap body"><section class="card"><div class="sec-h"><h2>🔁 おぼえてる?</h2><span class="sub">⭐ 知識に なった ${kn}こ</span></div><p class="ex-p">きょうの 分は ありません。わかった ニュースは、<b>2日後</b>と その<b>5日後</b>に 1回ずつ、ここで もう一度 聞きます。2回とも 答えられたら「⭐ 知識に なった」に なります。</p><div class="hint">間を あけて 思い出すと、読み返すより 長く おぼえていられます。わすれていても、何も へりません。</div></section></div>`; sh.hidden=false; sh.scrollTop=0; document.body.style.overflow="hidden"; sh.querySelector("#rcx").onclick=fin; return; }
+  const key=due[0]; const u=R.uk[key]; const q=u.q; const ord=ckOrder(key,q,TODAY); let pet=""; try{ if(petStage().i>0) pet=`<div class="rc-pet">${petSVG(petStage().i,"happy",null,52)}<span>${esc(petName())}「${esc(pv("この前の ニュース、なんだっけ? おしえて"))}」</span></div>`; }catch(_){}
+  sh.innerHTML=`${bar}<div class="wrap body"><section class="card"><div class="sec-h"><h2>🔁 おぼえてる?</h2><span class="sub">きょう あと${due.length}問</span></div>${pet}
+    <div class="hint">${esc(mdLabel(u.d))}に ${u.f===-1?"むずかしかった":"わかった"} ニュース(${esc(GN[u.g]||"")})</div>
+    <div class="ck" id="rcBox"><div class="ck-q"><span class="ck-l">${(u.s||0)>=1?"🔁 2回目":"🔁 1回目"}</span><b>${esc(q.q)}</b></div><div class="ck-o">${ord.map(i=>`<button class="ck-b" data-rca="${i}">${esc(q.o[i])}</button>`).join("")}</div><div class="ck-r" aria-live="polite">思い出して えらんでね(1回だけ)。</div></div></section></div>`;
+  sh.hidden=false; sh.scrollTop=0; document.body.style.overflow="hidden"; sh.querySelector("#rcx").onclick=fin;
+  sh.querySelectorAll("[data-rca]").forEach(b=>b.onclick=()=>{ const ok=+b.dataset.rca===q.a; if(!R.rc||R.rc.d!==TODAY) R.rc={d:TODAY,k:[]}; R.rc.k.push(key); let msg="";
+    if(ok){ if(u.f===-1){ u.f=0; u.d=TODAY; u.nd=ckDay(2); R.un=(+R.un||0)+1; rdCount({g:u.g,n:newsFind(key)}); try{ knAdd(u.g,1); adv("g:"+u.g); adv("nv"); }catch(_){} msg="💡 こんどは わかりました。「わかった」に 数えます。"; }
+      else { u.s=(u.s||0)+1; if(u.s>=2){ u.nd=null; R.kn=(+R.kn||0)+1; try{ knAdd(u.g,1); }catch(_){} msg="⭐ 2回とも 思い出せました。知識に なりました。"; } else { u.nd=ckDay(5); msg="🔁 思い出せました。5日後に もう一度だけ 聞きます。"; } } }
+    else { u.nd=ckDay(1); msg="わすれていても だいじょうぶ。あした もう一度 聞きます。"; }
+    saveMe(); const nv=newsFind(key); const box=sh.querySelector("#rcBox");
+    box.querySelectorAll("[data-rca]").forEach(x=>{ x.disabled=true; const i=+x.dataset.rca; if(i===q.a){ x.classList.add("right"); x.textContent="⭕ "+x.textContent; } else if(x===b){ x.classList.add("wrong"); x.textContent="✕ "+x.textContent; } });
+    box.querySelector(".ck-r").innerHTML=`<b>${esc(msg)}</b>${q.e?" "+esc(q.e):""}<div class="rc-h">${nv?`<button class="linkish nv-h" data-nv="${esc(key)}">📰 ${esc(u.h)}</button>`:`📰 ${esc(u.h)}`}</div><div class="rm-tools"><button class="fchip pet-feed" id="rcNext">${ckDue().length?"つぎへ →":"おわり"}</button></div>`;
+    box.querySelector("#rcNext").onclick=()=>{ SH_SIDE=true; if(ckDue().length) openRecall(); else fin(); }; }); }
+// 📒 わかったノート(よんだ手帳の中): 話題ごとに つながって 並ぶ
+function ckNoteHTML(){ const R=ckR(); const L=Object.keys(R.uk).map(k=>[k,R.uk[k]]).filter(x=>x[1].f>=0).sort((a,b)=>a[1].d<b[1].d?1:-1).slice(0,40); if(!L.length) return `<div class="hint">ニュースの「💡 たしかめ」に 正解すると、ここに たまります。</div>`;
+  const G={}; L.forEach(x=>{ const t=x[1].th||""; (G[t]=G[t]||[]).push(x); }); const row=([k,u])=>`<li><span class="ihist-d">${+u.d.slice(5,7)}/${+u.d.slice(8,10)}</span><span>${u.f===1?"⭐":"💡"}${(u.s||0)>=2?"🧠":""} ${newsFind(k)?`<button class="linkish nv-h" data-nv="${esc(k)}">${esc(u.h)}</button>`:esc(u.h)}</span></li>`;
+  const big=Object.keys(G).filter(t=>t&&G[t].length>=2).sort((a,b)=>G[b].length-G[a].length); const rest=L.filter(x=>!big.includes(x[1].th||""));
+  return `${big.map(t=>`<div class="wk-g"><b>🧵 ${esc(t)}</b><small>${G[t].length}本 つながりました</small><ul class="ihist">${G[t].map(row).join("")}</ul></div>`).join("")}${rest.length?`<div class="wk-g">${big.length?"<b>そのほか</b>":""}<ul class="ihist">${rest.map(row).join("")}</ul></div>`:""}<div class="hint">⭐=1回目で 正解 / 💡=読みなおして 正解 / 🧠=あとで 2回 思い出せた(知識に なった)。同じ話題が 2本 たまると 🧵 で つながります。</div>`; }
+document.addEventListener("click",e=>{ const t=e.target; if(!t.closest) return;
+  const op=t.closest("[data-ckopen]"); if(op){ e.preventDefault(); e.stopPropagation(); const key=op.dataset.ckopen; const box=op.closest(".ck-tz"); if(box&&CK_ITEMS[key]){ box.classList.add("open"); box.innerHTML=ckHTML(key,{text:box.dataset.cktext==="1",idk:true}); try{ applyRuby(); }catch(_){} } return; }
+  const a=t.closest("[data-cka]"); if(a){ e.preventDefault(); e.stopPropagation(); const box=a.closest("[data-ck]"); if(box) ckAnswer(box.dataset.ck,+a.dataset.cka); return; }
+  const ik=t.closest("[data-ckidk]"); if(ik){ e.preventDefault(); e.stopPropagation(); ckGoRead(ik.dataset.ckidk); return; }
+  const rc=t.closest("[data-recall]"); if(rc){ e.preventDefault(); e.stopPropagation(); openRecall(); return; } },true);
 function rdR(){ ME.rd=ME.rd||{}; const R=ME.rd; R.g=R.g||{}; R.pf=R.pf||{}; R.day=R.day||{}; if(!R.k||R.k.d!==TODAY) R.k={d:TODAY,k:[]}; return R; }
 function rdTier(c){ let cur=null,nx=RD_TIER[0]; RD_TIER.forEach((t,i)=>{ if(c>=t[0]){ cur=t; nx=RD_TIER[i+1]||null; } }); return {cur,nx}; }
-function rdMark(n){ try{ const R=rdR(); const k=nkey(n); if(R.k.k.includes(k)) return false; R.k.k.push(k); R.g[n.g]=(R.g[n.g]||0)+1; R.day[TODAY]=(R.day[TODAY]||0)+1; (n.pf||[]).forEach(p=>{ if(/[都道府県]$/.test(p)&&!R.pf[p]) R.pf[p]=TODAY; });
-    const ds=Object.keys(R.day).sort(); while(ds.length>60) delete R.day[ds.shift()];
-    const c=R.g[n.g]; const t=RD_TIER.find(x=>x[0]===c); if(t) toast(`${t[1]} 「${GN[n.g]}」のニュースを ${c}本 読みました!`);
-    if(R.day[TODAY]===3){ try{ acAdd(3); }catch(_){} toast("📖 きょうの3本 たっせい! 🌰+3(しまの住人も はりきります)"); }
-    saveMe(); return true; }catch(_){ return false; } }
+function rdMark(n){ try{ const R=rdR(); const k=nkey(n); if(R.k.k.includes(k)) return false; R.k.k.push(k); saveMe(); return true; }catch(_){ return false; } }   // きょう 開いた ニュース(「つぎに読む」用)。数えるのは rdCount(たしかめに 正解したとき)
 function castCameo(n){ try{ const g=n.g; let who,svg,line; const hasEx=relEx(n).length>0;
     if((n.pf||[]).length&&petStage().i>0&&seeded("cc"+nkey(n))()<.5){ who="ぽっぽ"; svg=poppoSVG(46); line=`${n.pf[0].replace(/[都府県]$/,"")}の ニュースだね。「さがす」の地図で 場所も 見られるよ。`; }
     else if(["intl","trip"].includes(g)){ who="ポリー"; svg=parrotSVG("o",46); line="世界のニュースを読んだら、「ことばで世界一周」で ことばも1つ おぼえていかない?"; }
@@ -6536,21 +6662,23 @@ function castCameo(n){ try{ const g=n.g; let who,svg,line; const hasEx=relEx(n).
     return `<div class="rd-cast"><span class="rd-av" aria-hidden="true">${svg}</span><span class="rd-say"><b>${esc(who)}</b>${esc(line)}</span></div>`; }catch(_){ return ""; } }
 function rdCardHTML(n){ try{ const R=rdR(); const td=R.day[TODAY]||0; const c=R.g[n.g]||0; const T=rdTier(c); const pfN=Object.keys(R.pf).length; const un=x=>x.d===n.d&&x!==n&&!R.k.k.includes(nkey(x));
     const next=NEWS.filter(x=>un(x)&&x.g===n.g).slice(0,1).concat(NEWS.filter(x=>un(x)&&x.g!==n.g&&x.ok===1).slice(0,2));
-    return `<div class="blk rd-card"><h3>📖 読みました</h3>
-      <div class="rd-row"><span class="rd-dots" aria-hidden="true">${[0,1,2].map(i=>`<i class="${td>i?"on":""}"></i>`).join("")}</span><span>きょう <b>${td}</b>本目${td>=3?" ・ きょうの3本 たっせい!":` ・ 3本まで あと${3-td}本`}</span></div>
-      <div class="rd-row"><span class="rd-ic" aria-hidden="true">${T.cur?T.cur[1]:ROOM[n.g]||"📰"}</span><span>「${esc(GN[n.g]||"")}」は これで <b>${c}</b>本${T.nx?` ・ ${T.nx[1]} まで あと${T.nx[0]-c}本`:" ・ いちばん上のランクです"}</span></div>
+    const ks=ckState(nkey(n)); return `<div class="blk rd-card" id="rdCard"><h3>${ks.done?"💡 わかりました":"📖 ひらきました"}</h3>${ks.done?"":`<div class="rd-row"><span class="rd-ic" aria-hidden="true">💡</span><span>上の「💡 たしかめ」に 正解すると、<b>わかった</b>として 数えます(開いただけでは ふえません)。</span></div>`}
+      <div class="rd-row"><span class="rd-dots" aria-hidden="true">${[0,1,2].map(i=>`<i class="${td>i?"on":""}"></i>`).join("")}</span><span>きょう わかった <b>${td}</b>本${td>=3?" ・ 読み終わり たっせい!":` ・ 読み終わりまで あと${3-td}本`}</span></div>
+      <div class="rd-row"><span class="rd-ic" aria-hidden="true">${T.cur?T.cur[1]:ROOM[n.g]||"📰"}</span><span>「${esc(GN[n.g]||"")}」は わかった <b>${c}</b>本${T.nx?` ・ ${T.nx[1]} まで あと${T.nx[0]-c}本`:" ・ いちばん上のランクです"}</span></div>
       ${(n.pf||[]).length?`<div class="rd-row"><span class="rd-ic" aria-hidden="true">🗾</span><span>ニュースで日本一周: <b>${pfN}</b>/47 都道府県</span></div>`:""}
       ${castCameo(n)}
       ${next.length?`<div class="rd-next"><b>つぎに読む</b>${next.map(x=>`<button class="linkish nv-rel" data-nv="${esc(nkey(x))}">${ROOM[x.g]||""} ${esc(x.h)}</button>`).join("")}</div>`:""}
-      <div class="rm-tools"><button class="fchip" data-rdbook="1">📖 よんだ手帳を見る</button></div></div>`; }catch(_){ return ""; } }
+      <div class="rm-tools"><button class="fchip" data-rdbook="1">📒 わかったノート(よんだ手帳)</button></div></div>`; }catch(_){ return ""; } }
 function openReadBook(){ const R=rdR(); const sh=document.getElementById("sheet"); const tot=Object.values(R.g).reduce((a,b)=>a+b,0); const days=[]; for(let i=6;i>=0;i--){ const d=new Date(Date.parse(TODAY)-i*864e5).toISOString().slice(0,10); days.push([d,R.day[d]||0]); } const mx=Math.max(3,...days.map(d=>d[1]));
   const pf=Object.keys(R.pf);
   sh.innerHTML=`<div class="bar"><div class="wrap"><button class="iconbtn" id="rbx" aria-label="もどる">← もどる</button><span class="ttl">📖 よんだ手帳</span></div></div><div class="wrap body">
-    <section class="card"><div class="sec-h"><h2>📖 よんだ手帳</h2><span class="sub">ぜんぶで ${tot}本</span></div>
-      <div class="hint">ニュースの見出しを押して くわしいページを開くと、1本として数えます(同じニュースは 1日1回)。記録は このスマホの中だけです。</div>
-      <h3 class="pt-h">この7日</h3><div class="rb-days">${days.map(([d,v])=>`<span><i style="height:${Math.round(v/mx*100)}%" class="${v>=3?"on":""}"></i><b>${v}</b><small>${esc(mdLabel(d).replace(/\(.*/,""))}</small></span>`).join("")}</div><div class="hint">1日3本が めやすです(色がつきます)。</div>
+    <section class="card"><div class="sec-h"><h2>📖 よんだ手帳</h2><span class="sub">わかった ${tot}本</span></div>
+      <div class="hint">ニュースの「💡 たしかめ」に 正解すると、1本として 数えます(開いただけでは ふえません。2026年12月15日より前の分は、開いた数です)。記録は このスマホの中だけです。</div>
+      <div class="rb-sum"><span>⭐ いっぱつ <b>${+R.u1||0}</b>本</span><span>🧠 知識に なった <b>${+R.kn||0}</b>こ</span><button class="fchip${ckDue().length?" pet-feed":""}" data-recall="1">🔁 おぼえてる?${ckDue().length?`(${ckDue().length})`:""}</button></div>
+      <h3 class="pt-h">📒 わかったノート</h3>${ckNoteHTML()}
+      <h3 class="pt-h">この7日</h3><div class="rb-days">${days.map(([d,v])=>`<span><i style="height:${Math.round(v/mx*100)}%" class="${v>=3?"on":""}"></i><b>${v}</b><small>${esc(mdLabel(d).replace(/\(.*/,""))}</small></span>`).join("")}</div><div class="hint">1日3本 わかると 読み終わりです(色がつきます)。</div>
       <h3 class="pt-h">ジャンルごと</h3><div class="rb-grid">${GORDER.map(g=>{ const c=R.g[g]||0; const T=rdTier(c); return `<button class="rb-g" data-gopen="${g}"><span aria-hidden="true">${T.cur?T.cur[1]:ROOM[g]||"📰"}</span><b>${esc(GN[g])}</b><small>${c}本${T.nx?` ・ あと${T.nx[0]-c}`:""}</small></button>`; }).join("")}</div><div class="hint">🥉5本 → 🥈15本 → 🥇30本 → 💎60本 → 👑100本。押すと そのジャンルのニュースへ。</div>
-      <h3 class="pt-h">🗾 ニュースで日本一周 ${pf.length}/47</h3><div class="chips">${pf.length?pf.map(p=>`<span class="chip">${esc(p)}</span>`).join(""):`<span class="hint">都道府県の ニュースを読むと、ここに たまります。</span>`}</div></section></div>`;
+      <h3 class="pt-h">🗾 ニュースで日本一周 ${pf.length}/47</h3><div class="chips">${pf.length?pf.map(p=>`<span class="chip">${esc(p)}</span>`).join(""):`<span class="hint">都道府県の ニュースが わかると、ここに たまります。</span>`}</div></section></div>`;
   sh.querySelector("#rbx").onclick=()=>{ sh.hidden=true; sh.innerHTML=""; document.body.style.overflow=""; }; sh.hidden=false; sh.scrollTop=0; document.body.style.overflow="hidden"; track("/readbook","よんだ手帳"); }
 // ---- 2026-12-07 昼: 「見直しと検討」の のこりの案(A1〜A5・B2〜B5・C1〜C6・D1)----
 // A1 読む人のタイプ(設定を まとめて決める。あとで ひとつずつ 変えられる)
@@ -6573,7 +6701,7 @@ function nvExtraHTML(n){ try{ const t=n.h; const who=LIFE.filter(([k])=>k!=="all
     return `${all||who.length?`<div class="blk"><h3>🙋 だれに関係しそう?</h3><div class="chips">${all?`<span class="chip">👪 みんな</span>`:""}${who.map(w=>`<span class="chip">${w[1]} ${esc(w[2])}</span>`).join("")}</div><div class="hint">見出しの ことばからの 目安です。</div></div>`:""}
       ${gl.length?`<div class="blk"><h3>📚 このニュースの ことば</h3><ul class="us">${gl.map(w=>`<li><b>${esc(w[0])}</b> ${esc(String(w[2]||"").split("。")[0])}。</li>`).join("")}</ul></div>`:""}
       ${q?`<div class="blk"><h3>💬 話してみよう</h3><p class="ex-p" style="margin:0">${esc(q)}</p><div class="hint">家族や 友だちと 話す きっかけに。</div></div>`:""}
-      ${nvQuizHTML(n)}
+      
       ${pv0||nx0?`<div class="nv-pn">${pv0?`<button class="fchip nv-rel" data-nv="${esc(nkey(pv0))}">← 前のニュース</button>`:"<span></span>"}${nx0?`<button class="fchip nv-rel" data-nv="${esc(nkey(nx0))}">次のニュース →</button>`:""}</div>`:""}`; }catch(_){ return ""; } }
 document.addEventListener("click",e=>{ const t=e.target; const a=t.closest("[data-nvqa]"); if(a){ const box=a.closest(".nvq"); const ok=a.dataset.nvqa===box.dataset.nvq; const r=box.querySelector(".nvq-r"); box.querySelectorAll("[data-nvqa]").forEach(b=>{ b.disabled=true; if(b.dataset.nvqa===box.dataset.nvq) b.setAttribute("aria-pressed","true"); }); if(ok){ const R=rdR(); R.q=R.q||{}; const ttl=document.querySelector("#sheet .nv-ttl"); const n=NEWS.find(x=>ttl&&x.h===ttl.textContent); if(n&&!R.q[nkey(n)]){ R.q[nkey(n)]=1; const ks=Object.keys(R.q); while(ks.length>300) delete R.q[ks.shift()]; R.qn=(R.qn||0)+1; saveMe(); } r.textContent="⭕ せいかい! よく読めています。"; } else r.textContent=`△ こたえは「${box.dataset.nvq}」。見出しを もう一度 見てみよう。`; return; }
   const rd=t.closest("[data-reader]"); if(rd){ applyReader(rd.dataset.reader); return; }
@@ -6644,11 +6772,11 @@ const FACIL=[
   ["board","📋","けいじばん","みんなの つぶやきを 読む","town:bbs","build","家を 3つ 建てる",()=>islObjs(islT()).filter(e=>ISL_HOME[e[1]]).length,3,9],
   ["fishhole","🎣","つりあな","さかなを つる","town:fish","care","ともだちに エサを 10回 あげる",()=>+petInit().ffed||0,10,9],
   ["school","🏫","学校","今日の3問クイズに ちょうせん","fn:quiz","read","クイズで 全問正解を 3回",()=>Object.values(ME.quiz||{}).filter(v=>+v>=3).length,3,9],
-  ["library","📚","としょかん","よんだ手帳を 見る","readbook","read","ニュースのページを 30本 読む",()=>islRdN(),30,9],
+  ["library","📚","としょかん","よんだ手帳を 見る","readbook","read","ニュースが 30本 わかる(💡 たしかめ)",()=>islRdN(),30,9],
   ["fount","⛲","ふんすい広場","お客さんに 会う","town:vis","build","道を 10マス つくる",()=>islT().g.filter(g=>g==="r").length,10,11],
   ["tower","🗼","ことばの塔","ことばの 4たくで 上を めざす","town:tower","care","ペットの なかよしを 30に する",()=>+petInit().love||0,30,11],
   ["theater","🎭","げきじょう","くわしい解説を 読む","tab:explain","read","くわしい解説を 10本 読む",()=>Object.keys(ME.readEx||{}).length,10,11],
-  ["market","🧺","いちば","今日の数字・グラフを 見る","tab:numbers","read","経済のニュースを 10本 読む",()=>+(rdR().g.eco||0),10,11],
+  ["market","🧺","いちば","今日の数字・グラフを 見る","tab:numbers","read","経済のニュースが 10本 わかる",()=>+(rdR().g.eco||0),10,11],
   ["observ","🔭","天文台","世界のいまを 見る","fn:world","read","ことばを 20こ しらべる",()=>(ME.words||[]).length,20,13],
   ["museum","🏛️","はくぶつかん","あつめたものを 見る","isl:mus","read","読んだ 都道府県を 8こに する",()=>Object.keys(rdR().pf||{}).length,8,13],
   ["stadium","🏟️","スタジアム","ミニゲームで あそぶ","place:game","build","しまの にぎわいを 80に する",()=>islScore(),80,13]];
@@ -6791,6 +6919,8 @@ function i3CastTap(){ const R=I3; if(!R.cast) return false; const c=R.cast.find(
 // ---- ⭐ いま できること(ペット・あそび場。場所ごとに ばらばらなので、1か所に集める) ----
 function todoNow(){ const L=[]; const add=(ic,t,attr)=>L.push([ic,t,attr]); const p=petInit(); const egg=petStage().i===0; const tr=f=>{ try{ f(); }catch(_){} };
   tr(()=>{ if(p.food>0) add("🍙",`ごはんを あげる(${p.food}こ)`,'data-ptgo="care"'); }); tr(()=>{ if(ppToday()) add("📮","ぽっぽの 絵はがきを 受けとる",'data-ptgo="care"'); }); if(egg) return L;
+  tr(()=>{ const td=rdR().day[TODAY]||0; if(td<3) add("💡",`ニュースの たしかめ(きょう わかった ${td}/3本)`,'data-wgo="tab:today"'); });
+  tr(()=>{ const n=ckDue().length; if(n) add("🔁",`おぼえてる?(${n}問)`,'data-recall="1"'); });
   tr(()=>{ if(p.pnDay!==TODAY&&petNewsPick()) add("📰","ニュース当番の 1本を いっしょに読む",'data-ptgo="care"'); });
   tr(()=>{ if(friendOn()){ const s=tripState().s; if(s==="back") add("🎁","おつかいの おみやげを 受けとる",'data-ptgo="friends"'); else if(s==="ready") add("🎒",`${friendName()}を おつかいに 出す`,'data-ptgo="friends"'); } });
   tr(()=>{ const V=islVil(); const n=V.filter(v=>v.td!==TODAY).length; if(V.length&&n) add("💬",`しまの 村の人と 話す(きょう まだ ${n}人)`,'data-wgo="vil"'); });
@@ -7211,7 +7341,7 @@ function menuItems(){ const fun=FUN.map(f=>[f[1],f[2],"fun:"+f[0]]);
     ["📰 ニュースを読む",[["📰","きょうのニュース","tab:today"],["🎯","あなた向け","g:mine"],["💡","解説(くわしく)","tab:explain"],["🔎","さがす","tab:search"],["📅","日づけで見る(きのう・先週のニュース)","day"],["🗺️","ニュースの地図","tab:map"],["📈","数字・グラフ","tab:numbers"],["📅","予定・予測","tab:plan"],["🗞️","新聞の形で読む","fn:shimen"],["📖","ことば辞典","tab:words"]]],
     ["🗂️ ジャンルから読む",genreOrder().map(g=>[ROOM[g]||"●",GN[g],"g:"+g])],
     ["🔊 聞く",[["🔊","今日のニュースを聞く","fn:listen"],["🌙","寝る前ラジオ","fun:radio"],["▶️","1分で見る","fun:play"]]],
-    ["🎮 あそぶ・まなぶ",[["🧠","今日の3問クイズ","fn:quiz"]].concat(fun.filter(f=>!/^fun:(radio|play)$/.test(f[2])))],
+    ["🎮 あそぶ・まなぶ",[["🧠","今日の3問クイズ","fn:quiz"],["🔁","おぼえてる?(わかった ニュースを 思い出す)","fn:recall"]].concat(fun.filter(f=>!/^fun:(radio|play)$/.test(f[2])))],
     ["🐣 ペット",[["🏠",petName()+"のへや","pet:care"],["👕","きがえ(服・色・もよう)","pet:wear"],["🎨","部屋のもようがえ","pet:room"],["🧭","ペットと できること一覧(いま できること)","petmap"],["📖","よんだ手帳(読んだニュースの記録)","readbook"],["🕹️","ミニゲーム(ほしたたき・じゃんけん・パズル など6つ)","pet:mg"],["🎮","ペットとあそぶ(ボール・ことば合わせ・おさんぽ・料理・わざ)","pet:play"],["🐥","なかま(ともだち・おつかい・名刺)","pet:friends"],["📔","日記・そだちのきろく","pet:log"],["🗺️","ぼうけん(手帳・おはなし・キャラのきずな・イベント)","pet:adv"],["🏘️","まいにち町(つり・ことばの塔・おみせ・お客さん・ひみつ・けいじばん)","pet:town"],["🏝️","ペットのしま(3Dの しまづくり・レベルとスキル・おしごと・ことばを教える)","island"],["💬","ペットからの しつもん","pet:care"],["🎞️","ペットとの思い出・すがた・日記","pet:log"],["✏️","あなたの呼び名","fn:nick"]]],
     ["🛟 防災・天気",[["🛟","地震・津波・警報","fn:quake"],["☔","雨雲の動き","fn:radar"],["🗺️","家のまわりの危ない場所","fn:bmap"]]],
     ["⚙️ 設定・使い方",[["🔠","文字の大きさ・画面の色","fn:pop"],["🧩","ページの形をえらぶ","fn:forms"],["🎨","色・こまかい並び","fn:look"],["🧭","下のボタンを選ぶ","fn:tabs"],["🔊","読み上げの声・速さ","set:sound"],["💗","好きなこと・気になるジャンル","set:me"],["🔔","お知らせ(朝・夕方)","set:app"],["📲","スマホの画面にボタンを置く","fn:install"],["💾","記録をとっておく・移す","set:data"],["📖","使い方ガイド","fn:help"],["🔰","はじめての案内","fn:onboard"]]]]; }
@@ -7235,7 +7365,7 @@ function menuGo(act){ const [t,v]=String(act).split(":"); const close=shCloseAll
   else if(t==="set"){ close(); setGo(v); }
   else if(t==="town"){ ISL_GAME=0; TOWNTAB=v||"bbs"; openPlace("town"); } else if(t==="isl"){ ISL_GAME=0; openPlace("isl",v||"isl"); } else if(t==="fac"||t==="vil"||t==="hist"){ ISL_GAME=0; openPlace("isl","isl"); const sel={fac:"#facCard",vil:'[aria-label="村のみんな"]',hist:"#histCard"}[t]; setTimeout(()=>{ const e=document.querySelector(sel); if(e){ const br=document.querySelector("#sheet .bar"); e.style.scrollMarginTop=((br?br.offsetHeight:56)+10)+"px"; e.scrollIntoView({block:"start",behavior:"smooth"}); } },350); }
   else if(t==="what"){ openWhat(); } else if(t==="menu"){ shCloseAll(); openMenu(); }
-  else if(t==="fn"){ const F={shimen:()=>openShimen(),listen:()=>{ close(); speak(listenText()); toast("🔊 読み上げています(止めるときは「きょう」の🔊ボタン)"); },quiz:()=>{ close(); goQuiz(); },nick:()=>openNick(),world:()=>openWorld(),quake:()=>openQuake(),radar:()=>openRadar(),bmap:()=>openBMap("flood"),
+  else if(t==="fn"){ const F={recall:()=>openRecall(),shimen:()=>openShimen(),listen:()=>{ close(); speak(listenText()); toast("🔊 読み上げています(止めるときは「きょう」の🔊ボタン)"); },quiz:()=>{ close(); goQuiz(); },nick:()=>openNick(),world:()=>openWorld(),quake:()=>openQuake(),radar:()=>openRadar(),bmap:()=>openBMap("flood"),
       pop:()=>{ close(); document.getElementById("setBtn").click(); },look:()=>openLook(),forms:()=>openForms(),tabs:()=>openTabs(),install:()=>openInstall(),help:()=>openHelp("start"),reader:()=>openReader(),onboard:()=>{ close(); onboard(true); }}; (F[v]||(()=>{}))(); } }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-wgo]"); if(!b) return; e.preventDefault(); track("/what/"+b.dataset.wgo,"どこで何ができる"); menuGo(b.dataset.wgo); });
 document.addEventListener("click",e=>{ if(e.target.closest("[data-what]")){ e.preventDefault(); openWhat(); } });
@@ -7244,13 +7374,14 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-what]")){ e.pr
 // 1行=[絵文字, したいこと, どこで(ばしょ), どうなる(もらえるもの), 行き先]。行き先は menuGo と同じ書き方。
 const WHAT=[
   ["📖 ニュースを 読む",[
-    ["📰","きょうのニュースを 読む","「きょう」の いちばん上から 下へ。見出しを 押すと くわしいページ","1本 読むと 🌰どんぐり+1・📖 よんだ手帳に 1本","tab:today"],
+    ["📰","きょうのニュースを 読む","「きょう」の いちばん上から 下へ。見出しを 押すと くわしいページ","見出しの下の「❓ → 💡 答える」に 正解すると「わかった」1本(🌰+1・ニュース力)。開いただけでは ふえません","tab:today"],
     ["🗂️","すきなジャンルだけ 読む","「きょう」の いちばん上の 色の帯(☰の右)","そのジャンルの 7日分が ならびます","g:mine"],
     ["📅","きのう・先週の ニュースを 読む","帯の「📅 日づけ」/ さがすタブの上","日ごとに ふりかえれます","day"],
     ["💡","くわしい解説を 読む","下のタブの「解説」","1本 読むと 🌰+2・🧠 ニュース力が 上がります","tab:explain"],
     ["🔎","ことばで さがす","下のタブの「さがす」","これまでの 記録から 見つかります","tab:search"],
     ["🔊","ニュースを 聞く","「きょう」の あいさつの 🔊ボタン","今日の3行と ニュース10を 読み上げます","fn:listen"],
-    ["📖","よんだ手帳を 見る","☰ メニュー → 📖 よんだ手帳","1日3本 読むと 🌰+3。都道府県の しるしも たまります","readbook"],
+    ["🔁","わかった ニュースを 思い出す","「きょう」の あいさつの「🔁 おぼえてる?」/ ☰ メニュー","2日後・その5日後に 1問ずつ。2回 思い出せたら 🧠 知識に なった(わすれても 何も へりません)","fn:recall"],
+    ["📖","よんだ手帳を 見る","☰ メニュー → 📖 よんだ手帳","1日3本 わかると 読み終わり(🌰+3・🍙+1)。📒 わかったノートに 話題ごとに たまります","readbook"],
   ]],
   ["🧠 まなぶ・ためす",[
     ["🧠","今日の3問クイズ","「きょう」の あいさつの 🧠ボタン","正解 1問で ペットの 🍙ごはん 1こ","fn:quiz"],
@@ -7361,7 +7492,7 @@ function helloLines(){ const L=helloLinesBase(); const ps=petPersona(); const w=
 function helloCard(){ if(LOOK.mascot===false) return ""; const st=petStage(); const mood=petMood(); const acc=petTopGenre(); const p=petInit();
   return `<section class="hello" aria-label="${esc(petName())}のあいさつ"><button class="hello-av pet-live" data-hello="0" aria-label="${esc(petName())}をなでる">${petSVG(st.i,mood,acc&&PET_ACC[acc][0],68,petWear()||"newsboy")}</button>
     <div class="hello-b"><b class="hello-h">${nickName()?`<span class="hello-nick">${esc(nickCall())}</span>、`:""}${esc(helloGreet())}</b><span class="hello-t">${esc(petLine(mood,st))}</span>
-      <span class="hello-go">${p.food>0&&st.i>0?`<button class="fchip pet-feed" data-feed="1">🍙 ×${p.food} あげる</button>`:""}<button class="fchip" data-tab="my">🏠 ${esc(petName())}のへや</button>${D.quiz&&D.quiz.length?`<button class="fchip hl-go" data-quizgo="1">🧠 きょうのクイズ ${quizScore()==null?`${D.quiz.length}問`:`${quizScore()}/${D.quiz.length}問 せいかい`}</button>`:""}<button class="fchip hl-go" data-hlisten="1">🔊 ニュースを聞く</button>${petStage().i>0?`<button class="fchip hl-go" data-island="">🎪 あそび場</button>`:""}${friendOn()&&tripState().s==="back"?`<button class="fchip" data-care="claim">🎁 ${esc(friendName())}のおみやげ</button>`:""}${nickName()?"":`<button class="fchip" data-nick="1">✏️ 呼び名をきめる</button>`}</span></div></section>`; }
+      <span class="hello-go">${p.food>0&&st.i>0?`<button class="fchip pet-feed" data-feed="1">🍙 ×${p.food} あげる</button>`:""}<button class="fchip" data-tab="my">🏠 ${esc(petName())}のへや</button>${D.quiz&&D.quiz.length?`<button class="fchip hl-go" data-quizgo="1">🧠 きょうのクイズ ${quizScore()==null?`${D.quiz.length}問`:`${quizScore()}/${D.quiz.length}問 せいかい`}</button>`:""}${(()=>{ try{ const n=ckDue().length; return n?`<button class="fchip hl-go" data-recall="1">🔁 おぼえてる?(${n})</button>`:""; }catch(_){ return ""; } })()}<button class="fchip hl-go" data-hlisten="1">🔊 ニュースを聞く</button>${petStage().i>0?`<button class="fchip hl-go" data-island="">🎪 あそび場</button>`:""}${friendOn()&&tripState().s==="back"?`<button class="fchip" data-care="claim">🎁 ${esc(friendName())}のおみやげ</button>`:""}${nickName()?"":`<button class="fchip" data-nick="1">✏️ 呼び名をきめる</button>`}</span></div></section>`; }
 document.addEventListener("click",e=>{ const b=e.target.closest(".hello-av"); if(!b) return; const L=helloLines(); const i=(+b.dataset.hello+1)%L.length; b.dataset.hello=i;
   const t=b.parentElement.querySelector(".hello-t"); if(t) t.textContent=L[i]; const sv=b.querySelector("svg"); if(sv){ sv.classList.remove("eat"); void sv.getBoundingClientRect(); sv.classList.add("eat"); } });
 function mascot(page){ if(LOOK.mascot===false) return ""; const m=MASCOT[page]; if(!m) return ""; const L=m[1].map(x=>typeof x==="function"?x():x); const st=petStage(); const i=(new Date().getMinutes())%L.length;
@@ -8182,6 +8313,7 @@ function openShimen(){ const sh=document.getElementById("sheet"); const w=D.weat
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-shimen]"); if(!b) return; e.preventDefault(); openShimen(); });
 // ===== お知らせ(新しくなったところ)。機能を足したら、いちばん上に1つ足す =====
 const UPDATES=[
+  {id:"2026-12-15f",d:"2026-12-15",t:"💡 「開いた」ではなく「わかった」を 数えるように なりました",L:["ニュースの 見出しの下に「❓ 問い」が 出ます。読んでから「💡 答える」。1回目の 答えが 記録で、まちがえても 答えは すぐ 見せません(読んで もう一度)。","よんだ手帳・しまを ひろげる・どんぐり・読み終わりの🍙 は、開いた数や スクロールではなく「わかった」数で ふえます(今までの 記録は そのまま)。今日の3問クイズも 1回目だけが 記録です。","わかった ニュースは、2日後と その5日後に「🔁 おぼえてる?」で もう一度。思い出せたら「🧠 知識に なった」。📒 わかったノートに 話題ごとに たまります。"]},
   {id:"2026-12-15e",d:"2026-12-15",t:"🐤 しまが 生きているように(住人が 置いた物を 使います)",L:["住人が、あなたが 置いた物を 使って くらすように なりました。ベンチに すわる・たき火に あたる・花を見る・おみせに 行く、木こりは 木へ、りょうしは ヨットへ。頭の上に 何を しているかの 絵が 出ます。夜は 家の そばで ねむります。","役職ごとに ぼうしや 道具を 持ち、えんとつの けむり・ふんすいの 水・ちょうちょ・ほたる・風に ゆれる 木も 足しました。","「✋ うごかす」で、置いた物を 消さずに 動かせます。"]},
   {id:"2026-12-15d",d:"2026-12-15",t:"💞 村の人と なかよしに・🌅 きのうの しま・🏗️ 施設が 育つ",L:["村の人と 1日1回 話すと「なかよし」が 上がります。すきな物を しまに 置くと よろこび、プチ個性(せっかち・ねぼすけ など。動きも 変わります)が わかったり、おれいを もらえたりします。","その日 はじめて しまを開くと「🌅 きのうの しま」で、るすの間の できごとが 読めます(作り話です)。","施設は かよった日数で かいちくでき、レベル3まで 育ちます。いちばん下の「📜 しまの あゆみ」に やったことが 自動で のこり、しまに 名前も つけられます。"]},
   {id:"2026-12-15c",d:"2026-12-15",t:"🏛️ しまに「施設」が できました(まちと しまが 1つに)",L:["おみせ・つり・ことばの塔・けいじばん・クイズ・よんだ手帳 など 12の 施設を、しまに 建てられるように なりました。建てた施設を 押すと、その遊びに すぐ 行けます(1日1回 🌰+1 の おまけつき)。","施設は ミッション(ニュースを読む・しまを作る・ペットのおせわ)で 手に入ります。しまを ひろげると、ちょうせんできる 施設が ふえます。","今までの「🏘️ まち」の ページは そのまま 残っています。建てていなくても、今までどおり ぜんぶ 遊べます。"]},
@@ -8413,6 +8545,7 @@ function updCard(){ const u=UPDATES[0]; const n=updUnread();
 // HELP=[キー, 絵文字, 見出し, [文…]]。画面のあちこちの「？ これは何?」(helpBtn(キー))から、その見出しを開く。機能を足したらここも直す。
 const HELP=[
   ["start","🚀","まずはここから",["<b>どこに何があるか わからなくなったら、「きょう」のいちばん上の「☰ メニュー」</b>を押してください。このアプリでできることが、ぜんぶ並んでいます(上のらんに ことばを入れて探せます)。","「☰ メニュー」のとなりの<b>ジャンル(🎯 あなた向け・政治・経済・スポーツ…)</b>を押すと、そのジャンルのニュースだけを、この7日分まとめて読めます。","時間がない日は<b>☀️ 今日の3行</b>だけ読めばOKです。","<b>📰 今日のニュース10</b>は、その日に関心が高かった順のニュースです。見出しを押すと、くわしいページが開きます。","<b>🔊 聞く</b>を押すと、天気とニュースを声で読み上げます。","わからないことがあったら、画面の<b>「？ これは何?」</b>を押してください。その場所の説明が出ます。","上に重なった画面は、<b>画面を右へ指でなぞる</b>と、「← もどる」を押したのと同じように1つ前の画面にもどります。スマホの「もどる」でももどれます。"]],
+  ["ck","💡","たしかめ(わかった)って 何?",["ニュースの 見出しの下に「❓ 問い」が 出ています。読むと わかる 問いです。<b>「💡 答える」</b>を押すと、そのニュースの文と 3つの答えが 出ます。","<b>1回目の 答えが 記録</b>に なります。まちがえても 答えは すぐ 見せません。もう一度 読んでから えらべます(2回まで)。2回 まちがえたら 答えを 出して、あした もう一度 聞きます。何も へりません。","正解すると「わかった」1本。<b>よんだ手帳・しまを ひろげる・どんぐり・ペットのニュース力・読み終わり</b>は、開いた数ではなく「わかった」数で ふえます(1日3本 わかると 読み終わり)。","わかった ニュースは、2日後と その5日後に「🔁 おぼえてる?」で もう一度 聞きます。2回とも 思い出せたら「🧠 知識に なった」。📒 わかったノート(よんだ手帳)に、話題ごとに つながって たまります。","今日の3問クイズも、1回目の 答えだけが 記録です(「もう一度」は れんしゅう)。","問いは、ニュース10と 今日の3行は 更新のときに 書いたもの、ほかのニュースは 概要から 自動で作った 穴うめです。つらい できごとは 問題に しません。"]],
   ["marks","🔖","マークの意味",["<mark class=\"hl\">黄色い線</mark>…その話で、いちばん伝えたいところ。<b class=\"kn\">太字に下線</b>…大事な数字(金額・%・人数など)。","<b>✅ 確認ずみ</b>…別々の報道機関<b>2社以上</b>が伝えたニュース。","<b>⚠️</b>…まだ1社だけ・見出しだけのニュース。あとで確かめられたら✅に変わります。","<b>📌 話題</b>…レシピ・新商品・イベント・研究など、暮らしや趣味の話題。会社や役所の発表から集めています(ニュース10には入りません)。","✅や⚠️を<b>押すと</b>、どこが伝えたかが出ます。","<b>点線のことば</b>は、押すと意味が出ます。","<b>💗</b> あなたが選んだ「好きなこと」のニュース ／ <b>🙋</b> あなたのくらしに関係ありそう ／ <b>🏠</b> わたしの街のニュース ／ <b>🆕・NEW</b> 前に開いたあとに増えたもの。","📖 よんだ手帳: 見出しを押して くわしいページを開くと、1本 読んだ しるしが残ります(同じニュースは 1日1回)。きょう何本目か・ジャンルごとの本数(🥉5本・🥈15本・🥇30本・💎60本・👑100本)・読んだ都道府県の数が たまります。記録は このスマホの中だけ。メニューの「📖 よんだ手帳」で いつでも見られます。","📰 記事のページの下には、だれに関係しそうか(見出しの ことばからの目安)・ことばの意味・話してみよう(話す きっかけの問い)・おさらい1問(見出しの ことばを当てる)・前/次のニュース があります。"]],
   ["ten","📰","ニュース10の読み方",["上から順に、その日に大きく伝えられたニュースです。","右上の<b>「短く／くわしく」</b>で、見出しだけにするか、説明も出すかを切りかえられます。","<b>「くわしい解説 →」</b>があるものは、図や流れつきの解説ページが読めます。","<b>🏷️ 保存</b>で「マイ」にとっておけます。<b>📤 送る</b>で家族や友だちに見出しを送れます(あなたの記録は送りません)。"]],
   ["ex","💡","解説ページの読み方",["大きな話題を1つずつ、やさしく説明するページです。上から読めば全体がわかります。","<b>ひとことで言うと</b>…まずここだけ読めば大まかにわかります。","<b>目次</b>を押すと、その場所に飛びます。","<b>🙋 わたしたちへの影響</b>…くらしにどう関係するか。","<b>📅 流れ</b>…これまでに起きたことの年表。<b>🔭 これから</b>…次に注目する日。","<b>🔔 続きを追う</b>を押すと、新しい動きがあったとき「きょう」でお知らせします。","<b>💬 話しながら読む</b>・<b>📖 連載で読む</b>…同じ中身を、会話や1日1話の形で読めます。","画面を<b>左右にすべらせる</b>と、前後の解説に移ります。"]],
@@ -9468,7 +9601,7 @@ document.addEventListener("click",ev=>{ const x=ev.target.closest("[data-alx]");
 document.addEventListener("keydown",ev=>{ if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches(".al-band[data-quake]")){ ev.preventDefault(); openQuake(); } });
 try{ loadAlerts(); setInterval(()=>{ if(document.visibilityState==="visible") loadAlerts(); },3*60*1000); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") loadAlerts(); }); }catch(_){}
 // テスト用の手がかり(localhost で動かしたときだけ。本番では出さない)
-if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.NW_TEST={vilTalk,islVil,islMorn,facL,facUp,islHist,islName,i3Path,facState,facCheck,facOpen,facDone,goQuiz,quizScore,openWhat,menuGo,seedN,seedDaily,friendFeed,WHAT,openDay,freshShow,fsCycle,islBuy,islInv,islCell,islBonus,islScore,openReader,applyReader,openReadBook,todoNow,rdR,openNews,NEWS1:()=>NEWS.find(x=>x.ok===1),openPlace,openPetMap,petSecApply,PETSEC,MG,mgStart,openIsland,islT,islView,I3,islClick,i3Cam,i3Tod,i3Build,islDraw,islTool:v=>{ ISL_TOOL=v; },islPal:v=>{ ISL_PAL=v; islDraw(); },qaLink,qaRef,qaLinkBtn,qaLast:()=>QA_LAST,pv,friendSVG,FR_COLORS,FR_ACC,TRIP_DEST,tripState,tripClaim,petTabGo,openSettings,TH,TH_RULES,thumbOf,NEWS_ALL:()=>NEWS,genreArt,stopSpeak,openEx,openForms,applyForm,openGenre,openMenu,setGo,ttsPlan,ttsKey,listenText,sayQueue,openRadio,bgmStart,ttsChunks,ttsClean,bestJaVoice,openHelp,placeOf,localCard,get NEWS(){return NEWS;},petSVG,PET_KINDS,PET_COLORS,petColorsFor,WEAR,petStage,petXP,petKind,petHall,petName,petRestart,get ME(){return ME;},get LOOK(){return LOOK;},TOPIC_GROUPS,FUN,SECS,openFun,openEx,fillQs,hhNews,ktQs,serialChapters,go,openLife,trendWords,openShimen};
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.NW_TEST={CK_ITEMS,ckState,ckAnswer,ckDue,ckAuto,ckHead,ckR,openRecall,rdR,quizF,drawQuiz,vilTalk,islVil,islMorn,facL,facUp,islHist,islName,i3Path,facState,facCheck,facOpen,facDone,goQuiz,quizScore,openWhat,menuGo,seedN,seedDaily,friendFeed,WHAT,openDay,freshShow,fsCycle,islBuy,islInv,islCell,islBonus,islScore,openReader,applyReader,openReadBook,todoNow,rdR,openNews,NEWS1:()=>NEWS.find(x=>x.ok===1),openPlace,openPetMap,petSecApply,PETSEC,MG,mgStart,openIsland,islT,islView,I3,islClick,i3Cam,i3Tod,i3Build,islDraw,islTool:v=>{ ISL_TOOL=v; },islPal:v=>{ ISL_PAL=v; islDraw(); },qaLink,qaRef,qaLinkBtn,qaLast:()=>QA_LAST,pv,friendSVG,FR_COLORS,FR_ACC,TRIP_DEST,tripState,tripClaim,petTabGo,openSettings,TH,TH_RULES,thumbOf,NEWS_ALL:()=>NEWS,genreArt,stopSpeak,openEx,openForms,applyForm,openGenre,openMenu,setGo,ttsPlan,ttsKey,listenText,sayQueue,openRadio,bgmStart,ttsChunks,ttsClean,bestJaVoice,openHelp,placeOf,localCard,get NEWS(){return NEWS;},petSVG,PET_KINDS,PET_COLORS,petColorsFor,WEAR,petStage,petXP,petKind,petHall,petName,petRestart,get ME(){return ME;},get LOOK(){return LOOK;},TOPIC_GROUPS,FUN,SECS,openFun,openEx,fillQs,hhNews,ktQs,serialChapters,go,openLife,trendWords,openShimen};
 const h=(location.hash||"").slice(1);
 if(h==="quake"){ go("today"); setTimeout(openQuake,50); } else if(h==="shimen"){ go("today"); setTimeout(openShimen,50); } else if(D.explainers[h]){ go("explain"); openEx(h); }
 else if(h.startsWith("t=")) openTHash(h);

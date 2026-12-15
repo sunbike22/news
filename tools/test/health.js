@@ -81,6 +81,8 @@ for(const [mode,dark,w] of [["normal",false,390],["normal",true,390],["easy",fal
         good=miss<=ks.length*0.2&&!badTxt&&(up<"2026-11-06"||!yRows.length||yHas>=yRows.length*0.6);
       }catch(err){ good=false; msg="読めない: "+err.message; }
       ok("データ: ニュースの概要(brief.js)がそろっている", good, msg); } }
+  { const c=await p.evaluate(()=>{ const D=window.NEWS_DATA; const all=(D.three||[]).concat(D.top10||[]); const v=x=>x&&typeof x.q==="string"&&x.q&&Array.isArray(x.o)&&x.o.length>=2&&x.o.length<=4&&Number.isInteger(x.a)&&x.a>=0&&x.a<x.o.length; const has=all.filter(x=>x.ck); const bad=has.filter(x=>!v(x.ck)).map(x=>x.title.slice(0,14)); const pos=has.filter(x=>v(x.ck)).map(x=>x.ck.a); const same=pos.length>=6&&pos.every(a=>a===pos[0]); return {n:has.length,bad,same}; });
+    ok("データ: たしかめ問題(ck)が ニュース10と3行の 半分以上に ある", c.n>=7, "ck "+c.n+"/13(サイト更新のタスクが ルール帳の「たしかめ問題 ck」を 読んでいるか 見てください)"); ok("データ: たしかめ問題の 形が 正しい・正解の位置が ばらけている", !c.bad.length&&!c.same, JSON.stringify(c)); }
   ok("データ: おすすめが読める", d.picks); ok("データ: 更新が3日以内", d.upd&&(Date.now()-Date.parse(d.upd))<3*864e5, d.upd); await ctx.close(); }
 await b.close();
 console.log("\nNG: "+NG.length+(NG.length?"\n  - "+NG.join("\n  - "):""));
