@@ -5898,12 +5898,215 @@ function facPlaceStart(id){ id=id||facPend()[0]; if(!id||!islNeedOk(id)) return 
 function facPlaceDone(){ if(!ISL_PLACE||islHave(ISL_PLACE)>0) return; const f=facOf(ISL_PLACE); ISL_PLACE=null; ISL_TOOL=ISL_GAME?"look":"o:tree"; if(f) toast(`🏛️ ${esc(f[2])}が 建ちました。「👀 見る」で 押すと「${esc(f[3])}」に 行けます`); const nx=facPend().find(x=>islNeedOk(x)); if(nx) setTimeout(()=>{ ISL_PLACE=nx; ISL_TOOL="o:"+nx; try{ islPalDraw(); }catch(_){} facPlaceNote(); },1500); else setTimeout(()=>{ try{ islPalDraw(); }catch(_){} },50); }
 /* 住人が 建物に 入る・乗り物に 乗る */
 function i3ResBase(r){ return I3_CH*(r.v&&r.v.rare?1.2:1); }
-function i3ResUse(r,p){ const a=r.act; if(!a||p.with||p.at==null) return; const I=islT(); const id=p.use||(p.sleep?I.o[p.at]:null); if(!id) return;
-  if(I3_ENTER[id]&&(!p.sleep||ISL_HOME[id])){ a.in={k:0,at:p.at,sz:p.sz||islSz(id)}; if(!p.sleep) a.t=Math.max(a.t,5); return; }
-  if(id==="wheel"||id==="horse"){ const g=(I3.objG||{})[p.at]; const sp=g&&g.userData.spins&&g.userData.spins[0]; if(!sp) return; const seat=new THREE.Object3D(); const n=(g.userData.riders=(g.userData.riders||0)+1); const an=n*2.4;
-    if(id==="wheel") seat.position.set(Math.cos(an)*.4,Math.sin(an)*.4,0); else seat.position.set(Math.cos(an)*.27,.1,Math.sin(an)*.27); sp[0].add(seat); a.ride={seat:seat,g:g}; a.t=Math.max(a.t,10); } }
+// ---- 🎬 物の しかけ・住人の 使い方・ひとこと(2026-12-17。置いた物を「置物」で 終わらせない) ----
+// OBJ_FX[id]={u:住人の 使い方, d:押したときの 説明, s:[頭の上に 出る みじかい ひとこと], l:[使っている 住人を 押したときの ひとこと]}。ことばは しまの 作り話(ニュースの 中身は 言わせない)
+const OBJ_FX={
+tree:{u:"shade",d:"押すと 葉っぱが おちます。住人は こかげで ひとやすみ",s:["すずしい〜","いい こかげ"],l:["この木の こかげ、おひるねに ちょうどいいんだ","葉っぱの 音を きくと おちつくよ"]},
+pine:{u:"shade",d:"押すと 葉っぱが ぱらぱら おちます",s:["いい におい","ちくちく!"],l:["もみの木の においが すきなんだ","冬に なったら かざりを つけたいな"]},
+palm:{u:"shade",d:"押すと 大きな 葉が ゆれます",s:["南の しま!","ゆらゆら〜"],l:["ヤシの木の 下に いると、海に 来た 気分","葉っぱが 大きくて ひかげが ひろいよ"]},
+bush:{u:"hide",d:"住人が かくれんぼを します",s:["ばあ!","みーつけた"],l:["かくれんぼは しげみが いちばん","ここに いると 見つからないんだよ"]},
+tulip:{u:"water",d:"押すと 花びらが まいます。住人が 水を やりに 来ます",s:["きれい!","いい かおり"],l:["花が さくと しまが 明るく なるね","まいにち 水を あげてるんだ"]},
+sun:{u:"water",d:"押すと ぐんと のびを します",s:["おっきい!","おひさま みたい"],l:["ひまわりは せが 高くて いいなあ","たねが できるのが たのしみ"]},
+kadan:{u:"water",d:"住人が 水やりを します",s:["水やり〜","さいた さいた"],l:["花だんの 手入れは たのしいよ","どの色の 花が すき?"]},
+cactus:{u:"ouch",d:"さわると ちくっと します",s:["いてっ!","ちくちく…"],l:["サボテンに さわったら いたかった…","とげが あるけど 花は かわいいんだ"]},
+mush:{u:"bounce",d:"住人が かさの 上で ぽよんと はねます",s:["ぽよーん!","もう いっかい!"],l:["きのこの かさは ぽよぽよ するんだ","はねると たのしいよ"]},
+rock:{u:"climb",d:"住人が のぼって けしきを 見ます",s:["いい ながめ","のぼれた!"],l:["いわの 上は 見はらしが いいんだ","ここから しまが よく 見えるよ"]},
+berg:{u:"gaze",d:"日が あたると きらっと 光ります",s:["つめたそう","きらきら!"],l:["こおりの山、すきとおって きれい","夏でも とけないのかな"]},
+snowman:{u:"snow",d:"住人が 雪玉あそびを します",s:["それっ!","つめたい!"],l:["ゆきだるまの ぼうし、にあってるよね","雪玉なげ、たのしいよ"]},
+fire:{u:"warm",d:"押すと 火の粉が あがります。夕方から 住人が あたりに 来ます",s:["あったか〜","ぱちぱち…"],l:["たき火を 見てると ねむく なるね","夜は ここに みんなが あつまるんだ"]},
+volc:{u:"gaze",d:"押すと ふんかします(作りものなので あんぜんです)",s:["どーん!","けむりだ!"],l:["火山の けむり、きょうは 多いね","ふんかの 音に びっくりしたよ"]},
+rainbow:{u:"pose",d:"押すと きらきら 光ります",s:["わあ、にじ!","くぐれた!"],l:["にじの 下を くぐると いいことが あるんだって","七色 ぜんぶ 見えた?"]},
+house:{s:["ただいま〜","おうち さいこう"],l:["うちが いちばん おちつくよ","こんど あそびに 来てね"]},
+home2:{s:["にわの 手入れ","ただいま〜"],l:["にわの 花が じまんなんだ","にわで おちゃを のむのが すき"]},
+tent:{s:["キャンプ!","ねぶくろ〜"],l:["テントで ねると わくわく するね","ほしが よく 見えるんだよ"]},
+igloo:{s:["中は あったか","ゆきの おうち"],l:["かまくらの 中は いがいと あったかいよ","中で おもちを やきたいな"]},
+boat:{u:"gaze",d:"水の上なら、押すと 少し 走って もどります。住人も 乗ります",s:["しゅっぱーつ!","かぜが きもちいい"],l:["ヨットに 乗ると かぜが きもちいいんだ","いつか とおくの 島まで 行ってみたいな"]},
+bridge:{u:"fish",d:"岸と 岸を つなぎます。住人が わたり、上から さかなを 見ます",s:["さかな いた!","わたれるよ"],l:["はしの 上から さかなが 見えるんだ","はしが できて むこうへ 行きやすく なったね"]},
+fishhole:{u:"fish",d:"押すと さかなが はねます",s:["つれた!","まだかな…"],l:["きょうは 大きいのが つれそう","じっと まつのが コツなんだ"]},
+fence:{d:"押すと かたかた ゆれます"},
+flag:{u:"gaze",d:"押すと 大きく はためきます",s:["はたが ゆれてる","かぜ つよいね"],l:["はたを 見ると かぜの むきが わかるよ","しまの しるしに なるね"]},
+lamp:{u:"lamp",d:"夕方から 明かりが つきます。押すと ぱっと 光ります",s:["あかるいね","夜も あんしん"],l:["がいとうが あると 夜道も こわくないね","明かりの 下で 本を 読むのが すき"]},
+bench:{u:"sit",d:"住人が すわって ひとやすみ します",s:["よいしょ","ひとやすみ〜"],l:["ここに すわると しまが よく 見えるんだ","ベンチで おしゃべり するのが すき"]},
+gomi:{u:"toss",d:"押すと ふたが あきます。住人が ごみを すてて、しまを きれいに します",s:["ぽいっ","きれいに しよう"],l:["ごみは ごみばこへ。しまを きれいにね","おちてた ごみを ひろって きたよ"]},
+post:{u:"mail",d:"住人が 手紙を 出しに 来ます",s:["とどけ〜","手紙 出したよ"],l:["とおくの 友だちに 手紙を 書いたんだ","へんじが 来るのが たのしみ"]},
+vend:{u:"drink",d:"押すと のみものが 出てきます。住人も 買いに 来ます",s:["ぷはー!","つめたい!"],l:["あるいた あとの 一本は おいしいね","どれに しようか いつも まようんだ"]},
+clock:{u:"gaze",d:"はりは 本当の 時間に 合わせて うごきます",s:["もう こんな時間","まちあわせ!"],l:["とけい台の 下で まちあわせ してるんだ","この とけい、ちゃんと 合ってるよ"]},
+statue:{u:"gaze",d:"ひるまは 鳥が とまります。押すと とびたちます",s:["りっぱ だなあ","まねっこ!"],l:["この どうぞう、だれなんだろうね","おなじ ポーズ、できるかな"]},
+shrine:{u:"pray",d:"住人が おじぎを して くぐります",s:["ぺこり","おねがい…"],l:["しまの みんなが げんきで いますように","くぐると せすじが のびるね"]},
+board:{u:"gaze",d:"住人が おしらせを 読みに 来ます",s:["ふむふむ","おしらせだ"],l:["けいじばんは まいにち 見てるよ","あたらしい おしらせ、読んだ?"]},
+fount:{u:"splash",d:"住人が 水あそびを します",s:["つめたーい","きらきら!"],l:["ふんすいの そばは すずしいね","水の 音を きくと ほっと するよ"]},
+shop:{s:["かいもの〜","いいの あった"],l:["きょうの 品ぞろえ、もう 見た?","おみせを のぞくのが にっかなんだ"]},
+market:{s:["とれたて!","おいしそう"],l:["いちばの くだものは あまいよ","きょうは 何を 買おうかな"]},
+library:{s:["しーっ…","おもしろい 本"],l:["としょかんは しずかで すき","読みたい 本が たくさん あるんだ"]},
+school:{s:["べんきょう!","はーい!"],l:["学校で あたらしい ことばを おぼえたよ","チャイムが なると わくわく する"]},
+museum:{s:["すごい…","むかしの もの"],l:["はくぶつかんは 見る ものが いっぱい","お気に入りの てんじが あるんだ"]},
+theater:{s:["はくしゅ!","いい おしばい"],l:["きょうの おしばい、よかったなあ","ぶたいに 立ってみたいな"]},
+tower:{s:["たかーい!","とおくまで 見える"],l:["タワーの 上から しまが ぜんぶ 見えたよ","夜の 明かりが きれいなんだ"]},
+observ:{s:["ほしが 見えた","のぞいて みよう"],l:["天文台で わっかの ある ほしを 見たよ","夜が まちどおしいな"]},
+circus:{s:["わくわく!","すごい わざ!"],l:["サーカスの つなわたり、どきどきした","こんどは いちばん 前で 見たいな"]},
+stadium:{s:["がんばれー!","ゴール!"],l:["しあいの おうえんは 声が かれるね","スタジアムは 広くて きもちいい"]},
+castle:{s:["りっぱ!","おうさま 気分"],l:["おしろの とうから 見る けしきは さいこう","おしろに すめるなんて ゆめ みたい"]},
+train:{u:"gaze",d:"せんろを ぐるぐる 走ります。押すと きてきを ならして 速く なります。住人も 乗ります",s:["しゅっぱつ しんこう","ぽっぽー!"],l:["きしゃに 乗ると けしきが ながれて いくね","うんてんしゅに なってみたいな"]},
+wheel:{u:"gaze",d:"住人が 乗ります。押すと 少しの間 速く 回ります",s:["たかい たかい","いい ながめ!"],l:["てっぺんから 海が 見えたよ","ゆっくり 回るのが いいんだ"]},
+horse:{u:"gaze",d:"住人が 乗ります。押すと 少しの間 速く 回ります",s:["ぐるぐる〜","もう 1しゅう!"],l:["どの うまに 乗るか まよっちゃう","音楽に 合わせて 回るのが たのしい"]},
+coaster:{u:"gaze",d:"コースを 走りつづけます。住人も 乗ります。押すと スピードアップ",s:["きゃー!","もう いっかい!"],l:["さかを おりる ときが いちばん こわい","こわいけど また 乗りたく なるんだ"]},
+rocket:{u:"gaze",d:"押すと 打ち上がって、しばらくすると もどって きます",s:["3、2、1…","とんだ!"],l:["ロケットは どこまで とぶんだろう","うちゅうに 行ってみたいなあ"]}
+};
+/* 🌉 橋: 立つ 高さ(i3Top)は 岸に 合わせた デッキの 高さ。地面の 高さは i3Gnd */
+function i3Gnd(i){ const I=islT(); return I.g[i]==="w"?.3:.4+(I.h[i]||1)*.4; }
+function i3Top(i){ const D=I3.deck; if(D&&D[i]) return D[i].h; return i3Gnd(i); }
+function i3Decks(){ const I=islT(); const D={}; const W=ISL_W; const isB=j=>I.o[j]==="bridge";
+  const nb=(i,ax,sg)=>{ const x=i%W,y=Math.floor(i/W); const a=x+(ax?0:sg), b=y+(ax?sg:0); return a<0||b<0||a>=W||b>=W?-1:b*W+a; };
+  const end=j=>j>=0&&(I.g[j]!=="w"||isB(j)); const AX={};
+  for(let i=0;i<ISL_N;i++){ if(!isB(i)) continue; const pref=(+I.r[i]||0)%2; const sc=ax=>(end(nb(i,ax,-1))?1:0)+(end(nb(i,ax,1))?1:0); AX[i]=sc(1-pref)>sc(pref)?1-pref:pref; }
+  for(let i=0;i<ISL_N;i++){ if(AX[i]==null||D[i]) continue; const ax=AX[i]; let s=i; for(let n=0;n<40;n++){ const p=nb(s,ax,-1); if(p>=0&&AX[p]===ax) s=p; else break; } const run=[s]; for(let n=0;n<40;n++){ const q=nb(run[run.length-1],ax,1); if(q>=0&&AX[q]===ax) run.push(q); else break; }
+    const bank=j=>j>=0&&I.g[j]!=="w"&&!isB(j)?i3Gnd(j):null; let hA=bank(nb(run[0],ax,-1)), hB=bank(nb(run[run.length-1],ax,1));
+    if(hA==null&&hB==null) hA=hB=Math.max.apply(null,run.map(i3Gnd))+.3; else if(hA==null) hA=hB; else if(hB==null) hB=hA;
+    const n=run.length; run.forEach((t,k)=>{ const lo=i3Gnd(t)+.12; const e0=Math.max(lo,hA+(hB-hA)*k/n), e1=Math.max(lo,hA+(hB-hA)*(k+1)/n); D[t]={ax:ax,e0:e0,e1:e1,h:(e0+e1)/2+.02,base:I.g[t]==="w"?.1:i3Gnd(t)}; }); }
+  I3.deck=D; return D; }
+/* となりの マス c→j へ 1歩 進めるか(橋は むきに そってだけ 出入りできる) */
+function i3Step(I,c,j){ if(!i3Walk(I,j)||Math.abs(i3Top(j)-i3Top(c))>.85) return false; const D=I3.deck||{}; const ax=Math.abs(j-c)===1?0:1; if(D[c]&&D[c].ax!==ax) return false; if(D[j]&&D[j].ax!==ax) return false; return true; }
+function i3BridgeG(d){ const T=THREE; const G=new T.Group(); d=d||{ax:0,e0:.5,e1:.5,base:.1};
+  const mk=(s,c,a,b,dd,x,y,z,rz)=>{ const m=new T.Mesh(i3Geo(s,a,b,dd),i3Mat(c)); m.position.set(x||0,y||0,z||0); if(rz) m.rotation.z=rz; m.castShadow=true; m.receiveShadow=true; G.add(m); return m; };
+  const sl=d.e1-d.e0, ang=Math.atan2(sl,1), L=Math.round(Math.hypot(1,sl)*100)/100+.02, mid=(d.e0+d.e1)/2, N=8; const at=u=>d.e0+sl*(u+.5);
+  for(let k=0;k<N;k++){ const u=-.5+(k+.5)/N; mk("b",k%2?"#b98448":"#a9793f",.14,.04,.62,u,at(u)-.02,0,ang); }
+  [-.31,.31].forEach(z=>{ mk("b","#8a5a2b",L,.03,.03,0,mid+.21,z,ang); mk("b","#8a5a2b",L,.02,.02,0,mid+.11,z,ang); mk("b","#7a4e25",L,.05,.04,0,mid-.065,z*.9,ang);
+    [-.46,0,.46].forEach(u=>mk("b","#8a5a2b",.035,.26,.035,u,at(u)+.1,z));
+    [-.4,.4].forEach(u=>{ const h=Math.round(Math.max(.06,at(u)-.04-d.base)*20)/20; mk("f","#6b4a2b",.07,h,.07,u,d.base+h/2,z*.92); }); });
+  return G; }
+/* ✨ つぶ(葉っぱ・水・けむり・絵文字)。数に かぎりを つけて 使い回す */
+function i3EmoTex(e){ const R=I3; R.eTex=R.eTex||{}; if(R.eTex[e]) return R.eTex[e]; const c=document.createElement("canvas"); c.width=c.height=64; const x=c.getContext("2d"); x.font="46px serif"; x.textAlign="center"; x.textBaseline="middle"; x.fillText(e,32,36); const tx=new THREE.CanvasTexture(c); tx.encoding=THREE.sRGBEncoding; return R.eTex[e]=tx; }
+function i3P(tex,x,y,z,o){ const R=I3; const T=THREE; if(!R.scene) return null; o=o||{}; if(!R.pp){ R.pp=[]; R.ppG=new T.Group(); R.scene.add(R.ppG); }
+  let p=R.pp.find(a=>a.t<=0); if(!p){ if(R.pp.length>=(R.lite?22:44)) return null; const s=new T.Sprite(new T.SpriteMaterial({transparent:true,depthWrite:false})); s.renderOrder=4; R.ppG.add(s); p={s:s,t:0}; R.pp.push(p); }
+  const m=tex==="puff"||tex==="glow"||tex==="drop"?i3AmbTex(tex):i3EmoTex(tex); if(p.s.material.map!==m){ p.s.material.map=m; p.s.material.needsUpdate=true; }
+  p.t=p.life=o.life||1; p.vx=o.vx||0; p.vy=o.vy||0; p.vz=o.vz||0; p.g=o.g||0; p.sc=o.sc||.2; p.grow=o.grow||0; p.s.position.set(x,y,z); p.s.scale.set(p.sc,p.sc,1); p.s.material.opacity=1; p.s.visible=true; return p; }
+function i3PStep(dt){ const R=I3; if(!R.pp) return; R.pp.forEach(p=>{ if(p.t<=0) return; p.t-=dt; const s=p.s; if(p.t<=0){ s.visible=false; return; } p.vy-=p.g*dt; s.position.x+=p.vx*dt; s.position.y+=p.vy*dt; s.position.z+=p.vz*dt; const sc=p.sc*(1+p.grow*(1-p.t/p.life)); s.scale.set(sc,sc,1); s.material.opacity=Math.min(1,p.t/p.life*2.4); }); }
+function i3Burst(tex,x,y,z,n,o){ o=o||{}; const sp=o.sp==null?.6:o.sp; if(I3.lite) n=Math.ceil(n/2); for(let k=0;k<n;k++){ const a=Math.random()*6.283, r=sp*(.4+Math.random()*.6); i3P(Array.isArray(tex)?tex[k%tex.length]:tex,x+(Math.random()-.5)*(o.w||.12),y,z+(Math.random()-.5)*(o.w||.12),{vx:Math.cos(a)*r,vz:Math.sin(a)*r,vy:(o.up==null?1:o.up)*(.6+Math.random()*.6),g:o.g==null?2.2:o.g,life:(o.life||1)*(.7+Math.random()*.5),sc:o.sc||.2,grow:o.grow||0}); } }
+/* 💬 頭の上の みじかい ひとこと(画面の上で いつも 同じ 大きさ。いちどに 2つまで) */
+function i3Talk(r,text,sec){ const R=I3; const T=THREE; if(!text||!r||!r.g||!R.scene) return; R.tk=R.tk||[]; if(R.tk.filter(t=>t.t>0).length>=2) return;
+  let b=R.tk.find(t=>t.t<=0); if(!b){ const c=document.createElement("canvas"); c.width=384; c.height=96; const tx=new T.CanvasTexture(c); tx.encoding=T.sRGBEncoding; const s=new T.Sprite(new T.SpriteMaterial({map:tx,transparent:true,depthTest:false,sizeAttenuation:false})); s.center.set(.5,0); s.renderOrder=8; R.scene.add(s); b={s:s,c:c,tx:tx,t:0}; R.tk.push(b); }
+  const x=b.c.getContext("2d"); x.clearRect(0,0,384,96); x.font="bold 34px system-ui,-apple-system,'Hiragino Sans',sans-serif"; const w=Math.min(372,x.measureText(text).width+44), l=(384-w)/2, t=6, h=62, rr=26;
+  x.beginPath(); x.moveTo(l+rr,t); x.lineTo(l+w-rr,t); x.quadraticCurveTo(l+w,t,l+w,t+rr); x.lineTo(l+w,t+h-rr); x.quadraticCurveTo(l+w,t+h,l+w-rr,t+h); x.lineTo(206,t+h); x.lineTo(192,t+h+20); x.lineTo(178,t+h); x.lineTo(l+rr,t+h); x.quadraticCurveTo(l,t+h,l,t+h-rr); x.lineTo(l,t+rr); x.quadraticCurveTo(l,t,l+rr,t); x.closePath();
+  x.fillStyle="rgba(255,255,255,.97)"; x.fill(); x.lineWidth=3; x.strokeStyle="rgba(40,40,40,.55)"; x.stroke(); x.fillStyle="#222"; x.textAlign="center"; x.textBaseline="middle"; x.fillText(text,192,t+h/2+1,360); b.tx.needsUpdate=true;
+  const ch=R.r.domElement.clientHeight||500; const k=2*Math.tan((R.camera.fov||40)*Math.PI/360); const sy=44/ch*k; b.s.scale.set(sy*4,sy,1); b.t=sec||3.2; b.r=r; b.s.visible=true; }
+function i3TalkStep(dt){ const R=I3; if(!R.tk) return; R.tk.forEach(b=>{ if(b.t<=0) return; b.t-=dt; const g=b.r&&b.r.g; if(b.t<=0||!g||!g.parent){ b.t=0; b.s.visible=false; return; } b.s.position.set(g.position.x,g.position.y+(g.visible?.92:.6),g.position.z); b.s.material.opacity=Math.min(1,b.t*3); }); }
+function i3Chat(r,id){ const R=I3; const F=OBJ_FX[id]; if(!F||!F.s||REDUCE_MOTION_I3()) return; const now=performance.now(); if(R.chatT&&now-R.chatT<5000) return; if(Math.random()<.4) return; R.chatT=now; i3Talk(r,F.s[Math.floor(Math.random()*F.s.length)]); }
+/* 物の うごき: ぽよん・ゆれる・はためく・速く 回る・ふた・ロケット・ヨット */
+function i3Fx(g,k,dur,o){ const R=I3; if(!g) return null; R.fxL=R.fxL||[]; let f=R.fxL.find(a=>a.g===g&&a.k===k); if(f){ if(k==="boing"||k==="shake"){ f.t=0; f.dur=dur; if(o) Object.assign(f,o); } else if(k==="fast"||k==="wave") f.dur=Math.max(f.dur,f.t+dur); return f; } f=Object.assign({g:g,k:k,t:0,dur:dur},o||{}); R.fxL.push(f); return f; }
+function i3ObjPop(g,dur,amp){ if(!REDUCE_MOTION_I3()) i3Fx(g,"boing",dur||.5,{amp:amp||.1}); }
+function i3FishJump(a){ const I=islT(); const id=I.o[a]; const xz=i3XZ(a); let px=xz[0], pz=xz[1], y=.3;
+  if(id==="bridge"){ if(I.g[a]!=="w") return false; const d=(I3.deck||{})[a]; const sg=Math.random()<.5?-1:1; if(d&&d.ax) px+=sg*.4; else pz+=sg*.4; }
+  else if(id==="fishhole") y=i3Top(a)+.04; else return false;
+  i3P("🐟",px,y,pz,{vy:1.7,vx:(Math.random()-.5)*.5,vz:(Math.random()-.5)*.5,g:4.2,life:.8,sc:.22}); i3Burst("drop",px,y+.03,pz,4,{sp:.35,up:.8,g:2.6,life:.6,sc:.08}); return true; }
+function i3ObjFx(a,id){ const R=I3; if(!R.r||R.fail||REDUCE_MOTION_I3()) return; const g=(R.objG||{})[a]; if(!g) return; const I=islT(); const sz=islSz(id); const xz=i3XZ(a); const x=xz[0]+(sz-1)/2, z=xz[1]+(sz-1)/2, y=i3Top(a); const S=g.userData.S0||1;
+  const B=(tex,n,o,dy)=>i3Burst(tex,x,y+(dy==null?.4:dy)*S,z,n,o); const pop=(d,am)=>i3Fx(g,"boing",d,{amp:am});
+  switch(id){
+    case "tree": case "pine": case "palm": i3Fx(g,"shake",.9,{amp:.1}); B("🍃",5,{sp:.5,up:.25,g:.9,life:1.7,sc:.16,w:.5},.7); break;
+    case "bush": i3Fx(g,"shake",.6,{amp:.08}); B("🍃",3,{sp:.4,up:.5,g:1,life:1.2,sc:.14},.3); break;
+    case "tulip": case "sun": case "kadan": pop(.7,.16); B(["🌸","✨"],5,{sp:.4,up:.9,g:1.2,life:1.3,sc:.15},.3); break;
+    case "cactus": pop(.6,.1); B("💦",2,{sp:.4,up:.9,g:1.6,life:.9,sc:.16},.5); break;
+    case "mush": pop(.9,.3); break;
+    case "rock": pop(.5,.07); B("puff",3,{sp:.4,up:.15,g:0,life:.7,sc:.14,grow:1},.05); break;
+    case "berg": pop(.5,.05); B(["✨","❄️"],5,{sp:.3,up:.5,g:.3,life:1.2,sc:.16},.5); break;
+    case "snowman": i3Fx(g,"shake",.7,{amp:.08}); B("❄️",6,{sp:.5,up:.8,g:1.2,life:1.4,sc:.14},.5); break;
+    case "fire": B("glow",10,{sp:.5,up:1.4,g:1.4,life:1,sc:.09},.2); B("puff",3,{sp:.15,up:.9,g:-.2,life:1.4,sc:.16,grow:1.5},.3); break;
+    case "volc": B("glow",14,{sp:.9,up:2.6,g:2.6,life:1.6,sc:.14},.7); B("puff",6,{sp:.3,up:1.3,g:-.3,life:2.2,sc:.34,grow:2},.75); i3Fx(g,"shake",.8,{amp:.02}); break;
+    case "rainbow": pop(.8,.06); B("✨",8,{sp:.9,up:.6,g:.2,life:1.6,sc:.2,w:1.4},.4); break;
+    case "boat": i3Sail(a,g); break;
+    case "bridge": pop(.5,.05); i3FishJump(a); break;
+    case "fishhole": pop(.5,.1); i3FishJump(a); break;
+    case "flag": i3Fx(g,"wave",3); break;
+    case "lamp": i3P("glow",x,y+.68*S,z,{life:4,sc:1.1}); B("✨",3,{sp:.2,up:.3,g:0,life:1,sc:.14},.7); break;
+    case "bench": case "fence": case "board": pop(.45,.1); break;
+    case "gomi": { const f=i3Fx(g,"lid",1.1); if(f&&f.y0==null&&g.children[1]) f.y0=g.children[1].position.y; B("✨",4,{sp:.3,up:.7,g:.8,life:1,sc:.14},.36); break; }
+    case "post": pop(.5,.1); i3P("✉️",x+.5,y+.9*S,z+.3,{vx:-.8,vy:-.5,vz:-.5,g:.6,life:.65,sc:.2}); break;
+    case "vend": { pop(.35,.06); const th=g.rotation.y; i3P("🥤",x+Math.sin(th)*.2*S,y+.14*S,z+Math.cos(th)*.2*S,{vy:1.3,vx:Math.sin(th)*.4,vz:Math.cos(th)*.4,g:3.2,life:1,sc:.22}); break; }
+    case "clock": i3Fx(g,"shake",.8,{amp:.04}); B("🎵",3,{sp:.3,up:.7,g:.1,life:1.5,sc:.18},.8); break;
+    case "statue": { pop(.4,.05); const bd=g.userData.bird; if(bd&&!(bd.away>0)){ bd.away=14; B("🐦",2,{sp:1,up:1.5,g:-.3,life:1.8,sc:.22},.7); } else B("✨",3,{sp:.3,up:.5,g:.3,life:1,sc:.14},.6); break; }
+    case "shrine": pop(.4,.04); B(["🎵","✨"],4,{sp:.3,up:.7,g:.2,life:1.4,sc:.16},.6); break;
+    case "fount": B("drop",14,{sp:.5,up:2.2,g:3,life:1.3,sc:.1},.6); B("✨",3,{sp:.4,up:.8,g:.4,life:1.2,sc:.16},.7); break;
+    case "train": i3Fx(g,"fast",5); B("puff",5,{sp:.15,up:1,g:-.3,life:1.6,sc:.24,grow:1.6,w:.5},.3); break;
+    case "wheel": case "horse": i3Fx(g,"fast",5); B("🎵",4,{sp:.5,up:.8,g:.1,life:1.8,sc:.2,w:.6},.5); break;
+    case "coaster": i3Fx(g,"fast",6); B("✨",5,{sp:.9,up:.9,g:.4,life:1.4,sc:.2,w:1.5},.4); break;
+    case "rocket": if(!(R.fxL||[]).some(f=>f.g===g&&f.k==="lift")) i3Fx(g,"lift",7.5); break;
+    case "circus": case "stadium": case "theater": pop(.5,.03); B(["🎉","✨","🎵"],8,{sp:.9,up:1.6,g:1.4,life:1.6,sc:.22,w:.8},.5); break;
+    case "castle": B("✨",10,{sp:1.2,up:2.2,g:1.2,life:1.6,sc:.2,w:.8},.9); break;
+    default: pop(.45,sz>1?.035:.08);
+  } }
+/* ⛵ ヨット: 前に あいている 水の マスが あれば、少し 走って もどる */
+function i3Sail(a,g){ const R=I3; const I=islT(); if(!g.userData.bob){ i3Fx(g,"boing",.5,{amp:.08}); return; } if((R.fxL||[]).some(f=>f.g===g&&f.k==="sail")) return;
+  const r=(+I.r[a]||0)%4; const d=[[1,0],[0,1],[-1,0],[0,-1]][r]; let n=0; let x=a%ISL_W, y=Math.floor(a/ISL_W);
+  for(let k=0;k<3;k++){ x+=d[0]; y+=d[1]; if(x<0||y<0||x>=ISL_W||y>=ISL_W) break; const j=y*ISL_W+x; if(I.g[j]!=="w"||I.o[j]) break; n++; }
+  i3Burst("drop",g.position.x,.34,g.position.z,5,{sp:.4,up:.7,g:2.4,life:.7,sc:.09});
+  if(!n){ i3Fx(g,"rock",2.4); return; } i3Fx(g,"sail",3+n*2,{x0:g.position.x,z0:g.position.z,dx:d[0],dz:d[1],n:n,th0:g.rotation.y}); }
+function i3FxStep(dt,tt,still){ const R=I3; i3PStep(dt); i3TalkStep(dt);
+  R.clkT=(R.clkT||0)-dt; if(R.clkT<=0){ R.clkT=1; const d=new Date(); const m=d.getMinutes()+d.getSeconds()/60, h=(d.getHours()%12)+m/60; Object.values(R.objG||{}).forEach(g=>{ const sp=g.userData.clock&&g.userData.spins; if(sp&&sp[1]){ sp[0][0].rotation.z=-h/12*6.2832; sp[1][0].rotation.z=-m/60*6.2832; } }); }
+  if(still) return;
+  Object.values(R.objG||{}).forEach(g=>{ const rl=g.userData.rail; if(!rl) return; const p0=rl.P(rl.t); rl.t=(rl.t+dt*Math.max(.05,.17-(p0[1]-.1)*.24)*(rl.v||1))%1;
+    rl.cars.forEach((c,k)=>{ const t=(rl.t-k*.024+1)%1; const p=rl.P(t), q=rl.P((t+.01)%1); c.position.set(p[0],p[1]+.037,p[2]); c.rotation.y=-Math.atan2(q[2]-p[2],q[0]-p[0]); c.rotation.z=Math.atan2(q[1]-p[1],Math.hypot(q[0]-p[0],q[2]-p[2])); }); });
+  if(!R.fxL||!R.fxL.length) return;
+  R.fxL=R.fxL.filter(f=>{ const g=f.g; if(!g.parent) return false; f.t+=dt; const k=Math.min(1,f.t/f.dur); const S=g.userData.S0||1; const P=g.position;
+    if(f.k==="boing"){ const s=Math.sin(k*Math.PI*3)*(1-k)*(f.amp||.12); g.scale.set(S*(1-s*.5),S*(1+s),S*(1-s*.5)); if(k>=1) g.scale.setScalar(S); }
+    else if(f.k==="shake"){ g.rotation.z=Math.sin(f.t*32)*(f.amp||.1)*(1-k); if(k>=1) g.rotation.z=0; }
+    else if(f.k==="rock"){ g.rotation.x=Math.sin(f.t*7)*.22*(1-k); if(k>=1) g.rotation.x=0; }
+    else if(f.k==="wave"){ if(!f.on){ f.on=1; f.sw=g.userData.sway; g.userData.sway=.24; } if(k>=1) g.userData.sway=f.sw; }
+    else if(f.k==="fast"){ if(!f.on){ f.on=1; if(g.userData.rail) g.userData.rail.v=3; (g.userData.spins||[]).forEach(sp=>{ sp[3]=sp[2]; sp[2]*=3.2; }); } if(k>=1){ if(g.userData.rail) g.userData.rail.v=1; (g.userData.spins||[]).forEach(sp=>{ if(sp[3]!=null){ sp[2]=sp[3]; sp[3]=null; } }); } }
+    else if(f.k==="lid"){ const lid=g.children[1]; if(lid&&f.y0!=null){ const u=Math.sin(Math.PI*k); lid.position.y=f.y0+u*.16; lid.rotation.z=u*.5; if(k>=1){ lid.position.y=f.y0; lid.rotation.z=0; } } }
+    else if(f.k==="lift"){ const Bd=g.userData.spins&&g.userData.spins[0][0]; if(Bd){ const t=f.t; const bx=P.x+.04*S, bz=P.z;
+        if(t<1){ Bd.position.x=Math.sin(t*70)*.008; if(Math.random()<dt*16) i3P("puff",bx+(Math.random()-.5)*.3*S,P.y+.06*S,bz+(Math.random()-.5)*.3*S,{vx:(Math.random()-.5)*.8,vz:(Math.random()-.5)*.8,vy:.2,life:1.1,sc:.3,grow:1.6}); }
+        else if(t<3.8){ const u=t-1; Bd.position.x=0; Bd.position.y=u*u*1.1; Bd.visible=true; if(Math.random()<dt*22) i3P(Math.random()<.6?"glow":"puff",bx,P.y+(Bd.position.y+.05)*S,bz,{vy:-.9,vx:(Math.random()-.5)*.2,vz:(Math.random()-.5)*.2,life:.7,sc:.2,grow:1.4}); }
+        else if(t<5.2){ Bd.visible=false; }
+        else { Bd.visible=true; const u=Math.max(0,(f.dur-t)/(f.dur-5.2)); Bd.position.y=u*u*3.2; if(Math.random()<dt*8) i3P("puff",bx,P.y+(Bd.position.y+.02)*S,bz,{vy:-.3,life:.6,sc:.16,grow:1}); }
+        if(k>=1){ Bd.position.y=0; Bd.position.x=0; Bd.visible=true; i3Burst("puff",bx,P.y+.06*S,bz,4,{sp:.5,up:.2,g:0,life:.9,sc:.22,grow:1.4}); } } }
+    else if(f.k==="sail"){ const es=u=>u*u*(3-2*u); let s=0, th=f.th0; if(k<.4) s=es(k/.4); else if(k<.5){ s=1; th=f.th0+Math.PI*es((k-.4)/.1); } else if(k<.9){ s=1-es((k-.5)/.4); th=f.th0+Math.PI; } else th=f.th0+Math.PI*(1+es((k-.9)/.1));
+      P.x=f.x0+f.dx*f.n*s; P.z=f.z0+f.dz*f.n*s; g.rotation.y=th; if(Math.random()<dt*7) i3P("drop",P.x-Math.cos(th)*.3,.33,P.z+Math.sin(th)*.3,{vy:.25,life:.7,sc:.1,grow:1}); if(k>=1){ P.x=f.x0; P.z=f.z0; g.rotation.y=f.th0; } }
+    return k<1; }); }
+/* 押したとき: しかけを 動かして、いま だれが 使っているかを 返す */
+function i3ObjTap(i){ const I=islT(); const a=islAnc(I,i); const id=I.o[a]; if(!id||id[0]==="@") return null; try{ i3ObjFx(a,id); }catch(_){} let who=[]; try{ who=(I3.res||[]).filter(r=>r.act&&r.act.at===a&&!r.act.sleep&&r.v).map(r=>r.v.n); }catch(_){} return {who:who}; }
+/* 🐤 住人の 使い方(すわる・はねる・のぼる・かくれる・つる・水やり など) */
+function i3Seat(id,g){ if(!g) return null; const s=new THREE.Object3D(); const n=(g.userData.riders=(g.userData.riders||0)+1); const sp=g.userData.spins&&g.userData.spins[0]; const an=n*2.4;
+  if(id==="wheel"&&sp){ s.position.set(Math.cos(an)*.4,Math.sin(an)*.4,0); sp[0].add(s); }
+  else if(id==="horse"&&sp){ s.position.set(Math.cos(an)*.27,.1,Math.sin(an)*.27); sp[0].add(s); }
+  else if(id==="train"&&sp){ const b=.62+(n%2)*.55; s.position.set(Math.cos(b)*.32,.16,Math.sin(b)*.32); sp[0].add(s); }
+  else if(id==="coaster"&&g.userData.rail){ s.position.set(0,.09,0); g.userData.rail.cars[n%3].add(s); }
+  else if(id==="boat"&&g.userData.bob){ s.position.set(-.08+(n%2)*.2,.31,0); g.add(s); }
+  else { g.userData.riders--; return null; }
+  return s; }
+const USE_GO={
+  sit(r,a,g){ const n=(g.userData.sit=(g.userData.sit||0)+1); a.dx=n%2?-.15:.15; },
+  drink(r,a,g){ const p=g.position, th=g.rotation.y, S=g.userData.S0||1; i3P("🥤",p.x+Math.sin(th)*.2*S,p.y+.14*S,p.z+Math.cos(th)*.2*S,{vy:1.1,vx:Math.sin(th)*.3,vz:Math.cos(th)*.3,g:3,life:.9,sc:.2}); i3ObjPop(g,.35,.06); },
+  mail(r,a,g){ const G=r.g.position, p=g.position; i3P("✉️",G.x,G.y+.4,G.z,{vx:(p.x-G.x)/.6,vz:(p.z-G.z)/.6,vy:.5,g:.9,life:.6,sc:.2}); setTimeout(()=>{ try{ if(g.parent) i3ObjPop(g,.4,.08); }catch(_){} },560); },
+  toss(r,a,g){ const G=r.g.position, p=g.position; i3P("glow",G.x,G.y+.35,G.z,{vx:(p.x-G.x)/.5,vz:(p.z-G.z)/.5,vy:1.1,g:3.4,life:.5,sc:.1}); setTimeout(()=>{ try{ if(g.parent){ const f=i3Fx(g,"lid",1); if(f&&f.y0==null&&g.children[1]) f.y0=g.children[1].position.y; } }catch(_){} },450); },
+  ouch(r,a,g){ r.jump=.4; i3Talk(r,"いてっ!"); i3ObjPop(g,.5,.08); a.t=Math.min(a.t,4.5); },
+  hide(r,a,g){ i3Emo(r,null); a.t=Math.min(Math.max(a.t,3.5),6); },
+  lamp(r,a,g){ i3Emo(r,"📖"); }
+};
+function i3UsePose(r,a,dt,tt,ri,still){ const G=r.g, g=a.g; if(!g||!g.parent) return false; const k=a.k, P=g.position, S=g.userData.S0||1, wl=G.userData.wl, wr=G.userData.wr; a.el=(a.el||0)+dt; const el=a.el;
+  const to=(x,y,z,sp)=>{ const e=Math.min(1,dt*(sp||6)); G.position.x+=(x-G.position.x)*e; G.position.y+=(y-G.position.y)*e; G.position.z+=(z-G.position.z)*e; };
+  if(k==="sit"){ const th=g.rotation.y, c=Math.cos(th), s=Math.sin(th), lx=a.dx||0, lz=.02*S; to(P.x+lx*c+lz*s,P.y+.16*S,P.z-lx*s+lz*c); G.rotation.y=th; G.rotation.z=0; return true; }
+  if(k==="bounce"){ const b=Math.sin(el*4.4); to(P.x,P.y+.3*S+Math.abs(b)*.36,P.z,10); if(!still&&b*(a.pb||0)<0) i3ObjPop(g,.3,.14); a.pb=b; return true; }
+  if(k==="climb"){ to(P.x,P.y+(a.id==="berg"?.42:.3)*S,P.z,5); G.rotation.y+=dt*.6; return true; }
+  if(k==="hide"){ if(a.t>.8){ const e=Math.min(1,el*2.5); to(P.x,P.y,P.z,5); G.scale.setScalar(i3ResBase(r)*(1-e*.45)); if(!still) g.rotation.z=Math.sin(tt*18)*.035; return true; } if(!a.pop){ a.pop=1; const xz=i3XZ(r.i); G.position.x=xz[0]+r.ox; G.position.z=xz[1]+r.oz; G.scale.setScalar(i3ResBase(r)); r.jump=.4; g.rotation.z=0; i3Talk(r,"ばあ!"); i3Burst("🍃",P.x,P.y+.3,P.z,3,{sp:.5,up:.6,g:1,life:1.2,sc:.15}); } return false; }
+  if(k==="shade"){ G.rotation.z=.16; if(!still&&Math.random()<dt*.25) i3P("🍃",P.x+(Math.random()-.5)*.4,P.y+.8*S,P.z+(Math.random()-.5)*.4,{vy:-.25,vx:.1,g:.1,life:2,sc:.14}); return false; }
+  if(k==="gaze"||k==="lamp"){ G.rotation.x=-.26; return false; }
+  if(k==="pray"){ G.rotation.x=Math.max(0,Math.sin(el*2.2))*.55; return false; }
+  if(k==="warm"){ if(wl){ wl.rotation.z=-.9; wr.rotation.z=.9; } G.rotation.z=still?0:Math.sin(tt*1.5+ri)*.05; return false; }
+  if(k==="water"){ if(wl) wl.rotation.z=-.7; a.nx=(a.nx||0)-dt; if(a.nx<=0&&!still){ a.nx=.5; i3P("drop",G.position.x+(P.x-G.position.x)*.6,G.position.y+.45,G.position.z+(P.z-G.position.z)*.6,{vy:-.5,g:1.5,life:.6,sc:.09}); } if(a.t<.6&&!a.pop){ a.pop=1; i3ObjPop(g,.6,.14); i3Burst("✨",P.x,P.y+.3*S,P.z,3,{sp:.3,up:.6,g:.6,life:1,sc:.14}); } return false; }
+  if(k==="fish"){ G.rotation.x=.1; a.nx=(a.nx==null?2+Math.random()*3:a.nx)-dt; if(a.nx<=0&&!still){ a.nx=3.5+Math.random()*4; if(i3FishJump(a.at)){ r.jump=.35; i3Emo(r,"🐟"); a.em=1.3; } } if(a.em>0){ a.em-=dt; if(a.em<=0) i3Emo(r,"🎣"); } return false; }
+  if(k==="drink"){ G.rotation.x=-.32*Math.max(0,Math.sin(el*1.7)); return false; }
+  if(k==="snow"){ a.nx=(a.nx==null?.8:a.nx)-dt; if(a.nx<=0&&!still){ a.nx=1.6+Math.random(); const gp=G.position; i3P("❄️",gp.x,gp.y+.35,gp.z,{vx:(P.x-gp.x)/.5,vz:(P.z-gp.z)/.5,vy:1,g:3,life:.5,sc:.13}); r.jump=.3; setTimeout(()=>{ try{ if(g.parent) i3ObjPop(g,.35,.07); }catch(_){} },480); } return false; }
+  if(k==="splash"){ a.nx=(a.nx==null?.6:a.nx)-dt; if(a.nx<=0&&!still){ a.nx=1.4+Math.random(); r.jump=.35; i3Burst("drop",G.position.x,G.position.y+.1,G.position.z,3,{sp:.4,up:.9,g:2.6,life:.7,sc:.08}); } return false; }
+  if(k==="pose"){ if(wl){ wl.rotation.z=-1.1; wr.rotation.z=1.1; } a.nx=(a.nx==null?.4:a.nx)-dt; if(a.nx<=0){ a.nx=1.1; r.jump=.4; } return false; }
+  return false; }
+function i3UseEnd(r,a){ const G=r.g, g=a.g; G.rotation.x=0; G.rotation.z=0; if(G.userData.wl){ G.userData.wl.rotation.z=0; G.userData.wr.rotation.z=0; } if(a.k==="sit"&&g) g.userData.sit=Math.max(0,(g.userData.sit||1)-1); if(a.k==="hide"&&g) g.rotation.z=0; }
+function i3ResUse(r,p){ const a=r.act; if(!a||p.with||p.at==null) return; const I=islT(); const id=p.use||(p.sleep?I.o[p.at]:null); if(!id) return; a.at=p.at; a.id=id; const g=(I3.objG||{})[p.at];
+  if(I3_ENTER[id]&&(!p.sleep||ISL_HOME[id])){ a.in={k:0,at:p.at,sz:p.sz||islSz(id)}; if(!p.sleep){ a.t=Math.max(a.t,5); i3Chat(r,id); } return; }
+  if(p.sleep) return;
+  const seat=i3Seat(id,g); if(seat){ a.ride={seat:seat,g:g}; a.t=Math.max(a.t,id==="boat"?8:10); i3Chat(r,id); return; }
+  const F=OBJ_FX[id]; if(F&&F.u&&g){ if(F.u==="lamp"&&islTod()!=="night"&&islTod()!=="evening") return; a.k=F.u; a.g=g; try{ if(USE_GO[F.u]) USE_GO[F.u](r,a,g); }catch(_){} if(F.u!=="hide"&&F.u!=="ouch") i3Chat(r,id); } }
 function i3ResOut(r){ const a=r.act; if(!a) return; const G=r.g; if(a.ride){ try{ a.ride.seat.parent&&a.ride.seat.parent.remove(a.ride.seat); a.ride.g.userData.riders=Math.max(0,(a.ride.g.userData.riders||1)-1); }catch(_){} }
-  if(a.in||a.ride){ const xz=i3XZ(r.i); G.visible=true; G.scale.setScalar(i3ResBase(r)); G.position.set(xz[0]+r.ox,i3Top(r.i),xz[1]+r.oz); G.rotation.z=0; r.jump=.3; } }
+  if(a.k){ try{ i3UseEnd(r,a); }catch(_){} }
+  if(a.in||a.ride||a.k){ const xz=i3XZ(r.i); G.visible=true; G.scale.setScalar(i3ResBase(r)); G.position.set(xz[0]+r.ox,i3Top(r.i),xz[1]+r.oz); G.rotation.z=0; if(a.in||a.ride) r.jump=.3; } }
 function islObjOk(o){ if(typeof facOf==="function"&&facOf(o[0])) return facDone(o[0]); if(o[5]){ try{ return (rdR().g[o[5][0]]||0)>=o[5][1]; }catch(_){ return false; } } if(o[4]) return petLv()>=o[4]; return true; }
 // 🎒 もちもの(2026-12-07 午後): 買った数だけ置ける。置くと もちものが1つへり、けす(どかす)と もどる。I.inv{id:しまっている数}
 const ISL_PRICE={tree:2,pine:2,tulip:1,house:10,rock:2,berg:3,fence:1,flag:2,stadium:60,library:30,observ:30,theater:35,market:25,horse:30,coaster:70,rocket:40,rainbow:40};
@@ -6007,7 +6210,7 @@ function islTod(){ const t=islT().tod; return t&&t!=="auto"?t:skyTOD(); }
 function islSnap(){ const I=islT(); I3.undo=JSON.stringify({g:I.g,o:I.o,h:I.h,r:I.r,pet:I.pet,inv:islInv(I)}); const b=document.getElementById("islUndo"); if(b) b.disabled=false; }
 function islInfoText(){ const s=islScore(); const nx=ISL_RANK.find(x=>x[0]>s); return `にぎわい ${s}${nx?` ・ 「${nx[1]}」まで あと${nx[0]-s}`:" ・ いちばん上のランクです!"}`; }
 function islToolText(){ const t=ISL_TOOL; const nm=petName();
-  if(t==="look") return "👀 いまは 見るだけ。作るときは 下の「地面」「しぜん」などを 押してね";
+  if(t==="look") return "👀 見る: 物や 住人を 押すと 動きます。作るときは 下の「🎒 もちもの」「🌱 地面」を 押してね";
   if(t==="pick") return "① すぐ下の ならびから 使うものを えらんでね";
   if(t==="move") return "✋ うごかす → 動かしたい 物を押す → 置きたい マスを押す"; if(t==="erase") return "🧽 けす → 消したい ものを押す"; if(t==="pet") return `🐾 ${nm}を置く → 立たせたい マスを押す`; if(t==="up") return "⬆️ 高くする → マスを押すたびに 1だん高く"; if(t==="down") return "⬇️ 低くする → マスを押すたびに 1だん低く"; if(t==="rot") return "🔁 むきを変える → 回したい ものを押す"; if(t==="gather") return `⛏️ あつめる → 木か 岩を押す(1日${6+vilBonus().mat}こ)。ざいりょうは、物を 作る・施設の かいちくに 使えます(いま ${islMat().w+islMat().s}こ)`;
   if(t.startsWith("g:")){ const g=ISL_GROUND.find(x=>x[0]===t.slice(2)); return `🌱 地面を「${g?g[1]:""}」にぬる → マスを押す`; }
@@ -6082,7 +6285,7 @@ function islGame(on){ const w=document.getElementById("i3Wrap");
     setTimeout(()=>{ const c=w&&w.closest("section.card"); if(c&&c.scrollIntoView) try{ c.scrollIntoView({block:"start",behavior:"smooth"}); }catch(_){} },60);
     if(!I.bkSeen){ I.bkSeen=1; saveMe(); toast("📋 しまのページに もどりました(住人・じょうほう・はくぶつかん・ひろげる)。また 作るときは「🎮 大きな画面で しまを つくる」"); } }
   if(on){ gHello(); track("/place/isl-game","しまの大きな画面"); } }
-function gHello(){ const I=islT(); if(islExpOK()){ toast("🗺️ じょうけんが そろいました! ☰ メニュー か 上の「🗺️ しまを ひろげられます!」から ひろげられます"); return; } if(I.bigLost){ toast(`🏗️ 大きい物が もっと大きく なりました(かんらんしゃは 4×4マス など)。場所が 足りなかった ${I.bigLost}こは「🎒 もちもの」に もどしました`); delete I.bigLost; saveMe(); } else if(!I.gSeen){ I.gSeen=1; saveMe(); toast("🎮 下の「地面・しぜん・たてもの…」から えらんで、しまの マスを押すと 置けます"); } }
+function gHello(){ const I=islT(); if(islExpOK()){ toast("🗺️ じょうけんが そろいました! ☰ メニュー か 上の「🗺️ しまを ひろげられます!」から ひろげられます"); return; } if(I.bigLost){ toast(`🏗️ 大きい物が もっと大きく なりました(かんらんしゃは 4×4マス など)。場所が 足りなかった ${I.bigLost}こは「🎒 もちもの」に もどしました`); delete I.bigLost; saveMe(); } else if(!I.gSeen){ I.gSeen=1; saveMe(); toast("🎮 「👀 見る」で 物や 住人を 押すと 動きます。置くときは 下の「🎒 もちもの」から えらんで、しまの マスを 押してね"); } }
 function acInfo(){ const T=townT(); toast(`🌰 どんぐりは いま ${T.ac}こ。ニュースを読む・つり・しまのめぐみ などで ふえて、しまの物や おみせの かざりに 使えます`); }
 function acPill(short){ return `<button class="ac-pill" data-acinfo="1" aria-label="どんぐりの数">🌰 ${short?"":"どんぐり "}<b data-acn="1">${townT().ac}</b>こ</button>`; }
 const ISL_EXP={11:{rd:2,sc:6},13:{rd:10,sc:25,pf:1},15:{rd:30,sc:55,pf:3},17:{rd:70,sc:100,pf:8}};   // はじめは かんたん、だんだん むずかしく(2026-12-16。前は 10/15・40/40/3・100/80/8)
@@ -6114,7 +6317,10 @@ function islRefresh(){ try{ facPlaceDone(); }catch(_){} const I=islT(); if(islVi
   const info=document.getElementById("islInfo"); if(info) info.textContent=islInfoText(); islIncDraw(); islQCheck(); const rt=document.getElementById("islRankT"); if(rt) rt.textContent=islRank()[1]; const ex=document.getElementById("islExp"); if(ex) ex.innerHTML=islExpHTML(); const ge2=document.getElementById("gExp"); if(ge2) ge2.innerHTML=gExpHTML(); gStat(); const gm=document.getElementById("gMenu"); if(gm&&!gm.hidden) gm.innerHTML=gMenuHTML(); }
 function islPalDraw(){ if(I3.mv&&ISL_TOOL!=="o:"+I3.mv.id) I3.mv=null; I3.ghost=null; try{ i3Ghost(); }catch(_){} const p=document.getElementById("islPal"); if(p) p.innerHTML=islPalHTML(); gSync(); document.querySelectorAll("[data-islt]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.islt===ISL_TOOL))); document.querySelectorAll("[data-islpal]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.islpal===ISL_PAL))); const n=document.getElementById("islNow"); if(n){ n.innerHTML=islNowHTML(); n.classList.remove("ok"); } }
 function islCell(i){ const I=islT(); const t=ISL_TOOL; const nm=petName(); const before=JSON.stringify({g:I.g,o:I.o,h:I.h,r:I.r,pet:I.pet,inv:islInv(I)});
-  if(t==="look"){ const id=I.o[islAnc(I,i)]; if(facOf(id)){ facOpen(id); return; } const o=ISL_OBJ.find(x=>x[0]===id); if(o&&ISL_HOME[id]){ try{ vilHomes(); }catch(_){} const nm=islVil().filter(v=>v.hm===islAnc(I,i)).map(v=>v.n); toast(`${o[1]} ${esc(o[2])}: ${nm.length?esc(nm.join("・"))+"の 家":"まだ だれも 住んでいません"}(定員 ${ISL_HOME[id]}人)`); return; } if(o) toast(`${o[1]} ${o[2]}`); return; }
+  if(t==="look"){ const id=I.o[islAnc(I,i)]; const o=ISL_OBJ.find(x=>x[0]===id); let tp=null; try{ if(o&&I3.r&&!I3.fail&&I3.objG) tp=i3ObjTap(i); }catch(_){}
+    if(facOf(id)){ if(tp&&!REDUCE_MOTION_I3()){ if(!I3.facT) I3.facT=setTimeout(()=>{ I3.facT=0; facOpen(id); },430); } else facOpen(id); return; }
+    if(o&&!ISL_HOME[id]){ const F=OBJ_FX[id]||{}; const d=new Date(); const ex=id==="clock"?`(いま ${d.getHours()}時${d.getMinutes()}分)`:""; toast(`${o[1]} <b>${esc(o[2])}</b>${F.d?": "+esc(F.d):""}${ex}${tp&&tp.who.length?`<br><small>いま ${esc(tp.who.join("・"))}が 使っています</small>`:""}`); return; }
+    if(o&&ISL_HOME[id]){ try{ vilHomes(); }catch(_){} const nm=islVil().filter(v=>v.hm===islAnc(I,i)).map(v=>v.n); toast(`${o[1]} ${esc(o[2])}: ${nm.length?esc(nm.join("・"))+"の 家":"まだ だれも 住んでいません"}(定員 ${ISL_HOME[id]}人)`); return; } if(o) toast(`${o[1]} ${o[2]}`); return; }
   if(t==="pick"){ toast("先に、下の ならびから 使うものを えらんでね"); return; }
   const anc=islAnc(I,i), aid=I.o[anc], abig=aid&&islSz(aid)>1;
   if(t==="gather"){ const M=islMat(); const id=I.o[i]; const kd=["tree","pine","palm"].includes(id)?"w":["rock","berg"].includes(id)?"s":null; if(!kd){ toast("木か 岩を 押すと、ざいりょうが 集まります"); return; } const lim=6+vilBonus().mat; if(M.n>=lim){ toast(`きょうは もう ${lim}こ 集めました。また あした`); return; } M[kd]++; M.n++; saveMe(); toast(`${kd==="w"?"🌲 木ざい +1":"⛰️ 石 +1"}(いま ざいりょう ${M.w+M.s}こ。物を 作る・施設の かいちくに、どんぐりの かわりに 使えます)`); islIncDraw(); return; }
@@ -6123,7 +6329,7 @@ function islCell(i){ const I=islT(); const t=ISL_TOOL; const nm=petName(); const
   else if(t==="pet"){ if(I.g[i]==="w"&&I.o[i]!=="bridge"){ toast("水の上には 立てません(橋の上なら だいじょうぶ)"); return; } if(abig){ toast("大きい物の上には 立てません。あいている マスを 押してね"); return; } if(facOf(I.o[i])||ISL_HOME[I.o[i]]){ toast("建物の 上には 立てません"); return; } if(I.o[i]&&I.o[i]!=="bridge"){ islBack(I,i); } I.pet=i; I3.petReset=1; }
   else if(abig&&(t==="up"||t==="down"||t==="g:w")){ toast("大きい物の 下は 変えられません。先に「🧰 どうぐ」の 🧽 けす で どかしてね"); return; }
   else if(t==="up"||t==="down"){ if(I.g[i]==="w"){ toast("水のマスは、先に「🌱 地面」で 草や すなを ぬってね"); return; } const v=(I.h[i]||1)+(t==="up"?1:-1); if(v>5){ toast("これより 高くは できません"); return; } if(v<1){ toast("これより 低くは できません(池にするには「水」をぬってね)"); return; } I.h[i]=v; }
-  else if(t==="rot"){ if(!I.o[i]){ toast("むきを変えたい ものを 押してね"); return; } I.r[anc]=((+I.r[anc]||0)+1)%4; }
+  else if(t==="rot"){ if(!I.o[i]){ toast("むきを変えたい ものを 押してね"); return; } I.r[anc]=((+I.r[anc]||0)+1)%4; if(aid==="bridge"){ try{ const dk=i3Decks()[anc]; if(dk&&dk.ax!==(+I.r[anc])%2) toast("🌉 はしは、つながる 岸に 合わせて むきが 決まります"); }catch(_){} } }
   else if(t.startsWith("g:")){ const g=t.slice(2); if(g==="w"&&I.pet===i){ toast(`${nm}が立っているマスは 水にできません`); return; } if(I.g[i]===g) return; I.g[i]=g; if(g==="w") I.h[i]=0; else if(!I.h[i]) I.h[i]=1; }
   else { const o=ISL_OBJ.find(x=>"o:"+x[0]===t); if(!o||!islObjOk(o)) return; const sz=islSz(o[0]);
     if(aid===o[0]){ I.r[anc]=((+I.r[anc]||0)+1)%4; }
@@ -6223,6 +6429,9 @@ function i3Geo(s,a,b,d){ const k=s+a+"_"+b+"_"+d; if(I3.geo[k]) return I3.geo[k]
 function i3Mat(c){ if(I3.mat[c]) return I3.mat[c]; const T=THREE; const m=new T.MeshStandardMaterial({color:c==="W"?"#9fd0f0":c==="L"?"#fff3c0":c,flatShading:true,roughness:.88,metalness:0}); return I3.mat[c]=m; }
 // ---- 大きい物の形(2026-12-07 午後に作り直し。自作の かんたんな立体を たくさん組む。add=(形,色,a,b,d,x,y(底),z,rx,ry,rz)・sub({axis,speed,y})=回る部品) ----
 const I3_BUILD={
+clock(add,sub){ const PI=Math.PI; add("f","#4a4f57",.22,.05,.18); add("f","#5d6672",.08,.56,.06,0,.05); add("b","#3d434b",.38,.38,.12,0,.57); add("q","#3d434b",.3,.08,.1,0,.95); [1,-1].forEach(sg=>add("f","#fff7ea",.3,.012,.3,0,.754,sg*.062,PI/2)); [[0,.12],[.12,0],[0,-.12],[-.12,0]].forEach(t=>add("b","#3d434b",.022,.022,.008,t[0],.749+t[1],.07));
+  const hh=sub({axis:"z",speed:0,y:.76}); hh("b","#222222",.026,.085,.01,0,0,.075); const mm=sub({axis:"z",speed:0,y:.76}); mm("b","#d9432f",.016,.125,.01,0,0,.082); add("s","#222222",.034,.034,.02,0,.743,.084); },
+vend(add){ add("b","#e9eef5",.4,.03,.3); add("b","#3f7fbf",.38,.64,.28,0,.03); add("b","#2f5f95",.4,.04,.3,0,.67); add("b","W",.3,.26,.02,0,.34,.141); [["#e0524d",-.09],["#f6c343",0],["#57b35f",.09]].forEach(c=>{ add("f",c[0],.05,.09,.05,c[1],.47,.152); add("f",c[0],.05,.09,.05,c[1],.36,.152); }); add("b","#1f2a36",.24,.07,.02,0,.1,.141); add("b","L",.3,.05,.02,0,.615,.141); add("b","#f6c343",.03,.05,.02,.15,.24,.142); },
 wheel(add,sub){ const R=.4, cy=.52, PI=Math.PI; const cols=["#e0524d","#f6c343","#3f7fbf","#57b35f","#f08ab0","#f2994a","#6fc3ee","#b58ae0"];
   add("b","#b9c0c8",.7,.03,.4);
   [-.13,.13].forEach(z=>{ add("b","#8b95a3",.04,.6,.04,-.15,-.02,z,0,0,-.28); add("b","#8b95a3",.04,.6,.04,.15,-.02,z,0,0,.28); add("b","#8b95a3",.3,.03,.03,0,.2,z); });
@@ -6237,11 +6446,11 @@ circus(add){ const PI=Math.PI; add("f","#fff7ea",.8,.24,.8);
   add("f","#dddddd",.015,.2,.015,0,.68); add("b","#f6c343",.14,.08,.012,.075,.79);
   add("b","#5a2320",.2,.2,.03,0,0,.395); add("q","#f6c343",.3,.1,0,0,.2,.44); add("b","#f6c343",.03,.2,.03,-.12,0,.45); add("b","#f6c343",.03,.2,.03,.12,0,.45);
   add("q","#3f7fbf",.2,.2,0,-.38,0,.34); add("q","#f6c343",.2,.2,0,.38,0,.34); add("s","#e0524d",.07,.07,.07,-.2,.3,.44); add("s","#3f7fbf",.07,.07,.07,.2,.3,.44); add("s","#57b35f",.07,.07,.07,.3,.26,.4); },
-coaster(add){ const PI=Math.PI, N=44; const P=t=>{ const a=t*2*PI; return [Math.cos(a)*.42,.1+.3*Math.pow(.5+.5*Math.sin(a*2+.6),1.4)+.12*(.5+.5*Math.sin(a+2)),Math.sin(a)*.36]; };
+coaster(add,sub,G){ const PI=Math.PI, N=44; const P=t=>{ const a=t*2*PI; return [Math.cos(a)*.42,.1+.3*Math.pow(.5+.5*Math.sin(a*2+.6),1.4)+.12*(.5+.5*Math.sin(a+2)),Math.sin(a)*.36]; };
   add("b","#cfd5dc",.94,.02,.84);
   for(let k=0;k<N;k++){ const p=P(k/N), q=P((k+1)/N); const dx=q[0]-p[0], dy=q[1]-p[1], dz=q[2]-p[2]; const L=Math.hypot(dx,dz); add("b","#e0524d",Math.hypot(L,dy)+.012,.022,.07,(p[0]+q[0])/2,(p[1]+q[1])/2-.011,(p[2]+q[2])/2,0,-Math.atan2(dz,dx),Math.atan2(dy,L));
     if(k%3===0){ add("b","#f4f4f4",.02,p[1],.02,p[0],0,p[2]); if(p[1]>.25) add("b","#f4f4f4",.02,p[1]*.9,.02,p[0]*.86,0,p[2]*.86,0,0,0); } }
-  [0,.022,.044].forEach((t,k)=>{ const p=P(.3+t), q=P(.3+t+.01); add("b",["#3f7fbf","#f6c343","#57b35f"][k],.07,.05,.06,p[0],p[1]+.012,p[2],0,-Math.atan2(q[2]-p[2],q[0]-p[0])); });
+  { const cars=[0,.024,.048].map((t,k)=>{ const p=P(.3-t); return add("b",["#3f7fbf","#f6c343","#57b35f"][k],.07,.05,.06,p[0],p[1]+.012,p[2]); }); if(G) G.userData.rail={P:P,cars:cars,t:.3,v:1}; }
   add("t","#f6c343",.15,.016,2,-.05,.19,0,0,PI/2); add("b","#f4f4f4",.02,.2,.02,-.05,0,.0);
   add("b","#fdf1d6",.26,.1,.16,.2,.02,-.05); add("q","#3f7fbf",.34,.08,0,.2,.12,-.05); },
 castle(add){ const W=.8, T=.07, H=.26, wall="#cfd2d9", dark="#b3b7c1", roof="#4a6fb5";
@@ -6273,15 +6482,16 @@ library(add){ add("b","#e6e9ee",.9,.03,.8); add("b","#e6e9ee",.6,.03,.16,0,.03,.
   add("b","#6b4a2b",.14,.22,.02,0,.05,.215); [-.18,.18].forEach(x=>add("b","W",.1,.18,.02,x,.14,.215)); [["#e0524d",-.3],["#3f7fbf",-.24],["#57b35f",-.18]].forEach(a=>add("b",a[0],.045,.13,.09,a[1],.03,.4,0,0,.08)); },
 tower(add){ add("f","#cfd5dc",.5,.04,.5); add("f","#e6e9ee",.16,.7,.1,0,.04); add("f","#3f9b9b",.34,.05,.2,0,.66); add("f","W",.34,.07,.34,0,.71); add("f","#3f9b9b",.36,.04,.3,0,.78); add("f","#e6e9ee",.2,.08,.08,0,.82); add("f","#dddddd",.02,.26,.01,0,.9); add("s","L",.05,.05,.05,0,1.15);
   [0,1,2].forEach(k=>{ const a=k*2.094; add("b","#b9c0c8",.03,.3,.03,Math.cos(a)*.12,.02,Math.sin(a)*.12,Math.sin(a)*.35,0,-Math.cos(a)*.35); }); },
-train(add){ const PI=Math.PI; add("b","#8a6a4a",.98,.015,.26); add("b","#777777",.98,.02,.02,0,.015,.09); add("b","#777777",.98,.02,.02,0,.015,-.09); for(let k=0;k<7;k++) add("b","#5a3a1c",.04,.012,.3,-.42+k*.14,.005);
-  add("f","#2f3a46",.2,.34,.2,.2,.09,0,0,0,PI/2); add("b","#d9534f",.2,.3,.24,-.02,.09); add("b","#2f3a46",.26,.03,.28,-.02,.39); add("b","W",.1,.1,.25,-.02,.24); add("f","#2f3a46",.07,.14,.1,.3,.26); add("s","#eeeeee",.12,.1,.12,.3,.44); add("s","L",.06,.06,.04,.38,.14); add("q","#d9534f",.14,.08,.04,.4,.06,0,0,0,-PI/2);
-  add("b","#3f7fbf",.3,.22,.22,-.32,.1); add("b","#2f3a46",.32,.03,.26,-.32,.32); add("b","W",.2,.08,.23,-.32,.2);
-  [[.28,.1],[.12,.1],[-.04,.1],[-.24,.1],[-.4,.1]].forEach(a=>[-1,1].forEach(sg=>add("f","#444444",.1,.03,.1,a[0],.035,sg*a[1],PI/2))); },
+train(add,sub){ const PI=Math.PI, R=.32; add("f","#cdbf9a",.96,.016,.96); add("t","#6b6f76",R+.04,.01,2,0,.026,0,PI/2); add("t","#6b6f76",R-.04,.01,2,0,.026,0,PI/2); for(let k=0;k<18;k++){ const a=k*PI/9; add("b","#5a3a1c",.13,.012,.035,Math.cos(a)*R,.014,Math.sin(a)*R,0,-a); }
+  add("b","#cfd5dc",.22,.05,.16,0,.016,0); [-.08,.08].forEach(x=>add("b","#8a5a2b",.02,.2,.02,x,.06,0)); add("b","#e0524d",.28,.03,.2,0,.26,0); add("s","#3f9b4b",.14,.14,.14,-.42,.016,-.42); add("s","#57b35f",.12,.12,.12,.42,.016,.4);
+  const w=sub({axis:"y",speed:.5,y:.03}); const V=a=>{ const cx=Math.cos(a)*R, cz=Math.sin(a)*R, ph=PI/2-a, c=Math.cos(ph), s=Math.sin(ph); return (sh,col,A,B,D,lx,y,lz,rz)=>w(sh,col,A,B,D,cx+lx*c+(lz||0)*s,y,cz-lx*s+(lz||0)*c,0,ph,rz||0); };
+  const L=V(0); L("b","#2f3a46",.2,.03,.1,0,0); L("f","#2f3a46",.09,.12,.09,.035,.025,0,PI/2); L("b","#d9534f",.08,.12,.1,-.06,.03); L("b","#2f3a46",.1,.015,.11,-.06,.15); L("b","W",.05,.05,.102,-.06,.09); L("f","#2f3a46",.035,.06,.045,.07,.125); L("s","L",.03,.03,.02,.1,.07);
+  [[.62,"#3f7fbf"],[1.17,"#57b35f"]].forEach(c=>{ const C=V(c[0]); C("b","#2f3a46",.16,.02,.1,0,0); C("b",c[1],.15,.06,.1,0,.02); C("b","#ffffff",.15,.012,.102,0,.07); }); },
 horse(add,sub){ const PI=Math.PI; add("f","#f6c343",.8,.06,.8); add("f","#e0524d",.84,.02,.84,0,.06); add("f","#fff7ea",.1,.5,.1,0,.06); add("f","#e0524d",.9,.2,.16,0,.54); add("t","#f6c343",.44,.02,2,0,.55,0,PI/2); add("s","#f6c343",.1,.1,.1,0,.74);
   for(let k=0;k<8;k++){ if(k%2) continue; const a=k*PI/4; add("b","#fff7ea",.16,.19,.02,Math.cos(a)*.26,.55,Math.sin(a)*.26,Math.sin(a)*.6,PI/2-a,0); }
   const w=sub({axis:"y",speed:.5,y:.08}); ["#ffffff","#f08ab0","#6fc3ee","#b58ae0","#f2994a","#57b35f"].forEach((c,k)=>{ const a=k*PI/3, x=Math.cos(a)*.28, z=Math.sin(a)*.28, y=.1+(k%2)*.06; w("f","#f6c343",.02,.46,.02,x,0,z); w("b",c,.14,.07,.06,x,y,z,0,-a+PI/2); w("b",c,.04,.08,.05,x+Math.cos(a+PI/2)*.07,y+.05,z+Math.sin(a+PI/2)*.07,0,-a+PI/2); }); },
-rocket(add){ add("f","#b9c0c8",.7,.04,.7); add("b","#8b95a3",.06,.7,.06,-.26,.04); add("b","#8b95a3",.2,.02,.05,-.16,.5); add("b","#8b95a3",.2,.02,.05,-.16,.3); for(let k=0;k<4;k++) add("b","#e0524d",.07,.012,.07,-.26,.14+k*.16);
-  add("f","#f4f4f4",.24,.6,.22,.04,.14); add("f","#e0524d",.22,.22,0,.04,.74); add("f","#e0524d",.24,.05,.24,.04,.4); add("s","W",.11,.11,.06,.04,.56,.1); add("b","#e0524d",.5,.2,.035,.04,.1); add("b","#e0524d",.035,.2,.5,.04,.1); add("f","#555555",.16,.1,.1,.04,.05); add("f","#f2994a",.1,.06,.02,.04,.0); },
+rocket(add,sub){ add("f","#b9c0c8",.7,.04,.7); add("b","#8b95a3",.06,.7,.06,-.26,.04); add("b","#8b95a3",.2,.02,.05,-.16,.5); add("b","#8b95a3",.2,.02,.05,-.16,.3); for(let k=0;k<4;k++) add("b","#e0524d",.07,.012,.07,-.26,.14+k*.16);
+  const b=sub({axis:"y",speed:0,y:0}); b("f","#f4f4f4",.24,.6,.22,.04,.14); b("f","#e0524d",.22,.22,0,.04,.74); b("f","#e0524d",.24,.05,.24,.04,.4); b("s","W",.11,.11,.06,.04,.56,.1); b("b","#e0524d",.5,.2,.035,.04,.1); b("b","#e0524d",.035,.2,.5,.04,.1); b("f","#555555",.16,.1,.1,.04,.05); b("f","#f2994a",.1,.06,.02,.04,.0); },
 tulip(add){ [[-.2,.12,"#e8506a"],[.06,-.14,"#f6c343"],[.22,.16,"#f08ab0"],[-.08,-.02,"#b58ae0"],[.2,-.2,"#ffffff"]].forEach((a,k)=>{ const h=.2+(k%3)*.04; add("f","#4c9a4a",.03,h,.03,a[0],0,a[1]); add("s","#4c9a4a",.12,.03,.05,a[0]+.04,h*.45,a[1],0,0,.5); add("f",a[2],.07,.1,.13,a[0],h-.01,a[1]); add("s","#f6e27a",.05,.04,.05,a[0],h+.07,a[1]); }); add("f","#6fae5c",.7,.02,.7); },
 sun(add){ [[-.16,.06],[.14,-.08],[.02,.2]].forEach((a,k)=>{ const h=.44+k*.06; add("f","#4c9a4a",.04,h,.04,a[0],0,a[1]); add("s","#4c9a4a",.18,.04,.08,a[0]+.07,h*.4,a[1],0,0,.5); add("s","#4c9a4a",.18,.04,.08,a[0]-.07,h*.55,a[1],0,0,-.5); for(let j=0;j<8;j++){ const t=j*Math.PI/4; add("s","#f6c343",.1,.14,.03,a[0]+Math.cos(t)*.1,h-.07+Math.sin(t)*.1+.07,a[1]+.02,0,0,t-Math.PI/2); } add("f","#7a4e25",.14,.03,.14,a[0],h-.015,a[1]+.03,Math.PI/2); }); },
 bench(add){ [.18,.21,.24].forEach((y,k)=>add("b","#b98448",.6,.02,.06,0,y-.02,.05-k*.0)); [-.05,.02,.09].forEach(z=>add("b","#b98448",.6,.02,.06,0,.18,z)); [.26,.33].forEach(y=>add("b","#b98448",.6,.05,.02,0,y,-.1)); [-.26,.26].forEach(x=>{ add("b","#4a4f57",.03,.18,.03,x,0,.1); add("b","#4a4f57",.03,.4,.03,x,0,-.1); add("b","#4a4f57",.03,.02,.24,x,.26,0); }); },
@@ -6293,7 +6503,7 @@ home2(add){ add("f","#7fc46a",.98,.02,.98); add("b","#fff3df",.5,.34,.42,-.14,.0
 fount(add){ const PI=Math.PI; add("f","#aeb6c0",.84,.1,.84); add("f","#6fc3ee",.72,.11,.72); add("t","#c9d0d8",.39,.035,2,0,.1,0,PI/2); add("f","#aeb6c0",.12,.34,.16,0,.1); add("f","#aeb6c0",.4,.05,.24,0,.4); add("f","#8fd3f4",.34,.055,.34,0,.4); add("f","#aeb6c0",.07,.2,.09,0,.45); add("f","#aeb6c0",.2,.04,.12,0,.63); add("s","#bfe9ff",.1,.16,.1,0,.66);
   for(let k=0;k<6;k++){ const a=k*PI/3; add("s","#bfe9ff",.05,.16,.05,Math.cos(a)*.13,.5,Math.sin(a)*.13); add("s","#bfe9ff",.05,.12,.05,Math.cos(a)*.26,.2,Math.sin(a)*.26); } },
 market(add){ add("b","#d9c9a3",.96,.02,.7); [[-.3,"#e0524d"],[0,"#3f7fbf"],[.3,"#57b35f"]].forEach((a,k)=>{ const x=a[0]; add("b","#a9793f",.26,.14,.2,x,.02,0); [-.11,.11].forEach(dx=>add("b","#8a5a2b",.02,.42,.02,x+dx,.02,-.1)); [-.11,.11].forEach(dx=>add("b","#8a5a2b",.02,.34,.02,x+dx,.02,.12)); for(let j=0;j<4;j++) add("b",j%2?"#ffffff":a[1],.065,.02,.3,x-.0975+j*.065,.4,.01,.28); ["#f2994a","#e0524d","#f6c343","#57b35f","#b58ae0","#f08ab0"].slice(k,k+3).forEach((c,j)=>add("s",c,.07,.07,.07,x-.08+j*.08,.16,.02)); }); add("b","#a9793f",.14,.1,.14,-.3,.02,.26); add("s","#f2994a",.08,.08,.08,-.3,.12,.26); add("b","#a9793f",.14,.1,.14,.32,.02,.26); add("s","#57b35f",.08,.08,.08,.32,.12,.26); },
-observ(add){ add("f","#cfd5dc",.8,.04,.8); add("f","#eef1f5",.6,.3,.6,0,.04); add("t","#aeb6c0",.3,.02,2,0,.34,0,Math.PI/2); add("s","#dfe4ea",.6,.52,.6,0,.08); add("b","#3d434b",.1,.3,.34,0,.36,.12,-.5); add("f","#5d6672",.07,.3,.09,0,.5,.2,.9); add("f","W",.09,.02,.09,0,.72,.36,.9); add("b","#8a5a2b",.12,.18,.02,-.2,.04,.24,0,.7); add("b","W",.08,.08,.02,.24,.14,.19,0,-.85); },
+observ(add,sub){ add("f","#cfd5dc",.8,.04,.8); add("f","#eef1f5",.6,.3,.6,0,.04); add("t","#aeb6c0",.3,.02,2,0,.34,0,Math.PI/2); const d=sub({axis:"y",speed:.07,y:0}); d("s","#dfe4ea",.6,.52,.6,0,.08); d("b","#3d434b",.1,.3,.34,0,.36,.12,-.5); d("f","#5d6672",.07,.3,.09,0,.5,.2,.9); d("f","W",.09,.02,.09,0,.72,.36,.9); add("b","#8a5a2b",.12,.18,.02,-.2,.04,.24,0,.7); add("b","W",.08,.08,.02,.24,.14,.19,0,-.85); },
 boat(add){ add("b","#ffffff",.6,.14,.28,0,.02); add("q","#ffffff",.2,.2,.0,.38,-.01,0,0,0,-Math.PI/2); add("b","#3f7fbf",.64,.04,.32,0,.15); add("b","#a9793f",.5,.02,.22,0,.19); add("f","#8a5a2b",.035,.8,.03,-.02,.19); add("b","#fdfdfd",.36,.5,.015,.17,.32,0,0,0,-.12); add("b","#e9eef5",.22,.36,.015,-.15,.34,0,0,0,.14); add("b","#e0524d",.12,.07,.015,.05,.95); add("b","#3f7fbf",.2,.1,.2,-.2,.21); add("b","W",.06,.05,.21,-.2,.24); },
 bridge(add){ for(let k=0;k<7;k++){ const u=-.42+k*.14, y=.1+.07*Math.cos(u*3.4); add("b",k%2?"#b98448":"#a9793f",.15,.04,.6,u,y,0,0,0,-Math.sin(u*3.4)*.22); [-.3,.3].forEach(z=>add("b","#8a5a2b",.03,.16,.03,u,y+.02,z)); } [-.3,.3].forEach(z=>{ add("b","#8a5a2b",.48,.03,.03,-.22,.3,z,0,0,.2); add("b","#8a5a2b",.48,.03,.03,.22,.3,z,0,0,-.2); [-.48,.48].forEach(x=>add("f","#6b4a2b",.07,.3,.07,x,0,z)); }); },
 board(add){ [-.2,.2].forEach(x=>add("b","#7a4e25",.05,.5,.05,x,0,0)); add("b","#a9793f",.56,.34,.04,0,.2,0); add("b","#fffaf0",.46,.24,.02,0,.25,.025); add("q","#8a5a2b",.42,.08,.08,0,.54,0); [["#e0524d",-.14,.38],["#3f7fbf",.06,.4],["#f6c343",-.04,.29],["#57b35f",.15,.3]].forEach(a=>add("b",a[0],.1,.08,.01,a[1],a[2],.04)); },
@@ -6307,20 +6517,19 @@ tree(add){ add("f","#8a5a2b",.14,.36,.1); add("b","#8a5a2b",.03,.14,.03,.07,.2,0
 shop(add){ add("b","#fdf1d6",.74,.4,.5,0,0,-.04); add("b","#7b8794",.78,.05,.54,0,.4,-.04); add("b","#3f7fbf",.5,.12,.03,0,.45,.2); for(let k=0;k<5;k++) add("b",k%2?"#ffffff":"#e0524d",.148,.04,.22,-.296+k*.148,.3,.3,.4); add("b","W",.3,.18,.02,-.16,.08,.212); add("b","#8a5a2b",.14,.24,.02,.2,0,.212); add("b","#a9793f",.24,.1,.1,-.18,0,.3); add("s","#f2994a",.07,.07,.07,-.24,.1,.3); add("s","#57b35f",.07,.07,.07,-.16,.1,.3); add("s","#e0524d",.07,.07,.07,-.1,.1,.3); },
 };
 function i3Model(id){ const T=THREE; const G=new T.Group(); const mk=P=>(s,c,a,b,d,x,y,z,rx,ry,rz)=>{ const m=new T.Mesh(i3Geo(s,a,b,d),i3Mat(c)); m.position.set(x||0,(y||0)+(s==="t"?0:b/2),z||0); if(rx||ry||rz) m.rotation.set(rx||0,ry||0,rz||0); m.castShadow=true; P.add(m); return m; }; const add=mk(G);
-  if(I3_BUILD[id]) I3_BUILD[id](add,o=>{ const S=new T.Group(); S.position.set(0,o.y||0,0); G.add(S); (G.userData.spins=G.userData.spins||[]).push([S,o.axis,o.speed]); return mk(S); }); else (I3_MODELS[id]||I3_MODELS.rock).forEach(p=>add(...p)); return G; }
+  if(I3_BUILD[id]) I3_BUILD[id](add,o=>{ const S=new T.Group(); S.position.set(0,o.y||0,0); G.add(S); (G.userData.spins=G.userData.spins||[]).push([S,o.axis,o.speed]); return mk(S); },G); else (I3_MODELS[id]||I3_MODELS.rock).forEach(p=>add(...p)); return G; }
 // 施設の レベルの かざり(レベル2=はた・レベル3=金の星)。建物の 高さに 合わせて のせる
 function i3FacDeco(g,lv){ const T=THREE; const bb=new T.Box3().setFromObject(g); const top=Math.max(.5,bb.max.y); const add=(s,c,a,b,d,x,y,z)=>{ const m=new T.Mesh(i3Geo(s,a,b,d),i3Mat(c)); m.position.set(x,y+b/2,z); m.castShadow=true; g.add(m); return m; };
   add("f","#dddddd",.02,.3,.02,.32,top-.05,-.32); add("b",lv>=3?"#e3b341":"#e0524d",.14,.09,.012,.4,top+.14,-.32);
   if(lv>=3){ const S=new T.Group(); S.position.set(0,top+.22,0); g.add(S); const st=new T.Mesh(i3Geo("q",.14,.1,0),i3Mat("#e3b341")); st.position.y=.05; S.add(st); const st2=new T.Mesh(i3Geo("q",.14,.1,0),i3Mat("#f6c343")); st2.rotation.x=Math.PI; st2.position.y=-.05; S.add(st2); (g.userData.spins=g.userData.spins||[]).push([S,"y",1.4]); } }
-function i3Top(i){ const I=islT(); return I.g[i]==="w"?.3:.4+(I.h[i]||1)*.4; }
 function i3XZ(i){ const c=(ISL_W-1)/2; return [i%ISL_W-c,Math.floor(i/ISL_W)-c]; }
 function i3TileMat(g,par){ const k="T"+g+par; if(I3.mat[k]) return I3.mat[k]; const T=THREE; const G=I3_GND[g]||I3_GND.g; const top=new T.Color(G[0]); if(par) top.offsetHSL(0,0,-.035); const mk=c=>new T.MeshStandardMaterial({color:c,flatShading:true,roughness:.95}); const side=mk(G[1]); return I3.mat[k]=[side,side,mk(top),side,side,side]; }
-function i3Build(){ const T=THREE; const I=islT(); const R=I3; if(!R.r) return; const night=islTod()==="night"; try{ vilSync(); islAuto(); }catch(_){} if(R.res) R.res.forEach(r=>{ if(r.act&&(r.act.ride||r.act.in)){ try{ i3ResOut(r); }catch(_){} r.act=null; r.sleep=0; i3Emo(r,null); } }); R.objG={};
+function i3Build(){ const T=THREE; const I=islT(); const R=I3; if(!R.r) return; const night=islTod()==="night"; try{ vilSync(); islAuto(); }catch(_){} try{ i3Decks(); }catch(_){ R.deck={}; } if(R.res) R.res.forEach(r=>{ if(r.act&&(r.act.ride||r.act.in||r.act.k)){ try{ i3ResOut(r); }catch(_){} r.act=null; r.sleep=0; i3Emo(r,null); } }); R.objG={};
   while(R.land.children.length) R.land.remove(R.land.children[0]); R.pick=[]; R.lights.forEach(l=>R.scene.remove(l)); R.lights=[];
   const box=i3Geo("b",1,1,1);
-  for(let i=0;i<ISL_N;i++){ const [x,z]=i3XZ(i); const w=I.g[i]==="w"; const h=w?.12:i3Top(i); const m=new T.Mesh(box,w?i3TileMat("s",0):i3TileMat(I.g[i],(i%ISL_W+Math.floor(i/ISL_W))%2)); m.scale.y=h+1; m.position.set(x,h-(h+1)/2,z); m.receiveShadow=true; m.castShadow=!w; m.userData.i=i; R.land.add(m); R.pick.push(m);
+  for(let i=0;i<ISL_N;i++){ const [x,z]=i3XZ(i); const w=I.g[i]==="w"; const h=w?.12:i3Gnd(i); const m=new T.Mesh(box,w?i3TileMat("s",0):i3TileMat(I.g[i],(i%ISL_W+Math.floor(i/ISL_W))%2)); m.scale.y=h+1; m.position.set(x,h-(h+1)/2,z); m.receiveShadow=true; m.castShadow=!w; m.userData.i=i; R.land.add(m); R.pick.push(m);
     if(w){ const p=new T.Mesh(box,R.pickMat); p.scale.set(1,.02,1); p.position.set(x,.3,z); p.userData.i=i; R.land.add(p); R.pick.push(p); }
-    const id=I.o[i]; if(id&&id[0]!=="@"){ const g=i3Model(id); const sz=islSz(id); if(sz>1){ g.scale.setScalar(sz*.96); g.position.set(x+(sz-1)/2,i3Top(i),z+(sz-1)/2); if(sz>=3&&id!=="volc"&&id!=="rainbow"){ const pl=new T.Mesh(box,R.plazaMat||(R.plazaMat=new T.MeshStandardMaterial({color:0xe9dcc3,flatShading:true,roughness:1}))); pl.scale.set(sz-.12,.05,sz-.12); pl.position.set(x+(sz-1)/2,i3Top(i)+.025,z+(sz-1)/2); pl.receiveShadow=true; pl.userData.i=i; R.land.add(pl); R.pick.push(pl); } } else { g.position.set(x,i3Top(i),z); if(I3_VS[id]) g.scale.setScalar(I3_VS[id]); } g.userData.anc=i; R.objG[i]=g; g.rotation.y=-(+I.r[i]||0)*Math.PI/2; if(id==="boat"&&w) g.userData.bob=1; if(["tree","pine","palm"].includes(id)) g.userData.sway=.028; else if(["tulip","sun","mush"].includes(id)) g.userData.sway=.07; else if(id==="flag") g.userData.sway=.05; else if(id==="fire") g.userData.flick=1;
+    const id=I.o[i]; if(id&&id[0]!=="@"){ const g=id==="bridge"?i3BridgeG((R.deck||{})[i]):i3Model(id); const sz=islSz(id); if(sz>1){ g.scale.setScalar(sz*.96); g.position.set(x+(sz-1)/2,i3Top(i),z+(sz-1)/2); if(sz>=3&&id!=="volc"&&id!=="rainbow"){ const pl=new T.Mesh(box,R.plazaMat||(R.plazaMat=new T.MeshStandardMaterial({color:0xe9dcc3,flatShading:true,roughness:1}))); pl.scale.set(sz-.12,.05,sz-.12); pl.position.set(x+(sz-1)/2,i3Top(i)+.025,z+(sz-1)/2); pl.receiveShadow=true; pl.userData.i=i; R.land.add(pl); R.pick.push(pl); } } else { g.position.set(x,i3Top(i),z); if(I3_VS[id]) g.scale.setScalar(I3_VS[id]); } g.userData.anc=i; R.objG[i]=g; g.rotation.y=-(+I.r[i]||0)*Math.PI/2; if(id==="bridge"){ const dk=(R.deck||{})[i]||{ax:0}; g.position.y=0; g.rotation.y=-dk.ax*Math.PI/2; } g.userData.S0=g.scale.x; if(id==="clock") g.userData.clock=1; if(id==="boat"&&w) g.userData.bob=1; if(["tree","pine","palm","bush"].includes(id)) g.userData.sway=.028; else if(["tulip","sun","mush","kadan"].includes(id)) g.userData.sway=.07; else if(id==="flag") g.userData.sway=.05; else if(id==="fire") g.userData.flick=1;
       try{ const flv=facOf(id)?facLv(id):0; if(flv>=2) i3FacDeco(g,flv); }catch(_){} g.userData.i=i; g.traverse(o=>{ o.userData.i=i; if(o.isMesh) R.pick.push(o); }); R.land.add(g);
       if(night&&(id==="lamp"||id==="fire")&&R.lights.length<5){ const l=new T.PointLight(id==="fire"?0xff8a3a:0xffd98a,1.5,4.5,2); l.position.set(x,i3Top(i)+.6,z); R.scene.add(l); R.lights.push(l); } } }
   { const sc=R.sun.shadow.camera, sk=8*i3K(); if(sc.right!==sk){ sc.left=-sk; sc.right=sk; sc.top=sk; sc.bottom=-sk; sc.updateProjectionMatrix(); }
@@ -6374,12 +6583,13 @@ function i3Loop(now){ const R=I3; const cv=R.r.domElement; if(!cv.isConnected){ 
   if(!R.lite&&raw>0&&raw<1000){ R.ft=R.ft==null?raw:R.ft+(raw-R.ft)*.08; if(R.ft>55){ R.slowT=(R.slowT||0)+raw; if(R.slowT>4000) i3Lite(); } else R.slowT=0; } let dk=0; if(wrap.classList.contains("game")&&!wrap.classList.contains("zen")){ const d=wrap.querySelector(".g-dock"); dk=d?d.offsetHeight:0; } const w=wrap.clientWidth,h=wrap.clientHeight-dk; if(R.dk!==dk){ R.dk=dk; cv.style.height=dk?h+"px":""; wrap.style.setProperty("--dk",dk+"px"); } if(!w||h<40) return; if(R.w!==w||R.h!==h){ R.w=w; R.h=h; R.r.setSize(w,h,false); R.camera.aspect=w/h; R.camera.updateProjectionMatrix(); }
   const still=REDUCE_MOTION_I3(); const lite=!!R.lite; const P=R.pet; const tt=now/1000;
   if(P){ if(P.to!=null){ P.t+=dt/.55; const [ax,az]=i3XZ(P.i),[bx,bz]=i3XZ(P.to); const k=Math.min(1,P.t); P.x=ax+(bx-ax)*k; P.z=az+(bz-az)*k; const ya=i3Top(P.i),yb=i3Top(P.to); P.y=ya+(yb-ya)*k+Math.sin(Math.PI*k)*(.22+Math.abs(yb-ya)*.3); if(k>=1){ P.prev=P.i; P.i=P.to; P.to=null; P.wait=1.2+Math.random()*3; } }
-    else { P.y=i3Top(P.i); if(!still){ P.wait-=dt; if(P.wait<=0){ const pb=i3Taken(null,true); const x=P.i%ISL_W,y=Math.floor(P.i/ISL_W); const c=[[1,0],[-1,0],[0,1],[0,-1]].map(d=>[x+d[0],y+d[1],d]).filter(a=>a[0]>=0&&a[1]>=0&&a[0]<ISL_W&&a[1]<ISL_W).map(a=>[a[1]*ISL_W+a[0],a[2]]).filter(a=>{ const o=I.o[a[0]]; return (I.g[a[0]]!=="w"||o==="bridge")&&(!o||o==="bridge"||o==="tulip")&&!pb.has(a[0])&&Math.abs(i3Top(a[0])-i3Top(P.i))<=.85; }); if(c.length){ const n=c[Math.floor(Math.random()*c.length)]; P.to=n[0]; P.t=0; P.hx=n[1][0]; P.hz=n[1][1]; } else P.wait=2; } } }
+    else { P.y=i3Top(P.i); if(!still){ P.wait-=dt; if(P.wait<=0){ const pb=i3Taken(null,true); const x=P.i%ISL_W,y=Math.floor(P.i/ISL_W); const c=[[1,0],[-1,0],[0,1],[0,-1]].map(d=>[x+d[0],y+d[1],d]).filter(a=>a[0]>=0&&a[1]>=0&&a[0]<ISL_W&&a[1]<ISL_W).map(a=>[a[1]*ISL_W+a[0],a[2]]).filter(a=>!pb.has(a[0])&&i3Step(I,P.i,a[0])); if(c.length){ const n=c[Math.floor(Math.random()*c.length)]; P.to=n[0]; P.t=0; P.hx=n[1][0]; P.hz=n[1][1]; } else P.wait=2; } } }
     let jy=0; if(P.jump>0){ P.jump-=dt; jy=Math.sin((.5-P.jump)/.5*Math.PI)*.3; }
     R.pSpr.position.set(P.x,P.y+jy,P.z); R.pSh.position.set(P.x,P.y+.02,P.z);
     if(R.fSpr.visible){ let ft=P.prev; let side=0; if(P.to==null&&P.prev===P.i){ const a=i3FriTile(P.i); if(a!=null) ft=a; else side=1; } R.friAt=ft;
       const [fx,fz]=i3XZ(ft); const tx=side?fx+.38:fx, tz=side?fz+.2:fz; R.fx=R.fx==null?tx:R.fx+(tx-R.fx)*Math.min(1,dt*3); R.fz=R.fz==null?tz:R.fz+(tz-R.fz)*Math.min(1,dt*3); const fy=i3Top(ft)+(still?0:Math.abs(Math.sin(tt*5))*.05); R.fSpr.position.set(R.fx,fy,R.fz); R.fSh.position.set(R.fx,i3Top(ft)+.02,R.fz); } else R.friAt=null; }
   if(!still){ R.clouds.children.forEach(g=>{ g.position.x+=g.userData.v*dt; if(g.position.x>20) g.position.x=-20; }); R.sea.position.y=.3+Math.sin(tt*1.2)*.015; R.land.children.forEach(g=>{ if(g.userData.spins) g.userData.spins.forEach(sp=>{ sp[0].rotation[sp[1]]+=dt*sp[2]; }); if(g.userData.bob){ g.position.y=.3+Math.sin(tt*1.6+g.position.x)*.03; g.rotation.z=Math.sin(tt*1.3+g.position.z)*.05; } else if(g.userData.sway&&!lite){ g.rotation.z=Math.sin(tt*1.25+g.position.x*1.7+g.position.z*.9)*g.userData.sway; g.rotation.x=Math.cos(tt*.95+g.position.z*1.3)*g.userData.sway*.6; } else if(g.userData.flick&&!lite){ const f=1+Math.sin(tt*11+g.position.x)*.07; g.scale.set(1,f,1); } }); R.lights.forEach((l,i)=>{ l.intensity=1.4+Math.sin(tt*9+i*2)*.18; }); }
+  try{ i3FxStep(dt,tt,still); }catch(_){}
   if(R.curT>0){ R.curT-=dt; R.cur.material.opacity=Math.max(0,R.curT); R.cur.scale.setScalar(1+(.9-R.curT)*.5); if(R.curT<=0) R.cur.visible=false; }
   const C=R.cam; if(R.mode==="spin"&&!still) C.tth+=dt*.35; R.clouds.visible=islTod()!=="night"&&R.mode!=="top"; const e=Math.min(1,dt*7); C.th+=(C.tth-C.th)*e; C.ph+=(C.tph-C.ph)*e; C.r+=(C.tr-C.r)*e;
   const FL=R.mode==="res"&&R.fol&&R.res&&R.res.includes(R.fol)?R.fol:null;
@@ -6449,7 +6659,7 @@ function i3Heart(x,y,z){ const R=I3; let h=R.hearts.find(a=>a.t<=0); if(!h){ if(
 // ---- 🐤 生きている しま: 住人は あなたが 置いた物を 使って くらす(2026-12-15 夜) ----
 // しくみ: 住人は ときどき「行きたい物」を えらぶ(役職の物・すきな物・プチ個性)→ となりの あいたマスまで 道を さがして歩く → そこで しばらく すごす(頭の上に 絵)。夜は 家の そばで ねむる。
 // 住人が 使う物と、使っているときの 絵
-const RES_USE={bench:"🛋️",fount:"✨",fire:"🔥",tulip:"🌷",sun:"🌻",lamp:"💡",board:"📋",shop:"🛍️",market:"🧺",library:"📖",school:"✏️",museum:"🏛️",tower:"🗼",snowman:"⛄",tree:"🍃",pine:"🍃",palm:"🍃",boat:"⛵",fishhole:"🎣",rock:"⛰️",tent:"⛺",mush:"🍄",bridge:"🌉",flag:"🚩",train:"🚂",wheel:"🎡",circus:"🎪",horse:"🎠",theater:"🎭",observ:"🔭",stadium:"⚽",castle:"🏰",shrine:"⛩️"};
+const RES_USE={bench:"🛋️",fount:"✨",fire:"🔥",tulip:"🌷",sun:"🌻",lamp:"💡",board:"📋",shop:"🛍️",market:"🧺",library:"📖",school:"✏️",museum:"🏛️",tower:"🗼",snowman:"⛄",tree:"🍃",pine:"🍃",palm:"🍃",boat:"⛵",fishhole:"🎣",rock:"⛰️",tent:"⛺",mush:"🍄",bridge:"🌉",flag:"🚩",train:"🚂",wheel:"🎡",circus:"🎪",horse:"🎠",theater:"🎭",observ:"🔭",stadium:"⚽",castle:"🏰",shrine:"⛩️",gomi:"🗑️",post:"✉️",vend:"🥤",clock:"🕰️",statue:"🗿",bush:"🌿",kadan:"💧",cactus:"💦",berg:"❄️",volc:"🌋",rainbow:"🌈",coaster:"🎢",rocket:"🚀",igloo:"❄️",house:"🏠",home2:"🏡"};
 const ROLE_EMO={wood:"🌲",fish:"🎣",cook:"🍳",book:"📖",star:"🔭",shop:"🛒",flower:"💧",play:"🎵",build:"🔨",acorn:"🌰",guide:"🧭",elder:"💬",trav:"🧳",idol:"🎵"};
 function i3Emo(r,e){ const R=I3; const T=THREE; R.emoTex=R.emoTex||{}; if(!e){ if(r.em) r.em.visible=false; return; }
   let tx=R.emoTex[e]; if(!tx){ const c=document.createElement("canvas"); c.width=c.height=96; const x=c.getContext("2d"); x.fillStyle="rgba(255,255,255,.94)"; x.beginPath(); x.arc(48,46,42,0,7); x.fill(); x.beginPath(); x.moveTo(38,84); x.lineTo(48,96); x.lineTo(58,84); x.fill(); x.font="48px serif"; x.textAlign="center"; x.textBaseline="middle"; x.fillText(e,48,50); tx=new T.CanvasTexture(c); tx.encoding=T.sRGBEncoding; R.emoTex[e]=tx; }
@@ -6457,11 +6667,11 @@ function i3Emo(r,e){ const R=I3; const T=THREE; R.emoTex=R.emoTex||{}; if(!e){ i
   r.em.visible=true; }
 function i3ResDrop(r){ const R=I3; if(r.em){ R.scene.remove(r.em); r.em=null; } R.resG.remove(r.g); }
 // 道さがし(はば優先)。goal=行きたいマスの集まり。高さの差が 大きい所・水・物の上は 通れない
-function i3Path(from,goal){ const I=islT(); if(goal.has(from)) return []; const R=I3; const blk=new Set(R.castAt||[]); (R.res||[]).forEach(o=>{ if(o.i!==from&&o.to==null&&(o.sleep||o.act)) blk.add(o.i); }); if(R.pet) blk.add(R.pet.i); if(R.friAt!=null) blk.add(R.friAt);
+function i3Path(from,goal,max){ const I=islT(); if(goal.has(from)) return []; const R=I3; const blk=new Set(R.castAt||[]); (R.res||[]).forEach(o=>{ if(o.i!==from&&o.to==null&&(o.sleep||o.act)) blk.add(o.i); }); if(R.pet) blk.add(R.pet.i); if(R.friAt!=null) blk.add(R.friAt);
   const prev=new Map([[from,-1]]); const q=[from]; let hit=-1, n=0;
-  while(q.length&&n++<400){ const c=q.shift(); if(goal.has(c)){ hit=c; break; } const x=c%ISL_W,y=Math.floor(c/ISL_W);
-    for(const d of [[1,0],[-1,0],[0,1],[0,-1]]){ const a=x+d[0],b=y+d[1]; if(a<0||b<0||a>=ISL_W||b>=ISL_W) continue; const j=b*ISL_W+a; if(prev.has(j)||blk.has(j)||!i3Walk(I,j)||Math.abs(i3Top(j)-i3Top(c))>.85) continue; prev.set(j,c); q.push(j); } }
-  if(hit<0) return null; const p=[]; for(let c=hit;c!==from;c=prev.get(c)) p.unshift(c); return p.length>22?null:p; }
+  while(q.length&&n++<700){ const c=q.shift(); if(goal.has(c)){ hit=c; break; } const x=c%ISL_W,y=Math.floor(c/ISL_W);
+    for(const d of [[1,0],[-1,0],[0,1],[0,-1]]){ const a=x+d[0],b=y+d[1]; if(a<0||b<0||a>=ISL_W||b>=ISL_W) continue; const j=b*ISL_W+a; if(prev.has(j)||blk.has(j)||!i3Step(I,c,j)) continue; prev.set(j,c); q.push(j); } }
+  if(hit<0) return null; const p=[]; for(let c=hit;c!==from;c=prev.get(c)) p.unshift(c); return p.length>(max||22)?null:p; }
 // 物(左上のマス a)の まわりで、立てる マス
 function i3Around(a,id,skip){ const I=islT(); const f=islFoot(a,islSz(id))||[a]; const fs=new Set(f); const bz=i3Taken(skip); const out=new Set();
   f.forEach(c=>{ const x=c%ISL_W,y=Math.floor(c/ISL_W); [[1,0],[-1,0],[0,1],[0,-1]].forEach(d=>{ const p=x+d[0],q=y+d[1]; if(p<0||q<0||p>=ISL_W||q>=ISL_W) return; const j=q*ISL_W+p; if(fs.has(j)||bz.has(j)||j===I.pet||!i3Walk(I,j)) return; out.add(j); }); });
@@ -6471,7 +6681,7 @@ function i3ResPlan(r){ const R=I3; const I=islT(); const v=r.v||{}; const q=RES_
   if(q==="pet"&&R.pet&&Math.random()<.45){ const g=i3Around(R.pet.i,"tulip",r); g.delete(R.pet.i); const p=g.size?i3Path(r.i,g):null; if(p&&p.length){ r.path=p; r.plan={e:"💞",t:3+Math.random()*3,at:R.pet.i}; return true; } }
   if(R.res.length>1&&Math.random()<(q==="chat"?.45:.18)){ const o=R.res.filter(x=>x!==r&&x.to==null&&!x.sleep&&!x.path); if(o.length){ let b=o[Math.floor(Math.random()*o.length)]; try{ const bd=vilBuddy(v); const br=bd&&o.find(x=>x.v===bd); if(br&&Math.random()<.6) b=br; }catch(_){} const g=i3Around(b.i,"tulip",r); g.delete(b.i); const p=g.size?i3Path(r.i,g):null; if(p&&p.length){ r.path=p; r.plan={e:"💬",t:3+Math.random()*3,at:b.i,with:b}; return true; } } }
   if(q==="high"&&Math.random()<.35){ let best=-1,bh=1.01; for(let i=0;i<ISL_N;i++){ if(i3Walk(I,i)&&(I.h[i]||1)>bh&&!i3Taken(r).has(i)){ bh=I.h[i]; best=i; } } if(best>=0){ const p=i3Path(r.i,new Set([best])); if(p&&p.length){ r.path=p; r.plan={e:"🌄",t:4+Math.random()*4,at:best}; return true; } } }
-  const C=[]; islObjs(I).forEach(([a,id])=>{ let w=0; if(want.has(id)) w+=6; if(RES_USE[id]) w+=1; if(I3_ENTER[id]&&!ISL_HOME[id]) w+=2; if(id==="wheel"||id==="horse") w+=5; if(id===v.fav) w+=5; if(q==="flower"&&["tulip","sun","tree","pine","palm","mush"].includes(id)) w+=4; if((tod==="evening"||tod==="night")&&(id==="fire"||id==="lamp")) w+=4; if(tod==="morning"&&(id==="tulip"||id==="sun")) w+=1; if(w>0) C.push([a,id,w]); });
+  const C=[]; islObjs(I).forEach(([a,id])=>{ let w=0; if(want.has(id)) w+=6; const fu=OBJ_FX[id]&&OBJ_FX[id].u; if(RES_USE[id]||fu) w+=1; if(I3_ENTER[id]&&!ISL_HOME[id]) w+=2; if(id==="wheel"||id==="horse"||id==="train"||id==="coaster") w+=5; if(id==="boat"||id==="bench"||id==="vend"||id==="mush"||id==="bridge"||id==="fishhole") w+=1; if(ISL_HOME[id]&&v.hm===a&&tod==="day") w+=1; if(id===v.fav) w+=5; if(q==="flower"&&["tulip","sun","tree","pine","palm","mush"].includes(id)) w+=4; if((tod==="evening"||tod==="night")&&(id==="fire"||id==="lamp")) w+=4; if(tod==="morning"&&(id==="tulip"||id==="sun"||id==="kadan")) w+=2; if(fu==="lamp"&&tod!=="evening"&&tod!=="night") w=0; if(w>0) C.push([a,id,w]); });
   for(let tries=0;tries<3&&C.length;tries++){ let sum=C.reduce((s,c)=>s+c[2],0), x=Math.random()*sum, pick=C[0]; for(const c of C){ x-=c[2]; if(x<=0){ pick=c; break; } }
     const g=i3Around(pick[0],pick[1],r); const p=g.size?i3Path(r.i,g):null; if(p){ r.path=p; r.plan={e:want.has(pick[1])?(ROLE_EMO[v.r]||RES_USE[pick[1]]||"✨"):pick[1]===v.fav?"💗":(RES_USE[pick[1]]||"✨"),t:4+Math.random()*5,at:pick[0],sz:islSz(pick[1]),use:pick[1]}; try{ const bd=vilBuddy(v); const br=bd&&R.res.find(x=>x.v===bd); if(br&&br.to==null&&!br.act&&!br.path&&!br.sleep&&Math.random()<.6){ const g2=i3Around(pick[0],pick[1],br); g2.delete(p[p.length-1]); const p2=g2.size?i3Path(br.i,g2):null; if(p2){ br.path=p2; br.plan={e:"🎵",t:r.plan.t,at:pick[0],sz:islSz(pick[1]),use:pick[1]}; } } }catch(_){} return true; } C.splice(C.indexOf(pick),1); }
   return false; }
@@ -6479,8 +6689,8 @@ function i3ResHome(r){ const I=islT(); const v=r.v||{}; const R=I3; const k=Math
   if(v.hm!=null&&ISL_HOME[I.o[v.hm]]) H=[[v.hm,I.o[v.hm]]]; else { const C=islObjs(I).filter(e=>["fire","bench","lamp","tree","pine","palm"].includes(e[1])); if(C.length) H=[C[k%C.length]]; }   // 家の ない子は たき火・ベンチ・木の そば(なければ その場で)
   if(!H.length) return false;
   if((r.homeTry||0)>=4) return false; r.homeTry=(r.homeTry||0)+1;
-  for(let t=0;t<H.length;t++){ const h=H[(k+t)%H.length]; let g=i3Around(h[0],h[1],r); let p=g.size?i3Path(r.i,g):null;
-    if(!p){ g=new Set(); const [hx,hy]=[h[0]%ISL_W,Math.floor(h[0]/ISL_W)]; const sz=islSz(h[1]); for(let dy=-2;dy<sz+2;dy++) for(let dx=-2;dx<sz+2;dx++){ const a=hx+dx,b=hy+dy; if(a<0||b<0||a>=ISL_W||b>=ISL_W) continue; const j=b*ISL_W+a; if(i3Walk(I,j)&&!bz.has(j)&&j!==I.pet) g.add(j); } p=g.size?i3Path(r.i,g):null; }
+  for(let t=0;t<H.length;t++){ const h=H[(k+t)%H.length]; let g=i3Around(h[0],h[1],r); let p=g.size?i3Path(r.i,g,70):null;
+    if(!p){ g=new Set(); const [hx,hy]=[h[0]%ISL_W,Math.floor(h[0]/ISL_W)]; const sz=islSz(h[1]); for(let dy=-2;dy<sz+2;dy++) for(let dx=-2;dx<sz+2;dx++){ const a=hx+dx,b=hy+dy; if(a<0||b<0||a>=ISL_W||b>=ISL_W) continue; const j=b*ISL_W+a; if(i3Walk(I,j)&&!bz.has(j)&&j!==I.pet) g.add(j); } p=g.size?i3Path(r.i,g,70):null; }
     if(p){ r.path=p; r.plan={e:"💤",t:9e9,at:h[0],sz:islSz(h[1]),sleep:1}; return true; } }
   return false; }
 function i3ResFace(r,at,sz){ const [ax,az]=i3XZ(at); const o=((sz||1)-1)/2; const dx=ax+o-r.g.position.x, dz=az+o-r.g.position.z; if(Math.abs(dx)+Math.abs(dz)>.05) r.g.rotation.y=Math.atan2(dx,dz); }
@@ -6493,23 +6703,25 @@ function i3ResStep(dt,tt,still){ const R=I3; if(!R.res) return; const I=islT(); 
     else { let jy=0; if(r.jump>0){ r.jump-=dt; jy=Math.sin((.4-r.jump)/.4*Math.PI)*.25; }
       // そこで すごしている
       if(r.act){ r.act.t-=dt; const a=r.act;
-        if(a.in&&a.in.k<1){ a.in.k=Math.min(1,a.in.k+dt*2.2); const k=a.in.k; const bxz=i3XZ(a.in.at); const o=((a.in.sz||1)-1)/2; const sxz=i3XZ(r.i); G.position.x=sxz[0]+r.ox+(bxz[0]+o-sxz[0])*k*.45; G.position.z=sxz[1]+r.oz+(bxz[1]+o-sxz[1])*k*.45; G.scale.setScalar(Math.max(.02,i3ResBase(r)*(1-k*.85))); if(k>=1) G.visible=false; }
+        if(a.in&&a.in.k<1){ a.in.k=Math.min(1,a.in.k+dt*2.2); const k=a.in.k; const bxz=i3XZ(a.in.at); const o=((a.in.sz||1)-1)/2; const sxz=i3XZ(r.i); const fk=a.in.far?0:.45; G.position.x=sxz[0]+r.ox+(bxz[0]+o-sxz[0])*k*fk; G.position.z=sxz[1]+r.oz+(bxz[1]+o-sxz[1])*k*fk; G.scale.setScalar(Math.max(.02,i3ResBase(r)*(1-k*.85))); if(k>=1) G.visible=false; }
         if(a.ride){ const v3=R.v3||(R.v3=new THREE.Vector3()); a.ride.seat.getWorldPosition(v3); G.position.set(v3.x,v3.y-.1,v3.z); G.rotation.z=0; if(a.t<=0){ i3ResOut(r); r.act=null; i3Emo(r,null); r.wait=1+Math.random()*2; } }
         else if(a.sleep){ if(!a.in) G.rotation.z=.32; G.position.y=i3Top(r.i)-.03+Math.sin(tt*1.6+ri)*.008; if(!sleepy){ i3ResOut(r); r.act=null; r.sleep=0; r.homeTry=0; G.rotation.z=0; i3Emo(r,null); r.wait=.6+Math.random()*2; r.jump=.4; } }
-        else { G.position.y=i3Top(r.i)+Math.max(0,jy)+(still?0:Math.abs(Math.sin(tt*4+ri))*.035); if(a.with&&a.with.g) i3ResFace(r,a.with.i,1); if(a.t<=0){ i3ResOut(r); r.act=null; i3Emo(r,null); r.wait=1+Math.random()*3; } }
+        else { if(!(a.k&&i3UsePose(r,a,dt,tt,ri,still))) G.position.y=i3Top(r.i)+Math.max(0,jy)+(still||a.k?0:Math.abs(Math.sin(tt*4+ri))*.035); if(a.with&&a.with.g) i3ResFace(r,a.with.i,1); if(a.t<=0){ i3ResOut(r); r.act=null; i3Emo(r,null); r.wait=1+Math.random()*3; } }
         if(r.em&&r.em.visible) r.em.position.set(G.position.x,G.position.y+(G.visible?.56:.3)+Math.sin(tt*2.4+ri)*.03,G.position.z);
+        /* 家の 中で ねている子は、家ごとに 💤 を 1つだけ(屋根の 上に) */
+        if(r.em&&a.sleep&&a.in&&!G.visible){ const fst=R.res.find(x=>x.act&&x.act.sleep&&x.act.in&&x.act.in.at===a.in.at&&!x.g.visible)===r; r.em.visible=fst; if(fst){ const hz=i3XZ(a.in.at), ho=((a.in.sz||1)-1)/2; r.em.position.set(hz[0]+ho,i3Top(a.in.at)+.98+Math.sin(tt*2.4)*.03,hz[1]+ho); } }
         return; }
       G.position.y=i3Top(r.i)+Math.max(0,jy); if(still) return; r.wait-=dt; if(r.wait>0) return;
       // 道の とちゅう
-      if(r.path&&r.path.length){ const nx=r.path[0]; const bz=i3Taken(r); if(!i3Walk(I,nx)||Math.abs(i3Top(nx)-i3Top(r.i))>.85){ r.path=null; r.plan=null; r.wait=.5; return; }
+      if(r.path&&r.path.length){ const nx=r.path[0]; const bz=i3Taken(r); if(!i3Step(I,r.i,nx)){ r.path=null; r.plan=null; r.wait=.5; return; }
         if(bz.has(nx)||nx===I.pet){ r.stuck=(r.stuck||0)+1; if(r.stuck>4){ r.path=null; r.plan=null; r.stuck=0; } r.wait=.5; return; }
         r.stuck=0; r.path.shift(); const x=r.i%ISL_W,y=Math.floor(r.i/ISL_W); r.to=nx; r.t=0; G.rotation.y=Math.atan2(nx%ISL_W-x,Math.floor(nx/ISL_W)-y); return; }
-      if(r.path&&!r.path.length&&r.plan){ const p=r.plan; r.path=null; r.plan=null; r.act={t:p.t,sleep:p.sleep,with:p.with}; try{ i3ResUse(r,p); }catch(_){} if(p.sleep) r.sleep=1; if(p.with&&p.with.v&&!p.sleep){ const b=p.with; if(b.to==null&&!b.sleep&&!b.path&&!(b.act&&b.act.sleep)){ b.act={t:p.t,with:r}; i3Emo(b,"😊"); try{ pairAdd(r.v,b.v); }catch(_){} } } if(p.at!=null&&!p.with) i3ResFace(r,p.at,p.sz); i3Emo(r,p.e); return; }
+      if(r.path&&!r.path.length&&r.plan){ const p=r.plan; r.path=null; r.plan=null; r.act={t:p.t,sleep:p.sleep,with:p.with}; try{ i3ResUse(r,p); }catch(_){} if(p.sleep) r.sleep=1; if(p.with&&p.with.v&&!p.sleep){ const b=p.with; if(b.to==null&&!b.sleep&&!b.path&&!(b.act&&b.act.sleep)){ b.act={t:p.t,with:r}; i3Emo(b,"😊"); try{ pairAdd(r.v,b.v); }catch(_){} } } if(p.at!=null&&!p.with) i3ResFace(r,p.at,p.sz); i3Emo(r,r.act.k==="hide"?null:r.act.k==="lamp"?"📖":p.e); return; }
       // つぎに 何を するか
-      if(sleepy&&!r.sleep){ if(!i3ResHome(r)){ if((r.homeTry||0)<4){ r.wait=1.2; return; } r.act={t:9e9,sleep:1}; r.sleep=1; i3Emo(r,"💤"); } return; }
+      if(sleepy&&!r.sleep){ if(!i3ResHome(r)){ if((r.homeTry||0)<4){ r.wait=1.2; return; } const hm=v.hm; /* 道が つながらない ときは、その場から 家へ(家の ない子だけ 外で ねる) */ if(hm!=null&&ISL_HOME[I.o[hm]]){ r.act={t:9e9,sleep:1,at:hm,id:I.o[hm],in:{k:0,at:hm,sz:islSz(I.o[hm]),far:1}}; try{ i3Burst("puff",G.position.x,G.position.y+.2,G.position.z,3,{sp:.3,up:.4,g:0,life:.8,sc:.2,grow:1.2}); }catch(_){} } else r.act={t:9e9,sleep:1}; r.sleep=1; i3Emo(r,"💤"); } return; }
       if(Math.random()<(q==="slow"?.6:.8)&&i3ResPlan(r)) return;
       if(q==="hop"&&Math.random()<.5){ r.jump=.4; r.wait=1+Math.random()*2; return; }
-      const bz=i3Taken(r); const x=r.i%ISL_W,y=Math.floor(r.i/ISL_W); const c=[[1,0],[-1,0],[0,1],[0,-1]].filter(d=>{ const a=x+d[0],b=y+d[1]; if(a<0||b<0||a>=ISL_W||b>=ISL_W) return false; const j=b*ISL_W+a; return i3Walk(I,j)&&!bz.has(j)&&Math.abs(i3Top(j)-i3Top(r.i))<=.85; });
+      const bz=i3Taken(r); const x=r.i%ISL_W,y=Math.floor(r.i/ISL_W); const c=[[1,0],[-1,0],[0,1],[0,-1]].filter(d=>{ const a=x+d[0],b=y+d[1]; if(a<0||b<0||a>=ISL_W||b>=ISL_W) return false; const j=b*ISL_W+a; return !bz.has(j)&&i3Step(I,r.i,j); });
       if(c.length&&Math.random()<.75){ const d=c[Math.floor(Math.random()*c.length)]; r.to=(y+d[1])*ISL_W+x+d[0]; r.t=0; G.rotation.y=Math.atan2(d[0],d[1]); } else { r.wait=2+Math.random()*3; if(Math.random()<.3) i3Heart(G.position.x,G.position.y+.5,G.position.z); } } });
   R.hearts.forEach(h=>{ if(h.t>0){ h.t-=dt; h.s.position.y+=dt*.5; h.s.material.opacity=Math.max(0,Math.min(1,h.t*1.5)); if(h.t<=0) h.s.visible=false; } });
   if(!still) i3AmbStep(dt,tt);
@@ -6520,16 +6732,27 @@ function i3AmbTex(k){ const R=I3; const T=THREE; R.ambTex=R.ambTex||{}; if(R.amb
   else { const cols={bfa:["#f6c343","#e58a3c"],bfb:["#8ec5f0","#5b7bb5"],bfc:["#f4a6c8","#d0527a"]}[k]||["#fff","#ccc"]; x.fillStyle=cols[0]; x.beginPath(); x.ellipse(20,24,14,17,-.4,0,7); x.fill(); x.beginPath(); x.ellipse(44,24,14,17,.4,0,7); x.fill(); x.fillStyle=cols[1]; x.beginPath(); x.ellipse(22,44,10,11,.3,0,7); x.fill(); x.beginPath(); x.ellipse(42,44,10,11,-.3,0,7); x.fill(); x.fillStyle="#3a2a14"; x.fillRect(30,16,4,36); }
   const tx=new T.CanvasTexture(c); tx.encoding=T.sRGBEncoding; return R.ambTex[k]=tx; }
 function i3AmbBuild(){ const R=I3; const T=THREE; const I=islT(); if(!R.ambG){ R.ambG=new T.Group(); R.scene.add(R.ambG); } while(R.ambG.children.length) R.ambG.remove(R.ambG.children[0]); R.amb=[]; if(REDUCE_MOTION_I3()||R.lite) return;
-  const spr=(k,sc,op)=>{ const s=new T.Sprite(new T.SpriteMaterial({map:i3AmbTex(k),transparent:true,depthWrite:false,opacity:op==null?1:op})); s.scale.set(sc,sc,1); s.renderOrder=3; R.ambG.add(s); return s; };
+  const spr=(k,sc,op)=>{ const s=new T.Sprite(new T.SpriteMaterial({map:k.length>4||/[^a-z]/.test(k)?i3EmoTex(k):i3AmbTex(k),transparent:true,depthWrite:false,opacity:op==null?1:op})); s.scale.set(sc,sc,1); s.renderOrder=3; R.ambG.add(s); return s; }; let halo=0, twk=0;
   const tod=islTod(); const objs=islObjs(I); let smoke=0, drops=0;
   objs.forEach(([a,id])=>{ const [x,z]=i3XZ(a); const sz=islSz(id); const cx=x+(sz-1)/2, cz=z+(sz-1)/2, top=i3Top(a);
     if((id==="house"||id==="home2"||id==="market"||id==="shop")&&smoke<5&&tod!=="night"){ smoke++; for(let k=0;k<3;k++) R.amb.push({s:spr("puff",.2,.0),k:"smoke",x:cx+.16,y:top+.72,z:cz-.1,ph:k/3+a*.13}); }
     if(id==="fire"){ for(let k=0;k<2;k++) R.amb.push({s:spr("puff",.16,.0),k:"smoke",x:cx,y:top+.4,z:cz,ph:k/2+a*.1}); for(let k=0;k<2;k++) R.amb.push({s:spr("glow",.08,.0),k:"spark",x:cx,y:top+.3,z:cz,ph:k/2+a*.07}); }
-    if(id==="fount"&&drops<2){ drops++; for(let k=0;k<6;k++) R.amb.push({s:spr("drop",.09,.9),k:"drop",x:cx,y:top+.5,z:cz,ph:k/6,an:k*1.047}); } });
+    if(id==="fount"&&drops<2){ drops++; for(let k=0;k<6;k++) R.amb.push({s:spr("drop",.09,.9),k:"drop",x:cx,y:top+.5,z:cz,ph:k/6,an:k*1.047}); }
+    /* 2026-12-17: 火山の けむり・がいとうの 明かり・タワーの 明かり・どうぞうの 鳥・にじと こおりの きらきら */
+    if(id==="volc"){ for(let k=0;k<3;k++) R.amb.push({s:spr("puff",.5,.0),k:"smoke",x:cx,y:top+.68*sz*.96,z:cz,ph:k/3+a*.11,big:2.4}); }
+    if(id==="lamp"&&(tod==="night"||tod==="evening")&&halo<6){ halo++; R.amb.push({s:spr("glow",.8,.45),k:"halo",x:cx,y:top+.7*(I3_VS.lamp||1),z:cz,ph:a}); }
+    if(id==="tower"&&(tod==="night"||tod==="evening")) R.amb.push({s:spr("glow",.34,.9),k:"blink",x:cx,y:top+1.15*sz*.96,z:cz,ph:a});
+    if(id==="statue"&&(tod==="day"||tod==="morning")&&(a+new Date().getHours())%2===0){ const e={s:spr("🐦",.2,1),k:"bird",x:cx,y:top+.76*(I3_VS.statue||1),z:cz,ph:a}; R.amb.push(e); const og=(R.objG||{})[a]; if(og) og.userData.bird=e; }
+    if(id==="rainbow"&&twk<4){ const th=-(+I.r[a]||0)*Math.PI/2, rr=.36*sz*.96; for(let k=0;k<3;k++){ twk++; const f=.5+k*1.05; R.amb.push({s:spr("✨",.22,0),k:"twk",x:cx+Math.cos(th)*Math.cos(f)*rr,y:top+Math.sin(f)*rr+.1,z:cz-Math.sin(th)*Math.cos(f)*rr,ph:k*2.1+a}); } }
+    if(id==="berg"&&twk<5&&tod!=="night"){ twk++; R.amb.push({s:spr("✨",.18,0),k:"twk",x:cx+.05,y:top+.55,z:cz+.12,ph:a}); } });
   const fl=objs.filter(e=>["tulip","sun"].includes(e[1])); if(fl.length&&(tod==="day"||tod==="morning")){ const n=Math.min(4,1+Math.floor(fl.length/2)); for(let k=0;k<n;k++){ const f=fl[Math.floor(Math.random()*fl.length)]; const [x,z]=i3XZ(f[0]); R.amb.push({s:spr(["bfa","bfb","bfc"][k%3],.16,1),k:"bfly",x,y:i3Top(f[0])+.55,z,ph:Math.random()*6,r:.5+Math.random()*.5}); } }
   if(tod==="night"||tod==="evening"){ const tr=objs.filter(e=>["tree","pine","palm","tulip","sun","lamp"].includes(e[1])); const n=Math.min(8,tr.length*2); for(let k=0;k<n;k++){ const f=tr[k%tr.length]; const [x,z]=i3XZ(f[0]); R.amb.push({s:spr("glow",.09,.0),k:"fly",x,y:i3Top(f[0])+.5,z,ph:Math.random()*6,r:.5+Math.random()*.6}); } } }
 function i3AmbStep(dt,tt){ const R=I3; if(!R.amb) return; R.amb.forEach(a=>{ const s=a.s;
-    if(a.k==="smoke"){ const k=(tt*.22+a.ph)%1; s.position.set(a.x+Math.sin(k*5+a.ph*9)*.06+k*.12,a.y+k*.85,a.z); const sc=.14+k*.26; s.scale.set(sc,sc,1); s.material.opacity=Math.sin(Math.PI*k)*.55; }
+    if(a.k==="smoke"){ const B=a.big||1; const k=(tt*.22/Math.sqrt(B)+a.ph)%1; s.position.set(a.x+(Math.sin(k*5+a.ph*9)*.06+k*.12)*B,a.y+k*.85*B,a.z); const sc=(.14+k*.26)*B; s.scale.set(sc,sc,1); s.material.opacity=Math.sin(Math.PI*k)*.55; }
+    else if(a.k==="halo"){ s.position.set(a.x,a.y,a.z); s.material.opacity=.42+Math.sin(tt*2+a.ph)*.06; }
+    else if(a.k==="blink"){ s.position.set(a.x,a.y,a.z); s.material.opacity=Math.sin(tt*2.4+a.ph)>.1?.95:.12; }
+    else if(a.k==="bird"){ if(a.away>0){ a.away-=dt; s.visible=false; } else { s.visible=true; s.position.set(a.x,a.y+Math.abs(Math.sin(tt*1.3+a.ph))*.025,a.z); } }
+    else if(a.k==="twk"){ s.position.set(a.x,a.y,a.z); const v=Math.max(0,Math.sin(tt*1.7+a.ph*5)); s.material.opacity=v*v; }
     else if(a.k==="spark"){ const k=(tt*.7+a.ph)%1; s.position.set(a.x+Math.sin(k*9+a.ph*20)*.1,a.y+k*.6,a.z+Math.cos(k*7+a.ph*11)*.1); s.material.opacity=(1-k)*.9; }
     else if(a.k==="drop"){ const k=(tt*.9+a.ph)%1; const rr=k*.3; s.position.set(a.x+Math.cos(a.an)*rr,a.y+Math.sin(Math.PI*k)*.34,a.z+Math.sin(a.an)*rr); s.material.opacity=.9-k*.5; }
     else if(a.k==="bfly"){ const t=tt*.6+a.ph; s.position.set(a.x+Math.cos(t)*a.r,a.y+Math.sin(t*2.3)*.14,a.z+Math.sin(t*1.3)*a.r); const f=.16*(.35+.65*Math.abs(Math.sin(tt*11+a.ph))); s.scale.set(f,.16,1); }
@@ -6538,7 +6761,7 @@ function i3ResTap(){ const R=I3; if(!R.res) return false; if(R.bub&&R.bub.visibl
   if(i3CastTap()) return true; const hit=R.ray.intersectObjects(R.resG.children.filter(c=>c.visible),true)[0]; if(!hit) return false; if(hit.object.material===R.hitMat&&ISL_GAME&&ISL_TOOL!=="look"&&ISL_TOOL!=="pick") return false; const r=R.res.find(a=>a.g===hit.object.parent||a.g===hit.object.parent.parent); if(!r) return false; if(r.sleep){ toast(`💤 ${esc(r.v.n)}は ねむっています…(朝に なると 起きます。「🐤 村のみんな」からは 話せます)`); return true; }
   if(r.act&&r.act.with&&r.act.with.v&&!r.act.sleep){ const o=r.act.with; const L=pairLine(); toast(`💬 ${esc(r.v.n)}「${esc(L[0])}」<br>${esc(o.v.n)}「${esc(L[1])}」<br><small>(しまの 作り話です)</small>`); r.jump=.4; o.jump=.4; return true; }
   const k=islVil().indexOf(r.v); const tk=vilTalk(k);
-  if(tk){ const RL=vilRole(tk.v.r); toast(`${RL[1]} ${esc(tk.v.n)}(${esc(RL[2])})「${esc(tk.line)}」${tk.add?`<br><small>💞 なかよし +${tk.add}</small>`:""}`); const c=document.querySelector('[aria-label="村のみんな"]'); if(c) c.outerHTML=vilCardHTML(k,tk); try{ islStartSync(); }catch(_){} }
+  if(tk){ const RL=vilRole(tk.v.r); const ol=r.act&&!r.act.sleep&&r.act.id&&OBJ_FX[r.act.id]&&OBJ_FX[r.act.id].l; const oo=ol&&ISL_OBJ.find(x=>x[0]===r.act.id); toast(`${RL[1]} ${esc(tk.v.n)}(${esc(RL[2])})「${esc(ol?ol[Math.floor(Math.random()*ol.length)]:tk.line)}」${oo?`<br><small>${oo[1]} ${esc(oo[2])}を 使っています(しまの 作り話です)</small>`:""}${tk.add?`<br><small>💞 なかよし +${tk.add}</small>`:""}`); const c=document.querySelector('[aria-label="村のみんな"]'); if(c) c.outerHTML=vilCardHTML(k,tk); try{ islStartSync(); }catch(_){} }
   r.jump=.4; i3Heart(r.g.position.x,r.g.position.y+.5,r.g.position.z); return true; }
 function i3Zen(on){ const w=document.getElementById("i3Wrap"); if(!w) return; w.classList.toggle("zen",!!on); if(on){ gMenu(false); I3.zenPrev=I3.mode; I3.mode="spin"; if(I3.cam){ I3.cam.tph=1.08; I3.cam.tr=Math.min(34,Math.max(21,21*.69/Math.max(.3,innerWidth/innerHeight)))*i3K(); } } else { I3.mode=I3.zenPrev&&I3.zenPrev!=="spin"?I3.zenPrev:"iso"; if(I3.cam){ I3.cam.tr=i3R(); if(I3.mode==="iso") I3.cam.tph=.95; } i3Wave(false); document.querySelectorAll("[data-i3cam]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.i3cam===I3.mode))); } }
 function i3Wave(on){ if(I3.wave){ try{ I3.wave.stop(); }catch(_){} I3.wave=null; } if(on){ try{ I3.wave=bgmStart("wave"); }catch(_){} } document.querySelectorAll("[data-i3wave]").forEach(b=>b.setAttribute("aria-pressed",String(!!I3.wave))); }
@@ -7539,6 +7762,7 @@ const WHAT=[
     ["🗺️","しまを ひろげる","🎪 あそび場 → 🏝️ しま の いちばん上","ニュースを読む・にぎわいを 上げると 9×9 → 17×17まで(はじめは すぐ、だんだん むずかしく)","place:isl"],
     ["💬","村の人と 話す","🎪 あそび場 → 🏝️ しま →「🐤 村のみんな」/ 3Dで 住人を押す","1日1回 なかよし+1(すきな物が あると +2)。プチ個性が わかり、おれいが もらえます","vil"],
     ["🔨","施設を かいちく する","🎪 あそび場 → 🏝️ しま →「🏛️ しまの施設」","5日・15日 かようと レベル2・3に(🌰20・50)。見た目と おまけが ふえます","fac"],
+    ["🎬","しまの 物を 動かす・住人の ようすを 見る","🎮 大きな画面の「👀 見る」で、物や 住人を 押す","物が 動きます(ロケット・ヨット・きしゃ・ふんすい など)。住人は 物を 使って ひとこと 話します。はしは 岸を つないで わたれます","place:isl"],
     ["🏪","しまに 置く物を 買う(日がわり)","🎮 大きな画面の 下の「🛒 おみせ」/ しまの おみせを 押す","きょうの 品は 14こ。あしたは 入れかわります。前に 買った物は カタログから いつでも。買った物は 🎒 もちもの から 置きます","fn:islshop"],
     ["🐤","住人の きせかえ・おやつ・家を えらぶ","🎪 あそび場 → 🏝️ しま →「🐤 村のみんな」→「きせかえ・おやつ・家 →」","色・かっこう・すむ家・名前を 変えられます。おやつ(🌰2)で なかよし+1(1日1回)","vil"],
     ["⛏️","ざいりょうを 集めて 使う","🎮 大きな画面 →「どうぐ」→ ⛏️ あつめる(木・岩を押す)","物を「🔨 ざいりょうで 作る」(値段の 半分の数)・施設の かいちくに、どんぐりの かわりに 使えます","place:isl"],
@@ -8455,6 +8679,7 @@ function openShimen(){ const sh=document.getElementById("sheet"); const w=D.weat
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-shimen]"); if(!b) return; e.preventDefault(); openShimen(); });
 // ===== お知らせ(新しくなったところ)。機能を足したら、いちばん上に1つ足す =====
 const UPDATES=[
+  {id:"2026-12-17a",d:"2026-12-17",t:"🌉 はしを わたれます。しまの 物が 動き、住人が 使って ひとこと 話します",L:["はしは、つながる 岸の 高さに 合わせて かかるように なりました(むきも 自動)。住人や ペットが わたり、上から さかなを ながめます。","「👀 見る」で 物を 押すと 動きます。ロケットは 打ち上がり、ヨットは 走り、きしゃと ジェットコースターは 走りつづけ、とけい台は 本当の 時間を さします。木は 葉を おとし、ふんすいは 水を ふき上げます。","住人は 物ごとに ちがう 使い方を します(ベンチに すわる・きのこで はねる・しげみで かくれんぼ・ポストに 手紙・じどうはんばいきで ひとやすみ など)。頭の 上に ひとことが 出て、押すと その 物の 話を します(しまの 作り話です)。夜は 家ごとに 💤 が 1つ。"]},
   {id:"2026-12-16b",d:"2026-12-16",t:"🏪 しまの おみせ(日がわり)・家は 自動で 建ちます・下の ボタンが すっきり",L:["しまに 置く物は「🏪 しまの おみせ」で 買うように なりました(大きな画面の 下の「🛒 おみせ」か、しまの おみせを 押す)。きょうの 品は 14こで、あしたは 入れかわります。前に 買った物と きほんの 品は カタログから いつでも。ごみばこ・ポスト・花だん・とけい台 など 7つ ふえました。","下の ならびは「見る・🎒 もちもの・地面・どうぐ・おみせ」だけに。買った物は もちものから えらんで 置きます。","おみせと、住人の 家は 自動で いい場所に 建ちます。動かす・むきを 変えるは できますが、住人が 住んでいる 家と 施設は 消せません。まちの つり・塔・おみせの ページに、その 場所らしい 絵を 足しました。カメラは もっと 高くまで 引けます。"]},
   {id:"2026-12-16a",d:"2026-12-16",t:"🎡 しまの 大きさを 本物に 近づけました。住人が 建物に 入り、かんらんしゃに 乗ります",L:["住人や ペットを 小さく、家・店・木を 大きくして、建物が 人の 何倍も ある 町に なりました。「👀 見る」の「🐤 住人を 追う」で、住人の うしろから 町を 歩けます。","住人は 店や 施設に 出入りし、かんらんしゃ・メリーゴーランドに 乗ります。夜は 自分の 家の 中で ねます。","ミッションで もらえる 施設(おみせ など)は、しまに 1つだけ。もらえたら そのまま 置く 場所を えらぶ 画面に 進みます(あとで ✋ うごかす で 動かせます)。"]},
   {id:"2026-12-15g",d:"2026-12-15",t:"🏠 住人 ひとりひとりの 家・🐤 住人の ページ・しまを ひろげやすく",L:["住人は 家の 定員どおりに 分かれて 住み、夜は 自分の 家の そばで ねます(家の ない子は 外で)。「見るだけ」で 家を押すと、だれの 家か わかります。","「🐤 村のみんな」の「きせかえ・おやつ・家を えらぶ →」で 住人の ページへ。話す・おやつ・色・かっこう・すむ家・名前を 変えられます。住人どうしも おしゃべりして なかよしに なり、いっしょに 出かけます(3Dで 話している 2人を押すと、かけあいが 読めます)。","しまは はじめの ひろげるが すぐ できるように(だんだん むずかしく・17×17まで)。⛏️ ざいりょうは、物を「🔨 作る」と 施設の かいちくに 使えます。"]},
@@ -9746,7 +9971,7 @@ document.addEventListener("click",ev=>{ const x=ev.target.closest("[data-alx]");
 document.addEventListener("keydown",ev=>{ if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches(".al-band[data-quake]")){ ev.preventDefault(); openQuake(); } });
 try{ loadAlerts(); setInterval(()=>{ if(document.visibilityState==="visible") loadAlerts(); },3*60*1000); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") loadAlerts(); }); }catch(_){}
 // テスト用の手がかり(localhost で動かしたときだけ。本番では出さない)
-if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.NW_TEST={openIslShop,islLineup,islAuto,islBestSpot,facPend,facPlaceStart,islCanFit,i3Cam,islPlace:()=>ISL_PLACE,islToolGet:()=>ISL_TOOL,islGame,openVil,vilHomes,pairAdd,vilBuddy,islHomes,CK_ITEMS,ckState,ckAnswer,ckDue,ckAuto,ckHead,ckR,openRecall,rdR,quizF,drawQuiz,vilTalk,islVil,islMorn,facL,facUp,islHist,islName,i3Path,facState,facCheck,facOpen,facDone,goQuiz,quizScore,openWhat,menuGo,seedN,seedDaily,friendFeed,WHAT,openDay,freshShow,fsCycle,islBuy,islInv,islCell,islBonus,islScore,openReader,applyReader,openReadBook,todoNow,rdR,openNews,NEWS1:()=>NEWS.find(x=>x.ok===1),openPlace,openPetMap,petSecApply,PETSEC,MG,mgStart,openIsland,islT,islView,I3,islClick,i3Cam,i3Tod,i3Build,islDraw,islTool:v=>{ ISL_TOOL=v; },islPal:v=>{ ISL_PAL=v; islDraw(); },qaLink,qaRef,qaLinkBtn,qaLast:()=>QA_LAST,pv,friendSVG,FR_COLORS,FR_ACC,TRIP_DEST,tripState,tripClaim,petTabGo,openSettings,TH,TH_RULES,thumbOf,NEWS_ALL:()=>NEWS,genreArt,stopSpeak,openEx,openForms,applyForm,openGenre,openMenu,setGo,ttsPlan,ttsKey,listenText,sayQueue,openRadio,bgmStart,ttsChunks,ttsClean,bestJaVoice,openHelp,placeOf,localCard,get NEWS(){return NEWS;},petSVG,PET_KINDS,PET_COLORS,petColorsFor,WEAR,petStage,petXP,petKind,petHall,petName,petRestart,get ME(){return ME;},get LOOK(){return LOOK;},TOPIC_GROUPS,FUN,SECS,openFun,openEx,fillQs,hhNews,ktQs,serialChapters,go,openLife,trendWords,openShimen};
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.NW_TEST={OBJ_FX,i3Decks,i3Top,i3Gnd,i3Step,i3ObjTap,i3ObjFx,i3Talk,i3Burst,islTodSet:v=>{ islT().tod=v; },openIslShop,islLineup,islAuto,islBestSpot,facPend,facPlaceStart,islCanFit,i3Cam,islPlace:()=>ISL_PLACE,islToolGet:()=>ISL_TOOL,islGame,openVil,vilHomes,pairAdd,vilBuddy,islHomes,CK_ITEMS,ckState,ckAnswer,ckDue,ckAuto,ckHead,ckR,openRecall,rdR,quizF,drawQuiz,vilTalk,islVil,islMorn,facL,facUp,islHist,islName,i3Path,facState,facCheck,facOpen,facDone,goQuiz,quizScore,openWhat,menuGo,seedN,seedDaily,friendFeed,WHAT,openDay,freshShow,fsCycle,islBuy,islInv,islCell,islBonus,islScore,openReader,applyReader,openReadBook,todoNow,rdR,openNews,NEWS1:()=>NEWS.find(x=>x.ok===1),openPlace,openPetMap,petSecApply,PETSEC,MG,mgStart,openIsland,islT,islView,I3,islClick,i3Cam,i3Tod,i3Build,islDraw,islTool:v=>{ ISL_TOOL=v; },islPal:v=>{ ISL_PAL=v; islDraw(); },qaLink,qaRef,qaLinkBtn,qaLast:()=>QA_LAST,pv,friendSVG,FR_COLORS,FR_ACC,TRIP_DEST,tripState,tripClaim,petTabGo,openSettings,TH,TH_RULES,thumbOf,NEWS_ALL:()=>NEWS,genreArt,stopSpeak,openEx,openForms,applyForm,openGenre,openMenu,setGo,ttsPlan,ttsKey,listenText,sayQueue,openRadio,bgmStart,ttsChunks,ttsClean,bestJaVoice,openHelp,placeOf,localCard,get NEWS(){return NEWS;},petSVG,PET_KINDS,PET_COLORS,petColorsFor,WEAR,petStage,petXP,petKind,petHall,petName,petRestart,get ME(){return ME;},get LOOK(){return LOOK;},TOPIC_GROUPS,FUN,SECS,openFun,openEx,fillQs,hhNews,ktQs,serialChapters,go,openLife,trendWords,openShimen};
 const h=(location.hash||"").slice(1);
 if(h==="quake"){ go("today"); setTimeout(openQuake,50); } else if(h==="shimen"){ go("today"); setTimeout(openShimen,50); } else if(D.explainers[h]){ go("explain"); openEx(h); }
 else if(h.startsWith("t=")) openTHash(h);
