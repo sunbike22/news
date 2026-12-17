@@ -362,7 +362,7 @@ main{padding-block:18px 32px}
 
 .three{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .three .t{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 14px 12px 16px;cursor:pointer;border-left:5px solid var(--g-pred);color:var(--ink)}
-.three .t:last-child{border-bottom:0}
+.three .tw{display:flex;flex-direction:column;min-width:0}.three .tw .t{flex:1}.three .tw:last-child .t:last-child{border-bottom:0}
 .three .more{display:none}
 .three .t.pol{border-left-color:var(--g-pol)} .three .t.intl{border-left-color:var(--g-intl)} .three .t.spo{border-left-color:var(--g-spo)} .three .t.sci{border-left-color:var(--g-sci)} .three .t.eco{border-left-color:var(--g-eco)}
 .three .lab{font-size:.82rem;color:var(--muted);font-weight:700;letter-spacing:.06em}
@@ -2738,7 +2738,7 @@ function renderToday(){
   S.weather=weatherCard();
   S.three=`<section aria-label="今日の3行">
       <div class="sec-h"><h2>☀️ 今日の3行</h2>${EN?langSeg():`<span class="sub">時間がない日はここだけでOK</span>`}</div>
-      <div class="three" style="margin-top:10px">${D.three.map((x,i)=>{ const e=enOf("three",i); const en1=langMode()==="en"&&e; return `<button class="t ${x.tone}"${exLink(x.ex)}>${en1?`<h3 lang="en">${esc(e.t)}</h3><p lang="en">${esc(e.x||"")}</p><p class="jsub">${esc(x.title)}</p>`:`<h3>${kn(hlMk(esc(x.titleM||x.title)))}</h3>${threeBody(x.easy&&easyOn()?x.easy:(x.textM||x.text))}${enBlock(e)}`}${en1?`<span class="ensay" role="button" tabindex="0" data-say="${esc(e.t+". "+(e.x||""))}">🔊 English</span>`:""}${x.ex?'<span class="more">くわしく →</span>':''}</button>${ckTenHTML(x,x.tone,true)}`; }).join("")}</div>
+      <div class="three" style="margin-top:10px">${D.three.map((x,i)=>{ const e=enOf("three",i); const en1=langMode()==="en"&&e; return `<div class="tw"><button class="t ${x.tone}"${exLink(x.ex)}>${en1?`<h3 lang="en">${esc(e.t)}</h3><p lang="en">${esc(e.x||"")}</p><p class="jsub">${esc(x.title)}</p>`:`<h3>${kn(hlMk(esc(x.titleM||x.title)))}</h3>${threeBody(x.easy&&easyOn()?x.easy:(x.textM||x.text))}${enBlock(e)}`}${en1?`<span class="ensay" role="button" tabindex="0" data-say="${esc(e.t+". "+(e.x||""))}">🔊 English</span>`:""}${x.ex?'<span class="more">くわしく →</span>':''}</button>${ckTenHTML(x,x.tone,true)}</div>`; }).join("")}</div>
       <button class="fchip" id="shareImg" style="margin-top:10px">🖼️ 画像にして送る</button>
     </section>`;
   S.ten=`<section aria-label="今日のニュース10">
