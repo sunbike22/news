@@ -5721,8 +5721,11 @@ function letterLogHTML(){ const L=letterData(); if(!L) return ""; return `<secti
 function townT(){ ME.town=ME.town||{}; const T=ME.town; T.ac=+T.ac||0; T.tot=+T.tot||0; T.fish=T.fish||{}; T.vis=T.vis||{}; T.sec=T.sec||{}; T.floor=+T.floor||0; return T; }
 function acSync(){ const a=townT().ac; document.querySelectorAll("[data-acn]").forEach(e=>e.textContent=a); } /* 画面のどんぐりの数をそろえる(毎日+3・お客さん・ひみつ でも上の札が古いままだった。2026-12-11) */
 function acAdd(n){ const T=townT(); T.ac+=n; T.tot+=n; saveMe(); acSync(); if(T.tot>=200) secGet("rich"); }
-const AC_EARN={nv:1,ex:2,word:1,pq:1,tale:3,qa:2,game:1,walk:1,cook:1,card:1};
-function townEarn(k,n){ const v=AC_EARN[k]; if(!v) return; const T=townT(); if(!T.eD||T.eD.d!==TODAY) T.eD={d:TODAY,n:0}; const add=Math.min(v*(n||1),30-T.eD.n); if(add>0){ T.eD.n+=add; acAdd(add); } }
+/* 🌰 どんぐりの ねだん(2026-12-18・持ち主から「もらえる数に対して 何でも 買えてしまう。1こに 価値を」)。もらえる数を へらし、しまの物は 4倍・へやの かざりは 3倍に。数を 変えるときは ここだけ */
+const ECON={dayCap:12,islDay:12,islStock:6,login:2,visit:[1,3],tower:[1,4],game:1,read3:2,quest:3,fav:5,facVisitMax:3,snack:3,priceX:4,shopX:3};
+function fishAc(f){ return Math.max(1,Math.round(f[5]/3)); }
+const AC_EARN={nv:1,ex:1,word:1,pq:1,tale:2,qa:1,game:1,walk:1,cook:1,card:1};
+function townEarn(k,n){ const v=AC_EARN[k]; if(!v) return; const T=townT(); if(!T.eD||T.eD.d!==TODAY) T.eD={d:TODAY,n:0}; const add=Math.min(v*(n||1),ECON.dayCap-T.eD.n); if(add>0){ T.eD.n+=add; acAdd(add); } }
 const townRainy=()=>{ const w=D.weather; return !!(w&&relDay(w.iso)==="今日"&&/雨/.test(w.sky||"")); };
 const townHour=()=>new Date(Date.now()+9*3600e3).getUTCHours();
 
@@ -5746,9 +5749,9 @@ const VISITORS=[["neko","🐈","のらねこの タマ",()=>true,"ひなたで �
   ["kitsune","🦊","たびの きつね コンタ",T=>Object.keys(T.sec).length>=3,"ひみつの においが する、と言っていました。","ひみつを 3つ見つけると…",1],["hakucho","🦢","はくちょうの シラユキ",T=>Object.keys(T.fish).length>=10,"つりの名人に 会いに来たそうです。","さかなを 10種類 つると…",1]];
 function visToday(){ const T=townT(); if(T.vD&&T.vD.d===TODAY) return T.vD.ids; const r=seeded("vis"+TODAY+(ME.days[0]||"")); const ids=[];
   VISITORS.forEach(v=>{ let ok=false; try{ ok=v[3](T); }catch(_){} if(ok&&ids.length<2&&r()<(v[6]?0.2:0.3)+0.03*stat("kind")) ids.push(v[0]); });
-  T.vD={d:TODAY,ids}; ids.forEach(id=>{ T.vis[id]=(T.vis[id]||0)+1; const v=VISITORS.find(x=>x[0]===id); T.ac+=v[6]?8:3; T.tot+=v[6]?8:3; }); saveMe(); acSync(); if(Object.keys(T.vis).length>=5) secGet("vis5"); return ids; }
+  T.vD={d:TODAY,ids}; ids.forEach(id=>{ T.vis[id]=(T.vis[id]||0)+1; const v=VISITORS.find(x=>x[0]===id); const gv=v[6]?ECON.visit[1]:ECON.visit[0]; T.ac+=gv; T.tot+=gv; }); saveMe(); acSync(); if(Object.keys(T.vis).length>=5) secGet("vis5"); return ids; }
 function townDaily(){ if(!ME.days||!ME.days.length) return; const T=townT(); const h=townHour();
-  if(T.lgD!==TODAY){ T.lgD=TODAY; T.ac+=3; T.tot+=3; saveMe(); acSync(); const ids=visToday(); let egg=false; try{ egg=petStage().i===0; }catch(_){} if(ids.length&&ME.days.length>=2&&!egg){ /* はじめての日・たまごの間は「るすの間に…」と言わない(まち の入口も たまごの間は出ない) */ const nm=ids.map(id=>VISITORS.find(v=>v[0]===id)).map(v=>v[1]+v[2]).join(" と "); toast(`🏡 るすの間に ${nm}が 来ていました(マイ → ペット → 🏘️ まち)`); } }
+  if(T.lgD!==TODAY){ T.lgD=TODAY; T.ac+=ECON.login; T.tot+=ECON.login; saveMe(); acSync(); const ids=visToday(); let egg=false; try{ egg=petStage().i===0; }catch(_){} if(ids.length&&ME.days.length>=2&&!egg){ /* はじめての日・たまごの間は「るすの間に…」と言わない(まち の入口も たまごの間は出ない) */ const nm=ids.map(id=>VISITORS.find(v=>v[0]===id)).map(v=>v[1]+v[2]).join(" と "); toast(`🏡 るすの間に ${nm}が 来ていました(マイ → ペット → 🏘️ まち)`); } }
   try{ if(jobState().s==="back") toast(`💼 ${petName()}が おしごとから帰っています(🏝️ しま → 💼 おしごと)`); }catch(_){} if(h<4) secGet("night"); if(h===4||h===5) secGet("dawn"); if(townRainy()) secGet("rain"); try{ if(isMonthBd()) secGet("bd"); const g=(ME.pet||{}).gobi; if(g&&!GOBI_OPT.includes(g)) secGet("gobi"); }catch(_){} }
 setTimeout(()=>{ try{ townDaily(); }catch(_){} },4200);
 
@@ -5762,14 +5765,14 @@ function fsLeft(){ const T=townT(); if(!T.cD||T.cD.d!==TODAY) T.cD={d:TODAY,n:0}
 function fsDraw(S){ const box=document.getElementById("fsPond"); if(!box) return; const st=S?S.st:"idle"; const left=fsLeft();
   const msg={idle:left>0?"しずかな池です。":"きょうは もう つれません。ニュースを読むと、なげられる回数がふえます。",wait:"…… まだ。「❗」が出るまで まってね",bite:"❗ いまだ!",early:"あっ、早すぎた! にげられました。",miss:"おそかった…。にげられました。",got:""}[st];
   box.innerHTML=`<div class="fs-pond${st==="bite"?" bite":""}${st==="wait"?" wait":""}"><span class="fs-bob" aria-hidden="true">${st==="got"?S.fish[1]:st==="bite"?"❗":"🎣"}</span></div>
-    <p class="fs-msg" aria-live="assertive">${st==="got"?`<b>${S.fish[1]} ${esc(S.fish[2])}が つれた!</b>${S.isNew?" ✨はじめて!":""} 🌰+${S.fish[5]}`:esc(msg)}</p>
+    <p class="fs-msg" aria-live="assertive">${st==="got"?`<b>${S.fish[1]} ${esc(S.fish[2])}が つれた!</b>${S.isNew?" ✨はじめて!":""} 🌰+${fishAc(S.fish)}`:esc(msg)}</p>
     ${st==="wait"||st==="bite"?`<button class="fchip pet-feed fs-btn" data-fs="pull">⬆️ ひく!</button>`:`<button class="fchip pet-feed fs-btn" data-fs="cast" ${left>0?"":"disabled"}>🎣 なげる(のこり${Math.max(0,left)}回)</button>`}`; }
 function fsCast(){ if(FS||fsLeft()<=0) return; townT().cD.n++; saveMe(); FS={st:"wait"}; fsDraw(FS);
   FS.t=setTimeout(()=>{ if(!FS) return; const pool=FISH.filter(f=>{ try{ return f[4](); }catch(_){ return false; } }); const lk=stat("luck"); const wt=f=>[0,60,24*(1+.1*lk),6*(1+.25*lk)][f[3]]; let x=Math.random()*pool.reduce((a,f)=>a+wt(f),0); let f=pool[0]; for(const c of pool){ x-=wt(c); if(x<=0){ f=c; break; } }
     FS.fish=f; FS.st="bite"; fsDraw(FS); try{ navigator.vibrate&&navigator.vibrate(60); }catch(_){}
     FS.t=setTimeout(()=>{ if(FS&&FS.st==="bite"){ FS=null; fsDraw({st:"miss"}); } },(f[3]===3?800:f[3]===2?1050:1350)*(1+.08*stat("dex"))); },1400+Math.random()*2600); }
 function fsPull(){ if(!FS) return; clearTimeout(FS.t); if(FS.st==="wait"){ FS=null; fsDraw({st:"early"}); return; }
-  const f=FS.fish; FS=null; const T=townT(); const isNew=!T.fish[f[0]]; T.fish[f[0]]=(T.fish[f[0]]||0)+1; saveMe(); acAdd(f[5]); adv("fish"); fsDraw({st:"got",fish:f,isNew});
+  const f=FS.fish; FS=null; const T=townT(); const isNew=!T.fish[f[0]]; T.fish[f[0]]=(T.fish[f[0]]||0)+1; saveMe(); acAdd(fishAc(f)); adv("fish"); fsDraw({st:"got",fish:f,isNew});
   if(f[0]==="boot") secGet("boot"); if(f[3]===3) secGet("rare"); const z=document.getElementById("fsZukan"); if(z) z.innerHTML=fsZukanHTML(); }
 function fsZukanHTML(){ const T=townT(); return FISH.map(f=>{ const n=T.fish[f[0]]||0; return `<span class="zk-k fs-z${n?"":" no"}"><span class="fs-e" aria-hidden="true">${n?f[1]:"❔"}</span><small>${n?esc(f[2])+" ×"+n:"？？？"}</small><small class="fs-h">${esc(n||f[0]!=="boot"?f[6]:"？？？")}</small></span>`; }).join(""); }
 
@@ -5786,13 +5789,14 @@ function twDraw(note){ const box=document.getElementById("twBox"); if(!box) retu
   const q=twQ(fl,TW_K); if(!q){ box.innerHTML=head+`<p class="hint">問題を作れませんでした。</p>`; return; }
   box.innerHTML=head+(note||"")+`<div class="tw-q"><p class="pq-h">${boss?`🚪 かんもん ${TW_B+1}/3 問目<br>`:""}${esc(q.q)}</p>${q.o.map((o,j)=>`<button class="opt" data-tw="${j}">${esc(o)}</button>`).join("")}</div>`;
   box.querySelectorAll("[data-tw]").forEach(b=>b.onclick=()=>{ const ok=+b.dataset.tw===q.a; box.querySelectorAll("[data-tw]").forEach(x=>{ x.disabled=true; if(+x.dataset.tw===q.a) x.classList.add("ok"); }); if(!ok) b.classList.add("ng");
-    let msg; if(ok){ if(boss&&TW_B<2){ TW_B++; TW_K++; msg=`<p class="tw-note">⭕ 正解! あと${3-TW_B}問。</p>`; } else { TW_B=0; TW_K=0; T.floor=fl; saveMe(); acAdd(boss?10:2); adv("tower"); msg=`<p class="tw-note">⭕ 正解! ${fl}かいに のぼりました 🌰+${boss?10:2}${[10,25,50].includes(fl)?" ・ 🎁 部屋のかざりを もらいました":""}</p>`; if([10,25,50].includes(fl)) decoAuto("tw:"+fl); if(fl>=10) secGet("tower"); } }
+    let msg; if(ok){ if(boss&&TW_B<2){ TW_B++; TW_K++; msg=`<p class="tw-note">⭕ 正解! あと${3-TW_B}問。</p>`; } else { TW_B=0; TW_K=0; T.floor=fl; saveMe(); acAdd(boss?ECON.tower[1]:ECON.tower[0]); adv("tower"); msg=`<p class="tw-note">⭕ 正解! ${fl}かいに のぼりました 🌰+${boss?ECON.tower[1]:ECON.tower[0]}${[10,25,50].includes(fl)?" ・ 🎁 部屋のかざりを もらいました":""}</p>`; if([10,25,50].includes(fl)) decoAuto("tw:"+fl); if(fl>=10) secGet("tower"); } }
     else { hp.n--; TW_B=0; TW_K++; saveMe(); msg=`<p class="tw-note">❌ ざんねん。正しい答えは「${esc(q.o[q.a])}」。${boss?"かんもんは はじめから。":""}</p>`; }
     setTimeout(()=>twDraw(msg),ok?700:1600); }); }
 
 // ---- 🛒 おみせ(日がわりで4つ。🌰どんぐりで 部屋のかざりを買う) ----
 const SHOP=[["sh:cactus","🌵","サボテン",15],["sh:tulip","🌷","チューリップのはち",15],["sh:clover","☘️","クローバーのはち",12],["sh:balloon","🎈","ふうせん",10],["sh:lantern","🏮","ちょうちん",20],["sh:moon","🌙","お月さまライト",25],["sh:rainbow","🌈","にじのかざり",30],
   ["sh:mush","🍄","きのこの置物",18],["sh:guitar","🎸","ギター",28],["sh:scope","🔭","ぼうえんきょう",35],["sh:palette","🎨","パレット",22],["sh:koi","🎏","こいのぼり",24],["sh:snow","⛄","ゆきだるま",20],["sh:gift","🎁","プレゼントのはこ",16],["sh:candle","🕯️","キャンドル",14],["sh:crystal","🔮","ふしぎな水晶",60]];
+SHOP.forEach(x=>{ x[3]*=ECON.shopX; });
 Object.assign(DECO,Object.fromEntries(SHOP.map(s=>[s[0],[s[1],s[2]]])),{"tw:10":["🗼","塔のもけい"],"tw:25":["🔔","塔のかね"],"tw:50":["💎","ちえの宝石"]});
 function shopToday(){ const A=advA(); const r=seeded("shop"+TODAY); const un=SHOP.filter(s=>!A.got[s[0]]&&(s[0]!=="sh:crystal"||Object.keys(townT().sec).length>=5)); return un.map(s=>[s,r()]).sort((a,b)=>a[1]-b[1]).slice(0,4+facPerk("shop")).map(x=>x[0]); }
 function kurumiSVG(S){ return `<svg viewBox="0 0 120 120" width="${S}" height="${S}" role="img" aria-label="くるみ(りすの店員さん)"><ellipse cx="58" cy="113" rx="26" ry="4" fill="#000" opacity=".12"/><path d="M84 96q30-6 24-40-4-20-22-16 12 10 6 26-4 12-16 18z" fill="#b5652a"/><path d="M92 86q14-8 10-28" fill="none" stroke="#e7a866" stroke-width="5" stroke-linecap="round"/><ellipse cx="56" cy="86" rx="24" ry="24" fill="#c97a3a"/><ellipse cx="56" cy="92" rx="15" ry="16" fill="#f6dcb8"/><path d="M40 78h32v26q-16 8-32 0z" fill="#2f855a"/><path d="M44 78l-3-10M68 78l3-10" stroke="#2f855a" stroke-width="4" stroke-linecap="round"/><rect x="49" y="88" width="14" height="9" rx="2" fill="#f6dcb8"/><path d="M38 30l4-16 10 12zM74 30l-4-16-10 12z" fill="#b5652a"/><circle cx="56" cy="46" r="22" fill="#c97a3a"/><ellipse cx="56" cy="54" rx="13" ry="10" fill="#f6dcb8"/><circle cx="47" cy="44" r="3.6" fill="#2a1a0c"/><circle cx="65" cy="44" r="3.6" fill="#2a1a0c"/><circle cx="48" cy="43" r="1.1" fill="#fff"/><circle cx="66" cy="43" r="1.1" fill="#fff"/><ellipse cx="56" cy="51" rx="2.6" ry="2" fill="#5b3716"/><path d="M51 56q5 4 10 0" fill="none" stroke="#5b3716" stroke-width="2" stroke-linecap="round"/><ellipse cx="42" cy="52" rx="4" ry="2.6" fill="#ff9aa2" opacity=".6"/><ellipse cx="70" cy="52" rx="4" ry="2.6" fill="#ff9aa2" opacity=".6"/><ellipse cx="30" cy="92" rx="8" ry="9" fill="#8a5a2b"/><path d="M22 88q8-9 16 0z" fill="#5b3716"/><path d="M30 80v-4" stroke="#5b3716" stroke-width="2.4" stroke-linecap="round"/></svg>`; }
@@ -5822,10 +5826,10 @@ function townBody(){ return townStageHTML(TOWNTAB)+townBody0(); }
 function townBody0(){ const T=townT(); const k=TOWNTAB;
   if(k==="bbs") return bbsHTML();
   if(k==="fish") return `<div id="fsPond"></div><div class="hint">「🎣 なげる」→ うきが「❗」になったら、すぐ「⬆️ ひく!」。早すぎても おそすぎても にげられます。1日3回+きょう読んだニュース・解説の数(5回まで)+💪げんき。つれると 🌰どんぐり。</div><h3 class="pt-h">📖 さかな図鑑 <small>${Object.keys(T.fish).length}/${FISH.length}</small></h3><div class="zk-kinds" id="fsZukan">${fsZukanHTML()}</div><div class="hint">時間や天気で、つれるものが かわります。</div>`;
-  if(k==="tower") return `<div id="twBox"></div><div class="hint">ことば辞典のクイズに正解すると、1かいずつ のぼれます(🌰+2)。5かいごとの「かんもん」は 3問つづけて正解(🌰+10)。まちがえるとハートが1つへり、3つなくなると また あした。10・25・50かいで 部屋のかざり。</div>`;
+  if(k==="tower") return `<div id="twBox"></div><div class="hint">ことば辞典のクイズに正解すると、1かいずつ のぼれます(🌰+1)。5かいごとの「かんもん」は 3問つづけて正解(🌰+4)。まちがえるとハートが1つへり、3つなくなると また あした。10・25・50かいで 部屋のかざり。</div>`;
   if(k==="shop"){ const S=shopToday(); const A=advA(); const own=SHOP.filter(s=>A.got[s[0]]).length; return `${kurumiHTML()}<div class="hint">きょうの しなもの(毎日かわります)。買ったものは「🏠 へや」の「🏅 ごほうびの かざり」から部屋に置けます。</div>
     ${S.length?`<ul class="pt-list">${S.map(s=>careRow(s[1],esc(s[2]),`🌰 ${s[3]}こ`,`<button class="fchip${T.ac>=s[3]?" pet-feed":""}" data-shop="${s[0]}">${T.ac>=s[3]?"買う":`あと${s[3]-T.ac}`}</button>`,false)).join("")}</ul>`:`<div class="hint">ぜんぶ買いました! すごい!</div>`}
-    <div class="hint">もっているもの ${own}/${SHOP.length}。🌰どんぐりは、ニュースや解説を読む(1日30こまで)・つり・ことばの塔・お客さん・ひみつ で もらえます。お金では買えません。</div>`; }
+    <div class="hint">もっているもの ${own}/${SHOP.length}。🌰どんぐりは、ニュースや解説を読む(1日12こまで)・つり・ことばの塔・お客さん・ひみつ で もらえます。お金では買えません。</div>`; }
   if(k==="vis"){ const td=T.vD&&T.vD.d===TODAY?T.vD.ids:[]; return `<div class="hint">${td.length?`きょうは ${td.map(id=>VISITORS.find(v=>v[0]===id)).map(v=>v[1]+" "+esc(v[2])).join(" と ")}が 来ました。`:"きょうは まだ だれも 来ていません。お客さんは 気まぐれです。"}</div>
     <ul class="pt-list">${VISITORS.map(v=>{ const n=T.vis[v[0]]||0; return n?careRow(v[1],esc(v[2])+(v[6]?" ⭐":""),`${esc(v[4])}(${n}回)`,"",false):careRow("❔","？？？",`ヒント: ${esc(v[5])}`,"",false); }).join("")}</ul>
     <div class="hint">るすの間に、町のどうぶつが あそびに来て 🌰どんぐりを置いていきます(1日2ひきまで)。部屋のかざりや、あなたの記録で 来る子がかわります。</div>`; }
@@ -6156,7 +6160,7 @@ function i3ResOut(r){ const a=r.act; if(!a) return; const G=r.g; if(a.ride){ try
 function islObjOk(o){ if(typeof facOf==="function"&&facOf(o[0])) return facDone(o[0]); if(o[5]){ try{ return (rdR().g[o[5][0]]||0)>=o[5][1]; }catch(_){ return false; } } if(o[4]) return petLv()>=o[4]; return true; }
 // 🎒 もちもの(2026-12-07 午後): 買った数だけ置ける。置くと もちものが1つへり、けす(どかす)と もどる。I.inv{id:しまっている数}
 const ISL_PRICE={tree:2,pine:2,tulip:1,house:10,rock:2,berg:3,fence:1,flag:2,stadium:60,library:30,observ:30,theater:35,market:25,horse:30,coaster:70,rocket:40,rainbow:40};
-function islPrice(o){ return ISL_PRICE[o[0]]||o[3]||1; }
+function islPrice(o){ return (ISL_PRICE[o[0]]||o[3]||1)*ECON.priceX; }
 function islInv(I){ I=I||islT(); if(!I.inv) I.inv={}; return I.inv; }
 function islHave(id){ return islInv()[id]||0; }
 function islBack(I,i){ const a=islAnc(I,i); const id=I.o[a]; if(id&&id[0]!=="@"){ const V=islInv(I); V[id]=(V[id]||0)+1; } islDel(I,i); }
@@ -6182,7 +6186,7 @@ function xpAdd(n){ if(!n) return; const T=townT(); const b=petLv(); T.xp=(+T.xp|
 function xpEarn(k,n){ const v=XP_EARN[k]; if(!v) return; const T=townT(); if(!T.xD||T.xD.d!==TODAY) T.xD={d:TODAY,n:0}; const add=Math.min(v*(n||1),80-T.xD.n); if(add>0){ T.xD.n+=add; xpAdd(add); } }
 
 // ---- 💼 おしごと(ペットが出かけて、時間がたつと 🌰と けいけんちを持って帰る。1つずつ) ----
-const JOBS=[["paper","📰","しんぶん配達",1,{},5,6],["lib","📚","としょかんの おてつだい",2,{wis:2},12,14],["bake","🥐","パンやさんの おてつだい",3,{dex:3},18,20],["guide","🎣","つりの あんない",4,{vit:3},24,26],["nurse","🌷","花だんの おせわ",4,{kind:3},24,26],["hunt","💎","たからさがし",6,{luck:4},40,36],["mayor","🏛️","町長の おてつだい",8,{wis:5,kind:5},60,55]];
+const JOBS=[["paper","📰","しんぶん配達",1,{},2,6],["lib","📚","としょかんの おてつだい",2,{wis:2},4,14],["bake","🥐","パンやさんの おてつだい",3,{dex:3},6,20],["guide","🎣","つりの あんない",4,{vit:3},8,26],["nurse","🌷","花だんの おせわ",4,{kind:3},8,26],["hunt","💎","たからさがし",6,{luck:4},12,36],["mayor","🏛️","町長の おてつだい",8,{wis:5,kind:5},18,55]];
 function jobState(){ const T=townT(); const j=T.job; if(!j) return {s:"idle"}; const J=JOBS.find(x=>x[0]===j.id); if(!J){ T.job=null; return {s:"idle"}; } const left=j.at+J[3]*3600e3-Date.now(); return left>0?{s:"out",J,left}:{s:"back",J}; }
 /* ── 💼 おしごとの 行き帰りを わかりやすく・🧭 しまの あんない(2026-12-18・持ち主から「おしごとに 出す・帰ってきたあと どこへ 行けば いいか わかりづらい」「しまは どこで 何が できるか わかりづらい」) ── */
 function jobLeft(ms){ const m=Math.max(1,Math.ceil(ms/60000)); if(m<60) return `約${m}分`; const h=Math.floor(m/60), r=m%60; return r?`約${h}時間${r}分`:`約${h}時間`; }
@@ -6728,10 +6732,10 @@ function i3Loop(now){ const R=I3; const cv=R.r.domElement; if(!cv.isConnected){ 
 const ISL_RES_COL=["#5b7bb5","#6fb7c9","#f0a35e","#8e7cc3","#e58aa5","#7fb77e","#555b6e","#d9b44a"];
 function islResN(){ return Math.max(2,Math.min(12,2+islHomeN(),2+Math.floor(islScore()/6))); }
 function islRate(){ let b=0; try{ if((rdR().day[TODAY]||0)>=3) b=1; }catch(_){} let v=0; try{ v=vilBonus().inc; }catch(_){} return Math.min(5,1+Math.floor(islScore()/15))+b+v; }
-function islInc(){ const I=islT(); const now=Date.now(); if(!I.inc||!I.inc.at) I.inc={at:now,d:TODAY,n:0}; const c=I.inc; if(c.d!==TODAY){ c.d=TODAY; c.n=0; } if(c.at>now) c.at=now; return {c,st:Math.max(0,Math.min(12,24-c.n,Math.floor((now-c.at)/36e5*islRate())))}; }
+function islInc(){ const I=islT(); const now=Date.now(); if(!I.inc||!I.inc.at) I.inc={at:now,d:TODAY,n:0}; const c=I.inc; if(c.d!==TODAY){ c.d=TODAY; c.n=0; } if(c.at>now) c.at=now; return {c,st:Math.max(0,Math.min(ECON.islStock,ECON.islDay-c.n,Math.floor((now-c.at)/36e5*islRate())))}; }
 function islIncHTML(){ const {c,st}=islInc(); let vb={inc:0,mat:0}; try{ vb=vilBonus(); }catch(_){} return `<span>🐤 住人 <b>${islResN()}</b>ひき ・ 1時間に 🌰${islRate()}こ 集めます ・ 🌲${islMat().w} ⛰️${islMat().s}${(()=>{ const t=[]; try{ if((rdR().day[TODAY]||0)>=3) t.push("きょう3本 読んだので +1"); }catch(_){} if(vb.inc) t.push("役職で +"+vb.inc); return t.length?"("+t.join("・")+")":""; })()}</span><button class="fchip${st>0?" pet-feed":""}" id="islIncGet">🐤 住人の分を 受けとる${st>0?`(🌰${st})`:""}</button>`; }
 function islIncDraw(){ const e=document.getElementById("islInc"); if(e) e.innerHTML=islIncHTML(); const g=document.getElementById("gInc"); if(g) g.innerHTML=gIncHTML(); }
-function islIncGet(){ const {c,st}=islInc(); if(st<=0){ toast(c.n>=24?"きょうの分は ぜんぶ受けとりました。また あした":"まだ たまっていません。住人が 少しずつ 集めています"); return; } c.at=Date.now(); c.n+=st; saveMe(); acAdd(st); toast(`🌰 しまの住人が 集めた どんぐり +${st}`); islIncDraw(); if(I3.bub) I3.bub.visible=false; }
+function islIncGet(){ const {c,st}=islInc(); if(st<=0){ toast(c.n>=ECON.islDay?"きょうの分は ぜんぶ受けとりました。また あした":"まだ たまっていません。住人が 少しずつ 集めています"); return; } c.at=Date.now(); c.n+=st; saveMe(); acAdd(st); toast(`🌰 しまの住人が 集めた どんぐり +${st}`); islIncDraw(); if(I3.bub) I3.bub.visible=false; }
 function i3Critter(col,role){ const T=THREE; const g=new T.Group(); const add=(s,c,a,b,d,x,y,z,rx,ry,rz)=>{ const m=new T.Mesh(i3Geo(s,a,b,d),i3Mat(c)); m.position.set(x||0,(y||0)+b/2,z||0); if(rx||ry||rz) m.rotation.set(rx||0,ry||0,rz||0); m.castShadow=true; g.add(m); return m; };
   add("s",col,.3,.34,.3,0,.03); add("s","#fffaf0",.22,.24,.16,0,.05,.09); add("s","#222222",.04,.04,.03,-.06,.25,.13); add("s","#222222",.04,.04,.03,.06,.25,.13); add("s","#ffffff",.014,.014,.01,-.052,.268,.146); add("s","#ffffff",.014,.014,.01,.068,.268,.146); add("s","#f4a6b8",.045,.03,.02,-.11,.2,.125); add("s","#f4a6b8",.045,.03,.02,.11,.2,.125);
   add("f","#f2994a",.07,.08,0,0,.17,.17).rotation.x=Math.PI/2; add("s","#f2994a",.1,.04,.12,-.07,0,.03); add("s","#f2994a",.1,.04,.12,.07,0,.03); g.userData.wl=add("s",col,.08,.2,.1,-.16,.1); g.userData.wr=add("s",col,.08,.2,.1,.16,.1); add("s",col,.1,.08,.1,0,.1,-.16);
@@ -6914,12 +6918,12 @@ document.addEventListener("click",ev=>{ const t=ev.target;
   if(t.closest("#sayAdd")){ const T=townT(); const inp=document.getElementById("sayIn"); const v=sayClean(inp&&inp.value); if(!v){ toast("ことばを 入れてね"); return; } T.say=T.say||[]; if(T.say.length>=6) return; T.say.push(v); saveMe(); secGet("say"); islDraw(); return; }
   const sd=t.closest("[data-saydel]"); if(sd){ const T=townT(); (T.say||[]).splice(+sd.dataset.saydel,1); saveMe(); islDraw(); return; } });
 SECRETS.push(["lv10","⬆️","レベル10","ペットのレベルを 10まで上げると…"],["isl","🏙️","町づくり名人","しまを「にぎやかな町」にすると…"],["job","💼","はたらきもの","おしごとを 5回 たのむと…"],["say","💬","はじめての ことば","ペットに ことばを 教えると…"]);
-// ---- 🕹️ ミニゲーム(あそぶタブ。記録は ME.town.mg、その日はじめて 最後まで遊ぶと 🌰+2) ----
+// ---- 🕹️ ミニゲーム(あそぶタブ。記録は ME.town.mg、その日はじめて 最後まで遊ぶと 🌰+1) ----
 const MGAMES=[["mole","⭐","ほしたたき"],["num","🔢","じゅんばんタッチ"],["jan","✊","じゃんけん"],["simon","🎵","おとおぼえ"],["slide","🧩","スライドパズル"],["hl","🃏","ハイ&ロー"]];
 const MG={k:"mole",s:null,tm:null,on:null};
 function mgT(){ const T=townT(); T.mg=T.mg||{}; return T.mg; }
 function mgWin(k,score,hi){ const M=mgT(); const T=townT(); const b=M[k]; const best=b==null||(hi?score>b:score<b); if(best) M[k]=score; let msg=best&&b!=null?" 🎉 じこベスト!":"";
-  if(!T.mgD||T.mgD.d!==TODAY) T.mgD={d:TODAY,k:{}}; if(!T.mgD.k[k]){ T.mgD.k[k]=1; saveMe(); acAdd(2); try{ adv("game"); }catch(_){} msg+=" 🌰+2"; if(Object.keys(T.mgD.k).length>=MGAMES.length) secGet("mgall"); } else saveMe(); return msg; }
+  if(!T.mgD||T.mgD.d!==TODAY) T.mgD={d:TODAY,k:{}}; if(!T.mgD.k[k]){ T.mgD.k[k]=1; saveMe(); acAdd(ECON.game); try{ adv("game"); }catch(_){} msg+=" 🌰+"+ECON.game; if(Object.keys(T.mgD.k).length>=MGAMES.length) secGet("mgall"); } else saveMe(); return msg; }
 function mgBox(){ return document.getElementById("mgBox"); }
 function mgStop(){ if(MG.tm){ clearInterval(MG.tm); MG.tm=null; } MG.on=null; MG.s=null; }
 function mgIntro(){ const k=MG.k; const b=mgT()[k]; const nm=petName(); const I={mole:["20秒のあいだに、出てきた ⭐ を たくさん押そう。🌰は 3点!",b!=null?`さいこう ${b}点`:""],num:["1から16まで、じゅんばんに すばやく押そう。",b!=null?`さいそく ${b}秒`:""],jan:[`${nm}と じゃんけん 5回勝負。`,b!=null?`さいこう ${b}勝`:""],simon:["光った じゅんばんを おぼえて、同じように押そう。だんだん長くなります(小さな音が出ます)。",b!=null?`さいこう ${b}こ`:""],slide:["数字を すべらせて、1〜8を じゅんばんに ならべよう。",b!=null?`さいしょう ${b}手`:""],hl:["つぎのカードは いまより 大きい? 小さい? つづけて当てよう(1〜13)。",b!=null?`さいこう ${b}れんぞく`:""]}[k];
@@ -6927,7 +6931,7 @@ function mgIntro(){ const k=MG.k; const b=mgT()[k]; const nm=petName(); const I=
 function mgEnd(text){ const bx=mgBox(); mgStop(); if(bx) bx.innerHTML=`<div class="mg-intro"><p><b>${text}</b></p><button class="fchip pet-feed" data-mgstart="1">🔁 もう一度</button></div>`; }
 function mgHTML(){ if(petStage().i===0) return ""; return `<section class="card" id="mgCard" aria-label="ミニゲーム"><div class="sec-h"><h2>🕹️ ミニゲーム</h2><span class="sub">${MGAMES.length}つ</span></div>
   <div class="chips">${MGAMES.map(g=>`<button class="fchip" data-mgsel="${g[0]}" aria-pressed="${MG.k===g[0]}">${g[1]} ${g[2]}</button>`).join("")}</div><div id="mgBox">${mgIntro()}</div>
-  <div class="hint">どのゲームも、その日はじめて 最後まで遊ぶと 🌰どんぐり +2。何回でも遊べます。記録は このスマホの中だけです。</div></section>`; }
+  <div class="hint">どのゲームも、その日はじめて 最後まで遊ぶと 🌰どんぐり +1。何回でも遊べます。記録は このスマホの中だけです。</div></section>`; }
 function mgTone(i){ try{ const A=MG.ac||(MG.ac=new (window.AudioContext||window.webkitAudioContext)()); const o=A.createOscillator(), g=A.createGain(); o.type="sine"; o.frequency.value=[523.25,659.25,783.99,880][i]||523; g.gain.setValueAtTime(.0001,A.currentTime); g.gain.linearRampToValueAtTime(.06,A.currentTime+.02); g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+.28); o.connect(g); g.connect(A.destination); o.start(); o.stop(A.currentTime+.3); }catch(_){} }
 function mgStart(){ mgStop(); const bx=mgBox(); if(!bx) return; const k=MG.k; const S=MG.s={}; const nm=petName();
   const grid=(n,cols,cls)=>`<div class="mg-grid ${cls||""}" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${Array.from({length:n},(_,i)=>`<button class="mg-c" data-mgc="${i}"></button>`).join("")}</div>`;
@@ -6990,8 +6994,8 @@ function ckKeep(key,it,f,days){ const R=ckR(); const old=R.uk[key]; R.uk[key]={d
 function rdCount(it){ const R=rdR(); const g=it.g; if(GN[g]) R.g[g]=(R.g[g]||0)+1; R.day[TODAY]=(R.day[TODAY]||0)+1; ((it.n&&it.n.pf)||[]).forEach(p=>{ if(/[都道府県]$/.test(p)&&!R.pf[p]) R.pf[p]=TODAY; });
   const ds=Object.keys(R.day).sort(); while(ds.length>60) delete R.day[ds.shift()];
   const c=R.g[g]; const t=RD_TIER.find(x=>x[0]===c); if(t) setTimeout(()=>toast(`${t[1]} 「${GN[g]}」のニュースが ${c}本 わかりました!`),1900);
-  if(R.day[TODAY]===3){ try{ acAdd(3); }catch(_){} ME.done=ME.done||{}; let g1=0; if(!ME.done[TODAY]){ ME.done[TODAY]=1; const ks=Object.keys(ME.done).sort(); if(ks.length>120) delete ME.done[ks[0]]; try{ g1=petEarn("done:"+TODAY,1); }catch(_){} try{ track("/done","読み終わり"); }catch(_){} }
-    setTimeout(()=>toast(`🏁 きょうの3本が わかりました。読み終わりです(🌰+3${g1?"・🍙 ごはん+1":""})`),3600); }
+  if(R.day[TODAY]===3){ try{ acAdd(ECON.read3); }catch(_){} ME.done=ME.done||{}; let g1=0; if(!ME.done[TODAY]){ ME.done[TODAY]=1; const ks=Object.keys(ME.done).sort(); if(ks.length>120) delete ME.done[ks[0]]; try{ g1=petEarn("done:"+TODAY,1); }catch(_){} try{ track("/done","読み終わり"); }catch(_){} }
+    setTimeout(()=>toast(`🏁 きょうの3本が わかりました。読み終わりです(🌰+${ECON.read3}${g1?"・🍙 ごはん+1":""})`),3600); }
   const dc=document.getElementById("doneCard"); if(dc){ try{ dc.outerHTML=doneCard(); }catch(_){} } }
 function ckUnderstood(key,it,first){ const R=ckR(); ckKeep(key,it,first?1:0,2); R.un=(+R.un||0)+1; if(first) R.u1=(+R.u1||0)+1; rdCount(it);
   try{ knAdd(it.g,first?2:1); adv("g:"+it.g); adv("nv"); wishMark("g:"+it.g); }catch(_){}
@@ -7186,7 +7190,7 @@ function openVil(k,side){ const V=islVil(); const v=V[k]; if(!v) return; vilFix(
         <li>すまい: ${vilHomeName(v)?esc(vilHomeName(v)):"まだ 家が ありません(夜は 外で ねています)。いえ・テントを 建てると 引っこします"}</li>
         ${bd?`<li>👫 よく いっしょに いる: <b>${esc(bd.n)}</b></li>`:""}</ul>
       <div id="vlSay"></div>
-      <h3 class="pt-h">いっしょに する</h3><div class="vl-acts"><button class="fchip${today?"":" pet-feed"}" id="vlTalk">💬 話す${today?"(なかよしは 1日1回)":""}</button><button class="fchip${fed?"":" pet-feed"}" id="vlSnack"${fed?" disabled":""}>🍪 おやつを あげる(🌰2)${fed?" ✓":""}</button><button class="fchip" id="vlName">✏️ 名前を かえる</button></div>
+      <h3 class="pt-h">いっしょに する</h3><div class="vl-acts"><button class="fchip${today?"":" pet-feed"}" id="vlTalk">💬 話す${today?"(なかよしは 1日1回)":""}</button><button class="fchip${fed?"":" pet-feed"}" id="vlSnack"${fed?" disabled":""}>🍪 おやつを あげる(🌰${ECON.snack})${fed?" ✓":""}</button><button class="fchip" id="vlName">✏️ 名前を かえる</button></div>
       <h3 class="pt-h">🎨 色</h3><div class="vl-cols">${v.rare?`<span class="hint">⭐ の 住人は 金色の ままです。</span>`:ISL_RES_COL.map((c,i)=>`<button class="vl-col" data-vcol="${i}" aria-pressed="${ci===i}" aria-label="色 ${i+1}${ci===i?"(いまの色)":""}" style="--vc:${c}">${ci===i?"✓":""}</button>`).join("")}</div>
       <h3 class="pt-h">🎩 かっこう</h3><div class="chips">${[["","役職の まま"],["none","なにも つけない"]].concat(RES_ROLE.map(r=>[r[0],r[1]+" "+r[2]])).map(([id,l])=>`<button class="fchip" data-vhat="${id}" aria-pressed="${(v.hat||"")===id}">${esc(l)}</button>`).join("")}</div>
       <h3 class="pt-h">🏠 すむ家</h3>${H.length?`<div class="chips">${H.map(h=>{ const o=ISL_OBJ.find(x=>x[0]===h[1]); const n=cnt[h[0]]||0; const mine=v.hm===h[0]; return `<button class="fchip" data-vhome="${h[0]}" aria-pressed="${mine}"${n>=h[2]&&!mine?" disabled":""}>${o[1]} ${esc(o[2])} ${n}/${h[2]}人${mine?" ✓":""}</button>`; }).join("")}</div><div class="hint">夜は、えらんだ家の そばで ねます。</div>`:`<div class="hint">しまに 家が ありません。大きな画面の「たてもの」から いえ・テントを 置くと、ここで えらべます。</div>`}
@@ -7196,7 +7200,7 @@ function openVil(k,side){ const V=islVil(); const v=V[k]; if(!v) return; vilFix(
   const say=(t,add)=>{ const b=sh.querySelector("#vlSay"); if(b) b.innerHTML=`<div class="vil-say">「${esc(t)}」${add?` <b>💞+${add}</b>`:""}</div>`; };
   sh.querySelector("#vlx").onclick=()=>{ sh.hidden=true; sh.innerHTML=""; if(sh.hidden) document.body.style.overflow=""; const c=document.querySelector('[aria-label="村のみんな"]'); if(c) c.outerHTML=vilCardHTML(); };
   sh.querySelector("#vlTalk").onclick=()=>{ const tk=vilTalk(k); if(tk){ const y=sh.scrollTop; openVil(k,true); sh.scrollTop=y; const b=document.querySelector("#sheet #vlSay"); if(b) b.innerHTML=`<div class="vil-say">「${esc(tk.line)}」${tk.add?` <b>💞+${tk.add}</b>`:""}</div>`; } };
-  sh.querySelector("#vlSnack").onclick=()=>{ const T=townT(); if(v.sd===TODAY) return; if(T.ac<2){ toast("🌰 どんぐりが 2こ いります"); return; } T.ac-=2; v.sd=TODAY; vilGain(v,1); saveMe(); document.querySelectorAll("[data-acn]").forEach(e=>e.textContent=T.ac); const y=sh.scrollTop; openVil(k,true); sh.scrollTop=y; const b=document.querySelector("#sheet #vlSay"); if(b) b.innerHTML=`<div class="vil-say">「おいしい! ありがとう」 <b>💞+1</b></div>`; };
+  sh.querySelector("#vlSnack").onclick=()=>{ const T=townT(); if(v.sd===TODAY) return; if(T.ac<ECON.snack){ toast(`🌰 どんぐりが ${ECON.snack}こ いります`); return; } T.ac-=ECON.snack; v.sd=TODAY; vilGain(v,1); saveMe(); document.querySelectorAll("[data-acn]").forEach(e=>e.textContent=T.ac); const y=sh.scrollTop; openVil(k,true); sh.scrollTop=y; const b=document.querySelector("#sheet #vlSay"); if(b) b.innerHTML=`<div class="vil-say">「おいしい! ありがとう」 <b>💞+1</b></div>`; };
   sh.querySelector("#vlName").onclick=()=>{ const x=prompt("あたらしい 名前(8文字まで)",v.n); if(x==null) return; const nm=vilNameClean(x); if(!nm){ toast("名前を 入れてね"); return; } if(V.some(o=>o!==v&&o.n===nm)){ toast("同じ名前の 住人が います"); return; } v.n=nm; re(); };
   sh.querySelectorAll("[data-vcol]").forEach(b=>b.onclick=()=>{ v.c=+b.dataset.vcol; re(); });
   sh.querySelectorAll("[data-vhat]").forEach(b=>b.onclick=()=>{ if(b.dataset.vhat) v.hat=b.dataset.vhat; else delete v.hat; re(); });
@@ -7278,10 +7282,10 @@ function facCheck(){ const I=islT(); const Q=facQ(); const got=[];
   FACIL.forEach(f=>{ if(Q[f[0]]||f[0]==="shop") return; const st=facState(f); if(st.locked||st.now<f[8]) return; Q[f[0]]=1; const V=islInv(I); V[f[0]]=(V[f[0]]||0)+1; got.push(f); });
   if(got.length){ saveMe(); const f=got[0]; setTimeout(()=>{ try{ celebrate(`${f[1]} 新しい施設「${f[2]}」!`,pv(`ミッション たっせい! しまに 建てると、そこから「${f[3]}」が できるよ。`),"つぎに、置く 場所を えらびます"); }catch(_){ toast(`🏛️ 新しい施設「${f[2]}」が できました`); } const iv=setInterval(()=>{ if(document.getElementById("celeb")) return; clearInterval(iv); try{ facPlaceStart(f[0]); }catch(_){} },500); setTimeout(()=>clearInterval(iv),180000); },500); try{ gSync(); }catch(_){} }
   return got; }
-// 施設に 行く(1日1回の おまけ: はじめて行った施設ごとに 🌰+1・1日5こまで)
+// 施設に 行く(1日1回の おまけ: はじめて行った施設ごとに 🌰+レベルの数・1日3つの施設まで)
 function facOpen(id){ const f=facOf(id); if(!f) return; const I=islT(); if(!I.fv||I.fv.d!==TODAY) I.fv={d:TODAY,k:{}};
   if(facBuilt(id)&&!I.fv.k[id]){ I.fv.k[id]=1; const L=facL(id); L.n=(+L.n||0)+1; saveMe(); const nx=FAC_LV[L.lv]; const can=nx&&L.n>=nx[0];
-    if(Object.keys(I.fv.k).length<=5){ acAdd(L.lv||1); setTimeout(()=>toast(`${f[1]} ${f[2]}に 来ました(きょうの おまけ 🌰+${L.lv||1})${can?"<br>🔨 かいちく できます(しまの施設から)":""}`),500); } }
+    if(Object.keys(I.fv.k).length<=ECON.facVisitMax){ acAdd(L.lv||1); setTimeout(()=>toast(`${f[1]} ${f[2]}に 来ました(きょうの おまけ 🌰+${L.lv||1})${can?"<br>🔨 かいちく できます(しまの施設から)":""}`),500); } }
   track("/fac/"+id,"しまの施設"); try{ if(I3.wave) i3Wave(false); }catch(_){} ISL_GAME=0; menuGo(f[4]); }
 function facCardHTML(){ const I=islT(); try{ facCheck(); }catch(_){} const all=FACIL.map(f=>[f,facState(f)]);
   const built=all.filter(a=>a[1].built), hold=all.filter(a=>a[1].done&&!a[1].built), todo=all.filter(a=>!a[1].done&&!a[1].locked), lock=all.filter(a=>!a[1].done&&a[1].locked);
@@ -7312,7 +7316,7 @@ function vilFavOn(v){ return islObjs(islT()).some(e=>e[1]===v.fav); }
 function vilQuirk(v){ const q=RES_QUIRK[(+v.q||0)%RES_QUIRK.length]; return [q[0],q[1],q[2].replace("{P}",petName())]; }
 function vilGain(v,n){ const l0=vilLv(v); v.f=(+v.f||0)+n; const l1=vilLv(v); const R=vilRole(v.r);
   if(l1>l0){ if(l1===1) setTimeout(()=>toast(`💞 ${esc(v.n)}と「ともだち」に なりました(プチ個性が わかりました)`),700);
-    if(l1===2){ const V=islInv(islT()); V[v.fav]=(V[v.fav]||0)+1; acAdd(10); setTimeout(()=>toast(`💞 ${esc(v.n)}と「なかよし」に! おれいに 🌰+10 と ${vilObjName(v.fav)}を 1こ もらいました(もちものへ)`),700); }
+    if(l1===2){ const V=islInv(islT()); V[v.fav]=(V[v.fav]||0)+1; acAdd(ECON.fav); setTimeout(()=>toast(`💞 ${esc(v.n)}と「なかよし」に! おれいに 🌰+${ECON.fav} と ${vilObjName(v.fav)}を 1こ もらいました(もちものへ)`),700); }
     if(l1===3){ islHist(`${v.n}(${R[2]})と しんゆうに なった`,"bf:"+v.n); setTimeout(()=>{ try{ celebrate(`💞 ${v.n}と しんゆうに!`,`${v.n}「いつも 話しかけてくれて ありがとう。この しまが 大すきだよ」`,"📜 しまの あゆみに のこりました"); }catch(_){ toast(`💞 ${esc(v.n)}と「しんゆう」に なりました!`); } },700); } }
   saveMe(); }
 // せりふは 組み合わせで 作る(役職 × 時間 × 天気 × 季節 × しまにある物 × なかよし × 読んだ数)。ニュースの中身には ふれない
@@ -7365,7 +7369,7 @@ function islMornHTML(big){ const m=islMorn(); if(!m||m.seen||!m.ev.length) retur
   return `<div class="isl-morn${big?" big":""}" id="${big?"gMorn":"islMorn"}"><b>🌅 ${m.away>=2?`${m.away}日ぶりですね。みんな 元気でした`:"きのうの しま"}</b><ul>${m.ev.map(t=>`<li>${esc(t)}</li>`).join("")}${st>0?`<li>🌰 住人が どんぐりを ${st}こ 集めています</li>`:""}</ul><div class="im-foot"><small>(しまの 作り話です)</small><button class="fchip pet-feed" data-mornok="1">✓ 読んだ</button></div></div>`; }
 document.addEventListener("click",e=>{ if(!e.target.closest("[data-mornok]")) return; const I=islT(); if(I.mr){ I.mr.seen=1; saveMe(); } document.querySelectorAll("#islMorn,#gMorn").forEach(x=>x.remove()); });
 // 🏗️ 施設は 3だんかいに 育つ: かよった日数が たまると「かいちく」できる([かよった日数, 🌰])
-const FAC_LV=[[0,0],[5,20],[15,50]];
+const FAC_LV=[[0,0],[5,60],[15,150]];
 const FAC_PERK={shop:"日がわりの 品が +1",fishhole:"つりの 回数 +1",tower:"塔の ハート +1"};
 function facL(id){ const I=islT(); if(!I.fl) I.fl={}; if(!I.fl[id]) I.fl[id]={n:0,lv:1}; return I.fl[id]; }
 function facLv(id){ return facBuilt(id)?(facL(id).lv||1):0; }
@@ -7429,11 +7433,11 @@ const ISL_Q=[["tree","🌳 木を あと2本 ふやして ほしいな",I=>Objec
 function islQ(){ const I=islT(); if(!I.q||I.q.d!==TODAY){ const q=ISL_Q[Math.floor(seeded("iq"+TODAY)()*ISL_Q.length)]; I.q={d:TODAY,id:q[0],base:q[2](I),done:0}; } const q=ISL_Q.find(x=>x[0]===I.q.id)||ISL_Q[0]; return {q,I,prog:Math.max(0,q[2](I)-I.q.base),need:q[3]}; }
 function islQHTML(){ const s=islQ(); let who="住人"; try{ const V=islVil(); if(V.length){ const v=V[Math.floor(seeded("iqw"+TODAY)()*V.length)]; who=`${v.n}(${vilRole(v.r)[2]})`; } }catch(_){}
   return `<span><b>📋 ${esc(who)}の おねがい</b> ${esc(s.q[1])}</span><span class="chip">${s.I.q.done?"✓ たっせい":`${Math.min(s.prog,s.need)}/${s.need}`}</span>`; }
-function islQCheck(){ try{ const s=islQ(); if(!s.I.q.done&&s.prog>=s.need){ s.I.q.done=1; saveMe(); acAdd(5); xpAdd(6); let who=""; try{ const V=islVil(); if(V.length){ const v=V[Math.floor(seeded("iqw"+TODAY)()*V.length)]; vilFix(v); vilGain(v,3); who=v.n; } }catch(_){} toast(`📋 ${who?esc(who)+"の":"住人の"} おねがいを かなえました! 🌰+5${who?" ・ 💞+3":""}`); } const e=document.getElementById("islQ"); if(e) e.innerHTML=islQHTML(); }catch(_){} }
+function islQCheck(){ try{ const s=islQ(); if(!s.I.q.done&&s.prog>=s.need){ s.I.q.done=1; saveMe(); acAdd(ECON.quest); xpAdd(6); let who=""; try{ const V=islVil(); if(V.length){ const v=V[Math.floor(seeded("iqw"+TODAY)()*V.length)]; vilFix(v); vilGain(v,3); who=v.n; } }catch(_){} toast(`📋 ${who?esc(who)+"の":"住人の"} おねがいを かなえました! 🌰+${ECON.quest}${who?" ・ 💞+3":""}`); } const e=document.getElementById("islQ"); if(e) e.innerHTML=islQHTML(); }catch(_){} }
 const SOFT_RX=/死|遺体|殺|事故|火事|火災|逮捕|容疑|戦|攻撃|爆|被害|不明|けが|重体|震度|津波/;
 function softNews(n){ return n.ok===1&&n.g!=="soc"&&!SOFT_RX.test(n.h); }
 function islNewsHTML(){ try{ const n=NEWS.find(softNews); if(!n) return ""; return `<div class="isl-inc"><span><b>📰 しまの かんばん</b> <span class="nv-h" data-nv="${esc(nkey(n))}" style="text-decoration:underline;cursor:pointer">${esc(n.h)}</span></span></div>`; }catch(_){ return ""; } }
-function placeCast(){ try{ const m={isl:[petSVG(petStage().i,"happy",null,46,petWear()),petName(),pv("ここは ぼくのしま。「🎮 大きな画面で しまを つくる」を押すと、広い画面で 作れるよ。")],town:[poppoSVG(46),"ぽっぽ","ここは まいにち町。つり・ことばの塔・おみせ などを 上のボタンで 切りかえてね。ニュースを読むと 🌰どんぐりが たまるよ。"],game:[friendOn()?friendSVG(46):owlSVG("o",46),friendOn()?friendName():"ホー先生","6つのゲームから えらんで「▶ はじめる」。その日はじめて 最後まで遊ぶと 🌰+2 だよ。"]}[PLACE]; return m?`<div class="rd-cast"><span class="rd-av" aria-hidden="true">${m[0]}</span><span class="rd-say"><b>${esc(m[1])}</b>${esc(m[2])}</span></div>`:""; }catch(_){ return ""; } }
+function placeCast(){ try{ const m={isl:[petSVG(petStage().i,"happy",null,46,petWear()),petName(),pv("ここは ぼくのしま。「🎮 大きな画面で しまを つくる」を押すと、広い画面で 作れるよ。")],town:[poppoSVG(46),"ぽっぽ","ここは まいにち町。つり・ことばの塔・おみせ などを 上のボタンで 切りかえてね。ニュースを読むと 🌰どんぐりが たまるよ。"],game:[friendOn()?friendSVG(46):owlSVG("o",46),friendOn()?friendName():"ホー先生","6つのゲームから えらんで「▶ はじめる」。その日はじめて 最後まで遊ぶと 🌰+1 だよ。"]}[PLACE]; return m?`<div class="rd-cast"><span class="rd-av" aria-hidden="true">${m[0]}</span><span class="rd-say"><b>${esc(m[1])}</b>${esc(m[2])}</span></div>`:""; }catch(_){ return ""; } }
 document.addEventListener("click",e=>{ const t=e.target; if(t.closest("[data-todoc]")){ try{ shCloseAll(); }catch(_){} } },true);
 document.addEventListener("click",e=>{ if(e.target.closest("[data-rdbook]")){ openReadBook(); } });
 // ---- 🧭 ペットのページの整理: タブは7つ。タブの中は「1つずつ」見せる(上のボタンで切りかえ)。できること一覧 ----
@@ -7864,11 +7868,11 @@ const WHAT=[
     ["📰","きょうのニュースを 読む","「きょう」の いちばん上から 下へ。見出しを 押すと くわしいページ","見出しの下の「❓ → 💡 答える」に 正解すると「わかった」1本(🌰+1・ニュース力)。開いただけでは ふえません","tab:today"],
     ["🗂️","すきなジャンルだけ 読む","「きょう」の いちばん上の 色の帯(☰の右)","そのジャンルの 7日分が ならびます","g:mine"],
     ["📅","きのう・先週の ニュースを 読む","帯の「📅 日づけ」/ さがすタブの上","日ごとに ふりかえれます","day"],
-    ["💡","くわしい解説を 読む","下のタブの「解説」","1本 読むと 🌰+2・🧠 ニュース力が 上がります","tab:explain"],
+    ["💡","くわしい解説を 読む","下のタブの「解説」","1本 読むと 🌰+1・🧠 ニュース力が 上がります","tab:explain"],
     ["🔎","ことばで さがす","下のタブの「さがす」","これまでの 記録から 見つかります","tab:search"],
     ["🔊","ニュースを 聞く","「きょう」の あいさつの 🔊ボタン","今日の3行と ニュース10を 読み上げます","fn:listen"],
     ["🔁","わかった ニュースを 思い出す","「きょう」の あいさつの「🔁 おぼえてる?」/ ☰ メニュー","2日後・その5日後に 1問ずつ。2回 思い出せたら 🧠 知識に なった(わすれても 何も へりません)","fn:recall"],
-    ["📖","よんだ手帳を 見る","☰ メニュー → 📖 よんだ手帳","1日3本 わかると 読み終わり(🌰+3・🍙+1)。📒 わかったノートに 話題ごとに たまります","readbook"],
+    ["📖","よんだ手帳を 見る","☰ メニュー → 📖 よんだ手帳","1日3本 わかると 読み終わり(🌰+2・🍙+1)。📒 わかったノートに 話題ごとに たまります","readbook"],
   ]],
   ["🧠 まなぶ・ためす",[
     ["🧠","今日の3問クイズ","「きょう」の あいさつの 🧠ボタン","正解 1問で ペットの 🍙ごはん 1こ","fn:quiz"],
@@ -7888,17 +7892,17 @@ const WHAT=[
     ["🏛️","しまに 施設を 建てる","🎪 あそび場 → 🏝️ しま →「🏛️ しまの施設」","ミッションで 施設が もらえ(しまに 1つだけ)、もらえたら 置く 場所を えらびます。建てると そこから 遊びに 行けます(1日1回 🌰+1)","fac"],
     ["🗺️","しまを ひろげる","🎪 あそび場 → 🏝️ しま の いちばん上","ニュースを読む・にぎわいを 上げると 9×9 → 17×17まで(はじめは すぐ、だんだん むずかしく)","place:isl"],
     ["💬","村の人と 話す","🎪 あそび場 → 🏝️ しま →「🐤 村のみんな」/ 3Dで 住人を押す","1日1回 なかよし+1(すきな物が あると +2)。プチ個性が わかり、おれいが もらえます","vil"],
-    ["🔨","施設を かいちく する","🎪 あそび場 → 🏝️ しま →「🏛️ しまの施設」","5日・15日 かようと レベル2・3に(🌰20・50)。見た目と おまけが ふえます","fac"],
+    ["🔨","施設を かいちく する","🎪 あそび場 → 🏝️ しま →「🏛️ しまの施設」","5日・15日 かようと レベル2・3に(🌰60・150)。見た目と おまけが ふえます","fac"],
     ["🎬","しまの 物を 動かす・住人の ようすを 見る","🎮 大きな画面の「👀 見る」で、物や 住人を 押す","物が 動きます(ロケット・ヨット・きしゃ・ふんすい など)。住人は 物を 使って ひとこと 話します。はしは 岸を つないで わたれます","place:isl"],
     ["💼","ペットを おしごとに 出す・ごほうびを 受けとる","🎪 あそび場 → 🏝️ しま →「🧭 しまで できること」の 💼 おしごと","時間が たつと 🌰と けいけんちを 持って帰ります。帰ってきたら「きょう」の あいさつ・ペットの ページ・しまに 🎁 が 出て、押すと その場で 受けとれます","isl:job"],
     ["⛰️","しまに 坂・池・滝・浜を 作る","🎮 大きな画面の 下の「⛰️ 高さ」と「🌱 地面」","高さは 1〜10。1だんちがいは なだらかな 坂に なります。水の 高さを 変えると 池や 滝が できます。はしは 岸の 差が 2だんまで","place:isl"],
     ["🏪","しまに 置く物を 買う(日がわり)","🎮 大きな画面の 下の「🛒 おみせ」/ しまの おみせを 押す","きょうの 品は 14こ。あしたは 入れかわります。前に 買った物は カタログから いつでも。買った物は 🎒 もちもの から 置きます","fn:islshop"],
-    ["🐤","住人の きせかえ・おやつ・家を えらぶ","🎪 あそび場 → 🏝️ しま →「🐤 村のみんな」→「きせかえ・おやつ・家 →」","色・かっこう・すむ家・名前を 変えられます。おやつ(🌰2)で なかよし+1(1日1回)","vil"],
+    ["🐤","住人の きせかえ・おやつ・家を えらぶ","🎪 あそび場 → 🏝️ しま →「🐤 村のみんな」→「きせかえ・おやつ・家 →」","色・かっこう・すむ家・名前を 変えられます。おやつ(🌰3)で なかよし+1(1日1回)","vil"],
     ["⛏️","ざいりょうを 集めて 使う","🎮 大きな画面 →「どうぐ」→ ⛏️ あつめる(木・岩を押す)","物を「🔨 ざいりょうで 作る」(値段の 半分の数)・施設の かいちくに、どんぐりの かわりに 使えます","place:isl"],
     ["✋","置いた物を うごかす","🎮 大きな画面の 下の「✋ うごかす」","物を押す → 置きたい マスを押す(消さなくて いい)","place:isl"],
     ["📜","しまの あゆみ・名前","🎪 あそび場 → 🏝️ しま の いちばん下","やったことが 自動で のこります。しまに 名前を つけられます","hist"],
     ["🏘️","まち(つり・塔・おみせ)","🎪 あそび場 → 🏘️ まち","🌰で 部屋や しまの かざりを 買えます","place:town"],
-    ["🕹️","ミニゲーム(6つ)","🎪 あそび場 → 🕹️ ゲーム","はじめて 最後まで あそぶと 🌰+2","place:game"],
+    ["🕹️","ミニゲーム(6つ)","🎪 あそび場 → 🕹️ ゲーム","はじめて 最後まで あそぶと 🌰+1","place:game"],
     ["✨","おたのしみ(ぜんぶ)","「きょう」の ✨ おたのしみ / ☰ メニュー","ガチャ・すごろく・世界一周など","menu"],
   ]],
   ["⚙️ 自分に あわせる",[
@@ -8808,6 +8812,7 @@ function openShimen(){ const sh=document.getElementById("sheet"); const w=D.weat
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-shimen]"); if(!b) return; e.preventDefault(); openShimen(); });
 // ===== お知らせ(新しくなったところ)。機能を足したら、いちばん上に1つ足す =====
 const UPDATES=[
+  {id:"2026-12-18c",d:"2026-12-18",t:"🌰 どんぐりが 1こずつ 大切に なりました",L:["もらえる どんぐりを へらしました(読む・解説は 1日12こまで、しまの住人は 1日12こまで、おしごと・つり・ことばの塔・ミニゲーム・お客さん なども 少なめに)。","しまの物の ねだんは 4倍、へやの かざりは 3倍、施設の かいちくは 60・150こに なりました。大きな物は、少しずつ ためて 買う 目標に なります。","いま 持っている どんぐりと、もう 買った物・置いた物は そのままです。"]},
   {id:"2026-12-18b",d:"2026-12-18",t:"🧭 しまで できることが 1まいで わかります。おしごとの 🎁 は どこからでも 受けとれます",L:["しまの ページの 上に「🧭 しまで できること」(つくる・買う・おしごと・村の人・施設・ひろげる・そだてる・はくぶつかん・ことば)。押すと その場所へ 行き、いま できることには しるしが 出ます。","ペットが おしごと中は のこり時間が、帰ってきたら「🎁 受けとる」が、「きょう」の あいさつ・ペットの ページ・しまの 大きな画面に 出ます。押すと その場で 受けとれます。","しまの 地面と 高さは、指で なぞると つづけて ぬれます(大きな画面では 回すのは 2本指)。坂の上の 岩・ベンチは 地面に そって かたむき、平らな地図でも 坂・がけ・滝が わかるように なりました。"]},
   {id:"2026-12-18a",d:"2026-12-18",t:"⛰️ しまの 地面: 1だんが 低く なり、なだらかな 坂・池・滝・浜を 作れます",L:["高さは 1〜10に なりました(1だんは 前の 半分)。となりと 1だんちがいの 所は なだらかな 坂に、2だん以上は がけに なります。高さ1の 陸は、海へ なだらかに 入る 浜に なります。前からの しまの 形は そのままです。","大きな画面の 下に「⛰️ 高さ」が できました。🌄 なだらかに(坂を 作る)と 📏 そろえる(同じ 高さに する)が ふえ、使っている間は マスに 高さの 数字が 出ます。","水にも 高さが あります。陸に 水を ぬると その 高さの 池に なり、高い 水から 低い 水や 海へは 滝が 流れます。🌉 はしは、両がわの 岸の 高さの 差が 2だんまでの 所だけに かけられます(急すぎた はしは「🎒 もちもの」に もどしました)。"]},
   {id:"2026-12-17a",d:"2026-12-17",t:"🌉 はしを わたれます。しまの 物が 動き、住人が 使って ひとこと 話します",L:["はしは、つながる 岸の 高さに 合わせて かかるように なりました(むきも 自動)。住人や ペットが わたり、上から さかなを ながめます。","「👀 見る」で 物を 押すと 動きます。ロケットは 打ち上がり、ヨットは 走り、きしゃと ジェットコースターは 走りつづけ、とけい台は 本当の 時間を さします。木は 葉を おとし、ふんすいは 水を ふき上げます。","住人は 物ごとに ちがう 使い方を します(ベンチに すわる・きのこで はねる・しげみで かくれんぼ・ポストに 手紙・じどうはんばいきで ひとやすみ など)。頭の 上に ひとことが 出て、押すと その 物の 話を します(しまの 作り話です)。夜は 家ごとに 💤 が 1つ。"]},
@@ -8831,7 +8836,7 @@ const UPDATES=[
   {id:"2026-12-07g",d:"2026-12-07",t:"🎡 大きい物は どーんと大きく。考えて作る しまに",L:["🎡 かんらんしゃ・サーカス・おしろ・火山は 4×4マス(しまを 11×11に ひろげると 置けます)、ジェットコースター・スタジアムは 5×5マス(13×13から)。学校・げきじょうは 3×3、としょかん・タワーなどは 2×2。しまの中で いちばん目立つ 大きさです。平らで あいている所が ひつよう。花や木は 今までどおり 1マス。","🔎 しまの ひょうか(☰ メニュー): 家が 道に めんしている・家の となりに 木や花・おみせが 道ぞい…など、置き方の くふうで にぎわいが ふえます。住人は 家の数だけ 住めるので、家と あそび場の つり合いも 大事です。上に「あき ◯マス」も出ます。","🐿️ まいにち町の おみせに、りすの店員「くるみ」が 立つようになりました。"]},
   {id:"2026-12-07f",d:"2026-12-07",t:"🎮 しまが 画面いっぱいに。作り方も かんたんに",L:["🏝️ しまを押すと、画面いっぱいの しまが開きます。下の ならびから えらんで → マスを押すだけ。いま何をすればよいかが、いつも 色のついた行に出ます。「👀 見る」のときは 押しても 置きません。","🗺️ しまを ひろげる: ニュースを読んだ数と しまの にぎわいが そろうと、9×9 → 11×11 → 13×13 → 15×15マスに 広くできます(☰ メニューで 進み具合が見られます)。","🌰 どんぐりの数を、あそび場・しま・ペットのページの 上のほうに いつも出すようにしました。押すと ふやし方と 使い道が出ます。"]},
   {id:"2026-12-07e",d:"2026-12-07",t:"👪 読む人のタイプ・記事のページ・しまを まとめて強化",L:["👪 設定 →「読む人のタイプ」: 小学生・中高生・おとな・シニアを えらぶと、文字の大きさ・ふりがな・画面の かんたんさが まとめて決まります。","📰 記事のページ: だれに関係しそう?・このニュースの ことば・話してみよう・おさらい1問・前/次のニュース を足しました。「きょう」のあいさつに「🔊 ニュースを聞く」。広い画面(iPad・パソコン)では ニュース10が 2列に。","🏝️ しま: 本物の天気に合わせて 雨や雪がふります。ホー先生たちが 日がわりで 遊びに来ます。住人に名前が つき、押すと 話します。⛏️ 木や岩から ざいりょうを集めて 物を作れます。ニュースを読むと ひらく たてもの(スタジアム・としょかん・天文台・げきじょう・いちば)と、🏛️ はくぶつかん。"]},
-  {id:"2026-12-07d",d:"2026-12-07",t:"📖 読むたびに しるしが残る「よんだ手帳」",L:["ニュースの見出しを押して くわしいページを開くと、いちばん下に「📖 読みました」。きょう何本目か・そのジャンルで何本目か(🥉5本〜👑100本)・ニュースで日本一周(47都道府県)が たまっていきます。1日3本で 🌰+3。","ホー先生・ポリー・ぽっぽ・ともだちが、読んだニュースに合わせて ひとこと。あそび場の入口でも 案内してくれます。","🧭 できること一覧に「⭐ いま できること」。ごはん・絵はがき・おつかい・つり・しまのどんぐり など、いま できることだけを1か所に集めました。","🏝️ しま: 住人の「きょうの おねがい」(かなえると 🌰+5)と「しまの かんばん」(きょうのニュース)。1日3本読むと、住人が集める どんぐりが 少し ふえます。"]},
+  {id:"2026-12-07d",d:"2026-12-07",t:"📖 読むたびに しるしが残る「よんだ手帳」",L:["ニュースの見出しを押して くわしいページを開くと、いちばん下に「📖 読みました」。きょう何本目か・そのジャンルで何本目か(🥉5本〜👑100本)・ニュースで日本一周(47都道府県)が たまっていきます。1日3本で 🌰+3。","ホー先生・ポリー・ぽっぽ・ともだちが、読んだニュースに合わせて ひとこと。あそび場の入口でも 案内してくれます。","🧭 できること一覧に「⭐ いま できること」。ごはん・絵はがき・おつかい・つり・しまのどんぐり など、いま できることだけを1か所に集めました。","🏝️ しま: 住人の「きょうの おねがい」(かなえると 🌰+3)と「しまの かんばん」(きょうのニュース)。1日3本読むと、住人が集める どんぐりが 少し ふえます。"]},
   {id:"2026-12-07c",d:"2026-12-07",t:"🎪 「あそび場」のページが できました",L:["🏝️ しま・🏘️ まち・🕹️ ゲームを 1つのページにまとめました。上の3つのボタンで、いつでも行き来できます(ペットのページの大きなボタン・「きょう」のあいさつ・メニューから)。","ペットのページのタブは6つに。どのタブのいちばん下にも、ほかのタブへ行くボタンを置きました。","📰 ペットの「ニュース当番」: ペットが とくいなジャンルから きょうのニュースを1本えらびます。いっしょに読むと 💞 なかよし +1。","部屋: ねている間は歩きません。物を押すと黒くなる不具合を直しました。並べかえのボタンは部屋のすぐ下に、大きい家具は ぽっぽと重ならない位置にしました。"]},
   {id:"2026-12-07b",d:"2026-12-07",t:"🏠 ペットの部屋を 作り直しました",L:["部屋に 奥行きが つきました(かべ・ゆか・たなが立体に)。窓から、朝・昼・夕方・夜の光が さしこみます。窓の外も 時間で かわります。","物が多いときは「🪑 部屋の物を並べかえる」→ 物を押して「📦 しまう」。「✨ すっきり」なら おまかせで かたづけます。しまった物は いつでも出せます。","部屋の物を 押すと、ぴょんと はねて 名前が出ます。"]},
   {id:"2026-12-07a",d:"2026-12-07",t:"🐤 しまに 住人が やってきました",L:["しまを にぎやかにすると、小さな住人(12ひきまで)が ふえて、しまを 歩き回ります。押すと ぴょんと はねます。","住人が 少しずつ 🌰どんぐりを 集めてくれます。しまの上に うかんだ 🌰 を押すと 受けとれます(アプリを閉じている間も たまります。1日24こまで)。","🌙 のんびり ながめる: 画面いっぱいに しまが ゆっくり回ります。🌊 波の音も つけられます。","❄️ こおりの地面・こおりの山・かまくら・つりあな と、おまかせの「こおりの島」を足しました。","🏝️ しま・🏘️ まち・🕹️ ゲームへ すぐ行ける 大きなボタンを、ペットのページの上と「きょう」のあいさつに置きました。"]},
@@ -10102,7 +10107,7 @@ document.addEventListener("click",ev=>{ const x=ev.target.closest("[data-alx]");
 document.addEventListener("keydown",ev=>{ if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches(".al-band[data-quake]")){ ev.preventDefault(); openQuake(); } });
 try{ loadAlerts(); setInterval(()=>{ if(document.visibilityState==="visible") loadAlerts(); },3*60*1000); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") loadAlerts(); }); }catch(_){}
 // テスト用の手がかり(localhost で動かしたときだけ。本番では出さない)
-if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.NW_TEST={OBJ_FX,i3Decks,i3Top,i3Gnd,i3Step,i3Corners,islBridgeBad,islLv,i3LvDraw,jobChipHTML,jobClaimNow,jobState,islGuideHTML,islGridHTML,islStrokeBegin,islStrokeEnd,i3TileAt,i3SlopeOf,islGenData,islHFix,i3ObjTap,i3ObjFx,i3Talk,i3Burst,islTodSet:v=>{ islT().tod=v; },openIslShop,islLineup,islAuto,islBestSpot,facPend,facPlaceStart,islCanFit,i3Cam,islPlace:()=>ISL_PLACE,islToolGet:()=>ISL_TOOL,islGame,openVil,vilHomes,pairAdd,vilBuddy,islHomes,CK_ITEMS,ckState,ckAnswer,ckDue,ckAuto,ckHead,ckR,openRecall,rdR,quizF,drawQuiz,vilTalk,islVil,islMorn,facL,facUp,islHist,islName,i3Path,facState,facCheck,facOpen,facDone,goQuiz,quizScore,openWhat,menuGo,seedN,seedDaily,friendFeed,WHAT,openDay,freshShow,fsCycle,islBuy,islInv,islCell,islBonus,islScore,openReader,applyReader,openReadBook,todoNow,rdR,openNews,NEWS1:()=>NEWS.find(x=>x.ok===1),openPlace,openPetMap,petSecApply,PETSEC,MG,mgStart,openIsland,islT,islView,I3,islClick,i3Cam,i3Tod,i3Build,islDraw,islTool:v=>{ ISL_TOOL=v; },islPal:v=>{ ISL_PAL=v; islDraw(); },qaLink,qaRef,qaLinkBtn,qaLast:()=>QA_LAST,pv,friendSVG,FR_COLORS,FR_ACC,TRIP_DEST,tripState,tripClaim,petTabGo,openSettings,TH,TH_RULES,thumbOf,NEWS_ALL:()=>NEWS,genreArt,stopSpeak,openEx,openForms,applyForm,openGenre,openMenu,setGo,ttsPlan,ttsKey,listenText,sayQueue,openRadio,bgmStart,ttsChunks,ttsClean,bestJaVoice,openHelp,placeOf,localCard,get NEWS(){return NEWS;},petSVG,PET_KINDS,PET_COLORS,petColorsFor,WEAR,petStage,petXP,petKind,petHall,petName,petRestart,get ME(){return ME;},get LOOK(){return LOOK;},TOPIC_GROUPS,FUN,SECS,openFun,openEx,fillQs,hhNews,ktQs,serialChapters,go,openLife,trendWords,openShimen};
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.NW_TEST={OBJ_FX,i3Decks,i3Top,i3Gnd,i3Step,i3Corners,islBridgeBad,islLv,i3LvDraw,ECON,islPrice,fishAc,jobChipHTML,jobClaimNow,jobState,islGuideHTML,islGridHTML,islStrokeBegin,islStrokeEnd,i3TileAt,i3SlopeOf,islGenData,islHFix,i3ObjTap,i3ObjFx,i3Talk,i3Burst,islTodSet:v=>{ islT().tod=v; },openIslShop,islLineup,islAuto,islBestSpot,facPend,facPlaceStart,islCanFit,i3Cam,islPlace:()=>ISL_PLACE,islToolGet:()=>ISL_TOOL,islGame,openVil,vilHomes,pairAdd,vilBuddy,islHomes,CK_ITEMS,ckState,ckAnswer,ckDue,ckAuto,ckHead,ckR,openRecall,rdR,quizF,drawQuiz,vilTalk,islVil,islMorn,facL,facUp,islHist,islName,i3Path,facState,facCheck,facOpen,facDone,goQuiz,quizScore,openWhat,menuGo,seedN,seedDaily,friendFeed,WHAT,openDay,freshShow,fsCycle,islBuy,islInv,islCell,islBonus,islScore,openReader,applyReader,openReadBook,todoNow,rdR,openNews,NEWS1:()=>NEWS.find(x=>x.ok===1),openPlace,openPetMap,petSecApply,PETSEC,MG,mgStart,openIsland,islT,islView,I3,islClick,i3Cam,i3Tod,i3Build,islDraw,islTool:v=>{ ISL_TOOL=v; },islPal:v=>{ ISL_PAL=v; islDraw(); },qaLink,qaRef,qaLinkBtn,qaLast:()=>QA_LAST,pv,friendSVG,FR_COLORS,FR_ACC,TRIP_DEST,tripState,tripClaim,petTabGo,openSettings,TH,TH_RULES,thumbOf,NEWS_ALL:()=>NEWS,genreArt,stopSpeak,openEx,openForms,applyForm,openGenre,openMenu,setGo,ttsPlan,ttsKey,listenText,sayQueue,openRadio,bgmStart,ttsChunks,ttsClean,bestJaVoice,openHelp,placeOf,localCard,get NEWS(){return NEWS;},petSVG,PET_KINDS,PET_COLORS,petColorsFor,WEAR,petStage,petXP,petKind,petHall,petName,petRestart,get ME(){return ME;},get LOOK(){return LOOK;},TOPIC_GROUPS,FUN,SECS,openFun,openEx,fillQs,hhNews,ktQs,serialChapters,go,openLife,trendWords,openShimen};
 const h=(location.hash||"").slice(1);
 if(h==="quake"){ go("today"); setTimeout(openQuake,50); } else if(h==="shimen"){ go("today"); setTimeout(openShimen,50); } else if(D.explainers[h]){ go("explain"); openEx(h); }
 else if(h.startsWith("t=")) openTHash(h);
