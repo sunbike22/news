@@ -75,7 +75,7 @@ h1,h2,h3{line-height:1.35;margin:0;word-break:auto-phrase;text-wrap:pretty;line-
 .top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
 .brand{font-family:var(--f-display);font-size:1.15rem;letter-spacing:.02em;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .brand .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:16px 0 0 var(--g-intl),32px 0 0 var(--g-eco);margin-right:34px}
-.top .upd{font-size:.84rem;color:var(--muted);margin-left:auto;text-align:right;line-height:1.3}.top .upd .u1,.top .upd .u2{display:block;white-space:nowrap}.brand{min-width:0;flex:0 1 auto}.brand .bt{white-space:normal;word-break:keep-all;line-height:1.15}:root[data-lang="en"] .bt{white-space:nowrap}:root[data-lang="en"] .bt wbr{display:none}:root[data-lang="en"] .gd-fab::after,:root[data-lang="en"][data-mode="easy"] .gd-fab::after{content:"Ask"}
+.top .upd{font-size:.84rem;color:var(--muted);margin-left:auto;text-align:right;line-height:1.3}.top .upd .u1,.top .upd .u2{display:block;white-space:nowrap}.brand{min-width:0;flex:0 1 auto}.brand .bt{white-space:normal;word-break:keep-all;line-height:1.15}:root[data-lang="en"] .bt{white-space:normal;word-break:normal;font-size:.98rem;max-width:40vw}:root[data-lang="en"] .gd-fab::after,:root[data-lang="en"][data-mode="easy"] .gd-fab::after{content:"Ask"}
 .iconbtn{border:1px solid var(--line);background:var(--surface2);border-radius:10px;min-width:40px;height:40px;cursor:pointer;font-size:.9rem;padding:0 10px;white-space:nowrap;flex:none}
 
 /* tabs */
@@ -9252,7 +9252,7 @@ function openFun(k){ const f=FUN.find(x=>x[0]===k); if(!f) return; if(f[4]){ f[4
   track("/fun/"+k,"おたのしみ"); }
 // ===== 英語で読む(英語の勉強に。data.js の en を使う) =====
 const EN=(D.en&&typeof D.en==="object")?D.en:null;
-function langMode(){ return EN?(LOOK.lang||"ja"):"ja"; }
+function langMode(){ return (EN&&!isEN())?(LOOK.lang||"ja"):"ja"; } /* 英語表示のときは data.js の en を重ねない(辞書で全文が英語になるため) */
 function enOf(kind,i){ if(!EN) return null; const L=EN[kind]; return L&&L[i]?L[i]:null; }
 function enBlock(e){ if(!e||langMode()==="ja") return ""; return `<span class="enb" lang="en"><span class="ent">${esc(e.t||"")}</span>${e.x?`<span class="enx">${esc(e.x)}</span>`:""}${(e.w||[]).length?`<span class="enw">${e.w.map(([a,b])=>`<i>📘 ${esc(a)} = ${esc(b)}</i>`).join("")}</span>`:""}<span class="ensay" role="button" tabindex="0" data-say="${esc((e.t||"")+". "+(e.x||""))}">🔊 English</span></span>`; }
 function langSeg(){ if(!EN) return ""; const m=langMode(); if(isEN()) return ""; return `<span class="seg lang-seg" role="group" aria-label="ことば">${[["ja","日本語"],["both","日+英"],["en","English"]].map(([k,l])=>`<button data-lang="${k}" aria-pressed="${m===k}">${l}</button>`).join("")}</span>`; }
