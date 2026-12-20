@@ -8,7 +8,7 @@ var JA=/[\u3040-\u30ff\u3400-\u9fff]/;
 var CORE=/^([^\u3040-\u30ff\u3400-\u9fffA-Za-z0-9「(#{]*)([\s\S]*?)([^\u3040-\u30ff\u3400-\u9fffA-Za-z0-9。!?!?)」…#}]*)$/;
 var MEDIA={"共同":"Kyodo","時事":"Jiji","朝日":"Asahi","読売":"Yomiuri","毎日":"Mainichi","産経":"Sankei","日経":"Nikkei","東京新聞":"Tokyo Shimbun","中日新聞":"Chunichi","北海道新聞":"Hokkaido Shimbun","河北新報":"Kahoku Shimpo","信濃毎日":"Shinano Mainichi","京都新聞":"Kyoto Shimbun","神戸新聞":"Kobe Shimbun","中国新聞":"Chugoku Shimbun","西日本新聞":"Nishinippon","沖縄タイムス":"Okinawa Times","琉球新報":"Ryukyu Shimpo","時事通信":"Jiji","共同通信":"Kyodo","日刊スポーツ":"Nikkan Sports","スポーツ報知":"Sports Hochi","デイリー":"Daily Sports","スポニチ":"Sponichi","サンスポ":"Sanspo","東スポ":"Tokyo Sports","朝日新聞":"Asahi","読売新聞":"Yomiuri","毎日新聞":"Mainichi","産経新聞":"Sankei","日本経済新聞":"Nikkei","テレ朝":"TV Asahi","テレ東":"TV Tokyo","日テレ":"Nippon TV","フジ":"Fuji TV","ロイター":"Reuters","アルジャジーラ":"Al Jazeera","ユーロニュース":"Euronews","ワシントン・ポスト":"Washington Post","時事・共同":"Jiji, Kyodo","気象庁":"JMA","気象庁発表":"JMA announcement","国土交通省":"MLIT","文部科学省":"MEXT","厚生労働省":"MHLW","経済産業省":"METI","総務省":"MIC","防衛省":"Ministry of Defense","外務省":"MOFA","財務省":"Ministry of Finance","内閣府":"Cabinet Office"};
 var WD={"月":"Mon","火":"Tue","水":"Wed","木":"Thu","金":"Fri","土":"Sat","日":"Sun"};
-var PETS=["よむまる","みけまる","けろまる","ももまる","ぺんまる","こんまる","わんまる"]; try{ var me=JSON.parse(localStorage.getItem("nw-me")||"{}"); if(me&&me.pet&&me.pet.name) PETS.unshift(String(me.pet.name)); }catch(e){}
+var PETS=["ふしぎなたまご","よむまる","みけまる","けろまる","ももまる","ぺんまる","こんまる","わんまる"]; try{ var me=JSON.parse(localStorage.getItem("nw-me")||"{}"); if(me&&me.pet&&me.pet.name) PETS.unshift(String(me.pet.name)); }catch(e){}
 function key(s){ return s.replace(/\s+/g,""); }
 var miss=new Set(), memo=new Map(), done=new Set();
 function t(s){ if(s==null||!JA.test(s)) return s; var k=key(s); if(!k) return s; if(memo.has(k)) return memo.get(k)==null?s:memo.get(k);
@@ -20,7 +20,7 @@ function t(s){ if(s==null||!JA.test(s)) return s; var k=key(s); if(!k) return s;
     var hit=DICT[kn], pre="", post="";
     if(hit==null){ var c=kn.match(CORE); if(c&&c[2]&&c[2]!==kn&&DICT[c[2]]!=null){ hit=DICT[c[2]]; pre=c[1]; post=c[3]; } }
     if(hit!=null){ var full=pre+(pre&&!/\s$/.test(pre)?" ":"")+hit+post, ni=0, wi=0; var pc=(pre.match(/#/g)||[]).length; /* 前の かざりに ある # も 順に うめる */
-      v=full.replace(/\(W\)/g,function(){ var w=wds[wi++]; return "("+(WD[w]||w||"")+")"; }).replace(/#/g,function(){ var x=nums[ni++]; return x==null?"":x; }).replace(/\{P\}/g,pn||""); } }
+      v=full.replace(/\(W\)/g,function(){ var w=wds[wi++]; return "("+(WD[w]||w||"")+")"; }).replace(/#/g,function(){ var x=nums[ni++]; return x==null?"":x; }).replace(/\{P\}/g,pn?(DICT[key(pn)]||pn):""); } }
   memo.set(k,v==null?null:v); if(v==null){ if(miss.size<20000&&!done.has(k)) miss.add(k); return s; } done.add(key(v)); return v; }
 var RX=/*RX*/[]/*END*/;
 var ATTRS=["placeholder","aria-label","title","alt"];

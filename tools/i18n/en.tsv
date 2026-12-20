@@ -1,7 +1,7 @@
 # ── 共通・ヘッダー・きょう ──
 まいにち	Mainichi
 ニュース帳	News
-まいにちニュース帳	Mainichi News
+まいにちニュース帳	Mainichi News
 メニュー(ぜんぶの機能)	Menu (all features)
 メニュー	Menu
 設定(文字・モード)	Settings (text size, mode)
@@ -1276,3 +1276,675 @@ NISA・株など投資をしている	Invests (stocks, tax-free accounts)
 税こみの金額から本体価格を出し、税率が#%→#%になったときの差を計算しています。法案が成立した場合の目安で、お店の値づけによって変わります。外食やお酒は対象外です。	The pre-tax price is worked out from the tax-included amount, then compared at #% and #% tax. It assumes the bill passes and will vary with shop pricing. Eating out and alcohol are excluded.
 知りたいことを書くと、まずアプリの中の案内係が、解説・ことば辞典・ニュースの記録から答えます。もっと深く知りたいときは、Claude(AI)に聞けます(Claudeのアカウントが必要。AIの答えはまちがうこともあります)。	Type what you want to know and the in-app guide answers first, from explainers, the glossary and news records. For more depth you can ask Claude (AI) — a Claude account is needed, and AI answers can be wrong.
 しまの広さはかぎられています。かんらんしゃ・サーカス・おしろ・火山は#×#マスでしまが#×#から、ジェットコースター・スタジアムは#×#マスで#×#から。大きい物は平らな所がひつようです。どこに何を置くか、考えて町を作ってみてください。	Island space is limited. The Ferris wheel, circus, castle and volcano take #×# tiles and need an island of #×# or more; the roller coaster and stadium take #×# and need #×#. Big things need flat ground. Think about where to put what as you build your town.
+# --- 2026-12-20 画面の ことば 1 ---
+更新	Updated
+ふしぎなたまご	Mystery Egg
+こんにちは!	Hello!
+たまごがあたたかい…もうすぐ生まれそう!	The egg feels warm... it will hatch soon!
+すべらない靴	Non-slip shoes
+短く	Short
+保存する	Save
+クリスマスの季節	Christmas season
+メリークリスマス!🎄雪がふるニュース帳	Merry Christmas! 🎄 A snowy news book
+はじめての7日間	Your first 7 days
+#日目	Day #
+🌱はじめての7日間	🌱 Your first 7 days
+きょうのごほうび:	Today's reward:
+🍙ごはん#こ	🍙 # rice ball
+。あしたは	. Tomorrow:
+今週の5大ニュース	The week's five biggest stories
+この1週間、いちばん長く続いた話題です。「はじまり→いま」で流れがわかります。	These are the stories that ran longest this week. "Start → now" shows how they developed.
+株価・経済	Stocks and the economy
+宇宙・科学	Space and science
+サウジ・中東	Saudi Arabia and the Middle East
+株価・経済・サウジ・中東	Stocks and the economy; Saudi Arabia and the Middle East
+サウジ・中東・株価・経済	Saudi Arabia and the Middle East; stocks and the economy
+株価・経済・消費減税	Stocks and the economy; the sales tax cut
+不正アクセスとAI・北朝鮮	Hacking and AI; North Korea
+▶#分のふりかえりを見る	▶ See the #-minute recap
+選ぶと「あなた向け」が出ます	Pick some and "For you" appears
+関心を選ぶ	Choose your interests
+🎯気になるジャンルを選んでください	🎯 Please choose the genres you care about
+決める	Done
+あとで	Later
+もっとこまかく選ぶ	Choose in more detail
+野球・アニメ・料理・宇宙・AIなど#こから	From # topics such as baseball, anime, cooking, space and AI
+の報道	reports
+#円(ガソリン補助金の基準価格・#リットル)	¥# (the gasoline subsidy benchmark, per # liter)
+📈日経平均	📈 Nikkei average
+💴#ドル	💴 $#
+🛢️NY原油	🛢️ NY crude
+たまご	Egg
+ニュース検定	News test
+意識不明	Unconscious
+冬至	Winter solstice
+予防的通行止	Precautionary closure
+長野県	Nagano Prefecture
+運転	Operation
+テーマ	Theme
+王将事件	The Ohsho case
+北朝鮮	North Korea
+記者拘束	Reporter detained
+消費減税	Sales tax cut
+台風	Typhoon
+緊急地震速報	Earthquake early warning
+簗農相	Agriculture Minister Yana
+東京都に注意のよびかけ	An advisory for Tokyo
+伊豆諸島北部、伊豆諸島南部では、強風や高波に注意してください。	In the northern and southern Izu Islands, watch for strong winds and high waves.
+気象庁発表	JMA announcement
+🌱バッジ「はじめの一歩」を手に入れました	🌱 You earned the "First step" badge
+押すと読み上げます。もう一度押すと止まります	Tap to read aloud. Tap again to stop
+🗣️読み方がおかしいときは→	🗣️ If a word is read wrongly →
+もっと使ってみる?	Want to try more?
+ふつうモードで何が増えるか見る(すぐには変わりません)→	See what normal mode adds (nothing changes yet) →
+はじめての方へ	For first-time users
+ようこそ!	Welcome!
+毎日のニュースを、やさしい言葉でまとめたアプリです。	An app that sums up the day's news in plain language.
+🔍#社以上の報道で	🔍 Only what # or more outlets 
+確かめたもの	confirm
+だけに✅	 gets a ✅
+数分で読み終わる	done in a few minutes
+ずっと続きません	It does not go on forever
+(ずっと続きません)	 (it does not go on forever)
+・あなたの記録はスマホの中だけ	 · your records stay on your phone
+使いやすい方を選んでください。	Pick whichever suits you.
+あとで「設定」から変えられます	You can change it later in Settings
+(あとで「設定」から変えられます)	 (you can change it later in Settings)
+かんたん(おすすめ)	Simple (recommended)
+ふつう(なれている人向け)	Normal (for those used to apps)
+ペットやクイズなど、ぜんぶの機能	Everything, including the pet and quizzes
+とばす	Skip
+つぎへ→	Next →
+さがしたいことばを入れてね。きっと手がかりが見つかるよ!	Type a word you want to look for. You'll find a clue!
+未来を予想するのはむずかしい…でも当たるとうれしい!	Predicting the future is hard... but it feels great when you get it right!
+⭐わたしの記録	⭐ My record
+このスマホの中だけ	On this phone only
+✏️名前	✏️ Name
+説明を見る:ペットの育て方	See the guide: raising your pet
+？育て方	? How to raise
+あそび場への近道	Shortcuts to the playground
+できること	What you can do
+一覧で見る	See the list
+窓(外は❄️)	Window (❄️ outside)
+クリスマス	Christmas
+🪑部屋の物を並べかえる・しまう	🪑 Rearrange or put away the room's things
+🍙ごはん	🍙 Food
+こ・あげる	left · Feed
+🤚なでる	🤚 Pat
+そだち#	Growth #
+そだち	Growth
+・「あかちゃん」まであと#・💞なかよし	· # more to reach "Baby" · 💞 Friendship
+🎯つぎの目標	🎯 Next goal
+👕ハンチング帽	👕 Flat cap
+ハンチング帽	Flat cap
+#日つづけて開く#/#(あと#)	Open on # days in a row #/# (# to go)
+#日つづけて開く	Open on # days in a row
+ペットのページの切りかえ	Switch pet pages
+おせわ	Care
+あそぶ	Play
+きがえ・へや	Dress-up and room
+なかま	Friends
+ぼうけん	Adventure
+きろく	Record
+このタブの中の切りかえ	Switch within this tab
+🍙きょうのおせわ	🍙 Today's care
+🎲ニュースすごろく	🎲 News board game
+きょうのおせわ	Today's care
+すんだもの#/#	Done #/#
+ごはん	Food
+のこり#こ。あげるとそだち+#	# left. Feeding adds # growth
+なでる・あそぶ	Pat and play
+きょうの💞なかよし#/#(たまごも、なでられます)	Today's 💞 friendship #/# (you can pat the egg too)
+なでる	Pat
+ぽっぽの絵はがき	Poppo's postcards
+たまごから生まれると、ハトの郵便屋さん「ぽっぽ」が来るようになります	Once the egg hatches, Poppo the pigeon postman starts visiting
+#/#できました	#/# done
+おかわりクイズ	Bonus quiz
+正解すると🍙	A correct answer earns 🍙
+📖おかわりクイズ・#問目	📖 Bonus quiz, question #
+「収賄」の意味は?	What does "bribe-taking" mean?
+電話やネットの通信が一度に集中して混み合い、つながりにくくなること	When phone or internet traffic all arrives at once and it becomes hard to connect
+公務員などが、仕事で便宜をはかった見返りにお金や物をもらうこと	When a public official takes money or goods in return for a favor at work
+今週#/#マス	This week #/# squares
+ほかのタブへ	Go to another tab
+🎮あそぶ	🎮 Play
+👕きがえ・へや	👕 Dress-up and room
+🐥なかま	🐥 Friends
+🗺️ぼうけん	🗺️ Adventure
+📔きろく	📔 Record
+✨とくいわざ	✨ Special tricks
+⚽ボールキャッチ	⚽ Ball catch
+🃏ことば合わせ	🃏 Word matching
+👣おさんぽ	👣 Walk
+🍳ごはんづくり	🍳 Cooking
+とくいわざ	Special tricks
+たまごから生まれると、💞なかよしが増えるたびにわざを覚えます。	Once the egg hatches, your pet learns a trick each time 💞 friendship grows.
+ボールキャッチ	Ball catch
+#回勝負	# tries
+ボールがまん中の色のところに来たら「キャッチ!」	Tap "Catch!" when the ball reaches the colored middle
+#回以上キャッチすると💞なかよし+#(1日#まで)。	Catching # or more adds # to 💞 friendship (up to # a day).
+ことば合わせ	Word matching
+ことば辞典から#組	# pairs from the word dictionary
+「ことば」と「その意味」のカードを#まいずつめくって、組をそろえます。	Turn over # cards at a time, a word and its meaning, and make pairs.
+おさんぽ	Walk
+きょうのニュースの#か所	# places from today's news
+たまごから生まれると、いっしょにおさんぽに行けます。	Once the egg hatches, you can go for walks together.
+ごはんづくり	Cooking
+#つ選ぶ	Pick #
+#日開くと	Open the app on # days
+#日開くと#/#(あと#)	Open the app on # days #/# (# to go)
+🍙おせわ	🍙 Care
+👕きがえ	👕 Dress-up
+🎨もようがえ	🎨 Redecorate
+🌷庭	🌷 Garden
+きがえ	Dress-up
+いつでも変えられます	You can change it any time
+いまのすがた	How your pet looks now
+服:なにも着ていない	Outfit: nothing on
+🔒#日つづけて開く	🔒 Open on # days in a row
+🔒🧷捜査ボードを開く	🔒 Open the pinboard
+🧷捜査ボードを開く	Open the pinboard
+🔒🌏世界の地図を開く	🔒 Open the world map
+🌏世界の地図を開く	Open the world map
+🔒解説を#本読む	🔒 Read # explainers
+解説を#本読む	Read # explainers
+🔒🌍ことばで世界一周で#語おぼえる	🔒 Learn # words in Around the world in words
+🌍ことばで世界一周で#語おぼえる	Learn # words in Around the world in words
+🔒📮ぽっぽの絵はがきを#まい集める	🔒 Collect # of Poppo's postcards
+📮ぽっぽの絵はがきを#まい集める	Collect # of Poppo's postcards
+🔒🧮もしも計算機を使う	🔒 Use the what-if calculator
+🧮もしも計算機を使う	Use the what-if calculator
+🔒予想を#つする	🔒 Make # predictions
+予想を#つする	Make # predictions
+🔒ことばを#こ調べる	🔒 Look up # words
+ことばを#こ調べる	Look up # words
+🔒クイズで満点をとる	🔒 Get full marks in the quiz
+クイズで満点をとる	Get full marks in the quiz
+🔒ペットが「おとな」になる	🔒 Your pet becomes an "adult"
+ペットが「おとな」になる	Your pet becomes an "adult"
+🔒🎲すごろくでゴール	🔒 Reach the goal in the board game
+🎲すごろくでゴール	Reach the goal in the board game
+🔒🎃ハロウィン限定	🔒 Halloween only
+🎃ハロウィン限定	Halloween only
+サンタ帽	Santa hat
+🔒🎍お正月限定	🔒 New Year only
+🎍お正月限定	New Year only
+🔒☔雨雲レーダーを開く	🔒 Open the rain radar
+☔雨雲レーダーを開く	Open the rain radar
+🔒🏃にげる場所の地図を見る	🔒 Look at the evacuation map
+🏃にげる場所の地図を見る	Look at the evacuation map
+🔒💗好きなことを#こ選ぶ	🔒 Choose # things you like
+💗好きなことを#こ選ぶ	Choose # things you like
+🔒ペットを「ニュース名人」まで育てる	🔒 Raise your pet to "news master"
+ペットを「ニュース名人」まで育てる	Raise your pet to "news master"
+🔒🍳ごはんづくりで#しゅるい作る	🔒 Cook # different dishes
+🍳ごはんづくりで#しゅるい作る	Cook # different dishes
+🔒🌙夜(#時〜朝#時)に部屋でペットをなでる	🔒 Pat your pet in its room at night (# p.m. to # a.m.)
+🌙夜(#時〜朝#時)に部屋でペットをなでる	Pat your pet in its room at night (# p.m. to # a.m.)
+🔒🌷庭で花を#本さかせる	🔒 Grow # flowers in the garden
+🌷庭で花を#本さかせる	Grow # flowers in the garden
+🔒🎒ともだちが「うみ」へおつかいに行く	🔒 Your friend runs an errand to "the sea"
+🎒ともだちが「うみ」へおつかいに行く	Your friend runs an errand to "the sea"
+🔒⚽ボールキャッチで#回キャッチ	🔒 Catch # balls in ball catch
+⚽ボールキャッチで#回キャッチ	Catch # balls in ball catch
+耳あて	Earmuffs
+🔒👣おさんぽに#日行く	🔒 Go for a walk on # days
+👣おさんぽに#日行く	Go for a walk on # days
+🔒🦉ホー先生とのきずなレベル#	🔒 Bond level # with Professor Hoo
+🦉ホー先生とのきずなレベル#	Bond level # with Professor Hoo
+🔒🦜ポリーとのきずなレベル#	🔒 Bond level # with Polly
+🦜ポリーとのきずなレベル#	Bond level # with Polly
+🔒📮ぽっぽとのきずなレベル#	🔒 Bond level # with Poppo
+📮ぽっぽとのきずなレベル#	Bond level # with Poppo
+🔒🐥ともだちとのきずなレベル#	🔒 Bond level # with your friend
+🐥ともだちとのきずなレベル#	Bond level # with your friend
+🔒📒ぼうけん手帳のスタンプを#こ	🔒 Collect # adventure book stamps
+📒ぼうけん手帳のスタンプを#こ	Collect # adventure book stamps
+🔒🎄イベント「クリスマスのじゅんび」をクリア	🔒 Finish the "Getting ready for Christmas" event
+🎄イベント「クリスマスのじゅんび」をクリア	Finish the "Getting ready for Christmas" event
+🔒📖おはなしをさいごまで読む	🔒 Read a story to the end
+📖おはなしをさいごまで読む	Read a story to the end
+🔒🎉#日連続で開く	🔒 Open the app # days in a row
+🎉#日連続で開く	Open the app # days in a row
+なにも着ない	Nothing on
+🔒の服は、書いてあることをすると着られるようになります。	🔒 outfits unlock when you do what they say.
+🎨色・もようは、たまごから生まれたあとに変えられます。	🎨 You can change colors and patterns after the egg hatches.
+へや	Room
+上の部屋が変わります	The room above changes
+🧩テーマセット	🧩 Theme sets
+#回でそろう	Set in # tap
+🎐和室	🎐 Japanese room
+🌊海辺	🌊 Seaside
+🪐宇宙	🪐 Space
+🌲森	🌲 Forest
+☕カフェ	☕ Cafe
+壁紙	Wallpaper
+壁紙:クリーム	Wallpaper: cream
+クリーム	Cream
+壁紙:そら	Wallpaper: sky
+そら	Sky
+壁紙:ミント	Wallpaper: mint
+ミント	Mint
+壁紙:さくら	Wallpaper: blossom
+さくら	Blossom
+壁紙:レモン	Wallpaper: lemon
+レモン	Lemon
+壁紙:ラベンダー	Wallpaper: lavender
+ラベンダー	Lavender
+壁紙:よる	Wallpaper: night
+よる	Night
+壁紙:うちゅう	Wallpaper: space
+うちゅう	Space
+床	Floor
+床:木	Floor: wood
+床:こげ茶	Floor: dark brown
+こげ茶	Dark brown
+床:たたみ	Floor: tatami
+たたみ	Tatami
+床:タイル	Floor: tile
+タイル	Tile
+床:じゅうたん	Floor: carpet
+じゅうたん	Carpet
+床:しばふ	Floor: grass
+しばふ	Grass
+床:すな	Floor: sand
+ラグ	Rug
+ラグ:なし	Rug: none
+なし	None
+ラグ:あか	Rug: red
+あか	Red
+ラグ:あお	Rug: blue
+あお	Blue
+ラグ:みどり	Rug: green
+みどり	Green
+ラグ:きいろ	Rug: yellow
+きいろ	Yellow
+ラグ:しろ	Rug: white
+しろ	White
+🛋️大きい家具	🛋️ Large furniture
+出す#/#	Out #/#
+解説を#本読むと	Read # explainers
+ことばを#つ調べると	Look up # words
+なかよし#で	At # friendship
+絵はがき#まいで	With # postcards
+おつかい#回で	After # errands
+🪟窓のけしき	🪟 Window view
+いまの空	The sky right now
+おつかいで「にわ」へ	An errand to "the yard"
+おつかいで「こうえん」へ	An errand to "the park"
+おつかいで「もり」へ	An errand to "the woods"
+おつかいで「うみ」へ	An errand to "the sea"
+おつかいで「そら」へ	An errand to "the sky"
+絵はがき#県で	With postcards from # prefectures
+🎄季節のかざり	🎄 Seasonal decorations
+✓「クリスマス」のかざりを出しています(押すとしまう)	✓ The "Christmas" decorations are out (tap to put them away)
+季節が変わると、かざりも自動で変わります。	The decorations change by themselves as the seasons turn.
+🖼️絵はがきをかざる	🖼️ Display a postcard
+ぽっぽの絵はがきが来ると、かざれます。	Once Poppo's postcards arrive, you can display them.
+🪑家具	🪑 Furniture
+🎁おみやげをかざる	🎁 Display souvenirs
+まだありません。ともだちが来ると、おつかいでおみやげを持ってきてくれます。	None yet. Once your friend arrives, they will bring souvenirs back from errands.
+🏅ごほうびのかざり	🏅 Reward decorations
+「🗺️ぼうけん」の手帳・おはなし・キャラのきずな・季節のイベントでもらえます。	You get these from the 🗺️ Adventure book, stories, character bonds and seasonal events.
+🪑部屋の物を並べかえる	🪑 Rearrange the room
+↺おまかせの並びにもどす	↺ Back to the automatic layout
+庭	Garden
+あき	Empty
+たまごから生まれると、庭で花を育てられます。	Once the egg hatches, you can grow flowers in the garden.
+🐥ともだち	🐥 Friend
+🏡なかまの家	🏡 Friends' house
+📮郵便屋さんのぽっぽ	📮 Poppo the postman
+🤝ペットの名刺	🤝 Pet name card
+ともだち	Friend
+まだ来ていません	Not here yet
+ぴよた(ひよこ)	Piyota (chick)
+なかまの家	Friends' house
+#匹	# pets
+絵はがき#まい	# postcards
+ペットの名刺	Pet name card
+🤝名刺を送る	🤝 Send a name card
+🎯もうすぐもらえるもの	🎯 Coming up soon
+📒ぼうけん手帳	📒 Adventure book
+🎪季節のイベント	🎪 Seasonal event
+📖おはなし	📖 Stories
+🤝キャラのきずな	🤝 Character bonds
+つぎの目標	Next goal
+近い順	Closest first
+ベッド	Bed
+「あかちゃん」に育つ	Grow into a "baby"
+そだち#/#(あと#)	Growth #/# (# to go)
+ランドセル	School backpack
+おいわいのとんがりぼうし	Party hat
+🎉#日連続で開く#/#(あと#)	Open the app # days in a row #/# (# to go)
+ソファ	Sofa
+ぼうけん手帳	Adventure book
+今週#/#	This week #/#
+読む	Read
+なかよしを#ふやす	Raise friendship by #
+毎週月曜に新しくなります。1つできるとスタンプ💮#こ、ぜんぶで🍙ごはん×#。	It resets every Monday. Each task earns # 💮 stamp, and all of them earn 🍙 food ×#.
+💮スタンプ	💮 Stamps
+これまで#こ	# so far
+🧭方位じしんのかざり	🧭 Compass decoration
+👕ぼうけんのバンダナ	👕 Adventure bandana
+🗺️たからの地図のかざり	🗺️ Treasure map decoration
+🏆手帳のトロフィー	🏆 Adventure book trophy
+🏅称号「ぼうけん家」	🏅 Title: "Adventurer"
+季節のイベント	Seasonal event
+🎄クリスマスのじゅんび	🎄 Getting ready for Christmas
+アプリを#日開く	Open the app on # days
+ぜんぶできると:👕ゆきのニット帽	Finish them all for: 👕 a snow beanie
+おはなし	Stories
+#/#話	#/# stories
+第#話まいにち町の朝	Story #: Morning in Mainichi Town
+たまごから生まれると読めます	You can read it once the egg hatches
+第#話	Story #
+まだないしょ	Still a secret
+キャラのきずな	Character bonds
+押すと話せます	Tap to talk
+きずなレベル#	Bond level #
+まだ会っていません	You haven't met yet
+📸成長アルバム	📸 Growth album
+日記	Diary
+🌟すがた	🌟 Forms
+📚ペット図鑑	📚 Pet encyclopedia
+🌱そだちのきろく	🌱 Growth record
+📖そだて方	📖 How to raise
+成長アルバム	Growth album
+📸いまの姿を残す(#/#)	📸 Save how it looks now (#/#)
+思い出	Memories
+たまごから生まれると、思い出がはじまります。	Memories begin once the egg hatches.
+# --- 2026-12-20 画面の ことば 2 ---
+👕きのうより#℃ほど低く、夜の体感は−#℃ほど。厚手のコート・手袋と、すべりにくい靴を	👕 About #°C colder than yesterday, feeling like about −#°C at night. Wear a thick coat and gloves, and non-slip shoes
+メリークリスマス!🎄雪がふるニュース帳へようこそ。期間中に開くと、限定バッジがもらえます。	Merry Christmas! 🎄 Welcome to the snowy news book. Open the app during the season to earn a special badge.
+いま	Now
+選ぶと「あなた向け」に並びます。読んだ解説からも、好みを少しずつ覚えます。記録はこのスマホの中だけに残ります。	What you pick shapes "For you". The app also learns a little from the explainers you read. Everything stays on this phone.
+きょうわかった#/#本。ニュースの「💡たしかめ」に#本正解すると、読み終わりです。次に新しくなるのは#/#(W)夕方#:#ごろ	Understood #/# today. Answer # of the "💡 check" questions correctly to finish your reading. The next update is around #:# on the evening of #/# (Sun)
+更新は1日#回(朝#:#・昼#:#・午後#:#・夕方#:#・夜#:#ごろ)。次の更新:#/#(W)夕方#:#ごろ	Updated # times a day (around #:#, #:#, #:#, #:# and #:#). Next update: around #:# on the evening of #/# (Sun)
+・	·
+🎯N#・N#	🎯 N# and N#
+おせわをしなくても、困ることはありません。🎒よく読むジャンルが決まると、小物をつけはじめます。	Nothing bad happens if you skip the care. 🎒 Once your favorite genres are clear, your pet starts wearing little accessories.
+大きなレーダーをのせて空を飛び、遠くの飛行機やミサイルを早く見つけて知らせる飛行機	An aircraft that carries a large radar and flies to spot distant planes and missiles early and raise the alarm
+クイズの正解・おかわりクイズの正解・解説を読むと1マス進む(月曜にリセット)。ゴールすると、ペットのレアな服がもらえます。	A correct quiz answer, a correct bonus quiz answer or reading an explainer moves you one square (it resets on Monday). Reaching the goal earns a rare outfit for your pet.
+材料を#つ選んでね。つくった料理は、つぎに🍙ごはんをあげたときに出てきます(そだちはいつもと同じ+#)。	Pick # ingredients. The dish appears the next time you give 🍙 food (growth is the usual +#).
+押すと部屋に出したりしまったりできます(#こまで)。🔒は、書いてあることをすると届きます。	Tap to put things out or away (up to #). 🔒 items arrive once you do what they say.
+家具は、そのジャンルのニュースをよく読むと届きます(うすい色は、まだ届いていない家具)。	Furniture arrives as you read more news in that genre (faded items have not arrived yet).
+👆「🪑部屋の物を並べかえる」を押すと、物を押して、置きたいマス(かべ・たな・床のおく)を選べます。1マスに1こなので重なりません。	👆 Tap "🪑 Rearrange the room", then tap an item and choose a square for it (wall, shelf or back of the floor). One item per square, so nothing overlaps.
+ペットが「おとな」になるか、このアプリを#日開くと、ともだちがやってきます(いま#日)。	A friend arrives once your pet becomes an "adult" or you open the app on # days (# so far).
+まだだれもいません。ペットが「ニュース名人」になって、新しいたまごから育てはじめると、前の子がここでくらします。いつでも会いに行ったり、入れかえたりできます。	Nobody here yet. When your pet becomes a "news master" and you start again from a new egg, the previous pet lives here. You can visit or swap any time.
+たまごから生まれると、ぽっぽが1日1まい、きょうのニュースの場所から絵はがきを持ってきます。	Once the egg hatches, Poppo brings one postcard a day from a place in today's news.
+毎週月曜に新しくなります。1つできるとスタンプ💮1こ、ぜんぶで🍙ごはん×3。	It resets every Monday. Each task earns one 💮 stamp, and all of them earn 🍙 food ×3.
+まいにち町に住むふしぎなたまごとなかまたちのおはなしです(作り話です)。1話読むと🍙ごはん+1。	Stories about {P} and friends living in Mainichi Town (they are made up). Each story you read earns 🍙 food +1.
+きずなが深まると、新しいことばが聞けて、レベル3で部屋のかざり、6で服、10で特別な手紙がもらえます。	As a bond deepens you hear new lines, and you get a room decoration at level 3, an outfit at 6 and a special letter at 10.
+🎞️{P}との思い出	🎞️ Memories with {P}
+📓{P}のノート	📓 {P}'s notebook
+📔{P}の日記	📔 {P}'s diary
+🏠{P}のへや	🏠 {P}'s room
+{P}のあいさつ	{P}'s greeting
+{P}をなでる	Pat {P}
+{P}のひとこと	A word from {P}
+{P}のページへ	Go to {P}'s page
+育って次の姿になった日に、自動で1まい残ります(何段も一度に育っても、ぜんぶ)。「(あとから)」は、アルバムができる前に育った姿を、思い出としてあとから入れたものです。この子がなかまの家に行っても、アルバムはいっしょに持っていきます。	One photo is saved automatically on the day your pet grows into its next form (every stage, even if it grows several at once). "(added later)" means a form from before the album existed, added afterwards as a memory. The album travels with your pet even if it moves to the friends' house.
+いっしょにすごした日数や、はじめての満点などで、特別な場面が生まれます。	Special scenes appear from things like the days you spend together and your first full marks.
+会いに来てくれて、うれしかったよ。	I was so happy you came to see me.
+{P}が、いっしょにしたことを毎日書いています(このスマホの記録だけから)。	{P} writes down what you did together each day (only from the records on this phone).
+すがた	Form
+名人になると変わる	It changes when your pet becomes a master
+ニュース名人になるとき、いっしょに読んだジャンルで5つのすがたのどれかになります。	When your pet becomes a news master, it takes one of five forms based on the genres you read together.
+はかせ=政治・経済・国際・社会/けんきゅう家=科学・IT/アスリート=スポーツ/アーティスト=エンタメ・ファッション・インテリア/たびびと=旅行・料理・ライフスタイル	Professor = politics, economy, world, society / Researcher = science, IT / Athlete = sports / Artist = entertainment, fashion, interiors / Traveler = travel, cooking, lifestyle
+ペットのノート	Pet's notebook
+読んだ解説から	From the explainers you read
+くわしい解説を読むと、{P}が「ひとことで言うと」をノートに書きとめます。	When you read a full explainer, {P} writes the "in a nutshell" line into its notebook.
+ペット図鑑	Pet encyclopedia
+あつめたもの	What you've collected
+会えた種類	Kinds you've met
+着られる服	Outfits you can wear
+答えたしつもん	Questions answered
+ごほうびのかざり	Reward decorations
+家具	Furniture
+大きい家具	Large furniture
+おみやげ	Souvenirs
+つくった料理	Dishes cooked
+絵はがき(県)	Postcards (prefectures)
+あかちゃん	Baby
+こども	Child
+ものしり	Know-it-all
+ニュース名人	News master
+ごはんをあげた	Times fed
+#回×#	# times ×#
+開いた日	Days opened
+読んだ解説	Explainers read
+調べたことば	Words looked up
+あわせてそだち	Total growth
+・「あかちゃん」まであと#	· # more to reach "Baby"
+そだて方	How to raise
+🧠クイズに正解→🍙ごはん(1日#こまで)。あげるとそだち+#	🧠 A correct quiz answer → 🍙 food (up to # a day). Feeding adds # growth
+📅開いた日+#・💡解説を読む+#・📖ことばを調べる+#	📅 A day opened +#, 💡 reading an explainer +#, 📖 looking up a word +#
+🤚なでる・⚽ボール・🍪おやつは「💞なかよし」が増えます(そだちは変わりません)	🤚 Patting, ⚽ ball and 🍪 treats raise 💞 friendship (growth is unchanged)
+何日あいても、すねたり弱ったりしません。「おかえり」と迎えてくれます	However long you are away, your pet never sulks or weakens. It welcomes you back
+🥚たまごから生まれる子は#種類。どの子が生まれるかは、生まれるまでのお楽しみ!(生まれたあとは変わりません)	🥚 There are # kinds that can hatch. Which one it is stays a surprise until it hatches! (It does not change afterwards)
+🎓名人になったら、そのまま育てるか、新しいたまごから育てるか選べます	🎓 Once your pet is a master, you can keep raising it or start again from a new egg
+🐥ともだちは、ペットが「おとな」になるか、#日開くとやってきます。ごはんで育ち、おつかいでおみやげを持ってきます	🐥 A friend arrives once your pet is an "adult" or you open the app on # days. It grows on food and brings souvenirs back from errands
+📌保存したニュースとメモ(#)	📌 Saved news and notes (#)
+ニュースの📍を押すと、ここに保存されます。メモも書けます(このスマホの中だけに保存)。	Tap 📍 on a story to save it here. You can add notes too (stored on this phone only).
+自分だけの新聞を作る	Make your own newspaper
+📍で保存したニュースとメモを、1枚の新聞に。画像で送れます	Turn the stories and notes you saved with 📍 into a single newspaper you can share as an image
+⏳タイムカプセル	⏳ Time capsule
+今の気持ちや予想を書いて封をすると、決めた日まで開けられません。今日のニュース10の上位3つもいっしょに入ります。	Write how you feel or what you expect, seal it, and it cannot be opened until the day you chose. Today's top three stories go in with it.
+🔒#か月後に開く	🔒 Opens in # months
+🔒#年後に開く	🔒 Opens in # year
+📆#週間前の今日(#/#(W))	📆 This day # week ago (#/#, Sun)
+📆#か月前の今日(#/#(W))	📆 This day # month ago (#/#, Fri)
+レベル	Level
+ニュースの入り口	News beginner
+#ポイント・次の「ニュース好き」まであと#	# points · # more to reach "News fan"
+開いた日+#・解説を読む+#・クイズ正解+#・ことばを調べる+#・予想が当たる+#	A day opened +#, reading an explainer +#, a correct quiz answer +#, looking up a word +#, a correct prediction +#
+🔥いまの連続日数	🔥 Current streak
+🏅いちばん長い連続	🏅 Longest streak
+💡読んだ解説	💡 Explainers read
+🧠クイズ正解	🧠 Correct quiz answers
+📖調べたことば	📖 Words looked up
+🎯当たった予想	🎯 Correct predictions
+📅この#週間	📅 The last # weeks
+色がついた日が、開いた日です。	Colored days are days you opened the app.
+今月のふりかえり	This month in review
+📆#月のふりかえり	📆 Month # in review
+ここまで	So far
+クイズ	Quiz
+おぼえた外国語	Foreign words learned
+読んだ時間	Time spent reading
+よく読んだジャンル	Most-read genres
+📤ふりかえりを送る	📤 Share the review
+数字はこのスマホの中の記録だけから作っています。	The figures come only from the records on this phone.
+📊この#週間と今月	📊 The last # weeks and this month
+スマホの中だけ	On this phone only
+この#日で開いた日	Days opened in the last #
+日・くわしく読んだニュース	days · stories read in full
+#日分の読んだニュースの数	Stories read over # days
+棒=その日にくわしいページを開いたニュースの数・●=アプリを開いた日	Bars = stories whose full page you opened that day · ● = days you opened the app
+🗓️#月	🗓️ Month #
+月	Mon
+火	Tue
+金	Fri
+土	Sat
+#日開いた	Opened on # days
+色のついた日=開いた日(●)。📖の数字はその日に読んだ本数。	Colored days are days you opened the app (●). The 📖 number is how many you read that day.
+📅日づけでニュースを見る	📅 Browse news by date
+⏱️読んだ時間	⏱️ Time spent reading
+今週#分たらず	Under # minute this week
+#分たらず	Under # minute
+開いていました。	you had it open.
+時間はこのスマホの中だけに記録され、どこにも送りません。	The time is recorded on this phone only and is never sent anywhere.
+🃏ことばカード	🃏 Word cards
+#/#まい	#/# cards
+ことばを調べると増えます。タップで意味。	They build up as you look up words. Tap one for its meaning.
+まだカードがありません。ニュースの点線のことばをタップしてみよう。	No cards yet. Try tapping a dotted word in the news.
+🎯わたしの予想	🎯 My predictions
+当たり#・はずれ#・半分#・結果待ち#	Right #, wrong #, half #, awaiting result #
+Claudeの的中率と比べてみましょう。予想は「予定」タブの予測から選べます。	Compare yourself with Claude's hit rate. You can make predictions from the Schedule tab.
+予想しに行く→	Go and predict →
+🏅バッジ(続けるほどレベルアップ)	🏅 Badges (they level up as you keep going)
+🥉→🥈→🥇→💎→👑→🌟→🌈の順に上がります	They rise in the order 🥉 → 🥈 → 🥇 → 💎 → 👑 → 🌟 → 🌈
+🧠クイズ満点	🧠 Full marks in the quiz
+今日のクイズで満点をとった回数:	Times you got full marks in the daily quiz:
+・次のレベルまであと#回	· # more to the next level
+💡解説を読む	💡 Read explainers
+読んだ解説の数:	Explainers read:
+・次のレベルまであと#本	· # more to the next level
+🔥続けて開く	🔥 Keep a streak
+いちばん長く続けて開いた日数:	Longest run of days opened:
+・次のレベルまであと#日	· # more days to the next level
+📅開いた日	📅 Days opened
+アプリを開いた日の合計:	Total days you opened the app:
+📖ことば博士	📖 Word expert
+意味を調べたことばの数:	Words you looked up:
+・次のレベルまであと#こ	· # more to the next level
+🎯予想名人	🎯 Prediction master
+自分の予想が当たった回数:	Times your prediction was right:
+📌スクラップ	📌 Scrapbook
+保存したニュースの数:	Stories you saved:
+・次のレベルまであと#件	· # more to the next level
+🐣ペット育て	🐣 Pet raising
+ペットの育ち(そだち):	Your pet's growth:
+・次のレベルまであと#	· # more to the next level
+📮絵はがき集め	📮 Postcard collecting
+ぽっぽの絵はがきを集めた数:	Poppo postcards collected:
+#まい	# cards
+・次のレベルまであと#まい	· # more to the next level
+🎖️記念バッジ	🎖️ Commemorative badges
+はじめて開いた	Opened for the first time
+はじめの一歩	First step
+ペットに、ともだちができた	Your pet made a friend
+ハロウィンの期間(#/#〜#)に開いた	Opened during Halloween (#/#–#)
+ハロウィン	Halloween
+クリスマスの期間(#/#〜#)に開いた	Opened during Christmas (#/#–#)
+お正月(#/#〜#/#)に開いた	Opened over New Year (#/#–#/#)
+お正月	New Year
+📅#週間のふりかえりを見る(#分)	📅 See the week in review (# minute)
+🌱続けると、こうなる	🌱 What happens if you keep going
+同じ話題を何日も追うと、ニュースが「点」ではなく	Follow the same story for days and the news stops being a set of dots
+「流れ」	a current
+で見えるようになります。いまあなたが追えている話題:	and starts to look like one. Stories you are following now:
+まだありません(解説を読むと増えます)	None yet (they build up as you read explainers)
+出てきたことばを調べるほど、ニュースを	The more words you look up, the more you can explain the news
+自分の言葉で説明	in your own words
+できるようになります。調べたことば:	. Words looked up:
+まだありません(点線のことばをタップ)	None yet (tap a dotted word)
+予想して答え合わせをすると、	Predicting and then checking builds
+先を読む力	a feel for what comes next
+がつきます。下の「予定・予測」で、あなたも予想できます。	. You can predict too, under "Schedule and predictions" below.
+変えたいものを押すと開きます。右上の「設定」でも、文字の大きさと画面の色をすぐ変えられます。	Tap what you want to change and it opens. You can also change the text size and screen colors straight away from "Settings" at the top right.
+呼び名・気になるジャンル・好きなこと・くらしの立場	Your name, favorite genres, things you like, your situation
+まだ決めていません。決めると、ペットが名前で呼んでくれます	Not set yet. Set one and your pet will call you by name
+✏️呼び名を決める	✏️ Choose what to be called
+🎯気になるジャンル	🎯 Favorite genres
+押すと入ったり外れたりします。「あなた向け」と「🎁ジャンル別おすすめ」に使います。	Tap to add or remove. They are used for "For you" and 🎁 genre picks.
+好きなことを、もっとこまかく選ぶ	Choose what you like in more detail
+✨おすすめの組み合わせにする	✨ Use a suggested set
+情報・IT・科学・健康・スポーツ・エンタメ・経済・ライフスタイル・旅行	IT, science and health, sports, entertainment, economy, lifestyle, travel
+わたしに関係あるニュース	News that affects me
+くらしの立場(学生・子育て中・車に乗るなど)を選ぶと、関係しそうなニュースに🙋の札がつきます。	Pick your situation (student, raising children, drives a car and so on) and stories that may affect you get a 🙋 tag.
+🙋選ぶ	🙋 Choose
+色・画面の並び・色の見分けやすさ	Colors, layout and color accessibility
+🎨着せかえ	🎨 Appearance
+色・文字・画面の並び・タブを、わたし好みに	Make the colors, text, layout and tabs your own
+見分けやすくする	Make colors easier to tell apart
+赤と緑など、色の見分けがつきにくい人向けです。「よい・悪い」の色を青とオレンジにかえ、色だけで分けていたところ(地図の丸・きょうの1問の結果など)に、形や文字もつけます。	For people who find colors such as red and green hard to tell apart. "Good" and "bad" become blue and orange, and places that used color alone (map dots, the daily question result and so on) also get shapes or letters.
+声の種類・速さ・読みまちがいを直す・ふりがな	Voice, speed, fixing mispronunciations, furigana
+🔊読み上げの速さと声	🔊 Reading speed and voice
+🐢ゆっくり	🐢 Slow
+🐇はやい	🐇 Fast
+「🔊聞く」やことば辞典の読み上げの速さが変わります。お子さんや、ゆっくり聞きたいときは🐢がおすすめです。	This changes the speed of "🔊 Listen" and the word dictionary. 🐢 suits children, or anyone who wants it slower.
+🗣️読み上げの声	🗣️ Reading voice
+声の種類	Voice type
+📱スマホの声	📱 Phone's voice
+🐣ずんだもん	🐣 Zundamon
+🐾ペットの声(育てている子で変わる)	🐾 Your pet's voice (it depends on the pet you are raising)
+スマホに入っている声で読みます。通信料(ギガ)はかかりません。	It reads with a voice already on your phone. No data is used.
+スマホの声	Phone's voice
+おまかせ	Automatic
+▶ためしに聞く	▶ Try it
+声を低め	Lower voice
+声を高め	Higher voice
+声はスマホに入っているものから選びます。「おまかせ」は、入っている中でいちばん自然な声を使います。	Voices come from those installed on your phone. "Automatic" picks the most natural one available.
+もっと自然な声にするには	For a more natural voice
+iPhone・iPad	iPhone and iPad
+:「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」→「日本語」で、「Kyoko(拡張)」や「O-ren(拡張)」などを入れてください(数百MB・Wi-Fiがおすすめ)	: go to Settings → Accessibility → Spoken Content → Voices → Japanese and add "Kyoko (Enhanced)" or "O-ren (Enhanced)" (a few hundred MB; Wi-Fi is best)
+:「設定」→「システム」→「言語と入力」→「テキスト読み上げの出力」で「Google音声サービス」を選び、⚙️から日本語の声をダウンロードしてください。	: go to Settings → System → Languages & input → Text-to-speech output, choose "Google Speech Services", and download a Japanese voice from ⚙️.
+パソコン	Computer
+:MicrosoftEdgeで開くと「Nanami(Natural)」などの自然な声が使えます。	: open it in Microsoft Edge and natural voices such as "Nanami (Natural)" become available.
+📝読みまちがいを直す	📝 Fix mispronunciations
+まちがえて読まれることばと、正しい読み方(ひらがな)を入れると、次からその読み方で読みます。このスマホの中だけに保存します。	Enter a word that is read wrongly and how it should be read, and it will be read that way from now on. Saved on this phone only.
+書き方(例:御嶽山)	Spelling (e.g. 御嶽山)
+書き方	Spelling
+読み方(例:おんたけさん)	Reading (e.g. おんたけさん)
+読み方	Reading
+＋足す	+ Add
+📮読みまちがいを作った人に知らせる	📮 Tell the maker about a mispronunciation
+🈁ふりがな	🈁 Furigana
+つける	On
+つけない	Off
+ことば辞典にあることば(点線のことば)に、よみがなをつけます。かんたんモードでは最初からついています。	It adds readings to words in the dictionary (the dotted ones). Simple mode has it on from the start.
+📷ニュースの写真	📷 News photos
+出す	Show
+出さない	Hide
+ニュース10の右にイメージ写真を出します。スマホの通信料(ギガ)を減らしたいときは「出さない」に。スマホが「通信を節約する設定」のときは、自動で出しません。	It shows a stock photo beside each of the top 10 stories. Choose "Hide" to use less data. If your phone is in data-saving mode, they are hidden automatically.
+スマホの画面にボタンを置く・朝と夕方のお知らせ・新しくなったところ	Adding a button to your home screen, morning and evening alerts, what's new
+パソコンでは、アドレス欄の右はしの「インストール」のマークを押すと、アプリのように開けます。スマホで開くと、スマホ用のやり方が出ます。	On a computer, click the "install" icon at the right of the address bar to open it like an app. Open it on a phone and you get the phone instructions.
+🔔朝と夕方に、スマホへお知らせを届ける	🔔 Get alerts on your phone morning and evening
+朝と夕方の1日#回、大事なニュース#つと天気がスマホに届きます。「ntfy(エヌティーエフワイ)」という無料のお知らせアプリを使います。あなたの名前などは送られません。	# times a day, morning and evening, the # biggest stories and the weather arrive on your phone. It uses a free alert app called ntfy. Nothing about you is sent.
+📱スマホで受けとる(#ステップ)	📱 Get them on your phone (# steps)
+スマホのアプリのお店(iPhoneは「AppStore」、Androidは「GooglePlay」)で「	In your phone's app store (the App Store on iPhone, Google Play on Android), search for "
+」とさがして入れる(無料)	" and install it (free)
+下の「📋あいことばをコピー」を押す→ntfyを開いて「＋」を押し、空いているところに	Tap "📋 Copy the keyword" below → open ntfy, tap "+", and
+貼りつけて	paste it
+「Subscribe(登録)」を押す	into the empty field, then tap "Subscribe"
+あいことば:	Keyword:
+「通知を許可しますか?」と聞かれたら「許可」。これで朝と夕方に届きます	If it asks whether to allow notifications, choose Allow. They will now arrive morning and evening
+📋あいことばをコピー	📋 Copy the keyword
+💻アプリを入れずに受けとる(パソコンなど)	💻 Get them without the app (on a computer and so on)
+下のボタンでページを開き、英語の「Subscribe(登録)」ボタンを押して、「許可」を押します。	Open the page with the button below, press the "Subscribe" button, and choose Allow.
+🔔お知らせのページを開く	🔔 Open the alerts page
+やめたいときは、ntfyアプリの中で「まいにち」の行を消すだけです。	To stop, just delete the "mainichi" row in the ntfy app.
+⛰️しまの形づくりがわかりやすく・🌐English	⛰️ Clearer island shaping · 🌐 English
+記録をとっておく・別のスマホに移す・Googleにあずける	Keeping your records, moving them to another phone, storing them with Google
+ペット・連続日数・ことば・保存したニュースは、このスマホの中だけにあります。機種変更やデータ消去にそなえて、ときどき保存しておくと安心です。	Your pet, streak, words and saved stories live on this phone only. Saving them now and then is wise in case you change phones or clear your data.
+📴電波がない所でも、最後に開いたときのニュース・解説・写真は読めます。	📴 Even with no signal, you can read the news, explainers and photos from the last time you opened the app.
+まだ一度も保存していません	You have not saved them yet
+📤記録を保存する	📤 Save my records
+📥とっておいた記録をもどす	📥 Restore saved records
+くわしい使い方	In more detail
+:「📤記録を保存する」を押すと、記録が1つのファイルになります。LINEで自分に送る・「ファイル」に保存する・メールで送るなどで取っておけます。	: tap "📤 Save my records" and everything becomes one file. Send it to yourself on LINE, save it in Files, or email it.
+新しいスマホで	On a new phone
+:このサイトを開いてマイ→⚙️設定→「📥とっておいた記録をもどす」で、そのファイルを選ぶだけです。	: open this site, go to My → ⚙️ Settings → "📥 Restore saved records", and choose the file.
+ファイルが送れないときは「📋文字にしてコピー」を押して、メモ帳などに貼っておけます。	If you cannot send the file, tap "📋 Copy as text" and paste it into a notes app.
+iPhoneでは、ブラウザで見るときと、画面に置いたアプリで見るときで、記録が分かれます。乗りかえるときもこの方法で移せます。	On iPhone, the browser and the home-screen app keep separate records. You can move between them the same way.
+ファイルの中身は記録だけです(名前や住所などは入りません)。作った人のサーバーにも送られません。	The file holds only your records (no name or address). It is never sent to the maker's server either.
+📋文字にしてコピー(メモに貼れます)	📋 Copy as text (paste it into a notes app)
+☁️Googleに記録をあずける(Gmailを使っている人向け)	☁️ Store your records with Google (if you use Gmail)
+Gmailと同じGoogleのアカウントでつなぐと、記録が自動であずけられます。スマホを買いかえたときは、新しいスマホで同じようにつなぐだけでもどります。	Connect with the same Google account as your Gmail and your records are stored automatically. On a new phone, just connect the same way to get them back.
+あずけた記録は、あなたにしか見えません(作った人にも届きません)。	Only you can see what is stored (not even the maker).
+☁️Googleにつなぐ	☁️ Connect to Google
+記録について	About your records
+記録は、あなたのスマホ(ブラウザ)の中だけに保存されます。ほかの人や作った人には見えません。スマホの「閲覧履歴やデータを消す」をすると記録も消えるので、上の「📦記録をとっておく」でときどき保存してください。	Your records are saved only on your phone, in the browser. Nobody else, not even the maker, can see them. Clearing your browsing history or data also clears them, so save them now and then with "📦 Keep my records" above.
+記録をすべて消す	Delete all my records
+使い方	How to use
+使い方ガイド・はじめての案内	User guide and first-time tour
+マークの意味・解説や4コマの読み方・ペット・読み上げなど	What the marks mean, how to read explainers and the comic, the pet, reading aloud and more
+🐣はじめての案内をもう一度見る	🐣 See the first-time tour again
+国会で、法案に関係するいくつかの委員会がいっしょに集まって質問や議論をすること	When several parliamentary committees connected to a bill meet together to ask questions and debate
+#回以上キャッチすると💞なかよし+#(1日#まで)。	Catching # or more adds # to 💞 friendship (up to # a day).
+リンクを送ると、受けとった人の部屋に{P}がきょう1日遊びに行きます。送るのは名前・種類・色・服・育ち(と、決めていればあなたの呼び名)だけです。読んだ記録やごはんの数は送りません。	Send the link and {P} visits the other person's room for the day. Only the name, kind, color, outfit and growth are sent (plus what you like to be called, if you set it). Your reading record and food count are not sent.
+:「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」→「日本語」で、「Kyoko(拡張)」や「O-ren(拡張)」などを入れてください(数百MB・Wi-Fiがおすすめ)。入れたあと、このアプリを開き直して、上の「スマホの声」から選んでください。	: go to Settings → Accessibility → Spoken Content → Voices → Japanese and add "Kyoko (Enhanced)" or "O-ren (Enhanced)" (a few hundred MB; Wi-Fi is best). Then reopen this app and pick it under "Phone's voice" above.
+記録は、あなたのスマホ(ブラウザ)の中だけに保存されます。ほかの人や作った人には見えません。スマホの「閲覧履歴やデータを消す」をすると記録も消えるので、上の「📦記録をとっておく」でときどき保存しておくと安心です。Googleにあずけておくこともできます。	Your records are saved only on your phone, in the browser. Nobody else, not even the maker, can see them. Clearing your browsing history or data also clears them, so it is wise to save them now and then with "📦 Keep my records" above. You can also store them with Google.
+⏹️#日	⏹️ One day's news,
+ニュース帳	 News
+#/#(W)更新	#/# (W)
+午後#:#	#:# pm
+午前#:#	#:# am
+よむまる	Yomumaru
+みけまる	Mikemaru
+けろまる	Keromaru
+ももまる	Momomaru
+ぺんまる	Penmaru
+こんまる	Konmaru
+わんまる	Wanmaru
