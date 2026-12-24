@@ -18,6 +18,7 @@ Object.values(D.explainers||{}).forEach(e=>{ ["name","now","min","sum"].forEach(
   ["more","faq","timeline","us","next","why"].forEach(k=>{ const v=e[k]; if(Array.isArray(v)) v.forEach(x=>{ if(typeof x==="string") put("exbody",x); else if(x&&typeof x==="object") Object.values(x).forEach(y=>put("exbody",y)); }); else if(typeof v==="string") put("exbody",v); });
   put("exbody",e.kid); (e.flow||[]).forEach(f=>{ put("exbody",f.t); put("exbody",f.s); put("exbody",f.via); });
   if(e.manga){ put("exbody",e.manga.t); put("exbody",e.manga.sum); (e.manga.p||[]).forEach(pp=>{ put("exbody",pp.h); put("exbody",pp.cap); put("exbody",pp.big); (pp.l||[]).forEach(l=>put("exbody",l[2])); put("exbody",pp.k); }); }
+  { const W=v=>{ if(typeof v==="string") put('exbody',v); else if(Array.isArray(v)) v.forEach(W); else if(v&&typeof v==="object") Object.values(v).forEach(W); }; W(e.figs); W(e.usG); }
   put("exbody",e.tell); (e.story||[]).forEach(x=>{ put("exbody",x[0]); put("exbody",x[1]); }); });
 (D.corrections||[]).forEach(c=>{ if(Array.isArray(c)) c.forEach(x=>put("corr",x)); else if(c&&typeof c==="object") Object.values(c).forEach(x=>put("corr",x)); });
 (D.news||[]).forEach(r=>{ put("news",r[3]); });

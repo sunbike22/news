@@ -3793,3 +3793,14 @@ SNS・ネットサービス	Social media & online services
 街を変える	Change town
 いま読み込めませんでした。少しして開き直してください。	Could not load right now. Please open this again in a moment.
 ☔=降水確率 💧=湿度 💨=風の強さ(1秒に進むメートル)。数字は予報の目安で、上の天気(tenki.jp など)と少しちがうことがあります。	☔ = chance of rain, 💧 = humidity, 💨 = wind (metres per second). These are forecast estimates and may differ a little from the weather above (from tenki.jp and others).
+表とグラフ	Tables & charts
+気をつけたいこと	Keep in mind
+どこも同じ	All reports agree
+まだわからないこと	Not yet known
+知りたいこと	Question
+使っているサービスがあれば、押してみてください	Tap a group if you use any of these services
+くらべる所を、表とグラフにしました	Comparisons are now tables and charts
+解説に「📊 表とグラフでくらべる」ができました(金利・原油・インフルエンザ・選挙など)。前といま、国どうしのちがいが、ひと目でわかります。	Explainers now have “📊 Compare with tables and charts” (interest rates, oil, flu, elections and more), so you can see changes and differences at a glance.
+くわしい記事の「各社を見くらべて」は、伝え方のちがいと、まだわからないことを表にしました。	In in-depth articles, differences between reports and what is still unknown are now shown in tables.
+「不正アクセスとAI」の影響は、みんながすること5つと、使っているサービスごとの表にまとめ直しました。	The “Hacking and AI” effects are now five things everyone can do, plus tables by the service you use.
+気温の単位を ℃ にそろえました。	Temperatures are now shown in °C everywhere.
