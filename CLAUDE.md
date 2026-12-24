@@ -754,7 +754,7 @@
 
 ## 🎧 英語の 読み上げ・英語の ページ(2026-12-24・持ち主から「音声も、何もかも英語バージョンを」)
 - 英語表示(`isEN()`)のとき、読み上げは ぜんぶ 英語: `ttsChunks`→`enChunks`(辞書 `TR` で 英語に → `enClean` → 文ごと。訳の ない文だけ 日本語の声)。文を 作る所は `enListen`(きょう)・`enRadio`(寝る前ラジオ)・`enExSpeak`(解説)・`enWeather`。**日本語の 読み上げ文を 変えたら、この4つも 見る**。`ttsYomi` は 通さない。
-- 声の種類は 英語表示では `nw-vsrc-en`: `en`=🎙️ 前もって作った 自然な声(既定)/ `dev`=スマホの英語の声(`bestEnVoice`・`nw-vname-en`)。前もって作る声は **Kokoro-82M(重みは Apache License 2.0・無料・キー不要)**を tts.yml の中で 動かす(kokoro-onnx・声 `af_heart`)。plan.js を `?lang=en` で もう1回 動かした `plan_en.json` → make.py の `en` → audio ブランチ `tts/en/`。1回 `EN_BUDGET`=20分まで、のこりは 次の回。8割できていなければ スマホの声。
+- 声の種類は 英語表示では `nw-vsrc-en`: `en`=🎙️ 前もって作った 自然な声(既定)/ `dev`=スマホの英語の声(`bestEnVoice`・`nw-vname-en`)。前もって作る声は **Kokoro-82M(重みは Apache License 2.0・無料・キー不要)**を tts.yml の中で 動かす(kokoro-onnx・声 `af_heart`)。plan.js を `?lang=en` で もう1回 動かした `plan_en.json` → make.py の `en` → audio ブランチ `tts/en/`。**Python は 3.13 に 固定**(`setup-python`。GitHub の 標準の 3.14 では kokoro-onnx が 入らない)。1回 `EN_BUDGET`=20分まで、のこりは 次の回。8割できていなければ スマホの声。
 - 概要の 英語: `tools/i18n/brief-en.tsv`(日本語の概要<TAB>英語)→ `data_build.py` が **`i18n-brief-en.js`**(いま brief.js に ある 14日分だけ)。概要を ひらいたとき `briefEnLoad` が 読む。**サイト更新の タスクは、その回に 足した 概要を `brief-en.tsv` にも 書く**(見出しは 今までどおり `data-en.tsv`)。`extract_data.py` の 種類に `brief`・`picks`・解説の `kid`/`flow` を 足した。おすすめ(picks.js)を 作る タスクも、同じ回で `data-en.tsv` に 英語を 足す。
 - 英語の たしかめ問題は、更新のとき書いた `ck` の 訳か、英語の概要の 数字の 穴うめ `ckAutoEn`。
 - canvas(送る画像・しまの 吹き出し)は `TR` を 通す(`wrapJa`・`wrapU`・`i3Talk`)。`about-en.html`・`privacy-en.html`・`manifest-en.webmanifest`: **日本語の ほうを 直したら 英語も 直す**。

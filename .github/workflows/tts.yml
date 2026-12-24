@@ -40,6 +40,9 @@ jobs:
           cd "$GITHUB_WORKSPACE" && (python3 -m http.server 8766 >/dev/null 2>&1 &) && sleep 2
           NODE_PATH=/tmp/node_modules node tools/tts/plan.js http://localhost:8766/ /tmp/plan.json
           NODE_PATH=/tmp/node_modules node tools/tts/plan.js "http://localhost:8766/?lang=en" /tmp/plan_en.json || echo "[]" > /tmp/plan_en.json
+      - uses: actions/setup-python@v5   # kokoro-onnx は Python 3.13 まで(ubuntu-latest は 3.14 になった)
+        with:
+          python-version: "3.13"
       - name: 英語の声(Kokoro-82M・Apache License 2.0・キー不要)を入れる
         continue-on-error: true
         run: |
