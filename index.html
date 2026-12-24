@@ -1701,6 +1701,7 @@ button.fu-i{cursor:pointer}.fu-i.on{border-color:var(--accent-btn,var(--accent))
 /* 🐣 ペット 第2弾(2026-11-21) */
 .pet-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pet-panel>.pm-wrap{padding:0;border:0;background:none;box-shadow:none;display:flex;flex-direction:column;gap:22px}.pet-panel>.pm-wrap[hidden]{display:none}
+.sy-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}.sy-q{display:flex;gap:8px;align-items:flex-start;font-weight:800;font-size:1.08rem;line-height:1.5}.sy-n{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--accent-btn,var(--accent));color:var(--on-accent,#fff);display:grid;place-items:center;font-size:.9rem}.sy-a{margin:6px 0 0;padding:10px 12px;border-left:3px solid var(--line);background:var(--surface2,transparent);border-radius:0 10px 10px 0}.sy-a .ex-p{margin:0 0 8px}.sy-a .ex-p:last-child{margin:0}
 .gsub{margin:8px 0 4px}.gsub .chips{margin-top:4px}.gsub small{opacity:.75}.sen-info{margin:6px 0 10px;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:.95rem}.sen-info li{padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .t3-box{margin:8px 0 10px;padding:10px;border:2px solid var(--line);border-radius:14px;background:var(--bg)}.t3-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-bottom:4px}.t3-h small{color:var(--muted);font-size:.82rem}
 .pm4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 4px}.pm4>*{min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 2px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:1rem}.pm4 b{font-size:1.05rem}.pm4 small{font-size:.82rem;color:var(--muted);text-align:center}.pm4 button{cursor:pointer}.old-note{padding:8px 10px;border:1px dashed var(--line);border-radius:12px}
@@ -3348,21 +3349,21 @@ const MG_MARK={q:"❓",o:"❗",t:"💭",s:"♪"};
 // 1コマの会話(2026-11-06〜): l:[["y"|"m", 顔, せりふ], ...] 最大4つ。古い形(y・m・o2)も読む
 function mgLines(p){ if(Array.isArray(p.l)&&p.l.length) return p.l.filter(x=>x&&x[2]).slice(0,4);
   const y=p.y&&["y",p.y[0],p.y[1]], o=p.m&&["m",p.m[0],p.m[1]]; return (p.o2?[o,y]:[y,o]).filter(Boolean); }
-function mangaHTML(m){ if(!m||!(m.p||[]).length) return ""; const st=petStage(); const wear=petWear();
+function mangaHTML(m){ if(!m||!(m.p||[]).length) return ""; const st=petStage(); const wear=petWear(); /* つらい 話(人の 死・攻撃・災害 など)は、笑顔・❗・♪・集中線・効果音を 出さない */ let calm=m.tone==="calm"; try{ if(!calm) calm=SOFT_RX.test([m.t,m.sum,...m.p.map(p=>[p.h,p.big,...mgLines(p).map(x=>x[2])].join(" "))].join(" ")); }catch(_){} const cf=f=>calm?(f==="o"?"t":f==="s"?"n":f):f;
   const P=m.p.slice(0,4).map((p,i)=>{ const L=mgLines(p);
     const yl=L.filter(x=>x[0]==="y"), ml=L.filter(x=>x[0]==="m");
-    const yf=yl.length?yl[yl.length-1][1]:"n", of=ml.length?ml[ml.length-1][1]:"n";
+    const yf=cf(yl.length?yl[yl.length-1][1]:"n"), of=cf(ml.length?ml[ml.length-1][1]:"n");
     const bg=MG_BG[p.bg]?p.bg:"home";
     return `<figure class="mg-p" aria-label="${i+1}コマ目: ${esc([p.h,p.cap,p.fx,...L.map(x=>(x[0]==="m"?"ホー先生":petName())+"「"+x[2]+"」"),p.big].filter(Boolean).join(" "))}">
       <figcaption class="mg-hd"><span class="mg-n">${i+1}</span><span class="mg-k">${MG_KI[i]}</span><span class="mg-h">${esc(p.h||MG_HDEF[i])}</span>${p.cap?`<span class="mg-cap">${esc(p.cap)}</span>`:""}</figcaption>
-      <div class="mg-stage" aria-hidden="true"><svg class="mg-bg" viewBox="0 0 320 120" preserveAspectRatio="xMidYMax slice">${MG_BG[bg]}</svg>${L.some(x=>x[1]==="o")?MG_BURST:""}${p.fx?`<b class="mg-fx">${esc(p.fx)}</b>`:""}
-        <span class="mg-c l">${yl.length&&MG_MARK[yf]?`<i class="mg-mark">${MG_MARK[yf]}</i>`:""}${petSVG(st.i,yf==="s"||yf==="o"?"happy":"hungry",null,62,wear)}<b class="mg-nm${petName().length>5?" lg":""}">${esc(petName())}</b></span>
+      <div class="mg-stage" aria-hidden="true"><svg class="mg-bg" viewBox="0 0 320 120" preserveAspectRatio="xMidYMax slice">${MG_BG[bg]}</svg>${!calm&&L.some(x=>x[1]==="o")?MG_BURST:""}${p.fx&&!calm?`<b class="mg-fx">${esc(p.fx)}</b>`:""}
+        <span class="mg-c l">${yl.length&&MG_MARK[yf]?`<i class="mg-mark">${MG_MARK[yf]}</i>`:""}${petSVG(st.i,calm?"hungry":(yf==="s"||yf==="o"?"happy":"hungry"),null,62,wear)}<b class="mg-nm${petName().length>5?" lg":""}">${esc(petName())}</b></span>
         <span class="mg-ctr">${p.e?`<span class="mg-e">${esc(p.e)}</span>`:""}${p.big?`<span class="mg-big">${esc(p.big)}</span>`:""}</span>
         <span class="mg-c r">${ml.length&&MG_MARK[of]?`<i class="mg-mark">${MG_MARK[of]}</i>`:""}${owlSVG(of,54,1)}<b class="mg-nm">ホー先生</b></span>
       </div>
       <div class="mg-talk" aria-hidden="true">${L.map(x=>`<p class="mg-b ${x[0]==="m"?"r":"l"}">${kn(esc(x[2]))}</p>`).join("")}</div>
 </figure>`; }).join("");
-  return `<div class="blk"><h3>🎨 4コマでわかる</h3><div class="hp-line">${helpBtn("manga","4コマの見かた")}</div><div class="manga"><div class="mg-ttl"><span>4コマでわかる</span><b>${esc(m.t||"きょうのニュース")}</b></div>${P}${m.sum?`<div class="mg-sum"><b>📝 ホー先生の黒板</b>${esc(m.sum)}</div>`:""}</div><div class="mg-cast">${esc(petName())}=あなたのペット(ニュースを学ぶ生徒。わたしたちと同じ立場)・🦉ホー先生=やさしい先生</div></div>`; }
+  return `<div class="blk"><h3>🎨 4コマで おさらい</h3><div class="hp-line">${helpBtn("manga","4コマの見かた")}</div><div class="manga"><div class="mg-ttl"><span>4コマでわかる</span><b>${esc(m.t||"きょうのニュース")}</b></div>${P}${m.sum?`<div class="mg-sum"><b>📝 ホー先生の黒板</b>${esc(m.sum)}</div>`:""}</div><div class="mg-cast">${esc(petName())}=あなたのペット(ニュースを学ぶ生徒。わたしたちと同じ立場)・🦉ホー先生=やさしい先生</div></div>`; }
 // ===== 解説の前後へ(左右スワイプ・ボタン) =====
 function exKeys(){ return Object.entries(D.explainers).filter(([,e])=>e&&e.name).map(([k])=>k); }
 function exNavHTML(k){ const K=exKeys(); const i=K.indexOf(k); if(i<0||K.length<2) return "";
@@ -3401,7 +3402,9 @@ function exHeroHTML(k,e){ const ph=PHOTOS[k]; const st=e.status==="done"?"✅ �
   </header>
   ${ph?`<div class="ex-cr">📷 イメージ写真: ${esc(ph[1])} / <a href="https://unsplash.com/?utm_source=mainichi_news&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></div>`
     :ILL[k]?`<div><div class="ill">${ILL[k]}</div><div class="credit">イラスト: 自作(イメージ)</div></div>`:""}`; }
-function exTocHTML(e){ const L=[e.manga&&["ex-mg","🎨 4コマ"],["ex-more","💡 くわしく"],(e.us||[]).length&&["ex-us","🙋 わたしへの影響"],(e.faq||[]).length&&["ex-faq","❓ 疑問"],(e.timeline||[]).length&&["ex-tl","📅 流れ"],(e.next||[]).length&&["ex-nx","🔭 これから"]].filter(Boolean);
+function storyHTML(e){ const S=e.story; if(!Array.isArray(S)||!S.length) return ""; const n=S.reduce((a,x)=>a+String(x[1]||"").length,0);
+  return `<div class="blk" id="ex-story"><h3>📖 しっかり わかる</h3><div class="hint">上から 順に 読むと、人に 説明できる くらい わかります(約${Math.max(1,Math.round(n/400))}分)</div><ol class="sy-list">${S.map((x,i)=>`<li><div class="sy-q"><span class="sy-n" aria-hidden="true">${i+1}</span><span>${esc(isEN()?TR(x[0]):x[0])}</span></div><div class="sy-a">${exParas(x[1])}</div></li>`).join("")}</ol></div>`; }
+function exTocHTML(e){ const L=[(e.story||[]).length&&["ex-story","📖 しっかり"],e.manga&&["ex-mg","🎨 4コマ"],!(e.story||[]).length&&["ex-more","💡 くわしく"],(e.us||[]).length&&["ex-us","🙋 わたしへの影響"],(e.faq||[]).length&&["ex-faq","❓ 疑問"],(e.timeline||[]).length&&["ex-tl","📅 流れ"],(e.next||[]).length&&["ex-nx","🔭 これから"]].filter(Boolean);
   return `<nav class="ex-toc" aria-label="このページの中身"><span class="ex-toc-l">このページ</span>${L.map(([id,t])=>`<button data-exj="${id}">${t}</button>`).join("")}</nav>
     <div class="hint" style="margin-top:-8px">点線のことばは、タップすると意味が出ます。</div>`; }
 // 本文の中の「(中日新聞)」「(CBC・TBS)」のような出典のかっこは、文の流れをじゃましないよう小さくうすく(2026-11-10)
@@ -3494,9 +3497,10 @@ function openEx(k){
     <div class="ex-acts"><button class="chat-go" id="exChat">💬 話しながら読む</button><button class="fchip" id="exSpeak">🔊 聞く</button><button class="fchip" data-serial="${k}">📖 連載で読む</button>${e.status!=="done"||fwOn(k)?fwBtn(k):""}</div>
     ${exTocHTML(e)}
     <div class="hp-line">${helpBtn("ex","この画面の読み方")}</div>
+    ${storyHTML(e)}
     ${e.manga?`<div id="ex-mg">${mangaHTML(e.manga)}</div>`:""}
     ${LOOK.mode==="easy"?`<details class="faq plain exmore"><summary>📖 もっとくわしく見る(くわしい説明・出てくる人・動く図)</summary>`:""}
-    <div class="blk" id="ex-more"><h3>💡 もう少しくわしく</h3><p class="ex-lead"><mark class="hl">${exTxt((e.moreM||e.more)[0]).replace(/<\/?mark[^>]*>/g,"")}</mark></p>${exParas((e.moreM||e.more)[1])}</div>
+    <div class="blk" id="ex-more"${(e.story||[]).length?" hidden":""}><h3>💡 もう少しくわしく</h3><p class="ex-lead"><mark class="hl">${exTxt((e.moreM||e.more)[0]).replace(/<\/?mark[^>]*>/g,"")}</mark></p>${exParas((e.moreM||e.more)[1])}</div>
     ${castBlock(e)}
     ${e.stats?`<div class="stats">${e.stats.map(([k2,v])=>`<div class="stat"><div class="v num">${esc(v)}</div><div class="k">${esc(k2)}</div></div>`).join("")}</div>`:""}
     <div class="blk"><h3>🖼️ 動く図でわかる <button class="fplay" id="fplay">▶ もう一度</button></h3><div class="flow" id="flow">${flow}</div></div>
@@ -9392,6 +9396,7 @@ function openShimen(){ const sh=document.getElementById("sheet"); const w=D.weat
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-shimen]"); if(!b) return; e.preventDefault(); openShimen(); });
 // ===== お知らせ(新しくなったところ)。機能を足したら、いちばん上に1つ足す =====
 const UPDATES=[
+  {id:"2026-12-24f",d:"2026-12-24",t:"📖 解説に「しっかり わかる」が できました",L:["解説の ページに、「そもそも 何?」「何が 決まって、何が まだ?」「くらしと 関係 ある?」のように、問いと 答えで 順に 読める「📖 しっかり わかる」を 足しました(まず ウクライナの 解説から。ほかの 解説にも 順に 広げます)。","4コマは、人が 亡くなる 話や 災害の 話では、笑顔や「!」「♪」を 出さない、しずかな 絵に しました。"]},
   {id:"2026-12-24e",d:"2026-12-24",t:"📰 記事を 読みやすく・🥚 なかまを むかえやすく",L:["解説の「ひとことで言うと」が 長いとき、1文目だけ 大きく、のこりは 1文ずつに 分けて、日づけと 数字に 色を つけました。4コマの 吹き出しも 細い 文字に。くわしい記事には もくじが つき、大事な 点が 上に 来ます。","ジャンルの ページで「🔬 こまかく 分ける」(国会・選挙・株・AI・野球 など 約80)。","🥚 名人に なる前でも 新しい たまごを むかえられます。前の子は いなくならず、しまで くらし、へやに 遊びに来ます。レベルの かわりに、おしごとの「うでまえ ★」。服 6つ(リボン・むぎわらぼうし など)と、よみきかせ・おふろ・うた を 足しました。"]},
   {id:"2026-12-24d",d:"2026-12-24",t:"🐣 ペットのページを 3つの 場所に まとめました",L:["「どこで 何が できるか わかりにくい」という 声を 受けて、マイ → ペットを「🏠 へや・🏝️ しま・📔 きろく」の 3つに しました。","いちばん 上に「⭐ きょうの 3つ」。まよったら これだけで だいじょうぶです。ためる 数は 🍙ごはん・💞なかよし・🌰どんぐり・📒今週の手帳 の 4つに しぼりました。","レベルと スキル・じゃんけん・ハイ&ロー・重なっていた クイズは 画面から 下げました(記録は 消していません。おしごとは スキルなしで たのめます)。ボール・おさんぽ・料理は、きろくの 下の「🧸 むかしの あそび」に あります。"]},
   {id:"2026-12-24c",d:"2026-12-24",t:"📚 ニュースの ページが くわしく・🧵 話題の つながり",L:["ニュースの 見出しを 押した ページに、<b>🔢 数字で見る(表)</b>・<b>🧵 この話題の これまで(グラフと 年表)</b>・伝えた ところの 種類 が ふえました。","大きな ニュースには <b>📚 くわしい記事</b>(グラフ・表・立場ごとの 言い分・各社を 見くらべて わかったこと)が つきます。まずは 予算案・衆院の 定数・マイナポータルの 3本から。","☰ メニューの「🧵 話題の つながり」で、1つの 話題を はじまりから いままで 追えます。"]},
