@@ -78,6 +78,8 @@
 [/^きょうは「(.+)」が気になるな。いっしょに読もう\?$/,function(m,t){ var x=t(m[1]); return /[\u3040-\u30ff\u3400-\u9fff]/.test(x)?null:'I\'m curious about "'+x+'" today. Shall we read it together?'; }],
 [/^(.+)には$/,function(m,t){ var x=t(m[1]); return x===m[1]||/[\u3040-\u30ff\u3400-\u9fff]/.test(x)?null:"For: "+x; }],
 [/^(\d+)コマ目:[\s\S]+$/,function(m){ return "Panel "+m[1]; }],
+[/^このくわしい記事の出典:([\s\S]+)$/,function(m,t){ var v=t(m[1]); return "Sources for this in-depth article: "+v; }],
+[/^単位:([^。]+)(?:。([\s\S]*))?$/,function(m,t){ var U={"点":"points","センチ":"cm","か月":"months","兆円":"trillion yen","億円":"100 million yen","万件":"x10,000 records","%":"%","人":"people","件":"cases","円":"yen"}; var u=U[m[1]]||t(m[1]); var n=m[2]?t(m[2]):""; return "Unit: "+u+(n?". "+n:""); }],
 [/^([^()]+)、こんにちは!$/,function(m){ return m[1].replace(/さん$/,"")+", hello!"; }],
 [/^、こんにちは!$/,function(){ return ", hello!"; }]
 
