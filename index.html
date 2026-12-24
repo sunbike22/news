@@ -3748,7 +3748,7 @@ function nvOutsLine(outs,n){ if(!outs||!outs.length) return ""; const k=new Map(
   return `<p class="ex-p" style="margin:0 0 6px"><b>${outs.length}か所</b>が 伝えています(${esc(parts.join("・"))})。${n.ok&&k.size>=2?"種類の ちがう ところでも、同じ 内容でした。":""}</p>`; }
 /* 📚 くわしい記事(detail.js)。サイト更新のとき、確かめた 事実だけで 書く */
 let DX_P=null; function detailOf(n){ if(!DX_P) DX_P=loadScript("detail.js?v="+encodeURIComponent(String(D.updated||"").slice(0,16))).catch(()=>{}); return DX_P.then(()=>{ const M=window.NEWS_DETAIL||{}; return M[n.d+"|"+n.h]||null; }); }
-function dxT(s){ return isEN()?esc(TR(s)):kn(esc(s)); }
+function dxT(s){ s=String(s==null?"":s); if(isEN()) return esc(TR(s.replace(/\*\*/g,""))); return kn(esc(s)).replace(/\*\*(.+?)\*\*/g,'<mark class="hl">$1</mark>'); }
 function dxHTML(dt){ if(!dt) return ""; const B=[]; const ul=a=>`<ul class="us">${a.map(x=>`<li>${dxT(x)}</li>`).join("")}</ul>`;
   if(dt.pts&&dt.pts.length) B.push(`<div class="blk"><h3>🔑 ここが 大事</h3><ol class="nv-steps">${dt.pts.map(x=>`<li>${dxT(x)}</li>`).join("")}</ol></div>`);
   if(dt.nums&&dt.nums.length) B.push(`<div class="blk"><h3>🔢 数字で見る</h3><table class="dx-tbl"><tbody>${dt.nums.map(r=>`<tr><th>${dxT(r[0])}</th><td>${dxT(r[1])}${r[2]?`<br><span class="hint">${dxT(r[2])}</span>`:""}</td></tr>`).join("")}</tbody></table></div>`);
