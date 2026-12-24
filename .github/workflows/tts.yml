@@ -1,11 +1,12 @@
 name: 読み上げの声を作る
 # サイトのデータ(data.js・yomi.js・index.html)が変わったら、読み上げる文を音声ファイル(mp3)にして audio ブランチの tts/ に置く。
 # 🐣 VOICEVOX(ずんだもん): 無料・キー不要(この中で動かす)。 🎙️ Google Cloud Text-to-Speech: Secrets の GOOGLE_TTS_KEY があるときだけ。
+# 🎙️ 英語: Kokoro-82M(重みは Apache License 2.0・無料・キー不要。この中で動かす)。文は ?lang=en で開いたアプリの ttsPlan。
 # audio ブランチはいつも1コミットだけに上書きする(main の履歴をふくらませない)。アプリは raw.githubusercontent.com から読む。
 on:
   push:
     branches: [main]
-    paths: ["data.js", "yomi.js", "index.html", "tools/tts/**", ".github/workflows/tts.yml"]
+    paths: ["data.js", "yomi.js", "index.html", "i18n-en.js", "i18n-data-en.js", "tools/tts/**", ".github/workflows/tts.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -38,13 +39,21 @@ jobs:
           cd /tmp && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.47.2 >/dev/null && npx playwright install --with-deps chromium >/dev/null
           cd "$GITHUB_WORKSPACE" && (python3 -m http.server 8766 >/dev/null 2>&1 &) && sleep 2
           NODE_PATH=/tmp/node_modules node tools/tts/plan.js http://localhost:8766/ /tmp/plan.json
+          NODE_PATH=/tmp/node_modules node tools/tts/plan.js "http://localhost:8766/?lang=en" /tmp/plan_en.json || echo "[]" > /tmp/plan_en.json
+      - name: 英語の声(Kokoro-82M・Apache License 2.0・キー不要)を入れる
+        continue-on-error: true
+        run: |
+          pip install -q kokoro-onnx==0.6.1 soundfile
+          mkdir -p /tmp/kokoro && cd /tmp/kokoro
+          B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          curl -sfL --retry 3 -o model.onnx $B/kokoro-v1.0.onnx && curl -sfL --retry 3 -o voices.bin $B/voices-v1.0.bin && ls -la
       - name: VOICEVOX の準備を待つ
         run: |
           for i in $(seq 1 90); do curl -sf http://127.0.0.1:50021/version && break; sleep 2; done; echo
       - name: 声を作る
         env:
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
-        run: python3 tools/tts/make.py /tmp/plan.json /tmp/prev /tmp/out
+        run: python3 tools/tts/make.py /tmp/plan.json /tmp/prev /tmp/out /tmp/plan_en.json
       - name: audio ブランチに置く(いつも1コミットだけ)
         run: |
           cd /tmp/out

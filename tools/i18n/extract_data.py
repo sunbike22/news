@@ -16,17 +16,21 @@ const put=(k,v)=>{ const s=S(v); if(s){ (O[k]=O[k]||[]).push(s); } };
 Object.values(D.explainers||{}).forEach(e=>{ ["name","now","min","sum"].forEach(k=>put("exhead",e[k]));
   (e.cast||[]).forEach(c=>{ put("exhead",c[1]); put("exhead",c[2]); });
   ["more","faq","timeline","us","next","why"].forEach(k=>{ const v=e[k]; if(Array.isArray(v)) v.forEach(x=>{ if(typeof x==="string") put("exbody",x); else if(x&&typeof x==="object") Object.values(x).forEach(y=>put("exbody",y)); }); else if(typeof v==="string") put("exbody",v); });
+  put("exbody",e.kid); (e.flow||[]).forEach(f=>{ put("exbody",f.t); put("exbody",f.s); put("exbody",f.via); });
   if(e.manga){ put("exbody",e.manga.t); put("exbody",e.manga.sum); (e.manga.p||[]).forEach(pp=>{ put("exbody",pp.h); put("exbody",pp.cap); put("exbody",pp.big); (pp.l||[]).forEach(l=>put("exbody",l[2])); }); } });
 (D.corrections||[]).forEach(c=>{ if(Array.isArray(c)) c.forEach(x=>put("corr",x)); else if(c&&typeof c==="object") Object.values(c).forEach(x=>put("corr",x)); });
 (D.news||[]).forEach(r=>{ put("news",r[3]); });
+const c2={window:{}};vm.createContext(c2);const rd=f=>{try{vm.runInContext(fs.readFileSync(process.argv[3].replace('data.js',f),'utf8'),c2)}catch(e){}};rd('brief.js');rd('picks.js');
+Object.entries(c2.window.NEWS_BRIEF||{}).sort((a,b)=>a[0]<b[0]?1:-1).forEach(([k,v])=>put('brief',v));
+const P=c2.window.NEWS_PICKS;if(P){ [P.label,P.next].forEach(v=>put('picks',v)); [P.g,P.t].forEach(G=>Object.values(G||{}).forEach(x=>{ put('picks',x.ttl); (x.items||[]).forEach(i=>['k','n','d','t'].forEach(q=>put('picks',i[q]))); })); }
 console.log(JSON.stringify(O));'''
 io.open('/tmp/_ex.js','w').write(js)
 o=subprocess.run(['node','/tmp/_ex.js','--',os.path.join(root,'data.js')],capture_output=True,text=True)
 if o.returncode: print(o.stderr[:500]); sys.exit(1)
 O=json.loads(o.stdout)
 done=set()
-p=os.path.join(d,'data-en.tsv')
-if os.path.exists(p):
+for p in [os.path.join(d,'data-en.tsv'),os.path.join(d,'brief-en.tsv')]:
+  if os.path.exists(p):
     for ln in io.open(p,encoding='utf-8'):
         if '\t' in ln and not ln.startswith('# '): done.add(re.sub(r'\s+','',ln.split('\t')[0]))
 todo={}

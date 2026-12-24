@@ -2860,3 +2860,600 @@ Android:右上の「︙」→「ホーム画面に追加」→「追加」。	An
 🎡大きい物としまのひょうか:かんらんしゃ・サーカス・おしろ・火山は#×#マス(しまを#×#マスにひろげてから)、ジェットコースター・スタジアムは#×#マス(#×#マスから)、学校・げきじょう・にじは#×#、としょかん・タワー・きしゃ・メリーゴーランド・ロケットは#×#マス。大きな物を#つ作るにも、しまをひろげて場所をあけるひつようがあります。押したマスが左上になり、平らで(高さが同じ)・水やほかの物がない所にだけ置けます。置けないときは理由が出ます。「☰メニュー」の「🔎しまのひょうか」に、にぎわいのうちわけ・あいているマス・住人(家の数だけ住めます。家=#・にわつきの家=#・テント/かまくら=#・おしろ=#)・くふうボーナス(家が道にめんしている/家のとなりに木か花/おみせやしせつが道ぞい/道ぞいのがいとう・ベンチ/ふんすいのまわりが公園)が出ます。できていないくふうにはヒントが出ます。	🎡 Big builds and the island report: the Ferris wheel, the circus, the castle and the volcano are # × # squares (once the island is # × #); the roller coaster and the stadium are # × # (from # × #); the school, the theater and the rainbow are # × #; the library, the tower, the train, the carousel and the rocket are # × #. Even one big build may mean expanding the island to make room. The square you tap becomes the top left corner, and it can only go where the ground is flat — all at the same height — with no water and nothing else in the way. If it won't fit, you are told why. "🔎 Island report" in the "☰ Menu" breaks down the liveliness score, the free squares, the villagers (one home each: house #, house with a garden #, tent or igloo #, castle #) and the planning bonuses: a house facing a road, a tree or flower next to a house, a shop or facility on a road, a street lamp or bench along a road, and a park around the fountain. Any bonus you haven't earned comes with a hint.
 🛍️しまの物の買い方:下のならびで物を押すと、上の行に「🌰◯こで#こ買う」が出ます。買うともちものに#こ入り、マスを押すと置けます。置けるのは買った数だけ。もう#こ置きたいときはもう#こ買います。「🧰どうぐ」の🧽けすでどかすともちものにもどり、別の場所に置き直せます(どんぐりはもどりません・物はなくなりません)。もちものは「☰メニュー」のいちばん上で見られます。どんぐりが足りないときは「⛏️あつめる」のざいりょう(値段の半分の数)でも作れます。	🛍️ Buying things for the island: tap an item in the row at the bottom and the line above shows "Buy one for 🌰 ◯". Buying puts one in your bag, and tapping a square places it. You can place only as many as you have bought, so a second one means buying a second one. Removing it with 🧽 Erase under "🧰 Tools" puts it back in your bag to place somewhere else — you don't get the acorns back, but the item is never lost. Your bag is at the top of the "☰ Menu". When you are short of acorns, you can build it from materials gathered with "⛏️ Gather" instead, for half the price.
 …日経平均・円・原油のグラフと、くらしの便利。	… graphs of the Nikkei average, the yen and crude oil, plus everyday know-how.
+# 2026-12-24 しまの新しい品・住人のひとこと・少しずつ売る おみせ・英語の読み上げ
+明日の東京	Tokyo tomorrow
+明日の{P}	{P} tomorrow
+やさしい版	Easy version
+来年度の国の予算案	Japan's budget plan for next fiscal year
+日本に住む#人あたりにすると	Per person living in Japan
+#人あたりにすると	Per person
+人口#億#万人で割った計算上の目安	a rough figure: divided by a population of # hundred million and # ten-thousand
+(人口#億#万人で割った計算上の目安)	(a rough figure, divided by Japan's population)
+約#円	about # yen
+#兆円	# trillion yen
+#月延長	# months longer
+復帰	Return
+死去	Death
+中止	Canceled
+米中	U.S.-China
+予算案	Budget plan
+窓	Window
+外は🌇	🌇 outside
+窓(外は🌇)	Window (🌇 outside)
+ことばで世界一周で#語おぼえる	Learn # words in Around the World in Words
+したいことでさがす	Find by what you want to do
+ことばでさがす	Find by word
+しまをつくる	Build the island
+しまをひろげる	Expand the island
+はたけでやさいをそだてる	Grow vegetables in a field
+📍しまのおみせの「きほんの品」で「はたけ」を買って置く→「👀見る」で押す/しまのページの「🌾はたけ」	📍 Buy a "field" from "Basic goods" at the island shop and place it → tap it in "👀 Look" / "🌾 Field" on the island page
+✨約#種類の中から、毎日#こ+夕方の市#こ。どれも数は少しだけで、あしたは入れかわります。前に買った物は#日#ことりよせできます。買った物は🎒もちものから置きます	✨ From about # kinds, # a day plus # at the evening market. Only a few of each, and they all change tomorrow. Things you bought before can be ordered, # day # item. Place what you buy from 🎒 your bag
+ごはんをあげる	Feed your pet
+🐿️くるみ「いらっしゃい!いろんな物を少しずつしいれてるよ。あしたはぜんぶ入れかわるからね」	🐿️ Kurumi: "Welcome! I stock a little of everything. It all changes tomorrow."
+うりきれても、またべつの日に出ます。	Sold-out goods come back on another day.
+🛍️きょうの品(少しだけ)	🛍️ Today's goods (just a few)
+✨めだま品	✨ Special price
+のこり	Left:
+うりきれ	Sold out
+🌆夕方の市(午後#時から)	🌆 Evening market (from # p.m.)
+午後#時になると、品が#つふえます。	At # p.m., # more goods arrive.
+🌳きほんの品(毎日少しずつ)	🌳 Basic goods (a few every day)
+📒とりよせ(前に買った物・#日#こ)	📒 Order (things you bought before, # item a day)
+前に買った物を、ここからたのめるようになります。	Things you have bought before can be ordered here.
+たのむと、あしたとどきます。	Order now and it arrives tomorrow.
+📦とりよせる	📦 Order
+📦とりよせは#日#こです。あしたとどいてから、つぎをたのめます	📦 One order a day. You can order again after tomorrow's delivery
+まちのしんだん	Town check-up
+たねをまいてそだてる	Sow seeds and grow them
+はたけを作る(しまのおみせの「きほんの品」にあります)	Make a field (it's in "Basic goods" at the island shop)
+おみせまで道がないと、にもつをはこぶのがたいへん	With no road to the shop, carrying things is hard work
+はたけは「🛒しまのおみせ」の「きほんの品」で買えます(🌰#)。しまに置いてたねをまき、	You can buy a field in "Basic goods" at the 🛒 island shop (🌰 #). Place it, sow seeds, and
+よくわらう	Laughs a lot
+にぎわい	Liveliness
+きょう気になった見出しはこれ。みんなはもう読んだかな?	This headline caught my eye today. Has everyone read it yet?
+ドイツ語の「ありがとう」はダンケ!	"Thank you" in German is danke!
+めずらしいさかながかかりやすくなる	Rare fish bite more often
+たのむ	Ask
+としょかんのおてつだい	Helping at the library
+つりのあんない	Fishing guide
+たからさがし	Treasure hunt
+いつでも	Any time
+キャンドル	Candle
+パレット	Palette
+きょうはまだだれも来ていません。お客さんは気まぐれです。	No one has come yet today. Visitors come when they feel like it.
+ヒント:雨の日に…	Hint: on a rainy day...
+ヒント:雨の日に開くと…	Hint: open the app on a rainy day...
+宮城県沖	Off Miyagi Prefecture
+神奈川県東部	Eastern Kanagawa Prefecture
+熊本県熊本地方	Kumamoto area, Kumamoto Prefecture
+茨城県沖	Off Ibaraki Prefecture
+トカラ列島近海	Near the Tokara Islands
+福島県会津	Aizu, Fukushima Prefecture
+茨城県南部	Southern Ibaraki Prefecture
+鳥島近海	Near Torishima Island
+📅予定と予測	📅 Plans and predictions
+だれに関係しそう?	Who might this affect?
+見出しのことばからの目安です。	A rough guess from the words in the headline.
+だれかに知らせたほうがいい話かな?	Is this something you should tell someone about?
+このニュースにはたしかめはありません(つらいできごとは問題にしません)。	There is no check question for this news (we do not make quizzes out of painful events).
+「{P}」はわかった#本・🥉まであと#本	{P}: # understood, # more to 🥉
+きょうのまとめ(ニュース#より)	Today's summary (from the top #)
+ふりがな	Furigana
+おなかすいた〜。クイズに正解すると、ごはん(🍙)がもらえるよ!	I'm hungry~ Answer quiz questions right to get food (🍙)!
+できることがあります	Things you can do now
+きょうのしつもん	Today's question
+おやつ	Snack
+きょうのおねがい	Today's wish
+むずかしいことばを#つ調べてほしいな	Please look up # hard word for me
+ことばへ	To the words
+茶トラ	Orange tabby
+赤茶	Reddish brown
+はいいろ	Gray
+くろ	Black
+ひよこ	Chick
+わかば	Young leaf
+もよう	Pattern
+ぶち	Patches
+てんてん	Dots
+きらきら	Sparkly
+つぶら	Round
+ほっぺ	Cheeks
+たねをまく	Sow seeds
+まだ	Not yet
+はじめまして	Nice to meet you
+しまのおねがいをかなえる	Grant the island's wish
+税金	Taxes
+平和	Peace
+和平	Peace
+避難	Evacuation
+値上げ	Price rise
+ありがとう	Thank you
+食べ物	Food
+きょうの世の中は「くもり」	The world today is "cloudy"
+あらし・#件	Stormy: #
+晴れ時々くもり・#件	Sunny, sometimes cloudy: #
+ジャンルは「経済」	The category is "Economy"
+バヌアツ	Vanuatu
+パプアニューギニア	Papua New Guinea
+予想	Predict
+あなたも	You can also
+しげみ	Bush
+とりい	Torii gate
+かまくら	Igloo
+もみじ	Maple tree
+りんごの木	Apple tree
+みかんの木	Mandarin tree
+たけ	Bamboo
+バラ	Rose
+ハイビスカス	Hibiscus
+クローバー	Clover
+かいがら	Seashell
+ほうせきのいわ	Gem rock
+木ばこ	Wooden crates
+たる	Barrels
+みちしるべ	Signpost
+かざぐるま	Pinwheel
+ちょうちん	Paper lanterns
+パラソル	Beach parasol
+ピクニックシート	Picnic blanket
+おちゃのテーブル	Tea table
+でんわボックス	Phone box
+じてんしゃ	Bicycle
+こいのぼり	Carp streamers
+たいこ	Drum
+ピアノ	Piano
+トロフィー	Trophy
+キャンディの木	Candy tree
+大きなケーキ	Big cake
+クリスマスツリー	Christmas tree
+かぼちゃのランプ	Pumpkin lamp
+プレゼントの山	Pile of presents
+かどまつ	New Year pine decoration
+すなば	Sandbox
+ビニールプール	Paddling pool
+ロボット	Robot
+きょうりゅうの像	Dinosaur statue
+まるたごや	Log cabin
+ふうしゃごや	Windmill
+とうだい	Lighthouse
+おんしつ	Greenhouse
+カフェ	Café
+パンや	Bakery
+ラーメンのやたい	Ramen stall
+ききゅう	Hot-air balloon
+ユーフォー	UFO
+ゴーカート	Go-kart
+押すとたねまき・水やり・しゅうかく。住人も水をやりに来ます	Tap to sow, water and harvest. Villagers come to water it too
+おおきくなあれ	Grow, grow!
+いいつちだね	Good soil!
+はたけのせわはたのしいよ。めが出るとうれしいんだ	Looking after the field is fun. I love it when a sprout comes up
+とれたてのやさいはおいしいよね	Fresh vegetables taste so good
+押すと葉っぱがおちます。住人はこかげでひとやすみ	Tap and leaves fall. Villagers rest in the shade
+すずしい〜	So cool~
+いいこかげ	Nice shade
+この木のこかげ、おひるねにちょうどいいんだ	The shade of this tree is just right for a nap
+葉っぱの音をきくとおちつくよ	The sound of leaves calms me down
+押すと葉っぱがぱらぱらおちます	Tap and needles patter down
+いいにおい	Smells nice
+ちくちく!	Prickly!
+もみの木のにおいがすきなんだ	I love the smell of fir trees
+冬になったらかざりをつけたいな	I want to decorate it in winter
+押すと大きな葉がゆれます	Tap and the big leaves sway
+南のしま!	Island life!
+ゆらゆら〜	Sway, sway~
+ヤシの木の下にいると、海に来た気分	Under a palm tree I feel like I'm at the beach
+葉っぱが大きくてひかげがひろいよ	Big leaves make lots of shade
+住人がかくれんぼをします	Villagers play hide-and-seek
+ばあ!	Boo!
+みーつけた	Found you
+かくれんぼはしげみがいちばん	Bushes are the best for hide-and-seek
+ここにいると見つからないんだよ	No one can find me here
+押すと花びらがまいます。住人が水をやりに来ます	Tap and petals dance. Villagers come to water it
+きれい!	Pretty!
+いいかおり	Smells lovely
+花がさくとしまが明るくなるね	Flowers brighten up the island
+まいにち水をあげてるんだ	I water them every day
+押すとぐんとのびをします	Tap and it stretches up tall
+おっきい!	So tall!
+おひさまみたい	Like the sun
+ひまわりはせが高くていいなあ	I wish I were as tall as a sunflower
+たねができるのがたのしみ	I can't wait for the seeds
+住人が水やりをします	Villagers water it
+水やり〜	Watering~
+さいたさいた	In bloom!
+花だんの手入れはたのしいよ	Gardening is fun
+どの色の花がすき?	Which color do you like?
+さわるとちくっとします	Touch it and it pricks
+いてっ!	Ouch!
+ちくちく…	Prickly...
+サボテンにさわったらいたかった…	I touched the cactus and it hurt...
+とげがあるけど花はかわいいんだ	It has spines, but the flower is cute
+住人がかさの上でぽよんとはねます	Villagers bounce on the cap
+ぽよーん!	Boing!
+もういっかい!	Once more!
+きのこのかさはぽよぽよするんだ	Mushroom caps are so bouncy
+はねるとたのしいよ	Bouncing is fun
+住人がのぼってけしきを見ます	Villagers climb up to see the view
+いいながめ	Nice view
+のぼれた!	I made it!
+いわの上は見はらしがいいんだ	You can see far from the top of the rock
+ここからしまがよく見えるよ	You can see the whole island from here
+日があたるときらっと光ります	It glints in the sun
+つめたそう	Looks cold
+きらきら!	Sparkly!
+こおりの山、すきとおってきれい	The ice mountain is so clear and pretty
+夏でもとけないのかな	I wonder if it stays frozen in summer
+住人が雪玉あそびをします	Villagers have a snowball fight
+それっ!	Take that!
+つめたい!	So cold!
+ゆきだるまのぼうし、にあってるよね	That hat suits the snowman
+雪玉なげ、たのしいよ	Throwing snowballs is fun
+押すと火の粉があがります。夕方から住人があたりに来ます	Tap and sparks fly. Villagers come to warm up from evening
+あったか〜	So warm~
+ぱちぱち…	Crackle...
+たき火を見てるとねむくなるね	Watching a campfire makes me sleepy
+夜はここにみんながあつまるんだ	Everyone gathers here at night
+押すとふんかします(作りものなのであんぜんです)	Tap and it erupts (it's a model, so it's safe)
+どーん!	Boom!
+けむりだ!	Smoke!
+火山のけむり、きょうは多いね	There's a lot of smoke today
+ふんかの音にびっくりしたよ	The eruption made me jump
+押すときらきら光ります	Tap and it sparkles
+わあ、にじ!	Wow, a rainbow!
+くぐれた!	I went under!
+にじの下をくぐるといいことがあるんだって	They say walking under a rainbow brings good luck
+七色ぜんぶ見えた?	Did you see all seven colors?
+ただいま〜	I'm home~
+おうちさいこう	Home sweet home
+うちがいちばんおちつくよ	Home is where I relax the most
+こんどあそびに来てね	Come and visit me sometime
+にわの手入れ	Garden time
+にわの花がじまんなんだ	I'm proud of my garden flowers
+にわでおちゃをのむのがすき	I like having tea in the garden
+キャンプ!	Camping!
+ねぶくろ〜	Sleeping bag~
+テントでねるとわくわくするね	Sleeping in a tent is exciting
+ほしがよく見えるんだよ	You can see the stars so well
+中はあったか	Warm inside
+ゆきのおうち	Snow house
+かまくらの中はいがいとあったかいよ	It's surprisingly warm inside an igloo
+中でおもちをやきたいな	I want to toast rice cakes in here
+水の上なら、押すと少し走ってもどります。住人も乗ります	On water, tap and it sails a little way and back. Villagers ride too
+しゅっぱーつ!	Set sail!
+かぜがきもちいい	Nice breeze
+ヨットに乗るとかぜがきもちいいんだ	The breeze feels great on the boat
+いつかとおくの島まで行ってみたいな	I want to sail to a faraway island someday
+岸と岸をつなぎます。住人がわたり、上からさかなを見ます	It joins two shores. Villagers cross it and watch the fish
+さかないた!	A fish!
+わたれるよ	We can cross
+はしの上からさかなが見えるんだ	You can see fish from the bridge
+はしができてむこうへ行きやすくなったね	Now it's easy to get to the other side
+押すとさかながはねます	Tap and a fish jumps
+つれた!	Got one!
+まだかな…	Not yet...
+きょうは大きいのがつれそう	I feel like I'll catch a big one today
+じっとまつのがコツなんだ	The trick is to wait quietly
+押すとかたかたゆれます	Tap and it rattles
+押すと大きくはためきます	Tap and it waves hard
+はたがゆれてる	It's waving
+かぜつよいね	Windy today
+はたを見るとかぜのむきがわかるよ	A flag tells you which way the wind blows
+しまのしるしになるね	It's the sign of our island
+夕方から明かりがつきます。押すとぱっと光ります	It lights up from evening. Tap and it flashes
+あかるいね	So bright
+夜もあんしん	Safe at night
+がいとうがあると夜道もこわくないね	With street lamps the night road isn't scary
+明かりの下で本を読むのがすき	I like reading under the light
+住人がすわってひとやすみします	Villagers sit and rest
+よいしょ	Phew
+ひとやすみ〜	Break time~
+ここにすわるとしまがよく見えるんだ	You can see the island well from here
+ベンチでおしゃべりするのがすき	I like chatting on the bench
+押すとふたがあきます。住人がごみをすてて、しまをきれいにします	Tap and the lid opens. Villagers throw away trash and keep the island clean
+ぽいっ	Toss!
+きれいにしよう	Keep it clean
+ごみはごみばこへ。しまをきれいにね	Trash goes in the bin. Let's keep the island clean
+おちてたごみをひろってきたよ	I picked up some trash
+住人が手紙を出しに来ます	Villagers come to mail letters
+とどけ〜	Fly, letter!
+手紙出したよ	Letter sent
+とおくの友だちに手紙を書いたんだ	I wrote to a friend far away
+へんじが来るのがたのしみ	I can't wait for the reply
+押すとのみものが出てきます。住人も買いに来ます	Tap and a drink comes out. Villagers buy one too
+ぷはー!	Ahh!
+あるいたあとの一本はおいしいね	A drink after a walk tastes great
+どれにしようかいつもまようんだ	I can never decide which one
+はりは本当の時間に合わせてうごきます	The hands show the real time
+もうこんな時間	That late already?
+まちあわせ!	Meet you here!
+とけい台の下でまちあわせしてるんだ	I'm meeting someone under the clock
+このとけい、ちゃんと合ってるよ	This clock is always right
+ひるまは鳥がとまります。押すととびたちます	Birds perch on it by day. Tap and they fly off
+りっぱだなあ	How grand
+まねっこ!	Copycat!
+このどうぞう、だれなんだろうね	I wonder who this statue is
+おなじポーズ、できるかな	Can I do the same pose?
+住人がおじぎをしてくぐります	Villagers bow and pass through
+ぺこり	Bow
+おねがい…	A wish...
+しまのみんながげんきでいますように	May everyone on the island stay well
+くぐるとせすじがのびるね	Passing through makes me stand up straight
+住人がおしらせを読みに来ます	Villagers come to read the notices
+ふむふむ	Hmm, hmm
+おしらせだ	A notice!
+けいじばんはまいにち見てるよ	I check the noticeboard every day
+あたらしいおしらせ、読んだ?	Did you read the new notice?
+住人が水あそびをします	Villagers play in the water
+つめたーい	So cold~
+ふんすいのそばはすずしいね	It's cool by the fountain
+水の音をきくとほっとするよ	The sound of water relaxes me
+かいもの〜	Shopping~
+いいのあった	Found a good one
+きょうの品ぞろえ、もう見た?	Have you seen today's goods yet?
+おみせをのぞくのがにっかなんだ	Looking in the shop is my daily habit
+とれたて!	Fresh!
+おいしそう	Looks tasty
+いちばのくだものはあまいよ	The fruit at the market is sweet
+きょうは何を買おうかな	What shall I buy today?
+しーっ…	Shh...
+おもしろい本	Fun book
+としょかんはしずかですき	I like the library because it's quiet
+読みたい本がたくさんあるんだ	There are so many books I want to read
+べんきょう!	Study time!
+はーい!	Here!
+学校であたらしいことばをおぼえたよ	I learned a new word at school
+チャイムがなるとわくわくする	I get excited when the bell rings
+すごい…	Wow...
+むかしのもの	Old things
+はくぶつかんは見るものがいっぱい	There's so much to see at the museum
+お気に入りのてんじがあるんだ	I have a favorite exhibit
+はくしゅ!	Clap clap!
+いいおしばい	Great play
+きょうのおしばい、よかったなあ	Today's play was wonderful
+ぶたいに立ってみたいな	I want to stand on the stage
+たかーい!	So high!
+とおくまで見える	I can see far
+タワーの上からしまがぜんぶ見えたよ	I saw the whole island from the tower
+夜の明かりがきれいなんだ	The night lights are beautiful
+ほしが見えた	I saw a star
+のぞいてみよう	Let me look
+天文台でわっかのあるほしを見たよ	I saw a planet with rings
+夜がまちどおしいな	I can't wait for night
+わくわく!	So exciting!
+すごいわざ!	Amazing!
+サーカスのつなわたり、どきどきした	The tightrope walk made my heart race
+こんどはいちばん前で見たいな	Next time I want to sit in front
+がんばれー!	Go, go!
+ゴール!	Goal!
+しあいのおうえんは声がかれるね	Cheering at a match makes you lose your voice
+スタジアムは広くてきもちいい	The stadium is big and feels great
+りっぱ!	Grand!
+おうさま気分	I feel royal
+おしろのとうから見るけしきはさいこう	The view from the castle tower is the best
+おしろにすめるなんてゆめみたい	Living in a castle is like a dream
+せんろをぐるぐる走ります。押すときてきをならして速くなります。住人も乗ります	It runs round and round. Tap and it whistles and speeds up. Villagers ride too
+しゅっぱつしんこう	All aboard!
+ぽっぽー!	Choo-choo!
+きしゃに乗るとけしきがながれていくね	The view rolls by when you ride the train
+うんてんしゅになってみたいな	I want to be a train driver
+住人が乗ります。押すと少しの間速く回ります	Villagers ride it. Tap and it spins faster for a while
+たかいたかい	Up, up!
+いいながめ!	Nice view!
+てっぺんから海が見えたよ	I saw the sea from the top
+ゆっくり回るのがいいんだ	I like that it turns slowly
+ぐるぐる〜	Round and round~
+もう#しゅう!	One more turn!
+どのうまに乗るかまよっちゃう	I can't decide which horse to ride
+音楽に合わせて回るのがたのしい	It's fun to turn with the music
+コースを走りつづけます。住人も乗ります。押すとスピードアップ	It keeps running around the track. Villagers ride too. Tap to speed up
+きゃー!	Eeek!
+さかをおりるときがいちばんこわい	Going down the slope is the scariest part
+こわいけどまた乗りたくなるんだ	It's scary, but I want to ride again
+押すと打ち上がって、しばらくするともどってきます	Tap and it lifts off, then comes back after a while
+#、#、#…	#, #, #...
+とんだ!	It flew!
+ロケットはどこまでとぶんだろう	How far do rockets fly?
+うちゅうに行ってみたいなあ	I want to go to space
+押すと花びらがまいます	Tap and petals dance
+おはなみ!	Flower viewing!
+ひらひら〜	Flutter~
+さくらの下でおべんとうを食べたいな	I want to eat lunch under the cherry blossoms
+花びらをつかまえられた?	Did you catch a petal?
+押すと赤い葉がおちます	Tap and red leaves fall
+まっかだね	So red
+ひらり	Flutter
+もみじの葉は手の形みたい	Maple leaves look like little hands
+赤い葉をひろってしおりにするんだ	I'll make a bookmark from a red leaf
+押すと木がゆれます	Tap and the tree shakes
+あまそう!	Looks sweet!
+まだかな	Not ready?
+りんごが赤くなるのをまってるんだ	I'm waiting for the apples to turn red
+この木のりんごはあまいにおいがするよ	The apples on this tree smell sweet
+すっぱい?	Sour?
+ころころ	Roll, roll
+みかんはこたつで食べるのがいちばん	Mandarins taste best at a warm table
+皮をむくのがとくいなんだ	I'm good at peeling them
+押すとさらさらゆれます	Tap and it rustles
+さらさら	Rustle
+まっすぐ!	So straight!
+たけはのびるのが早いんだって	They say bamboo grows fast
+風の音がきもちいいね	The sound of the wind feels nice
+住人が水をやりに来ます	Villagers come to water it
+とげにちゅうい	Mind the thorns
+バラはとげがあるからそっとね	Roses have thorns, so be gentle
+赤い花がいちばんすき	I like red ones best
+南の花!	Tropical!
+あざやか!	So vivid!
+この花を見ると夏のきぶん	This flower makes me feel like summer
+かみにかざったらにあうかな	Would it look good in my hair?
+住人が四つ葉をさがします	Villagers look for a four-leaf clover
+四つ葉は?	Four leaves?
+みつけた!	Found it!
+四つ葉を見つけるといいことがあるんだって	They say a four-leaf clover brings luck
+三つ葉ばっかりだ…	They all have three leaves...
+住人が耳をあてに来ます	Villagers come to listen to it
+海の音…	The sea...
+ざざーん	Whoosh
+耳をあてると海の音がするよ	Put your ear to it and you hear the sea
+大きなかいがらだね	It's a big shell
+きらきら光る石です	Stones that sparkle
+ほんもの?	Is it real?
+夜に見るともっときれいなんだ	It's even prettier at night
+しまのたからものだね	It's the island's treasure
+住人がのぼって遊びます	Villagers climb on it to play
+中みはなに?	What's inside?
+中に何が入ってるのかな	I wonder what's inside
+木のにおいがするよ	It smells of wood
+みつかった	Caught!
+たるのうしろはかくれやすいんだ	It's easy to hide behind a barrel
+ころがしたらたのしそう	It would be fun to roll it
+住人が行き先をたしかめます	Villagers check the way
+こっちかな	This way?
+あっち!	That way!
+みちしるべがあるとまよわないね	With a signpost you won't get lost
+どっちに行こうかな	Which way shall I go?
+くるくる回りつづけます。押すと速く回ります	It keeps spinning. Tap to spin it faster
+くるくる!	Spin, spin!
+ふーっ	Whoo
+風が強い日はよく回るんだ	It spins well on windy days
+ずっと見ていられるね	I could watch it forever
+夕方から明かりがつきます	It lights up from evening
+おまつり!	Festival!
+ちょうちんを見るとおまつりのきぶん	Lanterns make me feel like a festival
+夜の赤い明かりがすき	I like the red light at night
+住人がひかげで休みます	Villagers rest in the shade
+ひと休み	Break time
+すずしい	Nice and cool
+パラソルの下はひるねにちょうどいい	Under the parasol is just right for a nap
+海を見ながら休みたいな	I want to rest while looking at the sea
+住人がおべんとうをひろげます	Villagers spread out lunch
+いただきます	Let's eat
+おいしい!	Yummy!
+外で食べるとおいしいね	Food tastes better outside
+おにぎりをもってきたよ	I brought rice balls
+住人がおちゃをのみます	Villagers drink tea
+ほっとする	So relaxing
+おかわり	One more cup
+あたたかいおちゃはいいね	Hot tea is nice
+おかしもあるとうれしいな	Some sweets would be nice too
+住人が電話をかけに来ます	Villagers come to make a call
+もしもし?	Hello?
+はーい	Yes~
+とおくの友だちに電話したんだ	I called a friend far away
+ガラスの中はしずかだよ	It's quiet behind the glass
+住人がポーズをとります	Villagers strike a pose
+ちりんちりん	Ding ding
+しゅっぱつ!	Let's go!
+しまをぐるっと一しゅうしたいな	I want to ride around the whole island
+ヘルメットもわすれずにね	Don't forget your helmet
+風におよぎます。押すと大きくゆれます	They swim in the wind. Tap and they sway hard
+およいでる!	Swimming!
+大きいね	So big
+こいのぼりは空の川をおよいでるんだ	Carp streamers swim in the river of the sky
+青いのがすき	I like the blue one
+住人がドンとたたきます	Villagers give it a bang
+ドン!	Boom!
+カッ!	Clack!
+おまつりの音がするね	It sounds like a festival
+たたくと元気が出るよ	Drumming cheers you up
+住人がひいてみます	Villagers try playing it
+♪	♪
+きれいな音	Lovely sound
+きらきら星ならひけるよ	I can play Twinkle, Twinkle, Little Star
+ピアノの音がしまにひびくね	The piano rings out over the island
+いちばん!	Number one!
+やったー	Hooray
+だれがとったのかな	I wonder who won it
+ぴかぴかにみがいておいたよ	I polished it until it shone
+おかしの国の木です	A tree from the land of sweets
+たべられる?	Can I eat it?
+ぺろっとなめたら木だった…	I licked it, and it was just a tree...
+おかしの国に来たみたい	It's like the land of sweets
+ろうそくの立った大きなケーキです	A big cake with candles
+おめでとう!	Congrats!
+だれの誕生日かな	Whose birthday is it?
+いちごのところがいいな	I want the part with the strawberry
+夜は明かりが光ります	The lights glow at night
+メリークリスマス	Merry Christmas
+てっぺんの星がすき	I like the star on top
+プレゼント、もらえるかな	Will I get a present?
+夕方から目が光ります	Its eyes glow from evening
+にやっ	Grin
+夜に見るとちょっとどきっとするね	It gives me a little start at night
+かぼちゃの顔、だれににてる?	Who does the pumpkin's face look like?
+リボンのついた箱の山です	A pile of boxes with ribbons
+なにかな?	What is it?
+あけたい!	I want to open it!
+中みはひみつなんだって	They say what's inside is a secret
+リボンがかわいいね	The ribbons are cute
+住人がおじぎをします	Villagers bow to it
+あけまして	Happy New Year
+お正月のかざりだよ	It's a New Year decoration
+いい年になりますように	May it be a good year
+住人がすなのお山を作ります	Villagers make sand hills
+トンネル!	A tunnel!
+ぺたぺた	Pat, pat
+お山にトンネルをほったんだ	I dug a tunnel through the hill
+すなのおだんご、いる?	Want a sand dumpling?
+ばしゃばしゃ	Splash!
+プールはさいこうだね	The pool is the best
+水てっぽうで遊びたいな	I want to play with a water gun
+押すとうでがゆれます	Tap and its arms shake
+ピピッ	Beep beep
+ウィーン	Whirr
+ロボットのまねっこ、にてる?	Do I look like the robot?
+夜にそっと動いてたりして	Maybe it moves around at night
+作りもののきょうりゅうです	A model dinosaur
+がおー!	Roar!
+大きい!	So big!
+こわいけどかっこいいね	Scary, but cool
+むかしは本当にいたんだよ	They really lived long ago
+木のにおい	Smells of wood
+まるたごやは木のいいにおいがするよ	A log cabin smells so nice
+だんろのそばがすき	I like being by the fireplace
+くるくる	Spin, spin
+こなひき中	Milling flour
+ふうしゃの羽の音がきもちいいよ	I like the sound of the sails
+風があるとよくはたらくんだ	It works hard when there's wind
+ぴかー	Flash~
+海が見える	I see the sea
+夜は船に光で道を教えるんだ	At night its light shows ships the way
+上から見る海は広いよ	The sea looks wide from the top
+あったかい	So warm
+みどりがいっぱい	So green
+おんしつの中は冬でもあたたかいよ	It's warm in the greenhouse even in winter
+めずらしい葉っぱがあるんだ	There are some rare leaves inside
+ケーキセット	Cake set
+まどのそばのせきがお気に入り	I like the seat by the window
+きょうはケーキにしようかな	Maybe I'll have cake today
+やきたて!	Fresh-baked!
+あさのやきたてがいちばんおいしいよ	Bread fresh from the oven in the morning is the best
+メロンパンがすき	I love melon bread
+住人がラーメンを食べに来ます	Villagers come to eat ramen
+ずるずる	Slurp
+あつあつ!	Piping hot!
+夜のラーメンはとくべつだね	Ramen at night is special
+スープまでのんじゃった	I drank all the soup
+ふわふわうかんでいます	It floats gently
+とびたい!	I want to fly!
+ふわふわ	Floaty
+空からしまを見てみたいな	I want to see the island from the sky
+きょうは風がおだやかだね	The wind is gentle today
+くるくる回ります。押すと速く回ります	It spins round. Tap to spin it faster
+だれかいる?	Anyone there?
+ピカピカ	Flash
+中にだれかのってるのかな	I wonder if someone is inside
+手をふったら光ったよ	I waved and it lit up
+ぶーん!	Vroom!
+レースならまけないよ	I won't lose a race
+赤い車ははやそうだね	The red car looks fast
+🛍️しまのおみせが「少しずつ・いろいろ」に/🎧英語の読み上げ	🛍️ The island shop now sells "a little of everything" / 🎧 Reading aloud in English
+しまのおみせに新しい品が#こふえて、約#種類になりました(さくら・とうだい・カフェ・ユーフォーなど)。	The island shop has # new goods, making about # kinds (cherry trees, a lighthouse, a café, a UFO and more). 
+毎日#こ+午後#時から#こ	# a day, plus # p.m. brings # more
+、どれも数は#〜#こだけ。前の#日に出た物はなるべく出しません。	, with only # to # of each. Goods from the last # days are avoided when possible.
+前に買った物は「📒とりよせ」で#日#こたのめて、つぎの日にとどきます。木や花などの「きほんの品」は毎日少しずつ買えます。	Things you bought before can be ordered with "📒 Order", # day # item, and arrive the next day. "Basic goods" such as trees and flowers are sold a few at a time every day.
+英語表示(English)では、読み上げも	In English mode, reading aloud is now in
+英語の声	an English voice
+になりました。「このサイトについて」「記録の守り方」にも英語のページがあります。	. "About this site" and "How we protect your records" have English pages too.
+#/#〜#は自動の更新が止まっていました。この#日のニュースをあとから足しました(いつもより本数は少なめです)。	Automatic updates stopped from #/# to #. The news for these # days was added later (fewer items than usual).
+こ)	)

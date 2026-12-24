@@ -3,7 +3,7 @@
 const { chromium } = require("playwright");
 const fs = require("fs");
 (async () => {
-  const url = process.argv[2] || "http://localhost:8766/", out = process.argv[3] || "plan.json";
+  const url = process.argv[2] || "http://localhost:8766/", out = process.argv[3] || "plan.json"; // 英語の声は url に ?lang=en を付けて もう1回
   const b = await chromium.launch();
   const pg = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
   await pg.addInitScript(() => { try { localStorage.setItem("nw-onboard", "1"); } catch (_) {} });

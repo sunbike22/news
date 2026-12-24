@@ -33,3 +33,18 @@ except Exception as ex: print('auto skip',ex)
 out='window.NW_I18N_ADD='+json.dumps(dic,ensure_ascii=False,separators=(',',':'))+';try{if(window.NW_I18N&&window.NW_I18N.add)window.NW_I18N.add(window.NW_I18N_ADD);}catch(e){}'
 io.open(os.path.join(d,'..','..','i18n-data-en.js'),'w',encoding='utf-8').write(out)
 print('data entries',len(dic),'bytes',len(out.encode('utf-8')))
+
+# 概要の 英語(brief-en.tsv)→ i18n-brief-en.js。いま brief.js にある(直近14日の)概要だけを 出す=軽くするため
+bp=os.path.join(d,'brief-en.tsv'); bd={}
+if os.path.exists(bp):
+    for ln in io.open(bp,encoding='utf-8'):
+        ln=ln.rstrip('\n')
+        if ln and not ln.startswith('# ') and '\t' in ln:
+            a,e=ln.split('\t',1)
+            if e.strip(): bd[re.sub(r'\s+','',a)]=e
+    js="const v=require('vm'),f=require('fs'),c={window:{}};v.createContext(c);v.runInContext(f.readFileSync(process.argv[1],'utf8'),c);console.log(JSON.stringify(Object.values(c.window.NEWS_BRIEF)))"
+    r=subprocess.run(['node','-e',js,os.path.join(d,'..','..','brief.js')],capture_output=True,text=True)
+    if r.returncode==0:
+        cur={re.sub(r'\s+','',x) for x in json.loads(r.stdout)}; use={k:v for k,v in bd.items() if k in cur}
+        io.open(os.path.join(d,'..','..','i18n-brief-en.js'),'w',encoding='utf-8').write('window.NW_BRIEF_EN='+json.dumps(use,ensure_ascii=False,separators=(',',':'))+';')
+        print('brief en',len(use),'/',len(cur))
