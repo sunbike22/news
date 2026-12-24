@@ -2830,10 +2830,10 @@ function renderToday(){
     ${helloCard()}
     ${vsCard()}
     ${LOOK.off.notes?seasonCard():""}
-    ${personalCards()}
     ${awayCard()}
     ${navigator.onLine===false?'<div class="offline">📴 いまはオフラインです。前に読み込んだ内容を表示しています。</div>':''}
     ${body||'<div class="card"><b>表示する項目がありません</b><div class="hint">着せかえで、見たい項目をオンにしてください。</div></div>'}
+    ${personalCards()}
     ${body?doneCard():""}
     ${ME.days.length>=2?installCard():""}
     ${extHTML}
