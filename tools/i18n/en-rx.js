@@ -1,4 +1,9 @@
 [
+[/^(\d+)時ごろ$/,function(m){ return "around "+m[1]+":00"; }],
+[/^(\d+)時〜(\d+)時ごろ$/,function(m){ return "about "+m[1]+":00–"+m[2]+":00"; }],
+[/^💧?湿度は(\d+)〜(\d+)%$/,function(m){ return "💧 Humidity "+m[1]+"–"+m[2]+"%"; }],
+[/^\(気象庁などの予報モデル・(.+?)(\d+\/\d+)(\d+:\d+)に取得\)$/,function(m,t){ return " (forecast models from JMA and others · "+t(m[1])+" · fetched "+m[2]+" "+m[3]+")"; }],
+[/^(今日|明日|あさって)(のようす)?(\d+\/\d+\(.\))?$/,function(m){ var d={"今日":"Today","明日":"Tomorrow","あさって":"In 2 days"}[m[1]]; if(m[3]) return d+" "+m[3].replace(/\((.)\)/,function(_,w){ return " ("+(WD[w]||w)+")"; }); return m[2]?d+" at a glance":d; }],
 [/^(\d+)\/(\d+)\((.)\)([\s\S]+)$/,function(m,t){ if(m[4]==="更新") return m[1]+"/"+m[2]+" ("+(WD[m[3]]||m[3])+")"; var v=t(m[4]); if(v===m[4]) return null; return m[1]+"/"+m[2]+" ("+(WD[m[3]]||m[3])+") "+v; }],
 [/^(\d+)時$/,function(m){ return m[1]+":00"; }],
 [/^・確度:(高|中|低)・判定日:(\d+)\/(\d+)\((.)\)\(あと(\d+)日\)・いま(.+)$/,function(m){ return "· Confidence: "+({"高":"high","中":"medium","低":"low"}[m[1]])+" · Check date: "+m[2]+"/"+m[3]+" ("+(WD[m[4]]||m[4])+") ("+m[5]+" days left) · now "+m[6]; }],

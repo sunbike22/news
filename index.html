@@ -146,7 +146,7 @@ main{padding-block:18px 32px}
 .wx-ic{font-size:2.6rem;line-height:1}
 .wx-place{font-size:.88rem;color:var(--muted);font-weight:700}
 .wx-sky{font-size:1.2rem;font-weight:800;line-height:1.3}
-.wx-t{text-align:right;line-height:1.1}.wx-t b{display:block;font-size:min(2rem,38px);color:#e5484d}.wx-t span{font-size:1.1rem;color:#3b82f6;font-weight:700}
+.dc{font-style:normal;font-size:.84em;margin-left:1px}.wx-t .dc,.huge .dc{font-size:.6em}.wx-t{text-align:right;line-height:1.1}.wx-t b{display:block;font-size:min(2rem,38px);color:#e5484d}.wx-t span{font-size:1.1rem;color:#3b82f6;font-weight:700}
 .wx-um{font-weight:700;font-size:1.02rem;background:var(--accent-soft);border-radius:10px;padding:6px 10px}
 .wx-kit{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.92rem}
 .wx-kit b{font-weight:800}
@@ -323,7 +323,7 @@ main{padding-block:18px 32px}
 .wx-rain{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch}
 .wx-rain span{display:flex;flex-direction:column;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:2px 10px;min-width:52px}
 .wx-rain small{font-size:.82rem;color:var(--muted)}.wx-rain b{font-size:1rem}
-.wx-rain .wx-wear{flex-direction:row;flex:1;min-width:0;font-size:.9rem;align-items:center}
+.wx-rain span:not(.wx-wear){flex:1}.wx-rain .wx-wear{flex-direction:row;flex:1 0 100%;padding:6px 10px;min-width:0;font-size:.9rem;align-items:center}
 .wx-notes summary{cursor:pointer;font-weight:700;color:var(--ink)}
 .wx-notes .note{margin-top:6px;background:var(--warn-soft);border-radius:10px;padding:8px 10px;font-size:.92rem}
 .wx .qk-open{margin-top:0}
@@ -336,7 +336,7 @@ main{padding-block:18px 32px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .wh .r{color:#8ab4ff}}
 .wxs-day{display:flex;gap:6px;margin:4px 0 8px}
 .wxs-list{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
-.wxs-list .wh{flex:0 0 64px;padding:6px 2px;font-size:.88rem}
+.wxs-list .wh{flex:0 0 max(64px,4.6em);white-space:nowrap;padding:6px 2px;font-size:.88rem}
 .wh-pl{flex:0 0 auto;justify-content:center;padding:4px 8px;background:var(--accent-soft)}
 .wxmap{background:linear-gradient(180deg,#d7ecff,#eaf5ff);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:200px;width:100%;max-width:430px;margin:0 auto;align-self:center}
 :root[data-theme="dark"] .wxmap{background:linear-gradient(180deg,#0f2238,#132a44)}
@@ -2588,7 +2588,7 @@ function quickCard(){ const w=D.weather; const kwN=kwList().reduce((a,k)=>a+NEWS
   let gl=0; try{ gl=advWeek().list.filter(m=>!m.done).length; }catch(_){}
   return `<section class="card quickc" aria-label="1分まとめ"><div class="sec-h"><h2>⏱️ 1分まとめ</h2><button class="fchip" id="qkSay">🔊 聞く</button></div>
     <ol class="qk">
-      <li><span>🌤️</span><b>${esc(relDay(w.iso))}は ${esc(w.sky)}、${w.hi}°/${w.lo}°。${esc(w.umbrella)}</b></li>
+      <li><span>🌤️</span><b>${esc(relDay(w.iso))}は ${esc(w.sky)}、${w.hi}${dC()}/${w.lo}${dC()}。${esc(w.umbrella)}</b></li>
       ${D.three.map(x=>`<li><span>📰</span><b>${esc(x.title)}</b></li>`).join("")}
       ${kwList().length?`<li><span>🔖</span><b>キーワードの新しいニュース ${kwN}件</b></li>`:""}
       <li><span>🗓️</span><b>${gl?`今週の目標は あと${gl}つ`:"今週の目標はぜんぶ達成!"}</b></li></ol></section>`; }
@@ -2620,8 +2620,8 @@ const WARN_LV=[["ℹ️","注意のよびかけ"],["⚠️","警戒のよびか�
 function warnLine(){ const A=myWarn(); if(!A.length) return `<div id="wxWarn"></div>`;
   const top=A.slice().sort((a,b)=>b.lv-a.lv)[0]; const [ic,nm]=WARN_LV[top.lv]||WARN_LV[0];
   const pf=prefNow(); const txt=String(top.text||"").replace(/^【[^】]*】/,"").replace(new RegExp("^"+pf+"(では|地方では)、?"),"").replace(new RegExp("^"+prefShort(pf)+"(県|都|府|地方)?(では)?、?"),"");
-  if(top.lv===0) return `<div id="wxWarn"><div class="wx-info" role="button" tabindex="0" data-quake="1"><span class="wi-t">${ic} <b>${esc(prefNow())}に${esc(nm)}</b> ${esc(txt)} <span class="hint">気象庁発表</span></span></div></div>`;
-  return `<div id="wxWarn"><div class="wx-warn ${top.lv>=2?"sp":""}" role="button" tabindex="0" data-quake="1"><b>${ic} ${esc(prefNow())}に${esc(nm)}が出ています</b><small>${esc(txt)}</small><small class="hint">気象庁発表 ・ タップでくわしく</small></div></div>`; }
+  if(top.lv===0) return `<div id="wxWarn"><div class="wx-info" role="button" tabindex="0" data-quake="1"><span class="wi-t">${ic} <b>${esc(prefNow())}に${esc(nm)}</b> ${esc(txt)} <span class="hint">気象庁発表</span>${top.at?` <span class="hint num">${qhm(top.at)}</span>`:""}</span></div></div>`;
+  return `<div id="wxWarn"><div class="wx-warn ${top.lv>=2?"sp":""}" role="button" tabindex="0" data-quake="1"><b>${ic} ${esc(prefNow())}に${esc(nm)}が出ています</b><small>${esc(txt)}</small><small class="hint">${top.at?`<span class="num">${qhm(top.at)}</span> `:""}<span>気象庁発表 ・ タップでくわしく</span></small></div></div>`; }
 // たたんでいるときの1行(傘＋持ち物を2つまで)
 function wxSumLine(){ const w=D.weather||{}; const bits=[];
   if(w.umbrella) bits.push(["☔",w.umbrella]);
@@ -2641,7 +2641,7 @@ function weatherCard(){
   return `<section class="card wx${open?" open":""}" id="wxCard" aria-label="天気">
     <div class="wx-top"><span class="wx-ic" aria-hidden="true">${skyIcon(w.sky)}</span>
       <div class="wx-main"><div class="wx-place">${esc(lab)}の${esc(w.place)}</div><div class="wx-sky">${esc(w.sky)}</div></div>
-      <div class="wx-t num" aria-label="最高${w.hi}度 最低${w.lo}度"><b>${w.hi}°</b><span>${w.lo}°</span></div></div>
+      <div class="wx-t num" aria-label="最高${w.hi}度 最低${w.lo}度"><b>${w.hi}<i class="dc">${dC()}</i></b><span>${w.lo}<i class="dc">${dC()}</i></span></div></div>
     ${warnLine()}
     ${open?"":sum}
     ${open||severe?notesHTML:""}
@@ -2996,7 +2996,7 @@ function buildSlides(){
   const w=D.weather, t=D.top10, S=[];
   const glow = c => `<div class="glow" style="background:radial-gradient(circle at 30% 30%, ${c}, transparent 60%)"></div>`;
   S.push({c:"#3b5bff", h:`${glow("#3b5bff")}<div class="kick an">まいにちニュース帳</div><h2 class="an d1">${esc(D.updatedLabel)}<br>のニュース</h2><p class="an d2">1枚ずつ自動で進みます。左右をタップで戻る・進む。</p>`, say:isEN()?`Here is the news as of ${TR(D.updatedLabel)}.`:`${D.updatedLabel}のニュースです。`});
-  S.push({c:"#0ea5e9", h:`${glow("#0ea5e9")}<div class="kick an">${esc(relDay(w.iso))}の${esc(w.place)}</div><div class="huge an d1 num">${w.hi}°<span style="font-size:.45em;opacity:.7"> / ${w.lo}°</span></div><h2 class="an d2" style="font-size:1.5rem">${esc(w.sky)}</h2><p class="an d3">☔ ${esc(w.umbrella)}</p>`, say:isEN()?enWeather():`${relDay(w.iso)}の東京は${w.sky}。最高${w.hi}度、最低${w.lo}度。${w.umbrella}。`});
+  S.push({c:"#0ea5e9", h:`${glow("#0ea5e9")}<div class="kick an">${esc(relDay(w.iso))}の${esc(w.place)}</div><div class="huge an d1 num">${w.hi}<i class="dc">${dC()}</i><span style="font-size:.45em;opacity:.7"> / ${w.lo}${dC()}</span></div><h2 class="an d2" style="font-size:1.5rem">${esc(w.sky)}</h2><p class="an d3">☔ ${esc(w.umbrella)}</p>`, say:isEN()?enWeather():`${relDay(w.iso)}の東京は${w.sky}。最高${w.hi}度、最低${w.lo}度。${w.umbrella}。`});
   const tc={pol:"#2563eb",intl:"#ef4444",spo:"#c08443",sci:"#52677d",eco:"#22a35a",soc:"#ea7a2a",it:"#8b5cf6",ent:"#e1508f"};
   D.three.forEach((x,i)=>S.push({c:tc[x.tone], h:`${glow(tc[x.tone])}<span class="tag an">${i+1} / 3 ・ ${esc(x.label)}</span>${ILL[x.ex]?`<div class="ill an d1">${ILL[x.ex]}</div>`:""}<h2 class="an d1">${esc(x.title)}</h2><p class="an d2">${esc(x.text)}</p>`, say:isEN()?enEnd(x.title)+"\n"+enEnd(x.text):`${x.label}。${x.title}。${x.text}`}));
   S.push({c:"#22a35a", h:`${glow("#22a35a")}<div class="kick an">今日の数字</div><div class="huge an d1 num" data-count="${esc(D.number.value)}">0</div><div class="an d1" style="font-size:1.4rem;font-weight:700">${esc(D.number.unit)}</div><p class="an d2">${esc(D.number.caption)}</p>`, say:isEN()?`Today's number is ${D.number.value} ${enEnd(D.number.unit)}\n${enEnd(D.number.caption)}`:`今日の数字は${D.number.value}${D.number.unit}。${D.number.caption}`});
@@ -3455,6 +3455,7 @@ function exTocHTML(e){ const L=[(e.story||[]).length&&["ex-story","📖 しっ�
 // ② 数字(◯円・◯%・◯人・震度・◯年ぶり・過去最高 など)→ 太字+下線(b.kn)。文を変えず、見た目だけ変える。
 const KN_RX=/((?:約|およそ|最大|最高|最低|計|少なくとも|前年比|前日比)?[+＋−\-]?\d[\d,，.]*(?:万|億|兆)?\d*[\d,，.]*(?:円|ドル|ユーロ|元|%|％|ポイント|人|件|機|棟|台|倍|か国|カ国|社|校|頭|戸|隻|発|議席|票|km|キロ|メートル|トン|ミリ|回目|回|位|番目|か月ぶり|年ぶり|期ぶり|週ぶり|日ぶり|年連続|日連続)(?:安|高|減|増|超|以上|割れ)?|震度\d[強弱]?|M\d(?:\.\d)?|歴代\d+番目|過去最[高低大小多少悪]|史上初|初めて)/g;
 /* 🌐 英語表示のときは、文を こまかく 分けない(蛍光ペン・点線のことば・ふりがな・出典の小文字)。1つの 文を 1つの かたまりに しておくと、辞書で まるごと 英語に できる(2026-12-20) */
+function dC(){ return isEN()?"°C":"℃"; }
 function isEN(){ try{ return document.documentElement.getAttribute("data-lang")==="en"; }catch(_){ return false; } }
 /* 文を 分ける 前に 英語に する(分けたあとでは 辞書が 当たらない)。SP=英語の 文の 切れ目 */
 function TR(x){ if(!isEN()) return x; try{ return window.NW_I18N?window.NW_I18N.t(String(x)):x; }catch(_){ return x; } }
@@ -4018,7 +4019,7 @@ function guideAnswerHTML(q,focus){
   const r=guideFind(q,focus); const parts=[];
   const I=r.intent;
   if(I.today){ parts.push(`<div class="gd-a"><b>今日のニュース 上位3つ</b><ol class="us" style="margin:4px 0 0">${D.top10.slice(0,3).map(n=>`<li>${n.icon} ${esc(n.title)}${n.ex?` <button class="gd-lk" data-gex="${n.ex}">解説 →</button>`:""}</li>`).join("")}</ol></div>`); }
-  if(I.weather && D.weather){ const w=D.weather; parts.push(`<div class="gd-a"><b>🌤️ ${esc(relDay(w.iso))}の${esc(w.place)}</b><br>${esc(w.sky)} ・ 最高${w.hi}° / 最低${w.lo}° ・ ☔ ${esc(w.umbrella)}<div class="hint">出典: ${esc(w.source)}</div>${/明日|あした/.test(q)&&relDay(w.iso)!=="明日"?'<div class="hint">明日の天気は、夜9時ごろの更新で入ります。</div>':""}</div>`); }
+  if(I.weather && D.weather){ const w=D.weather; parts.push(`<div class="gd-a"><b>🌤️ ${esc(relDay(w.iso))}の${esc(w.place)}</b><br>${esc(w.sky)} ・ 最高${w.hi}${dC()} / 最低${w.lo}${dC()} ・ ☔ ${esc(w.umbrella)}<div class="hint">出典: ${esc(w.source)}</div>${/明日|あした/.test(q)&&relDay(w.iso)!=="明日"?'<div class="hint">明日の天気は、夜9時ごろの更新で入ります。</div>':""}</div>`); }
   if(I.market){ const n=lastVal(1), y=lastVal(2), o=lastVal(3); parts.push(`<div class="gd-a"><b>📈 いちばん新しい数字</b><br>日経平均 ${n?n.v.toLocaleString("ja-JP")+"円("+mdLabel(n.d)+")":"—"} ・ 1ドル ${y?y.v.toFixed(2)+"円":"—"} ・ NY原油 ${o?o.v.toFixed(2)+"ドル":"—"} <button class="gd-lk" data-gtab="numbers">グラフ →</button></div>`); }
   if(r.best){ const d=r.best; const e=d.k&&D.explainers[d.k];
     const from = d.t==="faq" ? `解説「${esc(e.name)}」のQ&Aより` : d.t==="ex" ? `解説「${esc(e.name)}」より` : "ことば辞典より";
@@ -10376,7 +10377,7 @@ let WXSRC="auto"; // auto=わたしの街があればそこ、tokyo=東京
 function wxSrc(){ return WXSRC==="tokyo"||!wxPlace()||!(AL.wxl&&AL.wxl.pf===wxPlace())?"tokyo":"local"; }
 function wxRows(){ const w=AL&&(wxSrc()==="local"?AL.wxl:AL.wx); if(!w||!(w.rows||[]).length) return []; const yr=TODAY.slice(0,4); return w.rows.map(r=>({t:r[0],iso:yr+"-"+r[0].slice(0,5).replace("/","-"),h:+r[0].slice(6,8),temp:r[1],hum:r[2],pop:r[3],mm:r[4],code:r[5],wind:r[6],uv:r[7]})); }
 function wxNowIdx(R){ const n=new Date(Date.now()+9*36e5); const key=n.toISOString().slice(0,10)+"T"+String(n.getUTCHours()).padStart(2,"0"); return Math.max(0,R.findIndex(r=>r.iso+"T"+String(r.h).padStart(2,"0")===key)); }
-function whCell(r,now){ return `<span class="wh${now?" now":""}"><small>${now?"いま":r.h+"時"}</small><span aria-hidden="true">${wmoIcon(r.code)}</span><b class="num">${Math.round(r.temp)}°</b><span class="r num">☔${r.pop==null?"-":r.pop}%</span></span>`; }
+function whCell(r,now){ return `<span class="wh${now?" now":""}"><small>${now?"いま":r.h+"時"}</small><span aria-hidden="true">${wmoIcon(r.code)}</span><b class="num">${Math.round(r.temp)}<i class="dc">${dC()}</i></b><span class="r num">☔${r.pop==null?"-":r.pop}%</span></span>`; }
 function wxStripHTML(){ let R=[]; try{ R=wxRows(); }catch(_){ return ""; } if(!R.length) return ""; const i=wxNowIdx(R); const loc=wxSrc()==="local"; return `${loc?`<span class="wh wh-pl"><small>📍</small><b>${esc(AL.wxl.place)}</b></span>`:""}`+R.slice(i,i+6).map((r,k)=>whCell(r,k===0)).join(""); }
 
 // ===== 🗾 全国の天気(14都市・今日/明日)。alert.json の wxmap を、地図タブと同じ日本の形の上に出す =====
@@ -10390,7 +10391,7 @@ function openWxMap(day){ const M=AL.wxmap; const sh=document.getElementById("she
     <div class="wxmap" id="wxMapBox"><div class="empty">地図を読み込んでいます…</div></div>
     <p class="hint" style="margin:4px 0 0">🔴赤〜黄色の数字=最高気温 🔵青い数字=最低気温。地図にない街(高知など)は下の一覧に。</p>
     <h3 style="margin:14px 0 4px;font-size:1rem">一覧で見る</h3>
-    <ul class="wml">${M.cities.map(c=>{ const x=c[3][di]; if(!x) return ""; return `<li><b>${esc(c[0])}</b><span aria-hidden="true" style="font-size:1.3rem">${wmoIcon(x[0])}</span><span class="num"><b style="color:${tempColor(x[1])}">${Math.round(x[1])}°</b> / <span style="color:#3b82f6">${Math.round(x[2])}°</span></span><span class="num r">☔${x[3]==null?"-":x[3]}%</span></li>`; }).join("")}</ul>
+    <ul class="wml">${M.cities.map(c=>{ const x=c[3][di]; if(!x) return ""; return `<li><b>${esc(c[0])}</b><span aria-hidden="true" style="font-size:1.3rem">${wmoIcon(x[0])}</span><span class="num"><b style="color:${tempColor(x[1])}">${Math.round(x[1])}<i class="dc">${dC()}</i></b> / <span style="color:#3b82f6">${Math.round(x[2])}<i class="dc">${dC()}</i></span></span><span class="num r">☔${x[3]==null?"-":x[3]}%</span></li>`; }).join("")}</ul>
     <p class="hint" style="margin-top:10px">各地の県庁所在地などの予報の目安です。出典: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>(気象庁などの予報モデル・${qhm(M.at)}に取得)</p>`}</div>`;
   sh.hidden=false; sh.scrollTop=0; document.body.style.overflow="hidden";
   sh.querySelector("#wmx").onclick=()=>{ sh.hidden=true; sh.innerHTML=""; document.body.style.overflow=""; };
@@ -10421,11 +10422,11 @@ function openWx(day){ const R=wxRows(); const sh=document.getElementById("sheet"
    ${!R.length?`<div class="empty">いま読み込めませんでした。少しして開き直してください。</div>`:`
    <div class="wxs-day">${days.map(x=>`<button class="fchip" data-wxd="${x}" aria-pressed="${x===d}">${relDay(x)===mdLabel(x)?mdLabel(x):relDay(x)+" "+mdLabel(x)}</button>`).join("")}</div>
    ${L.length?`<div class="card" style="padding:12px 14px"><b>${relDay(d)}のようす</b><ul class="us" style="margin:6px 0 0">
-     <li>🌡️ いちばん暑いのは <b>${mx.h}時ごろ ${Math.round(mx.temp)}°</b>、いちばん寒いのは <b>${mn.h}時ごろ ${Math.round(mn.temp)}°</b></li>
+     <li>🌡️ いちばん暑いのは <b>${mx.h}時ごろ <span>${Math.round(mx.temp)}${dC()}</span></b>、いちばん寒いのは <b>${mn.h}時ごろ <span>${Math.round(mn.temp)}${dC()}</span></b></li>
      <li>☔ ${rainy.length?`雨が降りやすいのは <b>${rainy[0].h}時〜${rainy[rainy.length-1].h+1}時ごろ</b>(降水確率50%以上)`:"降水確率が50%をこえる時間はありません"}</li>
      <li>💧 湿度は ${Math.min(...L.map(r=>r.hum))}〜${Math.max(...L.map(r=>r.hum))}%</li></ul></div>`:""}
    <h3 style="margin:14px 0 4px;font-size:1rem">1時間ごと(横にスクロール)</h3>
-   <div class="wxs-list">${L.map(r=>`<span class="wh${r===nowR?" now":""}"><small>${r===nowR?"いま":r.h+"時"}</small><span aria-hidden="true" style="font-size:1.3rem">${wmoIcon(r.code)}</span><b class="num">${Math.round(r.temp)}°</b><span class="r num">☔${r.pop==null?"-":r.pop}%</span><small class="num">💧${r.hum}%</small><small class="num">💨${Math.round((r.wind||0)/3.6)}m</small></span>`).join("")}</div>
+   <div class="wxs-list">${L.map(r=>`<span class="wh${r===nowR?" now":""}"><small>${r===nowR?"いま":r.h+"時"}</small><span aria-hidden="true" style="font-size:1.3rem">${wmoIcon(r.code)}</span><b class="num">${Math.round(r.temp)}<i class="dc">${dC()}</i></b><span class="r num">☔${r.pop==null?"-":r.pop}%</span><small class="num">💧${r.hum}%</small><small class="num">💨${Math.round((r.wind||0)/3.6)}m</small></span>`).join("")}</div>
    <h3 style="margin:14px 0 0;font-size:1rem">🌡️ 気温の変化</h3><div class="wxs-chart"><canvas id="wxc1" aria-label="気温のグラフ"></canvas></div>
    <h3 style="margin:14px 0 0;font-size:1rem">☔ 降水確率と💧湿度</h3><div class="wxs-chart"><canvas id="wxc2" aria-label="降水確率と湿度のグラフ"></canvas></div>
    <p class="hint" style="margin-top:10px">☔=降水確率 💧=湿度 💨=風の強さ(1秒に進むメートル)。数字は予報の目安で、上の天気(tenki.jp など)と少しちがうことがあります。<br>出典: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>(気象庁などの予報モデル・${(()=>{ const w=wxSrc()==="local"?AL.wxl:AL.wx; return w&&w.at?esc(w.place||"")+" "+qhm(w.at)+"に取得":""; })()})</p>`}</div>`;
@@ -10438,9 +10439,9 @@ function openWx(day){ const R=wxRows(); const sh=document.getElementById("sheet"
   const nl=sh.querySelector(".wxs-list .now"); if(nl) nl.scrollIntoView({inline:"center",block:"nearest"});
   if(!L.length) return; track("/weather/hourly","1時間ごとの天気");
   const draw=()=>{ if(!document.getElementById("wxc1")) return; const muted=css("--muted"), line=css("--line"); Chart.defaults.font.family=css("--f-body"); Chart.defaults.color=muted;
-    const labels=L.map(r=>r.h+"時"); const base={responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{intersect:false,mode:"index"}},scales:{x:{grid:{display:false},ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:8}}}};
-    charts.push(new Chart(document.getElementById("wxc1"),{type:"line",data:{labels,datasets:[{data:L.map(r=>r.temp),borderColor:"#e5484d",backgroundColor:"rgba(229,72,77,.12)",fill:true,tension:.35,pointRadius:0,borderWidth:2.5}]},options:Object.assign({},base,{scales:Object.assign({},base.scales,{y:{grid:{color:line},ticks:{callback:v=>v+"°"}}})})}));
-    charts.push(new Chart(document.getElementById("wxc2"),{type:"bar",data:{labels,datasets:[{type:"bar",label:"降水確率",data:L.map(r=>r.pop),backgroundColor:"rgba(47,111,214,.55)",borderRadius:3},{type:"line",label:"湿度",data:L.map(r=>r.hum),borderColor:"#14a37f",borderWidth:2,pointRadius:0,tension:.35}]},options:Object.assign({},base,{plugins:{legend:{display:true,position:"bottom"},tooltip:{intersect:false,mode:"index"}},scales:Object.assign({},base.scales,{y:{min:0,max:100,grid:{color:line},ticks:{callback:v=>v+"%"}}})})})); };
+    const labels=L.map(r=>isEN()?r.h+":00":r.h+"時"); const base={responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{intersect:false,mode:"index"}},scales:{x:{grid:{display:false},ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:8}}}};
+    charts.push(new Chart(document.getElementById("wxc1"),{type:"line",data:{labels,datasets:[{data:L.map(r=>r.temp),borderColor:"#e5484d",backgroundColor:"rgba(229,72,77,.12)",fill:true,tension:.35,pointRadius:0,borderWidth:2.5}]},options:Object.assign({},base,{scales:Object.assign({},base.scales,{y:{grid:{color:line},ticks:{callback:v=>v+dC()}}})})}));
+    charts.push(new Chart(document.getElementById("wxc2"),{type:"bar",data:{labels,datasets:[{type:"bar",label:TR("降水確率"),data:L.map(r=>r.pop),backgroundColor:"rgba(47,111,214,.55)",borderRadius:3},{type:"line",label:TR("湿度"),data:L.map(r=>r.hum),borderColor:"#14a37f",borderWidth:2,pointRadius:0,tension:.35}]},options:Object.assign({},base,{plugins:{legend:{display:true,position:"bottom"},tooltip:{intersect:false,mode:"index"}},scales:Object.assign({},base.scales,{y:{min:0,max:100,grid:{color:line},ticks:{callback:v=>v+"%"}}})})})); };
   if(window.Chart) draw(); else loadChart().then(draw).catch(e=>console.warn("wxchart",e)); }
 document.addEventListener("click",ev=>{ const w=ev.target.closest("[data-wxh]"); if(w&&!ev.target.closest("[data-quake]")) openWx(); });
 

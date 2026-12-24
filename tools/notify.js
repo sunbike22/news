@@ -9,7 +9,7 @@ const h = (new Date().getUTCHours() + 9) % 24;
 const slot = h >= 6 && h < 10 ? "朝" : h >= 17 && h < 21 ? "夕方" : null;
 if (!slot && process.env.FORCE !== "1") { console.log("通知の時間帯ではないので送りません", h); process.exit(0); }
 const top = (D.top10 || []).slice(0, 3).map((n, i) => `${i + 1}. ${n.icon || ""} ${n.title}`).join("\n");
-const w = D.weather ? `\n🌤️ ${D.weather.place} ${D.weather.sky} ${D.weather.hi}°/${D.weather.lo}° ${D.weather.umbrella}` : "";
+const w = D.weather ? `\n🌤️ ${D.weather.place} ${D.weather.sky} ${D.weather.hi}℃/${D.weather.lo}℃ ${D.weather.umbrella}` : "";
 const body = {
   topic: TOPIC,
   title: `まいにちニュース帳(${slot || "テスト"}のまとめ)`,
