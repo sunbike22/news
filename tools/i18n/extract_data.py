@@ -17,7 +17,8 @@ Object.values(D.explainers||{}).forEach(e=>{ ["name","now","min","sum"].forEach(
   (e.cast||[]).forEach(c=>{ put("exhead",c[1]); put("exhead",c[2]); });
   ["more","faq","timeline","us","next","why"].forEach(k=>{ const v=e[k]; if(Array.isArray(v)) v.forEach(x=>{ if(typeof x==="string") put("exbody",x); else if(x&&typeof x==="object") Object.values(x).forEach(y=>put("exbody",y)); }); else if(typeof v==="string") put("exbody",v); });
   put("exbody",e.kid); (e.flow||[]).forEach(f=>{ put("exbody",f.t); put("exbody",f.s); put("exbody",f.via); });
-  if(e.manga){ put("exbody",e.manga.t); put("exbody",e.manga.sum); (e.manga.p||[]).forEach(pp=>{ put("exbody",pp.h); put("exbody",pp.cap); put("exbody",pp.big); (pp.l||[]).forEach(l=>put("exbody",l[2])); }); } });
+  if(e.manga){ put("exbody",e.manga.t); put("exbody",e.manga.sum); (e.manga.p||[]).forEach(pp=>{ put("exbody",pp.h); put("exbody",pp.cap); put("exbody",pp.big); (pp.l||[]).forEach(l=>put("exbody",l[2])); put("exbody",pp.k); }); }
+  put("exbody",e.tell); (e.story||[]).forEach(x=>{ put("exbody",x[0]); put("exbody",x[1]); }); });
 (D.corrections||[]).forEach(c=>{ if(Array.isArray(c)) c.forEach(x=>put("corr",x)); else if(c&&typeof c==="object") Object.values(c).forEach(x=>put("corr",x)); });
 (D.news||[]).forEach(r=>{ put("news",r[3]); });
 const c2={window:{}};vm.createContext(c2);const rd=f=>{try{vm.runInContext(fs.readFileSync(process.argv[3].replace('data.js',f),'utf8'),c2)}catch(e){}};rd('brief.js');rd('picks.js');
