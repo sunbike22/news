@@ -9493,3 +9493,53 @@ Public in Dec.
 なぜ遅れたかを、特別な調べと国会で明らかにする	A special inquiry and the Diet will look into why it was slow
 どうして遅れたのか、知りたいな	I want to know why it took so long
 防衛省の特別な調べと、国会で確かめていくよ	The ministry's special inquiry and the Diet will check
+# 2026-12-24 夜: くわしい記事(三井住友信託)
+三井住友信託銀行は 12/22までに、確定拠出年金(DC)の 残高などを 見られる「ライフガイド」と 関連の システムが 不正アクセスを 受け、約377万件の 情報が 漏れた おそれが あると 発表しました。	By 12/22, Sumitomo Mitsui Trust Bank said that "Life Guide", where people check defined-contribution (DC) pension balances, and a related system had been accessed illegally, and about 3.77 million records may have leaked.
+中に、キャッシュカードの 暗証番号 850件が ふくまれます。銀行は、この 口座に 不正な 利用を 防ぐ 対策を して、1人ずつ 案内すると しています。	Among them are 850 cash card PINs. The bank says it has taken steps to block misuse of those accounts and will contact each person.
+いまの ところ、年金の 資産への 被害や、情報の 悪用は 確かめられていません。	So far, no damage to pension assets and no misuse of the information has been confirmed.
+約360万件	About 3.6 million
+DCの 加入者などの 情報	Information on DC members and others
+氏名・生年月日・基礎年金番号など(テクノエッジ)	Names, birth dates, basic pension numbers and more (TechnoEdge)
+約21万件	About 210,000
+上の うち、給付金を 受けとる 人の 情報	Of the above, people receiving benefit payments
+給付の 金額・振込先の 口座番号など	Payment amounts, bank account numbers for transfers and more
+約17万件	About 170,000
+ライフガイドから 積立貯蓄を 申しこんだ 人の 情報	People who applied for savings plans through Life Guide
+氏名・生年月日・積立の 金額など	Names, birth dates, savings amounts and more
+850件	850
+キャッシュカードの 暗証番号	Cash card PINs
+積立貯蓄の 約17万件の うち	Among the roughly 170,000 savings-plan records
+12月に この サイトが 記録した 大きな 情報漏れ(多い 順)	Big data leaks this site recorded in December (largest first)
+件数(発表)	Number (as announced)
+記録した 日	Date recorded
+メール配信「アララ メッセージ」	Email delivery service "Arara Messenger"
+約8200万件	About 82 million
+ソースネクスト	Sourcenext
+2251万9986件	22,519,986
+ノジマ	Nojima
+最大 約1848万件	Up to about 18.48 million
+ヨドバシカメラ	Yodobashi Camera
+約1043万件	About 10.43 million
+パルクローゼット(3COINSなど)	PAL CLOSET (3COINS and others)
+約960万件	About 9.6 million
+ドスパラ	Dospara
+約727万人分	About 7.27 million people
+東北電力ネットワーク	Tohoku Electric Power Network
+最大 600万件	Up to 6 million
+モンベル	Montbell
+のべ 約439万件	About 4.39 million in total
+三井住友信託銀行	Sumitomo Mitsui Trust Bank
+約377万件	About 3.77 million
+銀行は 18日に 不正アクセスに 気づき、22日までに 発表しました。この 12月は、会社や 役所の 情報漏れの 発表が 続いています。調査会社の MM総研は 12/8、2026年に 国内で 漏れた 情報は 約6.7億件で、去年の 13倍と 発表しました。会社が 仕事を 任せている 先(委託先)や、いくつもの 会社が 使う 共通の サービスが ねらわれる 例が 目立ちます。	The bank noticed the illegal access on the 18th and announced it by the 22nd. This December, companies and public offices have kept announcing data leaks. On 12/8 the research firm MM Research Institute said about 670 million records leaked in Japan in 2026, 13 times last year's figure. Many cases involve contractors that companies hand work to, or shared services used by many companies.
+三井住友信託銀行	Sumitomo Mitsui Trust Bank
+対象の 人には メールや 手紙で 1人ずつ 知らせる。電話・メール・SMSで IDや 暗証番号を たずねる ことは なく、キャッシュカードを 出すよう 求める ことも ない(テクノエッジ)	Each affected person will be told by email or letter. The bank never asks for IDs or PINs by phone, email or SMS, and never asks people to hand over their cash cards (TechnoEdge)
+暗証番号は 850件で あること	That the number of PINs is 850
+いまの ところ 悪用は 確かめられていない こと	That no misuse has been confirmed so far
+件数は、時事が「約377万件」、テクノエッジが「約360万件」と 書いています。テクノエッジは DCの 分(約360万件)と 積立貯蓄の 分(約17万件)を 分けて 書いていて、足すと 約377万件(計算)。同じ ことを 指しています。	Jiji writes "about 3.77 million" and TechnoEdge writes "about 3.6 million". TechnoEdge lists the DC part (about 3.6 million) and the savings-plan part (about 170,000) separately; added together they come to about 3.77 million (our calculation). They refer to the same thing.
+表の 件数は、「件」「人分」「のべ」と 数え方が ちがいます。大きさの 目安として 見てください。「おそれ」「最大」と ついている ものは、実際に 漏れたと 確かめられた 数では ありません。	The numbers in the table are counted differently: records, people, or running totals. Treat them as a rough guide to size. Those marked "may have" or "up to" are not confirmed leak counts.
+DC(確定拠出年金)を この 銀行で 使っている 人、ライフガイドから 積立を 申しこんだ 人は、銀行からの メールや 手紙を 確かめてください。	If you use a DC pension through this bank, or applied for a savings plan through Life Guide, check for an email or letter from the bank.
+この 発表に 便乗した、にせの メールや SMSに 注意を。暗証番号を 聞かれたら、にせものです。	Watch out for fake emails and SMS that take advantage of this announcement. If someone asks for your PIN, it is fake.
+誕生日や 電話番号と 同じ 暗証番号は、ほかの 情報と 合わせて 当てられやすく なります。心配な 人は 変える 手も あります。	A PIN that matches your birthday or phone number is easier to guess when combined with other leaked details. If you are worried, changing it is one option.
+対象の 人への 連絡と、原因の 調査	Contacting affected people and investigating the cause
+時事 12/22、テクノエッジ 12/22。表は この サイトの 記録(12/5〜12/24、どれも 2社以上で 確認)。MM総研の 発表 12/8(ITmedia)	Jiji 12/22, TechnoEdge 12/22. The table is from this site's records (12/5–12/24, each confirmed with two or more outlets). MM Research Institute release 12/8 (ITmedia)
+どこ	Where
