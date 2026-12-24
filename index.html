@@ -535,6 +535,7 @@ mark{background:#ffe066;color:#141b2d;border-radius:3px;padding:0 1px}
 .mg-c.r svg{width:46px}
 .mg-nm{display:block;line-height:1.3;margin-top:2px;text-align:center;font-size:13px;letter-spacing:-.04em;font-weight:800;color:#1d1d1f;background:#ffffffd9;border-radius:4px;white-space:nowrap;max-width:76px;overflow:hidden;text-overflow:ellipsis;padding:0 3px}
 .mg-nm.lg{white-space:normal;word-break:break-all;font-size:11px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+:root[data-lang="en"] .mg-nm.lg{word-break:normal;overflow-wrap:normal;font-size:10.5px;letter-spacing:-.02em}
 .mg-c.r .mg-nm{color:#5b3a12}
 .mg-mark{position:absolute;top:-6px;font-size:1.15rem;line-height:1;font-style:normal;z-index:1}
 .mg-c.l .mg-mark{right:0}.mg-c.r .mg-mark{left:0}
@@ -3528,7 +3529,7 @@ function openEx(k){
   if(D.explainers[k]) track("/ex/"+k,"解説: "+D.explainers[k].name);
   const e=D.explainers[k]; if(!e) return; const sh=document.getElementById("sheet");
   if(!ME.readEx[k]) learn(e.g,2); if(ME.readEx[k]!==TODAY){ adv("ex"); knAdd(e.g,2); } const seenAt=ME.readEx[k]; ME.readEx[k]=TODAY; saveMe(); setTimeout(checkBadges,800);
-  const rel = NEWS.filter(n=>{ const map={saudi:"サウジ・中東",tax:"消費減税",cyber:"不正アクセスとAI"}; if(map[k]) return (n.th||"").includes(map[k]); if(k==="sato") return /佐藤輝明/.test(n.h); if(k==="series") return /日本シリーズ|CS/.test(n.h); if(k==="yokohama") return /横浜市長/.test(n.h); if(k==="past") return n.d<"2026-10-04"; return false; }).slice(0,8);
+  const rel = NEWS.filter(n=>{ const map={saudi:"サウジ・中東",tax:"消費減税",cyber:"不正アクセスとAI"}; if(map[k]) return (n.th||"").includes(map[k]); if(k==="sato") return /佐藤輝明/.test(n.h); if(k==="series") return /日本シリーズ|CS/.test(n.h); if(k==="yokohama") return /横浜市長/.test(n.h); if(k==="past") return n.d<"2026-10-04"; return !!(EX_RX[k]&&EX_RX[k].test(n.h)); }).slice(0,8);
   const flow = e.flow.map((f,i)=>`${i>0?`<div class="farrow"><span class="fa-ln" aria-hidden="true"></span>${f.via?`<b class="fa-via">${esc(f.via)}</b>`:""}</div>`:""}<div class="fstep"><span class="fi"><i class="fn">${i+1}</i>${f.i}</span><span><b>${esc(f.t)}</b>${f.s?`<small>${exTxt(f.s)}</small>`:""}</span></div>`).join("");
   sh.innerHTML=`<div class="bar"><div class="wrap"><button class="iconbtn" id="shx" aria-label="もどる">← もどる</button><span class="ttl">${e.icon} ${esc(e.name)}</span>${pinBtn({k:"ex|"+k,h:"解説: "+e.name,g:e.g,d:TODAY,ex:k},"iconbtn")}<button class="iconbtn" id="shshare" aria-label="この解説を送る">📤 送る</button></div><div class="ex-prog" aria-hidden="true"><i id="exProg"></i></div></div>
   <div class="wrap body exv">
@@ -3656,8 +3657,10 @@ function relNews(n){ const lo=new Date(Date.parse(n.d)-14*864e5).toISOString().s
   const L=NEWS.filter(x=>x!==n&&x.d>=lo&&x.d<=hi&&x.h!==n.h).filter(x=>{ if(th.length&&th.some(t=>(x.th||"").includes(t))) return true; try{ return q&&gdScore(q,x.h)>=0.3; }catch(_){ return false; } });
   return [...L.slice(0,40),n].sort((a,b)=>a.d===b.d?0:a.d<b.d?-1:1).slice(-12); }
 /* 関係する解説: テーマの対応か、見出しに解説の名前が入っているもの(解説ページの「関係するニュース」と同じ決め方) */
+/* 解説 ↔ ニュースの 見出し(関係するニュース)。解説を 足したら ここにも 1行。せまい ことばで(広い ことばは ちがう 話を 拾う) */
+const EX_RX={tokai:/東海.*地震|愛知.*震度5強/,ukr:/ウクライナ|クリミア|ゼレンスキー|キーウ/,shogi:/西山朋佳/,saudi:/フーシ|サウジ|ホルムズ/,mmx:/MMX|火星の衛星/,sato:/佐藤輝明/,series:/日本シリーズ/,yokohama:/横浜市長/,typhoon:/台風30号/,reporter:/北海道新聞.*記者|記者.*(拘束|勾留).*ロシア|ロシア.*記者.*(拘束|勾留)/,hamaoka:/浜岡原発/,israel:/イスラエル.*(総選挙|連立|組閣|首相)|ネタニヤフ/,teisu:/定数(を)?(削減|減ら)|比例.*31/,fed:/FRB|米.*(利下げ|利上げ)|日銀.*(利上げ|政策金利)/,cold:/寒気|大雪|初雪|寒波/,typhoon31:/台風31号/,midterm:/中間選挙/,fukuoka:/福岡市長選/,tariff:/関税|貿易休戦/,spain:/スペイン.*(総選挙|首相|連立)/,basket:/バスケ.*(日本代表|W杯予選)/,kim:/金正恩/,flu:/インフルエンザ/,shukatsu:/就職活動|就活/,hkquake:/北海道東方沖|別海町.*震度|後発地震/,gsdf:/陸自.*(私的|3等陸尉|隊員.*死亡)|3等陸尉|陸尉.*死亡/};
 function relEx(n){ const map={saudi:"サウジ・中東",tax:"消費減税",cyber:"不正アクセスとAI"}; const out=[];
-  Object.entries(D.explainers).forEach(([k,e])=>{ let hit=false; if(map[k]&&(n.th||"").includes(map[k])) hit=true; else if(k==="sato"&&/佐藤輝明/.test(n.h)) hit=true; else if(k==="series"&&/日本シリーズ|CS/.test(n.h)) hit=true; else if(k==="yokohama"&&/横浜市長/.test(n.h)) hit=true;
+  Object.entries(D.explainers).forEach(([k,e])=>{ let hit=false; if(map[k]&&(n.th||"").includes(map[k])) hit=true; else if(k==="sato"&&/佐藤輝明/.test(n.h)) hit=true; else if(k==="series"&&/日本シリーズ|CS/.test(n.h)) hit=true; else if(k==="yokohama"&&/横浜市長/.test(n.h)) hit=true; else if(EX_RX[k]&&EX_RX[k].test(n.h)) hit=true;
     else if(e.name&&e.name.length>=4&&n.h.includes(e.name.slice(0,4))) hit=true; else { try{ if(gdScore(gdQuery(e.name),n.h)>=0.5) hit=true; }catch(_){} }
     if(hit) out.push([k,e]); }); return out.slice(0,2); }
 function newsTrust(n){ if(n.info) return "📌 話題: 会社・団体・役所などの公式発表や、専門のサイトから集めたものです(1つの情報源)。"; if(n.ok) return "✅ 別々の報道機関が2社以上、同じ内容を伝えています。数字や日付は記事どうしをつき合わせています。"; return "⚠️ いまのところ1社だけ、または見出しだけで確かめたニュースです。ほかの社でも確かめられたら ✅ に変わります。"; }
