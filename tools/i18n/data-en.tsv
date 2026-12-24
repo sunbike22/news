@@ -9134,3 +9134,85 @@ CNN・ニューズウィーク日本版(2025年7月)、共同 2026/9/24・12/24	
 米国の 新しい 関税の 案(日本は 最大15%)の 公聴会	Hearings on the new US tariff proposal (up to 15% for Japan)
 延ばした 休戦の 期限	Deadline of the extended truce
 共同・NHK・中央日報 12/24(このサイトの 記録)。これまでの 流れ: CNN、ニューズウィーク日本版(ロイター)2025年7月、共同 2026/9/24	Kyodo, NHK, JoongAng Ilbo 12/24 (this site's records). Background: CNN; Newsweek Japan (Reuters) July 2025; Kyodo 9/24/2026
+電子チケットの「LivePocket」(KDDIの 子会社)は 12/23、メールの 配信を 任せていた 会社への 不正アクセスで、メールアドレス 1039万9360件を「漏えいした ものと して あつかう」と 発表しました。	On 12/23, e-ticket service LivePocket (a KDDI subsidiary) announced that, after unauthorized access at the company handling its email delivery, it will treat 10,399,360 email addresses as leaked.
+23日の 時点で、データが 持ち出された あとは 見つかっていません。ただ、だれかに 見られた・取られた 可能性を 否定できないため、漏えいと して 対応します。	As of the 23rd, no trace of data being taken out has been found. But because it cannot rule out that someone viewed or obtained the data, it is treating it as a leak.
+クレジットカードなどの 支払いの 情報と、ログインの パスワードは 対象外です。サービスは ふだん通り 使え、買った チケットにも 影響は ありません。	Payment information such as credit cards and login passwords are not affected. The service works as usual, and purchased tickets are not affected.
+1039万9360件	10,399,360
+漏えいと して あつかう メールアドレス(重なりを のぞく)	Email addresses treated as leaked (duplicates removed)
+2026年9月6日〜12月7日に メールを 送った 相手と、メールマガジンの 登録先	Recipients of emails sent from September 6 to December 7, 2026, and addresses registered for newsletters
+約28万件	About 280,000
+メールの 件名・本文・添付ファイルも 対象	Email subject, body and attachments also affected
+28万895件	280,895
+のべ 76万486通	760,486 in total
+読み取られる 可能性が あった メール	Emails that could have been read
+12/6 午後8時28分ごろ〜7日 午後10時ごろに 送った 分	Those sent from about 8:28 p.m. on 12/6 to about 10 p.m. on the 7th
+3〜4日	3 to 4 days
+対象の 人への 通知メールを 送り終える までの 見こみ	Expected time to finish sending notice emails to those affected
+12/24から 順に 送っている	Being sent in turn from 12/24
+何が 対象に なった?	What was affected?
+対象の 情報	Information affected
+メールアドレスの 件数	Number of email addresses
+メールアドレスだけ	Email address only
+1011万7678件	10,117,678
+メールの 件名・本文・添付ファイルも	Email subject, body and attachments too
+「お問い合わせ」で 送った 内容も	Content sent through "Contact us" too
+787件	787
+合計	Total
+不正アクセスを 受けたのは、NHNテコラスの メール配信サービス「MMDS」の サーバーです。流れは 次の とおりです。12/6 不正アクセスが 起きる → 12/7 LivePocketが 連絡を 受け、その日の うちに メールを 送る サーバーを 切りかえる → 12/10 漏えいの 可能性が 高いと 公表 → 12/23 対象の メールアドレスの 一覧を 受けとり、件数を 公表 → 12/24 対象の 人への 通知を 始める。LivePocket 自身の システムへの 不正アクセスは 確認されていません。	The unauthorized access hit a server of MMDS, an email delivery service run by NHN Techorus. The sequence is as follows: 12/6 the unauthorized access occurs → 12/7 LivePocket is notified and switches its email-sending server the same day → 12/10 it announces a leak is likely → 12/23 it receives the list of affected email addresses and announces the number → 12/24 it begins notifying those affected. No unauthorized access to LivePocket's own system has been confirmed.
+通知の メールに URLは 書かない。メールで パスワードや カード番号を たずねる ことも ない。送り主が 同社に 見えても、心当たりの ない メールの リンクや 添付ファイルは 開かず、公式サイトから ログインしてほしい	Notice emails will not contain URLs. It will not ask for passwords or card numbers by email. Even if the sender appears to be the company, do not open links or attachments in emails you do not recognize; log in from the official site.
+NHNテコラス(委託先)	NHN Techorus (contractor)
+管理用の アプリの 弱点を 悪用されたと 公表(テクノエッジ)	Announced that a weakness in a management application was exploited (Techno Edge)
+二次被害	Secondary damage
+23日の 時点で、被害の 申し出は ないと している	As of the 23rd, it says no damage has been reported
+件数(1039万9360件)と 内訳	The number (10,399,360) and the breakdown
+支払いの 情報と ログインの パスワードは 対象外で あること	That payment information and login passwords are not affected
+見出しの 言い方は 3通りに 分かれました:「漏えい」「漏えいの おそれ」「漏えいした ものと して あつかう」。会社の 発表は 3つ目で、持ち出された 証拠が 見つかった わけでは ありません。	Headlines used three different wordings: "leaked," "may have leaked," and "treated as leaked." The company's announcement is the third, and it does not mean evidence of data being taken was found.
+件数は「人数」では ありません。メールアドレスの 数なので、1人が いくつも 持っていれば、人数は それより 少なく なります。	The number is not a number of people. It is a count of email addresses, so if one person has several, the number of people is smaller.
+LivePocketで チケットを 買った ことが ある 人は、通知の メールが 来るかも しれません。本物の 通知には URLが ありません。URLつきの「LivePocket」の メールは 疑ってください。	If you have bought tickets on LivePocket, you may get a notice email. Real notices contain no URL. Be suspicious of any "LivePocket" email with a URL.
+申しこんだ 内容や 問い合わせの 中身に ふれる、あやしい メールや 電話にも 注意を。	Also watch for suspicious emails or calls that mention your order or inquiry details.
+パスワードを 変える 必要が あるかは、公式の お知らせで 確かめてください(ログインの パスワードは 対象外と 発表されています)。	Check the official notice for whether you need to change your password (login passwords are announced as not affected).
+12/24から 3〜4日	3 to 4 days from 12/24
+対象の 人への 通知メール	Notice emails to those affected
+NHNテコラスの 調査と、同じ サービスを 使う ほかの 会社への 広がり	NHN Techorus's investigation, and any spread to other companies using the same service
+NHK 12/24、テクノエッジ 12/24、ケータイ Watch 12/24、CNET Japan 12/24、LivePocketの 発表 12/23	NHK 12/24; Techno Edge 12/24; Keitai Watch 12/24; CNET Japan 12/24; LivePocket announcement 12/23
+12/26(土)〜27(日)ごろ、上空 約1500mに 平年より 5〜10度 低い 強い 寒気が 入ります。北日本から 西日本の 日本海側を 中心に 大雪に なり、寒気の 強さに よっては 警報級に なる おそれが あります(気象庁 12/23)。	Around 12/26 (Sat) to 27 (Sun), strong cold air 5 to 10 degrees below normal will enter at about 1,500 m altitude. Heavy snow is expected mainly on the Sea of Japan side from northern to western Japan, and it may reach warning level depending on how strong the cold air is (Japan Meteorological Agency 12/23).
+24日 午前11時の 気象庁の 早期注意情報では、警報級の 大雪に なる 可能性「中」が、26日は 17道府県、27日は 15府県でした。ふだん 雪の 少ない 太平洋側の 平地でも 雪の おそれが あります。	In the agency's early warning information at 11 a.m. on the 24th, the chance of warning-level heavy snow was "medium" in 17 prefectures on the 26th and 15 on the 27th. Snow is also possible on Pacific-side plains that usually get little.
+寒気は 1回で 終わりません。年末年始にも、もう一度 強い 寒気が 入る 予想です。帰省や 旅行は、出発の 前に 最新の 予報を。	The cold air will not come just once. Strong cold air is forecast again over the year-end and New Year period. Check the latest forecast before traveling.
+5〜10度 低い	5 to 10 degrees lower
+上空 約1500mの 寒気(平年との 差)	Cold air at about 1,500 m altitude (difference from normal)
+気象庁の 全般気象解説情報 12/23	JMA general weather commentary 12/23
+17道府県	17 prefectures
+26日に 警報級の 大雪の 可能性「中」	"Medium" chance of warning-level heavy snow on the 26th
+24日 午前11時の 早期注意情報。27日は 15府県	Early warning information at 11 a.m. on the 24th. 15 prefectures on the 27th
+70センチ	70 cm
+東北・近畿で 多い 所の 24時間の 降雪量の 予想	Forecast 24-hour snowfall in the heaviest spots in Tohoku and Kinki
+25日 午後6時〜26日 午後6時	6 p.m. on the 25th to 6 p.m. on the 26th
+25日の 東京の 最高気温の 予想	Forecast high in Tokyo on the 25th
+25日は 広い 範囲で 雨	Rain over a wide area on the 25th
+24時間に ふる 雪の 予想(多い 所。25日 午後6時〜26日 午後6時)	Forecast 24-hour snowfall (heaviest spots; 6 p.m. on the 25th to 6 p.m. on the 26th)
+センチ	cm
+北海道	Hokkaido
+東北	Tohoku
+関東甲信	Kanto-Koshin
+近畿	Kinki
+報道で 確かめられた 地方だけを のせています。予想は 変わります	Only regions confirmed in reports are shown. Forecasts change.
+MBC南日本放送 12/24(気象庁の 予想)	MBC Minaminihon Broadcasting 12/24 (JMA forecast)
+25日の クリスマスは 低気圧の 影響で 広く 雨(北日本は 雪)に なり、その あと 冬型の 気圧配置が 強まります。26日は 一時的に 気圧の かたむきが 急に なるため、海は しけて、大荒れに なる 可能性も あります(気象庁)。日本海側の 雪は、海の 上で できた 雪雲が 次々に 流れこむ ことで ふえます。	On Christmas Day, the 25th, a low will bring rain over a wide area (snow in northern Japan), and after that the winter pressure pattern will strengthen. On the 26th the pressure gradient will briefly become steep, so seas will be rough and stormy weather is possible (JMA). Snow on the Sea of Japan side increases as snow clouds formed over the sea flow in one after another.
+「寒気の 強さ等に よっては 警報級の 大雪と なる おそれ」。大雪や 路面の 凍結による 交通への 影響に 注意を 呼びかけ	"Depending on the strength of the cold air, there is a risk of warning-level heavy snow." It calls for caution over traffic disruption from heavy snow and icy roads.
+日本気象協会	Japan Weather Association
+「今季最強寒波」と 表現。太平洋側の 平地でも 大雪の おそれが あると している	Called it "the strongest cold wave of the season" and says heavy snow is possible even on Pacific-side plains
+鳥取県	Tottori Prefecture
+会議を 開き、不要不急の 外出を ひかえるよう 呼びかけ。高速道路を 止める ときは 国道も 同時に 止めて、遠回りを 案内する	Held a meeting and asked people to avoid non-essential outings. When expressways are closed, national roads will be closed at the same time and detours given.
+26〜27日が 山場で、日本海側が 中心で あること	That the 26th–27th is the peak and the Sea of Japan side is the main area
+年末年始にも 強い 寒気が 入る 予想で あること	That strong cold air is forecast again over the year-end and New Year
+警報級の 可能性「中」の 数は、発表の 時刻で 変わっています(26日は「17道府県」と「18道府県」の 報道が あります)。新しい 発表ほど 正確です。	The number of prefectures with a "medium" chance of warning-level snow changes with the time of the announcement (reports say both "17" and "18" for the 26th). Newer announcements are more accurate.
+寒気が いったん ゆるむ 日は、「28〜29日」と する 解説と「31日」と する 解説が あります。どちらも、そのあと 正月の 三が日に かけて また 寒気が 入ると いう 点は 同じです。	Commentaries differ on when the cold eases for a while: some say "the 28th–29th" and others "the 31st." Both agree that cold air will come in again through the first three days of the New Year.
+車で 帰省する 人は、冬タイヤと チェーンを。高速道路は、雪の 前に 止める「予防的通行止め」が あります。	If you are driving home for the holidays, use winter tires and carry chains. Expressways may be closed in advance before snow.
+年末の 高速道路の 渋滞の ピークは 25日と 30日と 伝えられています(NEXCO)。雪と 重なると、もっと 時間が かかります。	The peak of year-end expressway congestion is reported to be the 25th and 30th (NEXCO). With snow, it will take even longer.
+電車・飛行機・船も 止まる ことが あります。前の 日に 運行の 情報を 確かめてください。	Trains, planes and ferries may also stop. Check service information the day before.
+ここに 書いたのは 12/24までの 予想です。かならず 気象庁と お住まいの 市区町村の 最新の 発表で 確かめてください。	What is written here is the forecast as of 12/24. Be sure to check the latest announcements from the Japan Meteorological Agency and your local government.
+広い 範囲で 雨(北日本は 雪)	Rain over a wide area (snow in northern Japan)
+日本海側を 中心に 大雪。警報級の おそれ	Heavy snow mainly on the Sea of Japan side; risk of warning level
+年末年始	Year-end and New Year
+もう一度 強い 寒気が 入る 予想	Strong cold air forecast to come in again
+気象庁の 全般気象解説情報 12/23(tenki.jp・FNN)、MBC南日本放送 12/24、NBC長崎放送 12/24、日本気象協会 12/23・12/24、日本海テレビ・BSS山陰放送・NHK鳥取	JMA general weather commentary 12/23 (tenki.jp, FNN); MBC Minaminihon Broadcasting 12/24; NBC Nagasaki Broadcasting 12/24; Japan Weather Association 12/23, 12/24; Nihonkai TV, BSS San-in Broadcasting, NHK Tottori
