@@ -40,7 +40,8 @@ for k,v in O.items():
     seen=[];st=set()
     for x in v:
         kk=re.sub(r'\s+','',x)
-        if kk in done or kk in st: continue
+        k2=re.sub(r'^[^\w\u3040-\u30ff\u3400-\u9fff「『(（]+','',kk)  # 頭の 絵文字は エンジンが 外して 引く
+        if kk in done or k2 in done or kk in st: continue
         st.add(kk); seen.append(x)
     todo[k]=seen
 json.dump(todo,io.open('/home/claude/w/data_todo.json','w',encoding='utf-8'),ensure_ascii=False)

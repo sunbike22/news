@@ -3702,7 +3702,7 @@ function threadBuild(L,TH,CAP){ TH=TH||0.46; CAP=CAP||60; /* L=[{d,h}] */
   const tok=h=>{ const s=String(h).replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu," "); const T=new Set(), R=[];
     (s.match(/[\u30A1-\u30FAー]{3,}/g)||[]).forEach(x=>{T.add(x);R.push(x)});
     (s.match(/[A-Za-z][A-Za-z0-9]{1,}/g)||[]).forEach(x=>{T.add(x.toUpperCase());R.push(x)});
-    (s.match(/[\u4E00-\u9FFF々]{2,}/g)||[]).forEach(x=>{ R.push(x); for(let i=0;i+1<x.length;i++) T.add(x.slice(i,i+2)); });
+    [...s.matchAll(/[\u4E00-\u9FFF々]{2,}/g)].forEach(mm=>{ const x=mm[0]; const pre=s[mm.index-1]||""; const nm=/[0-9０-９〜~・]/.test(pre)?x.replace(/^[日者円年月回位人件度時分万億兆歳号本社台目続間連週]+/,""):x; /* 名前用: 数字の うしろの 助数詞を 外す(「26日午後」→「午後」) */ if(nm.length>=2) R.push(nm); for(let i=0;i+1<x.length;i++) T.add(x.slice(i,i+2)); });
     return [[...T],R]; };
   const PF=/北海|青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|東京|神奈|奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|京都|大阪|兵庫|奈良|和歌|歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児|児島|沖縄|日本|県内|県警|市内|全国|発表|発売|開催|開始|予定|今年|来年|過去|最多|初めて/; const TK=L.map(x=>{ const r=tok(x.h); r[0]=r[0].filter(k=>!PF.test(k)&&!/[県市町村都府日月年円人件]$/.test(k)); return r; }), df=new Map(); TK.forEach(([t])=>t.forEach(k=>df.set(k,(df.get(k)||0)+1)));
   const MAXDF=Math.max(30,N*0.012), w=k=>{ const f=df.get(k); return f<2||f>MAXDF?0:Math.log(N/f); };
@@ -3718,7 +3718,7 @@ function threadBuild(L,TH,CAP){ TH=TH||0.46; CAP=CAP||60; /* L=[{d,h}] */
   const G=new Map(); ord.forEach(i=>{ const r=find(i); if(!G.has(r)) G.set(r,[]); G.get(r).push(i); });
   const out=[], of=new Array(N).fill(-1);
   G.forEach(m=>{ if(m.length<3) return; const cnt=new Map(); m.forEach(i=>new Set(TK[i][1]).forEach(r=>cnt.set(r,(cnt.get(r)||0)+1)));
-    const nm=[...cnt.entries()].filter(([r,c])=>c>=Math.max(2,m.length*0.3)&&r.length>=2).map(([r,c])=>[r,c*Math.min(r.length,6)*(df.get(r)>MAXDF?0.3:1)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+    const nm=[...cnt.entries()].filter(([r,c])=>c>=Math.max(2,m.length*0.3)&&r.length>=2&&!/^(現職|新人|立候補|告示|投票|発表|開始|予定|注意|情報|委託先|県内|午前|午後|未明|過去最多|過去最悪|億円|万円|前半|後半|hPa|シーズン|医療機関|レベル|協議)$/.test(r)).map(([r,c])=>[r,c*Math.min(r.length,6)*(df.get(r)>MAXDF?0.3:1)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
     const name=[]; nm.forEach(r=>{ if(name.length<2&&!name.some(q=>q.includes(r)||r.includes(q))) name.push(r); });
     const id=out.length; m.forEach(i=>of[i]=id); out.push({n:name.join("・")||"話題",m}); });
   return {th:out,of}; }

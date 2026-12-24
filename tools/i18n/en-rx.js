@@ -69,6 +69,15 @@
 [/^(.+)のニュース$/,function(m,t){ var x=t(m[1]); return /[\u3040-\u30ff\u3400-\u9fff]/.test(x)?null:x+" news"; }],
 [/^#\/#\(W\)([\s\S]+)$/,function(m,t){ var v=t(m[1]); return "#/# (W) "+v; }],
 [/^\(([^()]+)\)$/,function(m,t){ var a=m[1].split("・"); var out=[],ok=0; for(var i=0;i<a.length;i++){ var x=a[i].trim(); var y=MEDIA[x]; if(y){ ok++; out.push(y); } else if(!/[\u3040-\u30ff\u3400-\u9fff]/.test(x)){ out.push(x); } else { var z=t(x); if(z===x) return null; ok++; out.push(z); } } return ok?"("+out.join(", ")+")":null; }],
+[/^(\d+)か所$/,function(m){ return m[1]+(m[1]==="1"?" outlet":" outlets"); }],
+[/^が伝えています\(([^()]+)\)。(種類のちがうところでも、同じ内容でした。)?$/,function(m){ var K={"通信社":"wire","テレビ":"TV","海外":"overseas","新聞":"newspaper","役所・公的機関":"official","専門のサイト":"specialist site","そのほか":"other"}; var a=m[1].split("・").map(function(x){ var d=x.match(/^(.+?)(\d+)$/); return d?(K[d[1]]||d[1])+" "+d[2]:x; }); return " reported this ("+a.join(" · ")+")."+(m[2]?" Different kinds of outlets reported the same thing.":""); }],
+[/^「(.+)」はわかった$/,function(m,t){ var x=t(m[1]); return '"'+x+'": understood '; }],
+[/^本・(.+)まであと(\d+)本$/,function(m){ return " · "+m[2]+" more to reach "+m[1]; }],
+[/^(\d+)本・(\d+)\/(\d+)\((.)\)〜(\d+)\/(\d+)\((.)\)$/,function(m){ return m[1]+" stories · "+m[2]+"/"+m[3]+" ("+(WD[m[4]]||m[4])+") – "+m[5]+"/"+m[6]+" ("+(WD[m[7]]||m[7])+")"; }],
+[/^これまでの記録\((\d+)本\)を、見出しのことばが近いものどうしでつないだ「話題」です。押すと、はじまりからいままでを順に読めます。$/,function(m){ return "These \"topics\" link the "+m[1]+" recorded stories whose headlines share words. Tap one to read it from the start to now."; }],
+[/^きょうは「(.+)」が気になるな。いっしょに読もう\?$/,function(m,t){ var x=t(m[1]); return /[\u3040-\u30ff\u3400-\u9fff]/.test(x)?null:'I\'m curious about "'+x+'" today. Shall we read it together?'; }],
+[/^(.+)には$/,function(m,t){ var x=t(m[1]); return x===m[1]||/[\u3040-\u30ff\u3400-\u9fff]/.test(x)?null:"For: "+x; }],
+[/^(\d+)コマ目:[\s\S]+$/,function(m){ return "Panel "+m[1]; }],
 [/^([^()]+)、こんにちは!$/,function(m){ return m[1].replace(/さん$/,"")+", hello!"; }],
 [/^、こんにちは!$/,function(){ return ", hello!"; }]
 
