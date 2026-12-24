@@ -680,6 +680,7 @@ mark{background:#ffe066;color:#141b2d;border-radius:3px;padding:0 1px}
 .sheet .bar .ttl{font-weight:700;flex:1;min-width:0;font-size:.95rem;line-height:1.3;overflow-wrap:anywhere}
 .sheet .body{padding-block:16px calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:18px}
 .kid{background:#fff6cc;color:#2a2410;border-radius:var(--radius);padding:16px 18px}
+.dx-fig{margin:6px 0 0}.dx-svg{width:100%;max-width:460px;height:auto;display:block}.dx-tbl{width:100%;border-collapse:collapse;font-size:.95rem;table-layout:fixed}.dx-tbl.dx-grid{table-layout:auto}.dx-tbl th,.dx-tbl td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top;line-height:1.6}.dx-tbl th{font-weight:800;width:36%;overflow-wrap:anywhere}.dx-tbl.dx-grid th,.dx-tbl.dx-grid td{white-space:normal;width:auto;min-width:72px}.dx-tbl.dx-grid thead th{background:var(--accent-soft);font-size:.86rem}.dx-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.dx-badge{margin:10px 0 0;padding:8px 12px;border-radius:12px;background:var(--accent-soft);color:var(--accent-ink,var(--accent));font-weight:700;font-size:.9rem;line-height:1.6}.dx-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}.dx-row{display:grid;gap:2px;width:100%;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;cursor:pointer;min-width:0}.dx-row b{font-size:1rem}.dx-last{line-height:1.6}.dx-day{margin:12px 0 6px;font-weight:800}
 .kid .l{font-size:.84rem;font-weight:700;letter-spacing:.06em;opacity:.75}
 .kid h2{font-size:1.25rem;margin-top:4px}
 .blk h3{font-size:1.08rem;margin-bottom:8px;display:flex;align-items:center;gap:8px}
@@ -3615,13 +3616,14 @@ function openNews(n,side){ if(!n) return; rdMark(n); if(side) SH_SIDE=true; trac
     <div id="nvNazo"></div><div id="nvBrief"><div class="kid"><div class="l">📝 なにがあった?</div><p class="hint" style="margin:4px 0 0">概要を読み込んでいます…</p></div></div>
     <div class="ex-acts"><button class="fchip" id="nvSpeak">🔊 聞く</button>${exs.length?`<button class="chat-go" data-ex="${exs[0][0]}">💡 くわしい解説を読む</button>`:""}<button class="fchip" id="nvFind">🔎 このことばで探す</button></div>
     <div id="nvCk"></div>
-    <div class="blk"><h3>📣 だれが伝えた?</h3>${outs.length?`<div class="chips" style="margin-bottom:6px">${outs.map(o=>`<span class="fchip" style="pointer-events:none">${esc(o)}</span>`).join("")}</div>`:""}<p class="ex-p" style="margin:0"><span class="hint">出典:</span> ${esc(n.s||"—")}</p><p class="hint" style="margin-top:6px">${newsTrust(n)}</p></div>
+    <div id="nvDeep"></div>
+    <div class="blk"><h3>📣 だれが伝えた?</h3>${outs.length?`<div class="chips" style="margin-bottom:6px">${outs.map(o=>`<span class="fchip" style="pointer-events:none">${esc(o)}</span>`).join("")}</div>`:""}${nvOutsLine(outs,n)}<p class="ex-p" style="margin:0"><span class="hint">出典:</span> ${esc(n.s||"—")}</p><p class="hint" style="margin-top:6px">${newsTrust(n)}</p></div>
     ${exs.length?`<div class="blk"><h3>💡 くわしい解説</h3><div class="exgrid">${exs.map(([k,e])=>exCard(k,e)).join("")}</div></div>`:""}
-    ${rel.length>1?`<div class="blk"><h3>📅 同じ話題の記録</h3><ol class="tl nv-tl">${rel.map(x=>x===n?`<li class="now"><b>${esc(mdLabel(x.d))}</b><span class="nv-here">${esc(x.h)} <small class="hint">← このニュース</small></span></li>`:`<li><b>${esc(mdLabel(x.d))}</b><button class="linkish nv-rel" data-nv="${esc(nkey(x))}">${esc(x.h)}</button> ${newsBadge(x)}</li>`).join("")}</ol><div class="hint">同じテーマ、または見出しが似ている記録(前後2週間)です。押すとそのニュースのページへ。</div></div>`:""}
+    ${nvThreadHTML(n,rel)}
     ${preds.length?`<div class="blk"><h3>🎯 関係する予測</h3><ul class="us">${preds.map(p=>`<li><b>${esc(p[0])}</b> ${esc(p[1])} <span class="chip">${p[4]==="hit"?"✅ 当たり":p[4]==="miss"?"❌ 外れ":p[4]==="part"?"🔶 一部":"⏳ 判定待ち"}</span></li>`).join("")}</ul></div>`:""}
     ${nvExtraHTML(n)}
     ${rdCardHTML(n)}
-    <p class="hint">このページは、記録にある事実(見出し・概要・出典)だけをまとめたものです。新しいことは足していません。</p>
+    <p class="hint">このページは、確かめた 事実(見出し・概要・出典・くわしい記事)だけを まとめたものです。このサイトは、どの 会社・団体・政党からも お金や 指示を 受けていません。だれに とって 都合の 悪い ことでも、確かめられた 事実は 同じように 書きます。</p>
     <button class="iconbtn" id="nvx2" style="align-self:flex-start">← もどる</button>
   </div>`;
   sh.hidden=false; sh.scrollTop=0; document.body.style.overflow="hidden"; bindExRead(sh);
@@ -3632,9 +3634,109 @@ function openNews(n,side){ if(!n) return; rdMark(n); if(side) SH_SIDE=true; trac
   sh.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>openEx(b.dataset.ex));
   sh.querySelectorAll(".nv-rel").forEach(b=>b.onclick=()=>{ const x=newsFind(b.dataset.nv); if(x) openNews(x,true); });
   let briefTxt=""; sh.querySelector("#nvSpeak").onclick=()=>isEN()?sayQueue([n.h,briefTxt].filter(Boolean).map(enEnd).join("\n"),1):sayJa(n.h+"。"+(briefTxt||""));
-  briefOf(n).then(b=>{ const box=sh.querySelector("#nvBrief"); if(!box) return; setTimeout(()=>{ try{ nvCkMount(n,b); }catch(_){} },0); if(b){ briefTxt=b; const bE=isEN()?TR(b):b; const S=bE!==b?enSent(bE):String(b).split(/(?<=。)/).map(x=>x.trim()).filter(Boolean);
+  briefOf(n).then(b=>{ const box=sh.querySelector("#nvBrief"); if(!box) return; setTimeout(()=>{ try{ nvCkMount(n,b); }catch(_){} },0); try{ nvDeepMount(n,b); }catch(_){} if(b){ briefTxt=b; const bE=isEN()?TR(b):b; const S=bE!==b?enSent(bE):String(b).split(/(?<=。)/).map(x=>x.trim()).filter(Boolean);
       box.innerHTML=`<div class="kid"><div class="l">📝 なにがあった?</div><h2>${esc(S[0]||b)}</h2></div>${S.length>1?`<div class="blk" id="nv-more"><h3>💡 もう少しくわしく</h3><ol class="nv-steps">${S.slice(1).map(x=>`<li>${exTxt(x)}</li>`).join("")}</ol></div>`:""}`; try{ applyRuby(); }catch(_){} }
     else box.innerHTML=`<div class="kid"><div class="l">📝 なにがあった?</div><p class="hint" style="margin:4px 0 0">このニュースの概要は、まだ書かれていません${n.d<"2026-10-28"?"(概要は 2026年10月28日 以降の記録から順に足しています)":"(次の更新で入ります)"}。見出し・出典・同じ話題の記録・解説を見てください。</p></div>`; }); }
+/* ニュースの記録(見出しと日づけ)だけから、つながり(同じ話題)を見つける。新しい事実は作らない */
+function threadBuild(L,TH,CAP){ TH=TH||0.46; CAP=CAP||60; /* L=[{d,h}] */
+  const N=L.length, day=s=>Date.parse(s)/864e5|0;
+  const tok=h=>{ const s=String(h).replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu," "); const T=new Set(), R=[];
+    (s.match(/[\u30A1-\u30FAー]{3,}/g)||[]).forEach(x=>{T.add(x);R.push(x)});
+    (s.match(/[A-Za-z][A-Za-z0-9]{1,}/g)||[]).forEach(x=>{T.add(x.toUpperCase());R.push(x)});
+    (s.match(/[\u4E00-\u9FFF々]{2,}/g)||[]).forEach(x=>{ R.push(x); for(let i=0;i+1<x.length;i++) T.add(x.slice(i,i+2)); });
+    return [[...T],R]; };
+  const PF=/北海|青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|東京|神奈|奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|京都|大阪|兵庫|奈良|和歌|歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児|児島|沖縄|日本|県内|県警|市内|全国|発表|発売|開催|開始|予定|今年|来年|過去|最多|初めて/; const TK=L.map(x=>{ const r=tok(x.h); r[0]=r[0].filter(k=>!PF.test(k)&&!/[県市町村都府日月年円人件]$/.test(k)); return r; }), df=new Map(); TK.forEach(([t])=>t.forEach(k=>df.set(k,(df.get(k)||0)+1)));
+  const MAXDF=Math.max(30,N*0.012), w=k=>{ const f=df.get(k); return f<2||f>MAXDF?0:Math.log(N/f); };
+  const ord=L.map((x,i)=>i).sort((a,b)=>L[a].d<L[b].d?-1:L[a].d>L[b].d?1:a-b), dd=L.map(x=>day(x.d));
+  const W=TK.map(([t])=>{ let s=0; t.forEach(k=>{const v=w(k); s+=v*v}); return Math.sqrt(s)||1; });
+  const post=new Map(), par=L.map((x,i)=>i), find=i=>{ while(par[i]!==i){ par[i]=par[par[i]]; i=par[i]; } return i; };
+  const size=L.map(()=>1);
+  ord.forEach(i=>{ const dot=new Map();
+    TK[i][0].forEach(k=>{ const v=w(k); if(!v) return; const P=post.get(k)||[]; for(let q=P.length-1;q>=0;q--){ const j=P[q]; if(dd[i]-dd[j]>12) break; let e=dot.get(j); if(!e){ e=[0,0,0]; dot.set(j,e); } e[0]+=v*v; e[1]++; if(!/^[\u4E00-\u9FFF々]{2}$/.test(k)) e[2]=1; } });
+    let best=[]; dot.forEach((e,j)=>{ const c=e[0]/(W[i]*W[j]); if(c>=TH&&(e[1]>=3||e[2])) best.push([c,j]); });
+    best.sort((a,b)=>b[0]-a[0]).slice(0,3).forEach(([c,j])=>{ const a=find(i),b=find(j); if(a!==b&&(size[a]+size[b]<=CAP||c>=0.7)){ par[a]=b; size[b]+=size[a]; } });
+    TK[i][0].forEach(k=>{ if(w(k)){ if(!post.has(k)) post.set(k,[]); post.get(k).push(i); } }); });
+  const G=new Map(); ord.forEach(i=>{ const r=find(i); if(!G.has(r)) G.set(r,[]); G.get(r).push(i); });
+  const out=[], of=new Array(N).fill(-1);
+  G.forEach(m=>{ if(m.length<3) return; const cnt=new Map(); m.forEach(i=>new Set(TK[i][1]).forEach(r=>cnt.set(r,(cnt.get(r)||0)+1)));
+    const nm=[...cnt.entries()].filter(([r,c])=>c>=Math.max(2,m.length*0.3)&&r.length>=2).map(([r,c])=>[r,c*Math.min(r.length,6)*(df.get(r)>MAXDF?0.3:1)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+    const name=[]; nm.forEach(r=>{ if(name.length<2&&!name.some(q=>q.includes(r)||r.includes(q))) name.push(r); });
+    const id=out.length; m.forEach(i=>of[i]=id); out.push({n:name.join("・")||"話題",m}); });
+  return {th:out,of}; }
+/* ===== 🧵 つながり・🔢 数字・📊 グラフ・くわしい記事(2026-12-24) ===== */
+let THR=null;
+function threads(){ if(!THR){ try{ THR=threadBuild(NEWS); }catch(_){ THR={th:[],of:[]}; } THR.ix=new Map(NEWS.map((n,i)=>[n,i])); } return THR; }
+function threadOf(n){ const T=threads(); const i=T.ix.get(n); const id=i==null?-1:T.of[i]; if(id==null||id<0) return null; const t=T.th[id]; return {id,n:t.n,L:t.m.map(j=>NEWS[j])}; }
+function thrSpan(L){ const a=L[0].d,b=L[L.length-1].d; return Math.round((Date.parse(b)-Date.parse(a))/864e5)+1; }
+/* 棒グラフ(自作SVG)。vals=数、labs=下のことば、o={unit,hi:目立たせる棒,cap} */
+function dxBars(vals,labs,o){ o=o||{}; const n=vals.length; if(!n) return ""; const W=320,H=150,pl=6,pb=26,pt=20; const mx=Math.max(...vals,1); const bw=(W-pl*2)/n; const showV=n<=10; const step=Math.ceil(n/6);
+  const bars=vals.map((v,i)=>{ const h=Math.max(v>0?3:0,(H-pb-pt)*v/mx), x=pl+i*bw+bw*0.14, y=H-pb-h, w=bw*0.72; const hi=o.hi===i;
+    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="var(--accent)" opacity="${hi?1:.45}"${hi?' stroke="var(--ink)" stroke-width="1.5"':''}></rect>`+(showV||hi?`<text x="${(x+w/2).toFixed(1)}" y="${(y-5).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="${hi?800:600}" fill="var(--ink)">${esc(String(o.fmt?o.fmt(v):v))}</text>`:"")+((i%step===0||hi||i===n-1)&&labs[i]?`<text x="${(x+w/2).toFixed(1)}" y="${H-9}" text-anchor="middle" font-size="10.5" fill="var(--ink)" opacity=".8">${esc(labs[i])}</text>`:""); }).join("");
+  return `<figure class="dx-fig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.cap||"棒グラフ")}" class="dx-svg"><line x1="${pl}" x2="${W-pl}" y1="${H-pb}" y2="${H-pb}" stroke="var(--line)" stroke-width="1"></line>${bars}</svg>${o.cap?`<figcaption class="hint">${esc(o.cap)}</figcaption>`:""}</figure>`; }
+/* 話題の動き: 21日までは1日ごと、それより長いと1週間ごと */
+function thrChart(L,cur){ const a=Date.parse(L[0].d), span=thrSpan(L); const wk=span>21; const nb=wk?Math.ceil(span/7):span; if(nb<2) return ""; const v=new Array(nb).fill(0); const at=d=>{ const k=Math.round((Date.parse(d)-a)/864e5); return wk?Math.floor(k/7):k; }; L.forEach(x=>v[at(x.d)]++);
+  const labs=v.map((_,i)=>{ const d=new Date(a+(wk?i*7:i)*864e5).toISOString().slice(0,10); const x=md(d); return x.m+"/"+x.d; }); let top=0; v.forEach((c,i)=>{ if(c>v[top]) top=i; });
+  return dxBars(v,labs,{hi:cur?at(cur.d):top,cap:`${wk?"1週間ごと":"1日ごと"}の本数。いちばん多かったのは ${labs[top]}${wk?" の週":""}(${v[top]}本)${cur?"。こい色が このニュースの"+(wk?"週":"日"):""}`}); }
+function nvThreadHTML(n,rel){ let t=null; try{ t=threadOf(n); }catch(_){}
+  const li=x=>x===n?`<li class="now"><b>${esc(mdLabel(x.d))}</b><span class="nv-here">${esc(x.h)} <small class="hint">← このニュース</small></span></li>`:`<li><b>${esc(mdLabel(x.d))}</b><button class="linkish nv-rel" data-nv="${esc(nkey(x))}">${esc(x.h)}</button> ${newsBadge(x)}</li>`;
+  if(t&&t.L.length>=3){ const L=t.L, i=L.indexOf(n); let lo=Math.max(0,i-4), hi=Math.min(L.length,lo+8); lo=Math.max(0,hi-8); const S=L.slice(lo,hi); const first=L[0];
+    return `<div class="blk"><h3>🧵 この話題の これまで</h3><p class="ex-p" style="margin:0 0 6px"><b>${esc(t.n)}</b> — ${L.length}本・${thrSpan(L)}日間(${esc(mdLabel(first.d))}〜${esc(mdLabel(L[L.length-1].d))})</p>${thrChart(L,n)}
+      ${lo>0?`<p class="hint" style="margin:6px 0 2px">🏁 はじまり: ${esc(mdLabel(first.d))} ${esc(first.h)}</p>`:""}<ol class="tl nv-tl">${S.map(li).join("")}</ol>
+      ${L.length>S.length?`<button class="chat-go" data-thr="${t.id}" style="margin-top:8px">🧵 ${L.length}本を ぜんぶ 見る →</button>`:""}<div class="hint">見出しの ことばが 近い 記録を、自動で つないだ 目安です(ちがう 話が まざることが あります)。</div></div>`; }
+  if(rel&&rel.length>1) return `<div class="blk"><h3>📅 同じ話題の記録</h3><ol class="tl nv-tl">${rel.map(li).join("")}</ol><div class="hint">同じテーマ、または見出しが似ている記録(前後2週間)です。押すとそのニュースのページへ。</div></div>`;
+  return ""; }
+/* 🔢 数字で見る: 見出しと概要に 書いてある 数字だけを 表にする(新しい 数字は 足さない) */
+const DX_NUM=/(?:約|およそ|最大|最大で|一時|計|のべ|延べ)?\d[\d,.]*(?:兆|億|万|千)?\d*(?:兆円|億円|万円|千円|円|ドル|ユーロ|元|%|％|ポイント|人|件|社|か国|カ国|機|隻|発|棟|戸|台|本|店|校|議席|票|歳|年ぶり|か月ぶり|日ぶり|か月|カ月|日間|時間|分間|km|キロ|メートル|トン|hPa|℃|度|倍|位|勝|敗|点|羽|頭|回|銭|種類|か所|カ所|区|両|便|品|組|枚|冊|作品|世帯|羽|匹)/g;
+function nvNumRows(text){ const out=[], seen=new Set(); String(text||"").split(/(?<=[。!?])/).forEach(s=>{ s.split(/[、,(（)）]/).forEach(c=>{ const m=c.match(DX_NUM); if(!m) return; m.forEach(v=>{ if(seen.has(v)||/^\d{1,2}(日|時|分)$/.test(v)) return; seen.add(v); let ctx=c.replace(/^[\s　「」『』・]+/,"").trim(); out.push([v,ctx]); }); }); }); return out.slice(0,7); }
+function nvNumsHTML(n,b){ const rows=nvNumRows(n.h.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"")+"。"+(b||"")); if(rows.length<2) return ""; return `<div class="blk"><h3>🔢 数字で見る</h3><table class="dx-tbl"><tbody>${rows.map(([v,c])=>`<tr><th>${esc(v)}</th><td>${esc(c)}</td></tr>`).join("")}</tbody></table><div class="hint">見出しと 概要に 出てくる 数字を ぬき出した 表です。</div></div>`; }
+/* 📣 伝えた ところの 種類 */
+const OUT_KIND=[["通信社",/共同|時事|ロイター|^AP|AFP|ブルームバーグ|Bloomberg|聯合/],["テレビ",/NHK|ANN|TBS|JNN|FNN|NNN|日テレ|テレ朝|テレビ|テレ東|ABEMA|放送/],["海外",/CNN|BBC|NYT|WSJ|ガーディアン|アルジャジーラ|中央日報|朝鮮日報|新華|タイムズ|Times|Post|ポスト|CNBC|NBC|ABC|CBS|Axios|Politico|PBS|NPR|France|DW|Dawn|Hill|ヒル/],["役所・公的機関",/庁|省$|省 |警察|県警|裁判所|日銀|日本銀行|JAXA|NASA|ESA|WHO|国連|市$|県$|都$|府$|機構|委員会/],["専門のサイト",/ITmedia|Impress|クロステック|ナタリー|オリコン|ファミ通|GAME|Watch|WWD|繊研|スポニチ|スポーツ|日刊|報知|デイリー|サンスポ|ウェザー|tenki/],["新聞",/新聞|朝日|読売|毎日|日経|産経|新報|日報|タイムス|民報|民友/]];
+function nvOutsLine(outs,n){ if(!outs||!outs.length) return ""; const k=new Map(); outs.forEach(o=>{ const hit=OUT_KIND.find(([_,rx])=>rx.test(o)); const nm=hit?hit[0]:"そのほか"; k.set(nm,(k.get(nm)||0)+1); }); const parts=[...k.entries()].map(([a,c])=>`${a} ${c}`);
+  return `<p class="ex-p" style="margin:0 0 6px"><b>${outs.length}か所</b>が 伝えています(${esc(parts.join("・"))})。${n.ok&&k.size>=2?"種類の ちがう ところでも、同じ 内容でした。":""}</p>`; }
+/* 📚 くわしい記事(detail.js)。サイト更新のとき、確かめた 事実だけで 書く */
+let DX_P=null; function detailOf(n){ if(!DX_P) DX_P=loadScript("detail.js?v="+encodeURIComponent(String(D.updated||"").slice(0,16))).catch(()=>{}); return DX_P.then(()=>{ const M=window.NEWS_DETAIL||{}; return M[n.d+"|"+n.h]||null; }); }
+function dxT(s){ return esc(isEN()?TR(s):s); }
+function dxHTML(dt){ if(!dt) return ""; const B=[]; const ul=a=>`<ul class="us">${a.map(x=>`<li>${dxT(x)}</li>`).join("")}</ul>`;
+  if(dt.pts&&dt.pts.length) B.push(`<div class="blk"><h3>🔑 ここが 大事</h3><ol class="nv-steps">${dt.pts.map(x=>`<li>${dxT(x)}</li>`).join("")}</ol></div>`);
+  if(dt.nums&&dt.nums.length) B.push(`<div class="blk"><h3>🔢 数字で見る</h3><table class="dx-tbl"><tbody>${dt.nums.map(r=>`<tr><th>${dxT(r[0])}</th><td>${dxT(r[1])}${r[2]?`<br><span class="hint">${dxT(r[2])}</span>`:""}</td></tr>`).join("")}</tbody></table></div>`);
+  if(dt.chart&&dt.chart.v) B.push(`<div class="blk"><h3>📊 ${dxT(dt.chart.t||"グラフ")}</h3>${dxBars(dt.chart.v,dt.chart.l||[],{hi:dt.chart.hi,cap:(dt.chart.u?"単位: "+dt.chart.u+"。":"")+(dt.chart.note||"")})}${dt.chart.src?`<div class="hint">出典: ${dxT(dt.chart.src)}</div>`:""}</div>`);
+  if(dt.tbl&&dt.tbl.r) B.push(`<div class="blk"><h3>📋 ${dxT(dt.tbl.t||"表")}</h3><div class="dx-scroll"><table class="dx-tbl dx-grid"><thead><tr>${(dt.tbl.h||[]).map(x=>`<th>${dxT(x)}</th>`).join("")}</tr></thead><tbody>${dt.tbl.r.map(r=>`<tr>${r.map((x,i)=>i?`<td>${dxT(x)}</td>`:`<th>${dxT(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div></div>`);
+  if(dt.bg) B.push(`<div class="blk"><h3>🧭 そもそも(背景)</h3><p class="ex-p">${dxT(dt.bg)}</p></div>`);
+  if(dt.views&&dt.views.length) B.push(`<div class="blk"><h3>⚖️ 見方は ひとつでは ない</h3><table class="dx-tbl"><tbody>${dt.views.map(r=>`<tr><th>${dxT(r[0])}</th><td>${dxT(r[1])}</td></tr>`).join("")}</tbody></table><div class="hint">それぞれの 立場の 言い分を、同じ 重さで ならべています。どれが 正しいかは、このサイトは 決めません。</div></div>`);
+  if(dt.cmp&&((dt.cmp.same||[]).length||(dt.cmp.diff||[]).length)) B.push(`<div class="blk"><h3>🔍 各社を 見くらべて わかったこと</h3>${(dt.cmp.same||[]).length?`<p class="ex-p" style="margin:0"><b>✅ どこも 同じ</b></p>${ul(dt.cmp.same)}`:""}${(dt.cmp.diff||[]).length?`<p class="ex-p" style="margin:8px 0 0"><b>🔶 ちがい・まだ はっきりしない こと</b></p>${ul(dt.cmp.diff)}`:""}</div>`);
+  if(dt.us&&dt.us.length) B.push(`<div class="blk"><h3>🙋 わたしたちへの 影響</h3>${ul(dt.us)}</div>`);
+  if(dt.next&&dt.next.length) B.push(`<div class="blk"><h3>🔭 これから</h3><ol class="tl nv-tl">${dt.next.map(r=>`<li><b>${dxT(r[0])}</b><span>${dxT(r[1])}</span></li>`).join("")}</ol></div>`);
+  if(dt.src) B.push(`<p class="hint">この くわしい 記事の 出典: ${dxT(dt.src)}</p>`);
+  return B.join(""); }
+function nvDeepMount(n,b){ const sh=document.getElementById("sheet"); const box=sh&&sh.querySelector("#nvDeep"); if(!box) return; const auto=()=>{ box.innerHTML=nvNumsHTML(n,b); };
+  detailOf(n).then(dt=>{ const cur=document.getElementById("sheet").querySelector("#nvDeep"); if(cur!==box) return; if(dt){ box.innerHTML=`<div class="dx-badge">📚 くわしい記事(いくつもの 報道と 発表を つき合わせて まとめました)</div>`+dxHTML(dt); } else auto(); try{ applyRuby(); }catch(_){} }).catch(auto); }
+/* 🧵 話題の ページと 一覧 */
+function thrRowHTML(t,id){ const L=t.m.map(j=>NEWS[j]); const last=L[L.length-1]; return `<li><button class="dx-row" data-thr="${id}"><b>${esc(t.n)}</b><span class="hint">${L.length}本・${esc(mdLabel(L[0].d))}〜${esc(mdLabel(last.d))}</span><span class="dx-last">${esc(last.h)}</span></button></li>`; }
+function openThreads(){ const T=threads(); const sh=document.getElementById("sheet"); const lo=new Date(Date.parse(TODAY)-3*864e5).toISOString().slice(0,10);
+  const all=T.th.map((t,id)=>({t,id,last:NEWS[t.m[t.m.length-1]].d,rec:t.m.filter(j=>NEWS[j].d>=lo).length}));
+  const hot=all.filter(x=>x.rec>0).sort((a,b)=>b.rec-a.rec||b.t.m.length-a.t.m.length).slice(0,12); const big=all.slice().sort((a,b)=>b.t.m.length-a.t.m.length).slice(0,30);
+  sh.innerHTML=`<div class="bar"><div class="wrap"><button class="iconbtn" id="thx" aria-label="もどる">← もどる</button><span class="ttl">🧵 話題の つながり</span></div></div>
+  <div class="wrap body"><p class="ex-p">これまでの 記録(${NEWS.length}本)を、見出しの ことばが 近い もの どうしで つないだ「話題」です。押すと、はじまりから いままでを 順に 読めます。</p>
+    <section class="card"><h2>🔥 いま 動いている 話題</h2>${hot.length?`<ul class="dx-list">${hot.map(x=>thrRowHTML(x.t,x.id)).join("")}</ul>`:`<p class="hint">この3日に 動いた 話題は ありません。</p>`}</section>
+    <section class="card"><h2>📚 これまでの 大きな 話題</h2><ul class="dx-list">${big.map(x=>thrRowHTML(x.t,x.id)).join("")}</ul></section>
+    <p class="hint">自動で つないだ 目安です。ちがう 話が まざることが あります。記録に ない ことは 足していません。</p></div>`;
+  sh.hidden=false; sh.scrollTop=0; document.body.style.overflow="hidden"; sh.querySelector("#thx").onclick=()=>{ sh.hidden=true; sh.innerHTML=""; document.body.style.overflow=""; }; }
+function openThread(id){ const T=threads(); const t=T.th[id]; if(!t) return; const L=t.m.map(j=>NEWS[j]); const sh=document.getElementById("sheet"); track("/thread","話題のつながり");
+  const okN=L.filter(x=>x.ok).length; const byD=new Map(); L.slice().reverse().forEach(x=>{ if(!byD.has(x.d)) byD.set(x.d,[]); byD.get(x.d).push(x); });
+  const exs=relEx(L[L.length-1]); const pids=[...new Set(L.flatMap(x=>x.p?x.p.split("・"):[]))]; const preds=pids.map(i=>D.predictions.find(p=>p[0]===i)).filter(Boolean);
+  const outs=new Map(); L.forEach(x=>newsOuts(x.s).forEach(o=>outs.set(o,(outs.get(o)||0)+1))); const topO=[...outs.entries()].sort((a,b)=>b[1]-a[1]).slice(0,6);
+  sh.innerHTML=`<div class="bar"><div class="wrap"><button class="iconbtn" id="thx" aria-label="もどる">← もどる</button><span class="ttl">🧵 話題: ${esc(t.n)}</span></div></div>
+  <div class="wrap body exv"><div class="kid"><div class="l">🧵 この話題を まとめて 見る</div><h2>${esc(t.n)}</h2><p class="hint" style="margin:4px 0 0">${L.length}本・${thrSpan(L)}日間・✅ 2社以上で 確かめた もの ${okN}本</p></div>
+    <div class="blk"><h3>📈 話題の 動き</h3>${thrChart(L,null)}</div>
+    <div class="blk"><h3>🏁 はじまり → いま</h3><ol class="tl nv-tl"><li><b>${esc(mdLabel(L[0].d))}</b><button class="linkish" data-nv="${esc(nkey(L[0]))}">${esc(L[0].h)}</button></li><li class="now"><b>${esc(mdLabel(L[L.length-1].d))}</b><button class="linkish" data-nv="${esc(nkey(L[L.length-1]))}">${esc(L[L.length-1].h)}</button></li></ol></div>
+    ${topO.length?`<div class="blk"><h3>📣 この話題を よく 伝えた ところ</h3><div class="chips">${topO.map(([o,c])=>`<span class="fchip" style="pointer-events:none">${esc(o)} ${c}</span>`).join("")}</div><div class="hint">数字は、この話題で 出典に 出てきた 回数です。</div></div>`:""}
+    ${exs.length?`<div class="blk"><h3>💡 くわしい解説</h3><div class="exgrid">${exs.map(([k,e])=>exCard(k,e)).join("")}</div></div>`:""}
+    ${preds.length?`<div class="blk"><h3>🎯 この話題の 予測と 結果</h3><ul class="us">${preds.map(p=>`<li><b>${esc(p[0])}</b> ${esc(p[1])} <span class="chip">${p[4]==="hit"?"✅ 当たり":p[4]==="miss"?"❌ 外れ":p[4]==="part"?"🔶 一部":"⏳ 判定待ち"}</span></li>`).join("")}</ul></div>`:""}
+    <div class="blk"><h3>📅 ぜんぶの 記録(新しい順)</h3>${[...byD.entries()].map(([d,a])=>`<p class="dx-day">${esc(mdLabel(d))}</p><ul class="dx-list">${a.map(x=>`<li><button class="dx-row" data-nv="${esc(nkey(x))}"><span class="dx-last">${esc(x.h)}</span><span class="hint">${newsBadge(x)} ${esc(newsOuts(x.s).slice(0,3).join("・"))}</span></button></li>`).join("")}</ul>`).join("")}</div>
+    <p class="hint">見出しの ことばが 近い 記録を 自動で つないだ 目安です。ちがう 話が まざることが あります。</p></div>`;
+  sh.hidden=false; sh.scrollTop=0; document.body.style.overflow="hidden"; sh.querySelector("#thx").onclick=()=>{ sh.hidden=true; sh.innerHTML=""; document.body.style.overflow=""; };
+  sh.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>openEx(b.dataset.ex)); }
+document.addEventListener("click",ev=>{ const b=ev.target.closest("[data-thr]"); if(b){ ev.preventDefault(); openThread(+b.dataset.thr); } });
 // 見出しを押すと、そのニュースのページを開く(さがす・あなた向け・わたしの街・解説の関係するニュース・記録したニュースすべて)
 document.addEventListener("click",ev=>{ const b=ev.target.closest("[data-nv]"); if(!b||b.classList.contains("nv-rel")) return; if(ev.target.closest("button:not([data-nv]),a,.pin-btn,.gl,[data-trust],[data-share],[data-say],.ensay,summary,details.pt,.th-cr")) return; const x=newsFind(b.dataset.nv); if(x){ ev.preventDefault(); openNews(x); } });
 function trustPop(title,ok){ const n=D.top10.find(x=>x.title===title); const r=n?srcOf(n):null; const outs=(r&&r.outs)||[]; const off=outs.some(o=>/気象庁|庁|省|警察|裁判所|日銀|日本銀行/.test(o));
@@ -8203,7 +8305,7 @@ function openGenre(g,keep){ const sh=document.getElementById("sheet"); if(g!=="m
 // ☰ メニュー: どこで何ができるかを1まいに(ことばで探せる)
 function menuItems(){ const fun=FUN.map(f=>[f[1],f[2],"fun:"+f[0]]);
   return [["🧭 はじめに",[["🧭","どこで 何が できる?(やることガイド)","what"],["⭐","いま できること","petmap"],["📖","使い方ガイド","fn:help"]]],
-    ["📰 ニュースを読む",[["📰","きょうのニュース","tab:today"],["🎯","あなた向け","g:mine"],["💡","解説(くわしく)","tab:explain"],["🔎","さがす","tab:search"],["📅","日づけで見る(きのう・先週のニュース)","day"],["🗺️","ニュースの地図","tab:map"],["📈","数字・グラフ","tab:numbers"],["📅","予定・予測","tab:plan"],["🗞️","新聞の形で読む","fn:shimen"],["📖","ことば辞典","tab:words"]]],
+    ["📰 ニュースを読む",[["📰","きょうのニュース","tab:today"],["🎯","あなた向け","g:mine"],["💡","解説(くわしく)","tab:explain"],["🔎","さがす","tab:search"],["📅","日づけで見る(きのう・先週のニュース)","day"],["🧵","話題の つながり(はじまりから いままで)","fn:threads"],["🗺️","ニュースの地図","tab:map"],["📈","数字・グラフ","tab:numbers"],["📅","予定・予測","tab:plan"],["🗞️","新聞の形で読む","fn:shimen"],["📖","ことば辞典","tab:words"]]],
     ["🗂️ ジャンルから読む",genreOrder().map(g=>[ROOM[g]||"●",GN[g],"g:"+g])],
     ["🔊 聞く",[["🔊","今日のニュースを聞く","fn:listen"],["🌙","寝る前ラジオ","fun:radio"],["▶️","1分で見る","fun:play"]]],
     ["🎮 あそぶ・まなぶ",[["🧠","今日の3問クイズ","fn:quiz"],["🔁","おぼえてる?(わかった ニュースを 思い出す)","fn:recall"]].concat(fun.filter(f=>!/^fun:(radio|play)$/.test(f[2])))],
@@ -8230,7 +8332,7 @@ function menuGo(act){ const [t,v]=String(act).split(":"); const close=shCloseAll
   else if(t==="set"){ close(); setGo(v); }
   else if(t==="town"){ ISL_GAME=0; TOWNTAB=v||"bbs"; openPlace("town"); } else if(t==="isl"){ ISL_GAME=0; openPlace("isl",v||"isl"); } else if(t==="fac"||t==="vil"||t==="hist"){ ISL_GAME=0; openPlace("isl","isl"); const sel={fac:"#facCard",vil:'[aria-label="村のみんな"]',hist:"#histCard"}[t]; setTimeout(()=>{ const e=document.querySelector(sel); if(e){ const br=document.querySelector("#sheet .bar"); e.style.scrollMarginTop=((br?br.offsetHeight:56)+10)+"px"; e.scrollIntoView({block:"start",behavior:"smooth"}); } },350); }
   else if(t==="what"){ openWhat(); } else if(t==="menu"){ shCloseAll(); openMenu(); }
-  else if(t==="fn"){ const F={islshop:()=>openIslShop(),recall:()=>openRecall(),shimen:()=>openShimen(),listen:()=>{ close(); speak(listenText()); toast("🔊 読み上げています(止めるときは「きょう」の🔊ボタン)"); },quiz:()=>{ close(); goQuiz(); },nick:()=>openNick(),world:()=>openWorld(),quake:()=>openQuake(),radar:()=>openRadar(),bmap:()=>openBMap("flood"),
+  else if(t==="fn"){ const F={islshop:()=>openIslShop(),threads:()=>openThreads(),recall:()=>openRecall(),shimen:()=>openShimen(),listen:()=>{ close(); speak(listenText()); toast("🔊 読み上げています(止めるときは「きょう」の🔊ボタン)"); },quiz:()=>{ close(); goQuiz(); },nick:()=>openNick(),world:()=>openWorld(),quake:()=>openQuake(),radar:()=>openRadar(),bmap:()=>openBMap("flood"),
       pop:()=>{ close(); document.getElementById("setBtn").click(); },look:()=>openLook(),forms:()=>openForms(),tabs:()=>openTabs(),install:()=>openInstall(),help:()=>openHelp("start"),reader:()=>openReader(),onboard:()=>{ close(); onboard(true); }}; (F[v]||(()=>{}))(); } }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-wgo]"); if(!b) return; e.preventDefault(); track("/what/"+b.dataset.wgo,"どこで何ができる"); menuGo(b.dataset.wgo); });
 document.addEventListener("click",e=>{ if(e.target.closest("[data-what]")){ e.preventDefault(); openWhat(); } });
@@ -8240,6 +8342,8 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-what]")){ e.pr
 const WHAT=[
   ["📖 ニュースを 読む",[
     ["📰","きょうのニュースを 読む","「きょう」の いちばん上から 下へ。見出しを 押すと くわしいページ","見出しの下の「❓ → 💡 答える」に 正解すると「わかった」1本(🌰+1・ニュース力)。開いただけでは ふえません","tab:today"],
+    ["🧵","1つの 話題を はじまりから 追う","☰ メニュー →「話題の つながり」。ニュースの ページの「🧵 この話題の これまで」からも","見出しの ことばが 近い 記録を 自動で つないで、グラフと 年表で 見られます","fn:threads"],
+    ["📚","大きな ニュースを 深く 読む","ニュースの 見出しを 押した ページ(📚 くわしい記事の しるし)","数字の 表・グラフ・立場ごとの 言い分・各社を 見くらべて わかったこと が 読めます","tab:today"],
     ["🗂️","すきなジャンルだけ 読む","「きょう」の いちばん上の 色の帯(☰の右)","そのジャンルの 7日分が ならびます","g:mine"],
     ["📅","きのう・先週の ニュースを 読む","帯の「📅 日づけ」/ さがすタブの上","日ごとに ふりかえれます","day"],
     ["💡","くわしい解説を 読む","下のタブの「解説」","1本 読むと 🌰+1・🧠 ニュース力が 上がります","tab:explain"],
@@ -9190,6 +9294,7 @@ function openShimen(){ const sh=document.getElementById("sheet"); const w=D.weat
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-shimen]"); if(!b) return; e.preventDefault(); openShimen(); });
 // ===== お知らせ(新しくなったところ)。機能を足したら、いちばん上に1つ足す =====
 const UPDATES=[
+  {id:"2026-12-24c",d:"2026-12-24",t:"📚 ニュースの ページが くわしく・🧵 話題の つながり",L:["ニュースの 見出しを 押した ページに、<b>🔢 数字で見る(表)</b>・<b>🧵 この話題の これまで(グラフと 年表)</b>・伝えた ところの 種類 が ふえました。","大きな ニュースには <b>📚 くわしい記事</b>(グラフ・表・立場ごとの 言い分・各社を 見くらべて わかったこと)が つきます。まずは 予算案・衆院の 定数・マイナポータルの 3本から。","☰ メニューの「🧵 話題の つながり」で、1つの 話題を はじまりから いままで 追えます。"]},
   {id:"2026-12-24b",d:"2026-12-24",t:"🛍️ しまの おみせが「少しずつ・いろいろ」に / 🎧 英語の 読み上げ",L:["しまの おみせに 新しい品が 44こ ふえて、約90種類に なりました(さくら・とうだい・カフェ・ユーフォーなど)。<b>毎日 9こ+午後4時から 3こ</b>、どれも 数は 1〜3こだけ。前の3日に 出た物は なるべく 出しません。","前に 買った物は「📒 とりよせ」で 1日1こ たのめて、つぎの日に とどきます。木や 花などの「きほんの 品」は 毎日 少しずつ 買えます。","英語表示(English)では、読み上げも <b>英語の 声</b>に なりました。「このサイトについて」「記録の守り方」にも 英語の ページが あります。","12/21〜24は 自動の 更新が 止まっていました。この4日の ニュースを あとから 足しました(いつもより 本数は 少なめです)。"]},
   {id:"2026-12-18e",d:"2026-12-18",t:"⛰️ しまの 形づくりが わかりやすく・🌐 English",L:["しまの 高さは「数字を えらんで マスを 押す」だけに なりました(1〜10)。📐 坂道・おか・山・台地・くぼみ の かたちも ワンタッチで 作れます。","しまの 大きな画面を すっきりさせました(上は 4つの ボタンだけ。くわしい ようすは「📊 ようす」に)。","設定の いちばん上で 🌐 English を えらぶと、ボタンや メニューが 英語に なります(まだ 一部です。ニュースの 文は 日本語の ままの 所が あります)。"]},
   {id:"2026-12-18d",d:"2026-12-18",t:"🏗️ しまが「まちづくり」に なりました(工事・道・はたけ・しんだん)",L:["家・おみせ・施設・ゆうえんちの 物は、置くと 工事が はじまり、時間を かけて 建ちます(木・花・ベンチは すぐ)。おみせから 道を つなぐと 2倍 早く、ニュースを 1本 わかると 10分 すすみます。","「🔎 まちの しんだん」で、すまい・みち・みどり・あかり・たのしみ・たべもの を 地図つきで 見られます。住人は 道を えらんで 歩きます。","🌾 はたけ(たねまき → 水やり → しゅうかく)、🎨 ペンキ(家や ベンチの 色)、♻️ ひきとり、🗺️ まちの うつりかわり も できました。前から ある 建物は そのままです。"]},
@@ -10489,7 +10594,7 @@ document.addEventListener("click",ev=>{ const x=ev.target.closest("[data-alx]");
 document.addEventListener("keydown",ev=>{ if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches(".al-band[data-quake]")){ ev.preventDefault(); openQuake(); } });
 try{ loadAlerts(); setInterval(()=>{ if(document.visibilityState==="visible") loadAlerts(); },3*60*1000); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") loadAlerts(); }); }catch(_){}
 // テスト用の手がかり(localhost で動かしたときだけ。本番では出さない)
-if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.NW_TEST={townT,ISL_NEW,ISL_OBJ,islShopPrice,islOrder,islSell,islSellPrice,islSnapTake,islSnapsHTML,islTown,islNet,islLinked,islBdTick,islBdBoost,islBdHelp,islBdStart,islSiteList,islBdMin,farmTap,farmState,islFarmHTML,islTownHTML,islSitesHTML,cropSell,islPaint,islCrop,islHomeN,facBuilt,islTownCheck,OBJ_FX,i3Decks,i3Top,i3Gnd,i3Step,i3Corners,islBridgeBad,islLv,i3LvDraw,ECON,islPrice,fishAc,jobChipHTML,jobClaimNow,jobState,islGuideHTML,islGridHTML,islStrokeBegin,islStrokeEnd,i3TileAt,i3SlopeOf,islGenData,islHFix,i3ObjTap,i3ObjFx,i3Talk,i3Burst,islTodSet:v=>{ islT().tod=v; },openIslShop,islLineup,islAuto,islBestSpot,facPend,facPlaceStart,islCanFit,i3Cam,islPlace:()=>ISL_PLACE,islToolGet:()=>ISL_TOOL,islGame,openVil,vilHomes,pairAdd,vilBuddy,islHomes,CK_ITEMS,ckState,ckAnswer,ckDue,ckAuto,ckHead,ckR,openRecall,rdR,quizF,drawQuiz,vilTalk,islVil,islMorn,facL,facUp,islHist,islName,i3Path,facState,facCheck,facOpen,facDone,goQuiz,quizScore,openWhat,menuGo,seedN,seedDaily,friendFeed,WHAT,openDay,freshShow,fsCycle,islBuy,islInv,islCell,islBonus,islScore,openReader,applyReader,openReadBook,todoNow,rdR,openNews,NEWS1:()=>NEWS.find(x=>x.ok===1),openPlace,openPetMap,petSecApply,PETSEC,MG,mgStart,openIsland,islT,islView,I3,islClick,i3Cam,i3Tod,i3Build,islDraw,islTool:v=>{ ISL_TOOL=v; },islPal:v=>{ ISL_PAL=v; islDraw(); },qaLink,qaRef,qaLinkBtn,qaLast:()=>QA_LAST,pv,friendSVG,FR_COLORS,FR_ACC,TRIP_DEST,tripState,tripClaim,petTabGo,openSettings,TH,TH_RULES,thumbOf,NEWS_ALL:()=>NEWS,genreArt,stopSpeak,openEx,openForms,applyForm,openGenre,openMenu,setGo,ttsPlan,ttsKey,listenText,sayQueue,openRadio,bgmStart,ttsChunks,ttsClean,bestJaVoice,openHelp,placeOf,localCard,get NEWS(){return NEWS;},petSVG,PET_KINDS,PET_COLORS,petColorsFor,WEAR,petStage,petXP,petKind,petHall,petName,petRestart,get ME(){return ME;},get LOOK(){return LOOK;},TOPIC_GROUPS,FUN,SECS,openFun,openEx,fillQs,hhNews,ktQs,serialChapters,go,openLife,trendWords,openShimen};
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.NW_TEST={threads,openThreads,openThread,threadOf,nvNumRows,townT,ISL_NEW,ISL_OBJ,islShopPrice,islOrder,islSell,islSellPrice,islSnapTake,islSnapsHTML,islTown,islNet,islLinked,islBdTick,islBdBoost,islBdHelp,islBdStart,islSiteList,islBdMin,farmTap,farmState,islFarmHTML,islTownHTML,islSitesHTML,cropSell,islPaint,islCrop,islHomeN,facBuilt,islTownCheck,OBJ_FX,i3Decks,i3Top,i3Gnd,i3Step,i3Corners,islBridgeBad,islLv,i3LvDraw,ECON,islPrice,fishAc,jobChipHTML,jobClaimNow,jobState,islGuideHTML,islGridHTML,islStrokeBegin,islStrokeEnd,i3TileAt,i3SlopeOf,islGenData,islHFix,i3ObjTap,i3ObjFx,i3Talk,i3Burst,islTodSet:v=>{ islT().tod=v; },openIslShop,islLineup,islAuto,islBestSpot,facPend,facPlaceStart,islCanFit,i3Cam,islPlace:()=>ISL_PLACE,islToolGet:()=>ISL_TOOL,islGame,openVil,vilHomes,pairAdd,vilBuddy,islHomes,CK_ITEMS,ckState,ckAnswer,ckDue,ckAuto,ckHead,ckR,openRecall,rdR,quizF,drawQuiz,vilTalk,islVil,islMorn,facL,facUp,islHist,islName,i3Path,facState,facCheck,facOpen,facDone,goQuiz,quizScore,openWhat,menuGo,seedN,seedDaily,friendFeed,WHAT,openDay,freshShow,fsCycle,islBuy,islInv,islCell,islBonus,islScore,openReader,applyReader,openReadBook,todoNow,rdR,openNews,NEWS1:()=>NEWS.find(x=>x.ok===1),openPlace,openPetMap,petSecApply,PETSEC,MG,mgStart,openIsland,islT,islView,I3,islClick,i3Cam,i3Tod,i3Build,islDraw,islTool:v=>{ ISL_TOOL=v; },islPal:v=>{ ISL_PAL=v; islDraw(); },qaLink,qaRef,qaLinkBtn,qaLast:()=>QA_LAST,pv,friendSVG,FR_COLORS,FR_ACC,TRIP_DEST,tripState,tripClaim,petTabGo,openSettings,TH,TH_RULES,thumbOf,NEWS_ALL:()=>NEWS,genreArt,stopSpeak,openEx,openForms,applyForm,openGenre,openMenu,setGo,ttsPlan,ttsKey,listenText,sayQueue,openRadio,bgmStart,ttsChunks,ttsClean,bestJaVoice,openHelp,placeOf,localCard,get NEWS(){return NEWS;},petSVG,PET_KINDS,PET_COLORS,petColorsFor,WEAR,petStage,petXP,petKind,petHall,petName,petRestart,get ME(){return ME;},get LOOK(){return LOOK;},TOPIC_GROUPS,FUN,SECS,openFun,openEx,fillQs,hhNews,ktQs,serialChapters,go,openLife,trendWords,openShimen};
 const h=(location.hash||"").slice(1);
 if(h==="quake"){ go("today"); setTimeout(openQuake,50); } else if(h==="shimen"){ go("today"); setTimeout(openShimen,50); } else if(D.explainers[h]){ go("explain"); openEx(h); }
 else if(h.startsWith("t=")) openTHash(h);
