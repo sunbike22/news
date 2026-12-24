@@ -3306,8 +3306,9 @@ function renderSearch(){ sLim=20;
 // ===== 解説 =====
 // 解説の一覧の印: ● まだ読んでいない / 🆕 読んだあとに動いた(2026-11-02)
 function exMark(k,e){ const r=(ME.readEx||{})[k]; const u=mdIso(e.updated); if(!r) return `<span class="exm unread">● 未読</span>`; if(u&&u>r) return `<span class="exm new">🆕 続きあり</span>`; return ""; }
-function exRow(k,e){ return `<button class="exrow" data-ex="${k}"><span class="exr-i" style="background:var(--g-${e.g}-s)" aria-hidden="true">${e.icon}</span><span class="exr-t"><b>${esc(e.name)}</b><small>${esc(e.updated)}更新・⏱️${e.min}分 ${exMark(k,e)}</small></span><span class="exr-go" aria-hidden="true">›</span></button>`; }
-function exCard(k,e){ return `<button class="excard" data-ex="${k}">${ILL[k]?`<span class="ico ill">${ILL[k]}</span>`:`<span class="ico" style="background:var(--g-${e.g}-s)">${e.icon}</span>`}<span><span class="st ${e.status}">${e.status==="live"?"🔥 いま動いている":"✅ 決着"}</span> <span class="hint">${esc(e.updated)}更新・⏱️${e.min}分</span> ${exMark(k,e)}<h3>${esc(e.name)}</h3><p>${esc(e.now)}</p></span></button>`; }
+function exMin(e){ const n=(e.story||[]).reduce((a,x)=>a+String(x[1]||"").length,0); return n?Math.max(+e.min||1,Math.round(n/400)+1):e.min; }
+function exRow(k,e){ return `<button class="exrow" data-ex="${k}"><span class="exr-i" style="background:var(--g-${e.g}-s)" aria-hidden="true">${e.icon}</span><span class="exr-t"><b>${esc(e.name)}</b><small>${esc(e.updated)}更新・⏱️${exMin(e)}分 ${exMark(k,e)}</small></span><span class="exr-go" aria-hidden="true">›</span></button>`; }
+function exCard(k,e){ return `<button class="excard" data-ex="${k}">${ILL[k]?`<span class="ico ill">${ILL[k]}</span>`:`<span class="ico" style="background:var(--g-${e.g}-s)">${e.icon}</span>`}<span><span class="st ${e.status}">${e.status==="live"?"🔥 いま動いている":"✅ 決着"}</span> <span class="hint">${esc(e.updated)}更新・⏱️${exMin(e)}分</span> ${exMark(k,e)}<h3>${esc(e.name)}</h3><p>${esc(e.now)}</p></span></button>`; }
 // 💡 解説の一覧(2026-11-02 に見直し): 新しく動いた順。📬 追っている → 🔥 最近動いた4本(大きなカード)→ そのほか(1行ずつ)→ 💤 7日以上動きなし(閉じる)→ ✅ 決着(閉じる)
 const EX_BIG=4, EX_QUIET=7;
 function exListHTML(E){ const age=e=>{ const u=mdIso(e.updated); return u?Math.round((Date.parse(TODAY)-Date.parse(u))/864e5):99; };
@@ -3432,7 +3433,7 @@ function exHeroHTML(k,e){ const ph=PHOTOS[k]; const st=e.status==="done"?"✅ �
     ${ph?`<img class="ex-hero-img" src="${ph[0]}" alt="" loading="lazy" onerror="this.closest('.ex-hero').classList.remove('has-img');this.remove()">`:""}
     <div class="ex-hero-in"><span class="ex-hero-ic" aria-hidden="true">${e.icon}</span>
       <div><span class="ex-st">${st}</span><h1 class="ex-ttl">${esc(e.name)}</h1>${e.now?`<p class="ex-now">${esc(e.now)}</p>`:""}</div></div>
-    <div class="ex-meta"><span>📅 ${esc(e.updated)} 更新</span><span>⏱️ 約${e.min}分で読めます</span>${hardChip(e)}</div>
+    <div class="ex-meta"><span>📅 ${esc(e.updated)} 更新</span><span>⏱️ 約${exMin(e)}分で読めます</span>${hardChip(e)}</div>
   </header>
   ${ph?`<div class="ex-cr">📷 イメージ写真: ${esc(ph[1])} / <a href="https://unsplash.com/?utm_source=mainichi_news&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></div>`
     :ILL[k]?`<div><div class="ill">${ILL[k]}</div><div class="credit">イラスト: 自作(イメージ)</div></div>`:""}`; }
@@ -3664,7 +3665,7 @@ function openNews(n,side){ if(!n) return; rdMark(n); if(side) SH_SIDE=true; trac
     <header class="ex-hero" data-g="${esc(n.g)}"><div class="ex-hero-in"><span class="ex-hero-ic" aria-hidden="true">${ROOM[n.g]||"📰"}</span>
       <div><span class="ex-st">${GN[n.g]||""}</span> ${newsBadge(n,true)}${isLocal(n.h,n)?' <span class="chip">🏠 わたしの街</span>':""}<h1 class="ex-ttl nv-ttl">${esc(n.h)}</h1></div></div>
       <div class="ex-meta"><span>📅 ${yr}${esc(mdLabel(n.d))}</span>${place}${n.th?`<span>🏷️ ${esc(n.th)}</span>`:""}${outs.length?`<span>📣 ${outs.length}か所が 伝えた</span>`:""}</div></header>
-    ${newsAge(n.d)>=7?`<p class="nv-old">🕰️ これは <b>${newsAge(n.d)}日前</b>の ニュースです。いまは 状況が 変わっている ことが あります。</p>`:""}
+    ${newsAge(n.d)>=7?`<p class="nv-old">🕰️ これは ${newsAge(n.d)}日前の ニュースです。いまは 状況が 変わっている ことが あります。</p>`:""}
     <div id="nvNazo"></div><div id="nvBrief"><div class="kid"><div class="l">📝 なにがあった?</div><p class="hint" style="margin:4px 0 0">概要を読み込んでいます…</p></div></div>
     <div id="nvDeep"></div>
     <div class="ex-acts"><button class="fchip" id="nvSpeak">🔊 聞く</button>${exs.length?`<button class="chat-go" data-ex="${exs[0][0]}">💡 くわしい解説を読む</button>`:""}<button class="fchip" id="nvFind">🔎 このことばで探す</button></div>
@@ -4061,7 +4062,9 @@ let pLim=5;
 function renderPlan(){ pLim=5;
   const up=D.schedule.filter(s=>(s[1]||s[0])>=TODAY).sort((a,b)=>a[0].localeCompare(b[0]));
   const past=D.schedule.filter(s=>(s[1]||s[0])<TODAY);
-  const near=up.filter(s=>daysFrom(s[0])<=7); const upNear=near.length>=3?near:up.slice(0,Math.min(up.length,5)); const upFar=up.slice(upNear.length);
+  /* はじまった 日が 前の もの(開催中・期間中)は、これからの 予定の 下に まとめる。上に 11月の 日づけが ならんで、古い 予定に 見えていた(2026-12-24) */
+  const going=up.filter(s=>s[0]<TODAY); const coming=up.filter(s=>s[0]>=TODAY);
+  const near=coming.filter(s=>daysFrom(s[0])<=7); const upNear=near.length>=3?near:coming.slice(0,Math.min(coming.length,5)); const upFar=coming.slice(upNear.length);
   const n={hit:0,miss:0,part:0,wait:0}; PRED.forEach(p=>n[p.r]++);
   const judged=n.hit+n.miss+n.part; const rate=judged?Math.round((n.hit*100+n.part*50)/judged):0;
   const pv=planView;
@@ -4072,6 +4075,7 @@ function renderPlan(){ pLim=5;
     ${mascot("plan")}
     <details class="faq plain cd-fold"><summary>🗳️ 大事な日まで(選挙・制度・値段が変わる日)</summary>${cdPlanHTML()}</details>
     <ul class="plan">${upNear.map(planLi).join("") || '<li><div></div><div class="hint">登録された予定はありません</div></li>'}</ul>
+    ${going.length?`<details class="faq plain"><summary>🟢 いま 開催中・期間中(${going.length}件)</summary><ul class="plan" style="margin:10px 0 12px">${going.map(planLi).join("")}</ul></details>`:""}
     ${upFar.length?`<details class="faq plain"><summary>その先の予定(${upFar.length}件)</summary><ul class="plan" style="margin:10px 0 12px">${upFar.map(planLi).join("")}</ul></details>`:""}
     ${past.length?`<details class="faq plain"><summary>終わった予定(${past.length}件)</summary><ul class="us" style="margin:10px 0 12px">${past.map(s=>`<li>${mdLabel(s[0])} ${esc(s[3])}</li>`).join("")}</ul></details>`:""}
     </div>
@@ -4127,7 +4131,7 @@ function footer(){ return `<footer class="foot">
   <div>更新は1日5回(朝6:50・昼12:30・午後3:00・夕方5:50・夜10:30ごろ)。次の更新: ${esc(D.nextLabel)}</div>
   <details class="foot-corr"><summary style="cursor:pointer">✏️ 訂正の記録</summary><ul class="us" style="margin-top:6px">${D.corrections.map(c=>`<li>${esc(c[0])} ${esc(c[1])}</li>`).join("")}</ul></details>
   <div>まとめ: Claude(AI)。記事の文章はそのまま写さず、要点と出典を載せています。</div>
-  <div class="foot-lk"><a href="${isEN()?"about-en.html":"about.html"}" target="_blank" rel="noopener">📰 このサイトについて</a>・<a href="${isEN()?"privacy-en.html":"privacy.html"}" target="_blank" rel="noopener">🔒 記録の守り方</a>・<a href="https://github.com/sunbike22/news/issues" target="_blank" rel="noopener">📮 まちがいを知らせる</a></div>
+  <div class="foot-lk"><a href="${isEN()?"about-en.html":"about.html"}" target="_blank" rel="noopener">📰 このサイトについて</a>・<a href="${isEN()?"privacy-en.html":"privacy.html"}" target="_blank" rel="noopener">🔒 記録の守り方</a>・<a href="#" data-fix="">📮 まちがいを知らせる</a></div>
   <div><small>災害のときは、かならず気象庁・お住まいの市区町村の発表で確かめてください。</small></div>
 </footer>`; }
 function bindFooter(){}
@@ -7415,13 +7419,13 @@ function ckAuto(n,b){ try{ const S=String(b).split(/(?<=。)/).map(x=>x.trim()).
     const take=(ans,pool)=>{ const o=[ans]; while(o.length<3&&pool.length){ const w=pool.splice(Math.floor(r()*Math.min(pool.length,8)),1)[0]; if(w&&!o.includes(w)) o.push(w); } return o; };
     for(const sen of S){ const ms=[...new Set(sen.match(CK_NUM)||[])].filter(x=>!n.h.includes(x.replace(/^(約|およそ)/,""))&&!/^[1１](人|社|台|店|校|件)$/.test(x)); if(!ms.length) continue; const ans=pick(ms); const u=ckUnit(ans);
       const pool=[...new Set(all.flatMap(t=>t.match(CK_NUM)||[]))].filter(x=>x!==ans&&ckUnit(x)===u&&!b.includes(x)).sort((x,y)=>Math.abs(x.length-ans.length)-Math.abs(y.length-ans.length)); if(pool.length<2) continue; const o=take(ans,pool); if(o.length<3) continue;
-      return {q:`「${sen.replace(ans,"□□")}」の □□ に 入るのは?`,o:o,a:0,e:`「${sen}」`,src:"auto"}; }
+      return {q:`□□ に 入るのは どれ? 「${sen.replace(ans,"□□")}」`,o:o,a:0,e:`「${sen}」`,src:"auto"}; }
     const order=S.length>1?S.slice(1).concat(S[0]):S; const kana=w=>/^[ァ-ヶー]+$/.test(w); const good=w=>w.length>=3&&!CK_STOP.test(w);
     for(const sen of order){ const ws=[...new Set(ckWords(sen))].filter(w=>good(w)&&!n.h.includes(w)); if(!ws.length) continue; const ans=ws.sort((x,y)=>y.length-x.length)[0];
       const pool=[...new Set(same.flatMap(t=>ckWords(t)))].filter(w=>good(w)&&w!==ans&&!b.includes(w)&&kana(w)===kana(ans)&&Math.abs(w.length-ans.length)<=1); if(pool.length<2) continue; const o=take(ans,pool); if(o.length<3) continue;
-      return {q:`「${sen.replace(ans,"□□")}」の □□ に 入るのは?`,o:o,a:0,e:`「${sen}」`,src:"auto"}; }
+      return {q:`□□ に 入るのは どれ? 「${sen.replace(ans,"□□")}」`,o:o,a:0,e:`「${sen}」`,src:"auto"}; }
     return null; }catch(_){ return null; } }
-function ckHead(n){ try{ const W=nvWords(n.h); if(!W.length) return null; const r=seeded("nq"+nkey(n)); const ans=W[Math.floor(r()*W.length)]; const pool=[...new Set(NEWS.filter(x=>x!==n&&x.d===n.d).flatMap(x=>nvWords(x.h)))].filter(w=>w!==ans&&!n.h.includes(w)); if(pool.length<2) return null; const o=[ans]; while(o.length<3&&pool.length){ const w=pool.splice(Math.floor(r()*pool.length),1)[0]; if(w) o.push(w); } return {q:`「${n.h.replace(ans,"□□")}」の □□ に 入るのは?`,o:o,a:0,e:"",src:"head"}; }catch(_){ return null; } }
+function ckHead(n){ try{ const W=nvWords(n.h); if(!W.length) return null; const r=seeded("nq"+nkey(n)); const ans=W[Math.floor(r()*W.length)]; const pool=[...new Set(NEWS.filter(x=>x!==n&&x.d===n.d).flatMap(x=>nvWords(x.h)))].filter(w=>w!==ans&&!n.h.includes(w)); if(pool.length<2) return null; const o=[ans]; while(o.length<3&&pool.length){ const w=pool.splice(Math.floor(r()*pool.length),1)[0]; if(w) o.push(w); } return {q:`□□ に 入るのは どれ? 「${n.h.replace(ans,"□□")}」`,o:o,a:0,e:"",src:"head"}; }catch(_){ return null; } }
 /* 英語の たしかめ: 英語の概要の 数字を 穴うめに。まちがいの答えは その数字を ずらした もの(概要に ない数だけ) */
 function ckAutoEn(n,t){ try{ if(!t||JA_RX.test(t)) return null; const hd=TR(n.h); const S=enSent(t).filter(x=>!/\b(die[ds]?|dead|death|killed?|suicide|injur\w*)\b/i.test(x)); const r=seeded("ce"+nkey(n));
     for(const sen of S){ const m=[...sen.matchAll(/(?<![\d.,/])\d[\d,]*(?:\.\d+)?(?![\d/])/g)].map(x=>x[0].replace(/,$/,"")).filter(x=>{ const v=+x.replace(/,/g,""); return v>=3&&!(v>=1990&&v<=2100)&&!hd.includes(x); }); if(!m.length) continue; const a=m[Math.floor(r()*m.length)]; const v=+a.replace(/,/g,""); const dec=(a.split(".")[1]||"").length;
@@ -9404,7 +9408,7 @@ document.addEventListener("click",e=>{ const box=e.target.closest("#ktBox"); if(
   else if(t.dataset.ktend){ KT_RUN=null; }
   inn.innerHTML=ktHTML(); box.scrollIntoView({block:"nearest"}); });
 // ===== 🔥 いま増えていることば(この2日の見出しに、その前の7日よりよく出ることば。記録から数えるだけ) =====
-const TREND_STOP=new Set(["日本","政府","発表","開始","予定","今日","明日","前年","全国","東京","方針","検討","可能","影響","問題","発生","対応","記録","結果","会見","関係","今年","来年","世界","大会","選手","試合","公開","発売","億円","兆円","万円","以上","以下","最大","初め","見通","会社","企業","国内","海外","市場","状況","理由","必要","一部","全体","前日","午前","午後","時点","注意","確認","呼びかけ","ニュース","オンライン"]);
+const TREND_STOP=new Set(["死去","死亡","逮捕","容疑","遺体","日本","政府","発表","開始","予定","今日","明日","前年","全国","東京","方針","検討","可能","影響","問題","発生","対応","記録","結果","会見","関係","今年","来年","世界","大会","選手","試合","公開","発売","億円","兆円","万円","以上","以下","最大","初め","見通","会社","企業","国内","海外","市場","状況","理由","必要","一部","全体","前日","午前","午後","時点","注意","確認","呼びかけ","ニュース","オンライン"]);
 function trendWords(n){ const rx=/[一-龠々]{1,4}[ァ-ヴー]{3,9}|[一-龠々]{2,6}|[ァ-ヴー]{3,9}|(?<![A-Za-z])[A-Z]{2,5}(?![A-Za-z])/g; const d2=dayShift(TODAY,-1), d9=dayShift(TODAY,-8);
   const R={},B={}; NEWS.forEach(x=>{ if(x.d<d9) return; const T=new Set(numCut(x.h).match(rx)||[]); T.forEach(t=>{ if(TREND_STOP.has(t)) return; if(x.d>=d2) R[t]=(R[t]||0)+1; else B[t]=(B[t]||0)+1; }); });
   let L=Object.keys(R).filter(t=>R[t]>=2&&R[t]/2>=1.5*((B[t]||0)/7)+.5).map(t=>[t,R[t]/2-(B[t]||0)/7,R[t]]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]);

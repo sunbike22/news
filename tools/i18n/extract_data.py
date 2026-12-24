@@ -24,6 +24,7 @@ Object.values(D.explainers||{}).forEach(e=>{ ["name","now","min","sum"].forEach(
 const c2={window:{}};vm.createContext(c2);const rd=f=>{try{vm.runInContext(fs.readFileSync(process.argv[3].replace('data.js',f),'utf8'),c2)}catch(e){}};rd('brief.js');rd('picks.js');
 Object.entries(c2.window.NEWS_BRIEF||{}).sort((a,b)=>a[0]<b[0]?1:-1).forEach(([k,v])=>put('brief',v));
 const P=c2.window.NEWS_PICKS;if(P){ [P.label,P.next].forEach(v=>put('picks',v)); [P.g,P.t].forEach(G=>Object.values(G||{}).forEach(x=>{ put('picks',x.ttl); (x.items||[]).forEach(i=>['k','n','d','t'].forEach(q=>put('picks',i[q]))); })); }
+rd('detail.js'); Object.values(c2.window.NEWS_DETAIL||{}).forEach(x=>{ const W=v=>{ if(typeof v==="string") put('detail',v); else if(Array.isArray(v)) v.forEach(W); else if(v&&typeof v==="object") Object.values(v).forEach(W); }; W(x); });
 console.log(JSON.stringify(O));'''
 io.open('/tmp/_ex.js','w').write(js)
 o=subprocess.run(['node','/tmp/_ex.js','--',os.path.join(root,'data.js')],capture_output=True,text=True)
