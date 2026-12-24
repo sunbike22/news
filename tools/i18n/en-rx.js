@@ -80,6 +80,11 @@
 [/^(\d+)コマ目:[\s\S]+$/,function(m){ return "Panel "+m[1]; }],
 [/^このくわしい記事の出典:([\s\S]+)$/,function(m,t){ var v=t(m[1]); return "Sources for this in-depth article: "+v; }],
 [/^単位:([^。]+)(?:。([\s\S]*))?$/,function(m,t){ var U={"点":"points","センチ":"cm","か月":"months","兆円":"trillion yen","億円":"100 million yen","万件":"x10,000 records","%":"%","人":"people","件":"cases","円":"yen"}; var u=U[m[1]]||t(m[1]); var n=m[2]?t(m[2]):""; return "Unit: "+u+(n?". "+n:""); }],
+[/^更新は1日(\d+)回\(朝([\d:]+)・昼([\d:]+)・午後([\d:]+)・夕方([\d:]+)・夜([\d:]+)ごろ\)。次の更新:([\s\S]+)$/,function(m,t){ return "Updated "+m[1]+" times a day (around "+m[2]+", "+m[3]+", "+m[4]+", "+m[5]+" and "+m[6]+"). Next update: "+t(m[7]); }],
+[/^(朝|昼|午後|夕方|夜)(\d+:\d+)ごろ$/,function(m){ return "around "+m[2]+" "+({"朝":"in the morning","昼":"at midday","午後":"in the afternoon","夕方":"in the evening","夜":"at night"})[m[1]]; }],
+[/^さいごに直した日:(\d+)\/(\d+)。それよりあとの動きは入っていないことがあります。$/,function(m){ return "Last revised: "+m[1]+"/"+m[2]+". Later developments may not be included."; }],
+[/^(\d+)時間・🌰(\d+)・うでまえ(★+☆*)(?:\(あと(\d+)回で★(\d+)\))?$/,function(m){ return m[1]+(m[1]==="1"?" hour":" hours")+" · 🌰 "+m[2]+" · Skill "+m[3]+(m[4]?" ("+m[4]+" more for ★"+m[5]+")":""); }],
+[/^・「(.+?)」まであと(\d+)$/,function(m,t){ return "\u00B7 "+m[2]+" more to \""+t(m[1])+"\""; }],
 [/^([^()]+)、こんにちは!$/,function(m){ return m[1].replace(/さん$/,"")+", hello!"; }],
 [/^、こんにちは!$/,function(){ return ", hello!"; }]
 
