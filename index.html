@@ -927,7 +927,7 @@ details.faq p{margin:10px 0 12px}
 @keyframes drift{from{transform:translate(-6%,-4%) scale(1)}to{transform:translate(6%,5%) scale(1.15)}}
 @media (prefers-reduced-motion: reduce){.story .an,.story .glow{animation:none}.fstep,.farrow{transition:none}}
 
-.foot-lk{display:flex;flex-wrap:wrap;gap:0 10px;margin-top:4px}.foot-lk a{white-space:nowrap;color:var(--ink);text-decoration:underline;text-underline-offset:2px;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.foot-lk{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;margin-top:4px}.foot-lk a{white-space:nowrap;color:var(--ink);text-decoration:underline;text-underline-offset:2px;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .foot{font-size:.86rem;color:var(--muted);display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:14px}
 .setrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .seg{display:inline-flex;flex-wrap:wrap;max-width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -2762,7 +2762,7 @@ function noteSub(k,html){ try{ if(k==="count"){ const L=cdItems().filter(s=>days
     if(k==="first"){ const n=-daysFrom(firstDay()); return n<7?`${n+1}日目`:"続ける目標を選ぶ"; }
     if(k==="wk5") return "土日月だけ・はじまり→いま"; if(k==="letter") return "週のはじめに1通"; if(k==="cont") return `${contItems().length}件`; if(k==="follow") return "続報・山場"; }catch(_){} return ""; }
 function notesCard(S){ const rows=[];
-  const z=seasonNow(); if(z&&store.get("nw-season-hide")!==TODAY+z.k) rows.push(`<details class="nt"><summary><span class="nt-i">${z.icon}</span><b>${esc(z.name)}の季節</b><small>${esc(z.greet).slice(0,22)}</small></summary><div class="nt-b">${seasonCard()}</div></details>`);
+  const z=seasonNow(); if(z&&store.get("nw-season-hide")!==TODAY+z.k) rows.push(`<details class="nt"><summary><span class="nt-i">${z.icon}</span><b>${esc(z.name)}の季節</b><small>${esc((z.greet.split(/(?<=[!！。])/)[0]||z.greet).slice(0,30))}</small></summary><div class="nt-b">${seasonCard()}</div></details>`);
   ["letter","one","count","first","wk5","cont","follow"].forEach(k=>{ if(!LOOK.off[k]) return; const h=S[k]; if(!h) return; const sub=noteSub(k,h); const [ic,...rest]=NOTE_LBL[k].split(" ");
     rows.push(`<details class="nt" data-nt="${k}"><summary><span class="nt-i">${ic}</span><b>${rest.join(" ")}</b>${sub?`<small>${esc(sub)}</small>`:""}</summary><div class="nt-b">${h}</div></details>`); });
   const pk=intPickHTML(); if(pk&&!LOOK.off.foryou&&!(GORDER.some(g=>interestScore(g)>0)||myTopics().length)) rows.push(`<details class="nt"><summary><span class="nt-i">🎯</span><b>気になるジャンルを選ぶ</b><small>選ぶと「あなた向け」が出ます</small></summary><div class="nt-b">${pk}</div></details>`);
