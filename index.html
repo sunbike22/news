@@ -142,11 +142,18 @@ main{padding-block:18px 32px}
 .zc button{min-width:42px;height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1rem;font-weight:800;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .zc button.zre{font-size:.86rem}
 .zc button[disabled]{opacity:.4;cursor:default}
+.wx-hd{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.wx-pl{display:inline-flex;align-items:center;gap:2px;font-weight:800;min-width:0}.wx-pl select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 4px center/11px;color:var(--ink);font:inherit;font-size:1.12rem;min-height:44px;padding:0 20px 0 2px;max-width:9em;field-sizing:content;cursor:pointer}.wx-pl select option{color:#111;background:#fff}
+.wx-seg button{min-height:42px;min-width:3.4em;padding:0 10px}.wx-seg button:disabled{opacity:.4}.wx-nowt{font-size:.95rem;color:var(--muted)}.wx-nowt b{color:var(--ink);font-size:1.1rem}
+.wx-ans{display:grid;gap:6px;background:var(--surface2);border-radius:12px;padding:9px 11px}.wx-a1{display:grid;grid-template-columns:1.5em minmax(0,1fr);gap:4px;line-height:1.5}.wx-a1 small{display:block;font-size:.9rem;color:var(--accent-on-surface,var(--accent));font-weight:700}
+.wx-btns4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.wx-btns4 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;padding:4px 2px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;word-break:keep-all}.wx-btns4 button span{font-size:1.2rem;line-height:1.2}.wx-qk{text-align:center;cursor:pointer}
+.wx-week{list-style:none;margin:0;padding:0}.wk-p,.wk-t,.wk-d{white-space:nowrap}.wx-week li{display:grid;grid-template-columns:minmax(0,1fr) 1.9em auto 6.2em;gap:6px;align-items:center;padding:7px 2px;border-bottom:1px solid var(--line)}.wx-week li:last-child{border-bottom:0}.wk-d{font-weight:700}.wk-d.sun{color:#d93025}.wk-d.sat{color:#2f6fd6}:root[data-theme="dark"] .wk-d.sun{color:#ff9a90}:root[data-theme="dark"] .wk-d.sat{color:#8ab4ff}.wk-i{font-size:1.4rem;line-height:1}.wk-p{color:var(--muted);font-size:.92rem}.wk-p.on{color:#2f6fd6;font-weight:800}:root[data-theme="dark"] .wk-p.on{color:#8ab4ff}.wk-t{text-align:right;display:flex;justify-content:flex-end;gap:8px}.wk-t b{color:#e5484d}.wk-t span{color:#3b82f6;font-weight:700}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .wk-d.sun{color:#ff9a90}:root:not([data-theme="light"]) .wk-d.sat,:root:not([data-theme="light"]) .wk-p.on{color:#8ab4ff}}
+.wx-strip .wh{flex:0 0 max(54px,3.9em);white-space:nowrap}
 .wx-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
 .wx-ic{font-size:2.6rem;line-height:1}
 .wx-place{font-size:.88rem;color:var(--muted);font-weight:700}
 .wx-sky{font-size:1.2rem;font-weight:800;line-height:1.3}
-.dc{font-style:normal;font-size:.84em;margin-left:1px}.wx-t .dc,.huge .dc{font-size:.6em}.wx-t{text-align:right;line-height:1.1}.wx-t b{display:block;font-size:min(2rem,38px);color:#e5484d}.wx-t span{font-size:1.1rem;color:#3b82f6;font-weight:700}
+.wx-live{font-size:.82rem;color:var(--muted);line-height:1.4}.dc{font-style:normal;font-size:.84em;margin-left:1px}.wx-t .dc,.huge .dc{font-size:.6em}.wx-t{text-align:right;line-height:1.1}.wx-t b{display:block;font-size:min(2rem,38px);color:#e5484d}.wx-t span{font-size:1.1rem;color:#3b82f6;font-weight:700}
 .wx-um{font-weight:700;font-size:1.02rem;background:var(--accent-soft);border-radius:10px;padding:6px 10px}
 .wx-kit{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.92rem}
 .wx-kit b{font-weight:800}
@@ -2607,14 +2614,14 @@ function bindQuick(){ const b=document.getElementById("qkSay"); if(b) b.onclick=
 function skyIcon(t){ t=String(t||""); return /雪/.test(t)?"❄️":/雷/.test(t)?"⛈️":/晴.*雨|雨.*晴/.test(t)?"🌦️":/雨/.test(t)?(/時々|一時|のち/.test(t)?"🌦️":"🌧️"):/晴.*(くもり|曇)|(くもり|曇).*晴/.test(t)?"⛅":/晴/.test(t)?"☀️":/くもり|曇/.test(t)?"☁️":"🌤️"; }
 // ===== 🎒 きょうの持ち物(いまの天気の数字から目安を出す。新しい事実は足さない) =====
 function wxPeak(key,hours){ try{ const R=wxRows(); if(!R.length) return null; const i=wxNowIdx(R); const v=R.slice(i,i+(hours||10)).map(r=>r[key]).filter(x=>typeof x==="number"); return v.length?Math.max.apply(null,v):null; }catch(_){ return null; } }
-function kitItems(){ const w=D.weather||{}; const out=[]; const pmax=Math.max(0,...(w.rain||[]).map(r=>+r[1]||0));
+function kitItems(w0){ const w=w0||D.weather||{}; const out=[]; const pmax=Math.max(0,...(w.rain||[]).map(r=>+r[1]||0));
   if(pmax>=50||/いり|いる|持っ|必要|手ばなせ/.test(w.umbrella||"")) out.push(["☂️","傘"]);
   else if(pmax>=30) out.push(["🌂","おりたたみ傘"]);
   if(/雪/.test(w.sky||"")) out.push(["👟","すべらない靴"]);
   if(+w.lo<=15||(+w.hi-+w.lo)>=10) out.push(["🧥","はおるもの"]);
   if(+w.hi>=28) out.push(["🥤","水分"]);
-  const uv=wxPeak("uv",9); if(uv!=null&&uv>=6) out.push(["🧴","日やけ止め"]);
-  const wd=wxPeak("wind",9); if(wd!=null&&wd>=10) out.push(["💨","風に注意"]);
+  const rr=rowsOf(w.iso||"").filter(r=>r.h>=7&&r.h<=21); const pk=k=>rr.length?Math.max(...rr.map(r=>+r[k]||0)):null; const uv=pk("uv"); if(uv!=null&&uv>=6) out.push(["🧴","日やけ止め"]);
+  const wd=pk("wind"); if(wd!=null&&wd/3.6>=8) /* 風速は km/h で来るので 1秒に進むメートルに直す */ out.push(["💨","風に注意"]);
   return out.slice(0,3); }
 function kitLine(){ const L=kitItems();
   return `<div class="wx-kit"><b>🎒 ${L.length?"きょうは":"とくに持ち物の注意はなさそうです"}</b>${L.map(([i,t])=>`<span class="kit"><i aria-hidden="true">${i}</i>${esc(t)}</span>`).join("")}</div>`; }
@@ -2626,43 +2633,38 @@ const WARN_LV=[["ℹ️","注意のよびかけ"],["⚠️","警戒のよびか�
 function warnLine(){ const A=myWarn(); if(!A.length) return `<div id="wxWarn"></div>`;
   const top=A.slice().sort((a,b)=>b.lv-a.lv)[0]; const [ic,nm]=WARN_LV[top.lv]||WARN_LV[0];
   const pf=prefNow(); const txt=String(top.text||"").replace(/^【[^】]*】/,"").replace(new RegExp("^"+pf+"(では|地方では)、?"),"").replace(new RegExp("^"+prefShort(pf)+"(県|都|府|地方)?(では)?、?"),"");
-  if(top.lv===0) return `<div id="wxWarn"><div class="wx-info" role="button" tabindex="0" data-quake="1"><span class="wi-t">${ic} <b>${esc(prefNow())}に${esc(nm)}</b> ${esc(txt)} <span class="hint">気象庁発表</span>${top.at?` <span class="hint num">${qhm(top.at)}</span>`:""}</span></div></div>`;
+  const isle=pf==="東京都"&&top.lv<2&&!/東京地方|２３区|23区|多摩/.test(top.text||"")&&/伊豆諸島|小笠原/.test(top.text||""); /* 島だけの よびかけは 小さく出す(文は 発表そのまま) */
+  if(top.lv===0||isle) return `<div id="wxWarn"><div class="wx-info" role="button" tabindex="0" data-quake="1"><span class="wi-t">${ic} <b><span>${isle?"島しょ部":esc(prefNow())}</span><span>に${esc(nm)}</span></b> <span>${esc(txt)}</span> <span class="hint">気象庁発表</span>${top.at?` <span class="hint num">${qhm(top.at)}</span>`:""}</span></div></div>`;
   return `<div id="wxWarn"><div class="wx-warn ${top.lv>=2?"sp":""}" role="button" tabindex="0" data-quake="1"><b>${ic} ${esc(prefNow())}に${esc(nm)}が出ています</b><small>${esc(txt)}</small><small class="hint">${top.at?`<span class="num">${qhm(top.at)}</span> `:""}<span>気象庁発表 ・ タップでくわしく</span></small></div></div>`; }
-// たたんでいるときの1行(傘＋持ち物を2つまで)
-function wxSumLine(){ const w=D.weather||{}; const bits=[];
-  if(w.umbrella) bits.push(["☔",w.umbrella]);
-  kitItems().filter(x=>!(w.umbrella&&/傘/.test(x[1])&&/傘/.test(w.umbrella))).slice(0,2).forEach(x=>bits.push(x));
-  if(!bits.length) bits.push(["👕",w.wear||"ふつうの服で"]);
-  return `<div class="wx-sum">${bits.map(([i,t])=>`<span class="kit"><i aria-hidden="true">${i}</i>${esc(t)}</span>`).join("")}</div>`; }
-// 天気カードは1行にたたむ。自動で開くのは「わたしの街に気象庁の警報(lv1以上)」が出ているときだけ。
-// ニュースの「気をつけること」は全国の話も入るので、ここでは開く理由にしない(たたんでいても下に出す)
 // 3分ごとの自動更新でカードを作り直しても、読んでいる途中の「気をつけること」が閉じないように覚えておく
 let wxNotesOpen=false;
 function wxMust(){ let lv=-1; try{ lv=Math.max(-1,...myWarn().map(x=>+x.lv)); }catch(_){} return lv>=1; }
-function weatherCard(){
-  const w=D.weather; const lab=relDay(w.iso); const notes=w.notes||[]; const severe=notes.some(n=>/警報|台風|大雨|暴風|大雪|猛暑|熱中症/.test(n));
-  const must=wxMust(); const open=LOOK.wxOpen===true; /* 警報があっても勝手に開かない(よびかけの行は閉じていても出る)。開くのは自分で押したときだけ */
-  /* たたんだ形は3行(天気と気温・警報のよびかけ・傘のひとこと)。ボタン・持ち物・降水・⚠️気をつけること は「くわしく」の中(2026-10-28 に整理) */
-  const sum=wxSumLine(); const notesHTML=notes.length?`<details class="wx-notes" id="wxNotes"${wxNotesOpen?" open":""}><summary>⚠️ 気をつけること(${notes.length})</summary>${notes.map(n=>`<div class="note">${esc(n)}</div>`).join("")}<div class="hint">出典: ${esc(w.source)}</div></details>`:"";
-  return `<section class="card wx${open?" open":""}" id="wxCard" aria-label="天気">
-    <div class="wx-top"><span class="wx-ic" aria-hidden="true">${skyIcon(w.sky)}</span>
-      <div class="wx-main"><div class="wx-place">${esc(lab)}の${esc(w.place)}</div><div class="wx-sky">${esc(w.sky)}</div></div>
-      <div class="wx-t num" aria-label="最高${w.hi}度 最低${w.lo}度"><b>${w.hi}<i class="dc">${dC()}</i></b><span>${w.lo}<i class="dc">${dC()}</i></span></div></div>
+function wxRedraw(){ const c=document.getElementById("wxCard"); if(!c||document.activeElement&&document.activeElement.id==="wxTown") return; const st=c.querySelector("#wxStrip"), x=st?st.scrollLeft:0; c.outerHTML=weatherCard(); const n=document.getElementById("wxStrip"); if(n&&x) n.scrollLeft=x; }
+/* 天気カード(2027-01-01 に作り直し): 開け閉めなし。上から 街と日の切りかえ → 天気と気温 → よびかけ → 傘・服装 → 1時間ごと → ボタン */
+function weatherCard(){ let tab=WXTAB==null?wxDef():WXTAB; const wk=(()=>{ const loc=wxPlace(), f=loc?(AL.fcl&&AL.fcl.pf===loc?AL.fcl:null):AL.fc; return f&&f.wk||[]; })().filter(x=>x[0]>=wxDayIso(0)); if(tab==="wk"&&!wk.length) tab=wxDef();
+  let w=tab==="wk"?null:null; if(tab!=="wk"){ try{ w=dayWx(wxDayIso(tab)); }catch(e){ console.warn("wx",e); } if(!w&&!wxPlace()&&D.weather&&D.weather.iso===wxDayIso(tab)) w=D.weather; }
+  const notes=w&&w.notes||[]; const now=tab===0?(()=>{ const h=+jIso(Date.now()).slice(11,13); return rowsOf(wxDayIso(0)).find(r=>r.h===h); })():null; const rw=w?rainWhen(w.iso):""; const pf=ME.pref&&PREF_LL[ME.pref]?ME.pref:"東京都";
+  const seg=`<div class="seg wx-seg" role="group" aria-label="いつの天気">${[[0,"今日"],[1,"明日"],["wk","週間"]].map(([k,t])=>`<button data-wxday="${k}" aria-pressed="${tab===k}"${k==="wk"&&!wk.length?" disabled":""}>${t}</button>`).join("")}</div>`;
+  const live=w&&w.live?`<div class="wx-live"><span>${w.liveJma?"気象庁":"Open-Meteo"}</span> ${Date.parse(w.live)>Date.now()+6e4?`<span>最新の予報</span>`:`<span class="num">${qhm(w.live)}</span> <span>${w.liveJma?"発表":"時点"}</span>`}</div>`:"";
+  const kit=w?kitItems(w).filter(x=>!/傘/.test(x[1])):[];
+  return `<section class="card wx" id="wxCard" aria-label="天気">
+    <div class="wx-hd"><label class="wx-pl"><span aria-hidden="true">📍</span><select id="wxTown" aria-label="街を変える">${Object.keys(PREF_LL).map(k=>`<option value="${k}"${k===pf?" selected":""}>${k===pf?PREF_LL[k][2]:k}</option>`).join("")}</select></label>${seg}</div>
+    ${tab==="wk"?`<ul class="wx-week">${wk.map(x=>{ const t=x[3]!==""&&x[3]!=null, d=dayWx0(x[0]); const hi=t?+x[3]:d?d.hi:null, lo=x[4]!==""&&x[4]!=null?+x[4]:d?d.lo:null, pp=x[2]!==""&&x[2]!=null?+x[2]:d&&d.rain.length?Math.max(...d.rain.map(r=>r[1])):null; const wd=new Date(Date.parse(x[0])).getUTCDay(); return `<li><span class="wk-d${wd===0?" sun":wd===6?" sat":""}">${wkLabel(x[0])}</span><span class="wk-i" aria-hidden="true">${jmaIcon(x[1])}</span><span class="num wk-p${pp>=50?" on":""}">☔${pp==null?"-":pp+"%"}</span><span class="num wk-t"><b>${hi==null?"-":hi+dC()}</b><span>${lo==null?"-":lo+dC()}</span></span></li>`; }).join("")}</ul><div class="hint"><span>気象庁の週間予報</span></div>`
+    :!w?`<div class="empty">${AL.checked||AL.tried?"いま天気を読み込めませんでした。少しして、もう一度ためします。":"天気を読み込んでいます…"}</div>`:`<div class="wx-top"><span class="wx-ic" aria-hidden="true">${skyIcon(w.sky)}</span>
+      <div class="wx-main"><div class="wx-sky">${esc(w.sky)}</div>${now?`<div class="wx-nowt"><span>いまごろ</span> <b class="num">${Math.round(now.temp)}${dC()}</b></div>`:`<div class="wx-nowt">${wkLabel(w.iso,1)}</div>`}${live}</div>
+      <div class="wx-t num" aria-label="最高${w.hi}度 最低${w.lo}度"><b>${w.hi}<i class="dc">${dC()}</i></b><span>${w.lo}<i class="dc">${dC()}</i></span></div></div>`}
     ${warnLine()}
-    ${open?"":sum}
-    ${open||severe?notesHTML:""}
-    <div class="wx-more">
-      <div class="wx-um">☔ ${esc(w.umbrella)}</div>
-      ${kitLine()}
-      <div class="wx-rain">${w.rain.map(([t,p])=>`<span><small>${esc(t)}</small><b class="num">${p}%</b></span>`).join("")}<span class="wx-wear">👕 ${esc(w.wear)}</span></div>
-      ${notes.length?"":`<div class="hint">出典: ${esc(w.source)}</div>`}
-      <div class="wx-strip" id="wxStrip" role="button" tabindex="0" data-wxh="1" aria-label="1時間ごとの天気を開く">${wxStripHTML()}</div>
-      ${open||severe?"":notesHTML}
-      <div class="wx-btns"><button class="fchip" data-wxh="1">🕐 1時間ごと</button><button class="fchip" data-wxmap="1">🗾 全国の天気</button><button class="fchip" data-radar="1">☔ 雨雲</button></div>
-    </div>
-    <div class="wx-foot">${must?"":`<button class="fchip wx-tg" data-wxtg="1" aria-expanded="${open?"true":"false"}" aria-controls="wxCard">${open?"▲ とじる":"▼ 1時間ごと・雨雲"}</button>`}<button class="fchip qk-open" data-quake="1">🛟 防災${qkLatestLabel()}</button></div>
+    ${w?`<div class="wx-ans"><div class="wx-a1"><span aria-hidden="true">☔</span><span><b>${esc(w.umbrella)}</b>${rw?`<small>${rw}</small>`:""}</span></div><div class="wx-a1"><span aria-hidden="true">👕</span><span>${esc(w.wear)}</span></div>${kit.length?`<div class="wx-kit">${kit.map(([i,t])=>`<span class="kit"><i aria-hidden="true">${i}</i>${esc(t)}</span>`).join("")}</div>`:""}</div>
+    <div class="wx-strip" id="wxStrip" role="button" tabindex="0" data-wxh="1" aria-label="1時間ごとの天気を開く">${wxStripHTML(tab)}</div>`:""}
+    ${notes.length?`<details class="wx-notes" id="wxNotes"${wxNotesOpen?" open":""}><summary>⚠️ 気をつけること(${notes.length})</summary>${notes.map(n=>`<div class="note">${esc(n)}</div>`).join("")}<div class="hint"><span>出典: </span><span>${esc(w.source)}</span></div></details>`:""}
+    <div class="wx-btns4"><button data-wxh="1"><span aria-hidden="true">🕐</span>くわしく</button><button data-radar="1"><span aria-hidden="true">☔</span>雨雲</button><button data-wxmap="1"><span aria-hidden="true">🗾</span>全国</button><button class="qk-open" data-quake="1"><span aria-hidden="true">🛟</span>防災</button></div>
+    ${(()=>{ const q=qkLatestLabel(); return /最新/.test(q)?`<div class="wx-qk" data-quake="1" role="button" tabindex="0">${q}</div>`:`<span hidden data-quake="1">${q}</span>`; })()}
   </section>`;
 }
+function wkLabel(iso,full){ const r=relDay(iso), wd=new Date(Date.parse(iso)).getUTCDay(), d=`${+iso.slice(5,7)}/${+iso.slice(8)}`; if(!full&&r!==mdLabel(iso)) return r; return isEN()?`<span data-noi18n>${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][wd]} ${d}</span>`:`${d}(${"日月火水木金土"[wd]})`; }
+function dayWx0(iso){ try{ return dayWx(iso); }catch(_){ return null; } }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-wxday]"); if(!b) return; const k=b.dataset.wxday; WXTAB=k==="wk"?"wk":+k; wxRedraw(); const n=document.querySelector(`[data-wxday="${k}"]`); if(n&&!e.detail) n.focus({preventScroll:true}); });
+document.addEventListener("change",async e=>{ const t=e.target; if(!t||t.id!=="wxTown") return; ME.pref=t.value; saveMe(); WXSRC="auto"; t.blur(); wxRedraw(); await Promise.all([wxPlace()?loadWxLocal(true):loadWxTokyo(),loadFc()]); applyLiveWx(); wxRedraw(); toast(`📍 ${ME.pref}を「わたしの街」にしました`); });
 function exLink(id){ return id && D.explainers[id] ? ` data-ex="${id}"` : ""; }
 function seasonCard(){ const z=seasonNow(); if(!z||store.get("nw-season-hide")===TODAY+z.k) return "";
   return `<div class="season-card" id="seasonCard"><span class="si" aria-hidden="true">${z.icon}</span><span style="flex:1"><b>${esc(z.name)}の季節</b><span style="display:block;font-size:.88rem">${esc(z.greet)}</span></span><button class="fchip" id="seasonX" aria-label="とじる">✕</button></div>`; }
@@ -9470,6 +9472,7 @@ function openShimen(){ const sh=document.getElementById("sheet"); const w=D.weat
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-shimen]"); if(!b) return; e.preventDefault(); openShimen(); });
 // ===== お知らせ(新しくなったところ)。機能を足したら、いちばん上に1つ足す =====
 const UPDATES=[
+  {id:"2027-01-01a",d:"2027-01-01",t:"🌤️ 天気を作り直しました",L:["開かなくても、1時間ごとの天気・傘・服装が見えます。「今日・明日・週間」は上のボタンで切りかえ。","📍 の街の名前を押すと、好きな都道府県の天気に変わります。","天気は、アプリが気象庁の予報を自分で読んで新しくします。発表の時刻も出ます。"]},
   {id:"2026-12-25a",d:"2026-12-25",t:"📊 くらべる所を、表とグラフにしました",L:["解説に「📊 表とグラフでくらべる」ができました(金利・原油・インフルエンザ・選挙など)。前といま、国どうしのちがいが、ひと目でわかります。","くわしい記事の「各社を見くらべて」は、伝え方のちがいと、まだわからないことを表にしました。","「不正アクセスとAI」の影響は、みんながすること5つと、使っているサービスごとの表にまとめ直しました。","気温の単位を ℃ にそろえました。"]},
   {id:"2026-12-24i",d:"2026-12-24",t:"📰 止まっていた 日の ニュースを 足しました",L:["更新が 止まっていた 12/21・22に、大きな ニュースを 8本 足しました(血管炎の 薬の 承認取り消し・全国体力テスト・気象庁の 3か月予報 など)。どれも 2社以上で 確かめています。","そのうち 3本は「📚 くわしい記事」に(流れの 表・グラフ・各社の 書き方の ちがい)。","「きょう」を 開くと、すぐ 天気と 今日の3行が 見えます(記録の 行は 下へ)。「🧵 話題の つながり」の 名前も 読みやすく しました。","新しい 解説「陸自の『私的な訓練』と 報告の 遅れ」を 作りました。どの 解説でも、下に 関係する ニュースが 出るように なりました。"]},
   {id:"2026-12-24h",d:"2026-12-24",t:"ℹ️ 記事の 作り方が 見えるように なりました",L:["どの ニュース・解説にも、下に「ℹ️ この記事に ついて」(種類・作り方・確かめ方・お金の 出どころ)と「📮 まちがいを 知らせる」が つきました。","くわしい記事(数字の 表・これまでの 流れ・各社の 食いちがい)が ふえ、一覧では「📚 くわしい記事」の しるしが 出ます。","「きょう」の あいさつを 小さくして ニュースを 上に。予定は これからの 日が 先に 出ます。"]},
@@ -10393,14 +10396,61 @@ async function loadWxLocal(force){ const pf=wxPlace(); if(!pf) return null; cons
   try{ const j=await tmo(fetch(u,{cache:"no-store"}).then(r=>r.ok?r.json():null),8000); if(!j||!j.hourly) return c; const h=j.hourly;
     const o={pf,place:city,at:new Date().toISOString(),rows:h.time.map((t,i)=>[t.slice(5,16).replace("-","/").replace("T"," "),h.temperature_2m[i],h.relative_humidity_2m[i],h.precipitation_probability[i],h.precipitation[i],h.weather_code[i],h.wind_speed_10m[i]])};
     store.set(ck,JSON.stringify(o)); AL.wxl=o; return o; }catch(_){ return c; } }
+/* 天気を いつも新しく(2027-01-01): ニュースの更新や GitHub の見張りを待たずに、アプリが直接読む。読めなければ alert.json の分、それもなければ data.js の分 */
+const jIso=ms=>new Date(ms+9*36e5).toISOString().slice(0,19)+"+09:00";
+async function loadWxTokyo(){ const ck="nw-wxt"; try{ const c=JSON.parse(store.get(ck)||"null"); if(c&&c.at&&(!AL.wx||c.at>AL.wx.at)) AL.wx=c; }catch(_){}
+  if(AL.wx&&Date.now()-Date.parse(AL.wx.at)<55*6e4&&String(AL.wx.rows[0][0]).slice(0,5)===jIso(Date.now()).slice(5,10).replace("-","/")) return;
+  if(loadWxTokyo.t&&Date.now()-loadWxTokyo.t<10*6e4) return; loadWxTokyo.t=Date.now();
+  try{ const j=await tmo(fetch("https://api.open-meteo.com/v1/forecast?latitude=35.6895&longitude=139.6917&timezone=Asia%2FTokyo&forecast_days=2&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,uv_index",{cache:"no-store"}).then(r=>r.ok?r.json():null),8000); if(!j||!j.hourly) return; const h=j.hourly;
+    AL.wx={at:jIso(Date.now()),place:"東京",rows:h.time.map((t,i)=>[t.slice(5,16).replace("-","/").replace("T"," "),h.temperature_2m[i],h.relative_humidity_2m[i],h.precipitation_probability[i],h.precipitation[i],h.weather_code[i],h.wind_speed_10m[i],(h.uv_index||[])[i]])}; store.set(ck,JSON.stringify(AL.wx)); }catch(_){} }
+/* 気象庁の天気予報(今日・明日・週間)。5時・11時・17時に新しくなる。わたしの街があれば その県の県庁所在地の地域 */
+const JMA_OFF={北海道:"016000",鹿児島県:"460100",沖縄県:"471000"}, JMA_AREA={山口県:"中部"};
+function jmaOffice(pf){ return JMA_OFF[pf]||String(PREFS.indexOf(pf)+1).padStart(2,"0")+"0000"; }
+function fcFresh(o){ return o&&o.wk&&Date.now()-Date.parse(o.at)<5.5*36e5; }
+async function loadFc(){ const pf=wxPlace()||"東京都", loc=!!wxPlace(); const ck="nw-fcl"; if(loc&&!(AL.fcl&&AL.fcl.pf===pf)){ AL.fcl=null; try{ const c=JSON.parse(store.get(ck)||"null"); if(c&&c.pf===pf) AL.fcl=c; }catch(_){} }
+  if(fcFresh(loc?AL.fcl:AL.fc)) return; const T=loadFc.t||(loadFc.t={}); if(T[pf]&&Date.now()-T[pf]<15*6e4) return; T[pf]=Date.now();
+  try{ const j=await tmo(fetch("https://www.jma.go.jp/bosai/forecast/data/forecast/"+jmaOffice(pf)+".json",{cache:"no-store"}).then(r=>r.ok?r.json():null),8000); const o=j&&fcParse(j,pf); if(!o) return;
+    if(loc){ o.pf=pf; if(wxPlace()===pf) AL.fcl=o; store.set(ck,JSON.stringify(o)); } else if(!(AL.fc&&AL.fc.wk&&AL.fc.at>o.at)) AL.fc=o; }catch(_){ T[pf]=Date.now()-12*6e4; } }
+function fcParse(J,pf){ const j=J[0], t=j.timeSeries; const k=Math.max(0,t[0].areas.findIndex(a=>pf==="東京都"?a.area.code==="130010":JMA_AREA[pf]?a.area.name===JMA_AREA[pf]:false)); const at=(x)=>x.areas[k]||x.areas[0];
+  const zip=(x,v,n)=>x.timeDefines.map((d,i)=>[d.slice(0,n),(v||[])[i]]); const o={at:j.reportDatetime,area:t[0].areas[k].area.name,sky:zip(t[0],t[0].areas[k].weathers,10),pop:zip(t[1],at(t[1]).pops,13),temp:zip(t[2],(pf==="東京都"?t[2].areas.find(a=>a.area.code==="44132"):null||at(t[2])||{}).temps,13),wk:[]};
+  try{ const w=J[1].timeSeries, a=w[0].areas.find(x=>x.area.code==="130010")||w[0].areas[0], b=w[1].areas.find(x=>x.area.code==="44132")||w[1].areas[0]; o.wk=w[0].timeDefines.map((d,i)=>[d.slice(0,10),a.weatherCodes[i],a.pops[i],b.tempsMax[i],b.tempsMin[i]]); }catch(_){} return o; }
+/* 「晴れ　時々　くもり　所により　雨」→「晴れ時々くもり」。発表のことばを そのまま 短くするだけ */
+function fcSky(s){ return String(s||"").split(/所により|２３区|多摩|では/)[0].replace(/[\s\u3000]+/g,"").replace(/後/g,"のち"); }
+/* 気象庁の天気の番号(3けた)→ 絵。1=晴れ 2=くもり 3=雨 4=雪 が もと */
+function jmaIcon(c){ c=String(c||""); const n=+c; if(!n) return "🌤️"; if([104,105,115,116,117,160,170,181,204,205,215,216,217,260,270,281].includes(n)) return "🌨️"; if(c[0]==="4") return "❄️"; if(c[0]==="3") return [301,311,316,320,323,324,325].includes(n)?"🌦️":"🌧️"; if(n===100||n===123||n===124||n===130||n===131) return "☀️"; if([101,110,111,132,201,210,211,223].includes(n)) return "⛅"; if(c[0]==="1") return "🌦️"; return [200,209,231].includes(n)?"☁️":"🌧️"; }
+let WX0=null, WXTAB=null; /* WXTAB=天気カードで選んでいる 0今日/1明日/"wk"週間(選んでいなければ 夜8時から 明日) */
+function wxDayIso(k){ return jIso(Date.now()+k*864e5).slice(0,10); }
+function wxDef(){ return +jIso(Date.now()).slice(11,13)>=20?1:0; }
+function rowsOf(iso){ const loc=wxPlace(), w=loc?(AL.wxl&&AL.wxl.pf===loc?AL.wxl:null):AL.wx; if(!w||!(w.rows||[]).length||Date.now()-Date.parse(w.at)>14*36e5) return []; return w.rows.filter(r=>String(r[0]).slice(0,5)===iso.slice(5).replace("-","/")).map(r=>({h:+r[0].slice(6,8),temp:+r[1],pop:r[3]==null?null:+r[3],mm:+r[4]||0,code:+r[5],wind:+r[6]||0,uv:r[7]})); }
+/* その日の天気を 1つに まとめる。気象庁の予報 → ニュースの更新の分(東京)→ Open-Meteo の順に、ない所だけ うめる。足りなければ null */
+function dayWx(iso){ if(!WX0) WX0=Object.assign({},D.weather||{}); const now=jIso(Date.now()), day=now.slice(0,10), hr=+now.slice(11,13); const loc=wxPlace(); const fc0=loc?(AL.fcl&&AL.fcl.pf===loc?AL.fcl:null):AL.fc; const fc=fc0&&Date.now()-Date.parse(fc0.at)<20*36e5?fc0:null; const W=!loc&&WX0.iso===iso?WX0:null; const R=rowsOf(iso), full=R.length>=20; const src=[]; let om=false;
+  let sky=""; if(fc){ const x=(fc.sky||[]).find(x=>x[0]===iso); if(x) sky=fcSky(x[1]); } const jma=!!sky; if(jma) src.push("気象庁の予報("+qhm(fc.at)+"発表)");
+  if(!sky&&W) sky=W.sky; if(!sky&&full){ om=true; const c=R.slice(9,18).map(r=>r.code); const sn=c.filter(x=>(x>=71&&x<=77)||x===85||x===86).length, wet=c.filter(x=>x>=51).length-sn, cl=c.filter(x=>x===3||x===45||x===48).length; sky=sn>=2?"雪":wet>=5?"雨":wet>=2?"くもり時々雨":cl>=6?"くもり":cl>=3?"晴れ時々くもり":"晴れ"; } if(!sky) return null;
+  const tv=h=>{ const x=fc&&(fc.temp||[]).find(t=>t[0]===iso+"T"+h); return x&&x[1]!=null&&x[1]!==""&&!isNaN(x[1])?+x[1]:null; }; let hi=tv("09"), lo=iso===day?null:tv("00"); /* 当日の朝の最低は 発表に入らない(最高と同じ数が入る) */
+  if(hi==null&&W) hi=W.hi; if(lo==null&&W) lo=W.lo; if(full){ const T=R.map(r=>r.temp); if(hi==null){ hi=Math.round(Math.max(...T)); om=true; } if(lo==null){ lo=Math.round(Math.min(...T)); om=true; } } if(hi==null||lo==null) return null; if(lo>hi) lo=hi;
+  const rain=[["朝",6,12],["昼",12,18],["夜",18,24]].filter(x=>iso!==day||hr<x[2]).map(([k,a,b])=>{ const x=fc&&(fc.pop||[]).find(x=>x[0]===iso+"T"+String(a).padStart(2,"0")); if(x&&x[1]!=null&&x[1]!=="") return [k,+x[1]]; const w=W&&(W.rain||[]).find(r=>r[0]===k); if(w) return [k,+w[1]]; if(full){ om=true; return [k,Math.max(...R.slice(a,b).map(r=>r.pop||0))]; } return null; }).filter(Boolean);
+  const m=Math.max(0,...rain.map(r=>r[1])), snow=/雪/.test(sky); const L1=m>=50?2:m>=30?1:0; const wm=W?Math.max(0,...(W.rain||[]).map(r=>+r[1]||0)):-1; const keep=W&&(wm>=50?2:wm>=30?1:0)===L1;
+  if(om) src.push("Open-Meteo"); if(W&&(W.notes||[]).length||keep) src.push("服装や注意: "+(W&&W.source||""));
+  return {iso,date:`${+iso.slice(5,7)}/${+iso.slice(8)}(${"日月火水木金土"[new Date(Date.parse(iso)).getUTCDay()]})`,place:loc?PREF_LL[loc][2]:"東京",sky,hi,lo,rain,umbrella:keep?W.umbrella:snow&&L1?"雪の予報。傘と、すべりにくい くつを":["傘はいりません","折りたたみ傘があると安心です","傘を持って出かけてください"][L1],
+    wear:W&&Math.abs(hi-W.hi)<=2&&W.wear?W.wear:hi>=30?"とても暑い日。すずしい服で、水分をこまめに":hi>=25?"半そでで過ごせる暖かさです":hi>=20?"長そで1枚くらい。朝晩は、はおるものを":hi>=15?"上着があると安心です":hi>=10?"コートや厚手の上着を":"真冬の寒さ。厚手のコートやマフラーを",
+    notes:W?W.notes||[]:[],source:src.join("・"),live:jma?fc.at:full?(loc?AL.wxl:AL.wx).at:null,liveJma:jma,area:jma?fc.area||"":""}; }
+function applyLiveWx(){ try{ const o=dayWx(wxDayIso(wxDef())); if(o) D.weather=o; }catch(e){ console.warn("livewx",e); } }
+/* 「◯時ごろから雨」。1時間ごとの予報で、降水確率50%以上か 雨の量0.5mm以上が はじまる時 */
+function rainWhen(iso){ const today=iso===wxDayIso(0), h0=today?+jIso(Date.now()).slice(11,13):5; const R=rowsOf(iso).filter(r=>r.h>=h0); if(!R.length) return ""; const wet=r=>(r.pop||0)>=50||r.mm>=.5; const a=R.find(wet); if(!a) return ""; const rest=R.filter(r=>r.h>=a.h); const e=rest.find(r=>!wet(r)); const sn=(a.code>=71&&a.code<=77)||a.code===85||a.code===86; const w=sn?"雪":"雨";
+  return a.h===h0&&today?(e?`${w}が降りやすい時間は ${e.h}時ごろまで`:`このあと夜まで ${w}が降りやすい`):(e?`${a.h}時ごろから${e.h}時ごろまで ${w}が降りやすい`:`${a.h}時ごろから ${w}が降りやすい`); }
+/* 全国の天気も、見張りの分が古ければ 直接読む */
+async function loadWxMapLive(){ const m=AL.wxmap; if(!m||!m.cities||Date.now()-Date.parse(m.at)<90*6e4||loadWxMapLive.t&&Date.now()-loadWxMapLive.t<10*6e4) return false; loadWxMapLive.t=Date.now();
+  try{ const j=await tmo(fetch("https://api.open-meteo.com/v1/forecast?latitude="+m.cities.map(c=>c[1]).join(",")+"&longitude="+m.cities.map(c=>c[2]).join(",")+"&timezone=Asia%2FTokyo&forecast_days=2&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",{cache:"no-store"}).then(r=>r.ok?r.json():null),9000); if(!Array.isArray(j)||j.length!==m.cities.length) return false;
+    AL.wxmap={at:jIso(Date.now()),dates:j[0].daily.time.slice(0,2),cities:m.cities.map((c,i)=>{ const d=j[i].daily,n=j[i].current||{}; return [c[0],c[1],c[2],[0,1].map(k=>[d.weather_code[k],d.temperature_2m_max[k],d.temperature_2m_min[k],d.precipitation_probability_max[k]]),n.temperature_2m,n.weather_code]; })}; return true; }catch(_){ return false; } }
 // ===== 1時間ごとの天気(東京)。alert.json の wx(Open-Meteo、GitHub Actions が取る)を使う =====
 function wmoIcon(c){ c=+c; return c===0?"☀️":c===1?"🌤️":c===2?"⛅":c===3?"☁️":c===45||c===48?"🌫️":c>=51&&c<=57?"🌦️":c>=61&&c<=67?"🌧️":c>=71&&c<=77?"❄️":c>=80&&c<=82?"🌦️":c>=85&&c<=86?"🌨️":c>=95?"⛈️":"🌤️"; }
 let WXSRC="auto"; // auto=わたしの街があればそこ、tokyo=東京
 function wxSrc(){ return WXSRC==="tokyo"||!wxPlace()||!(AL.wxl&&AL.wxl.pf===wxPlace())?"tokyo":"local"; }
 function wxRows(){ const w=AL&&(wxSrc()==="local"?AL.wxl:AL.wx); if(!w||!(w.rows||[]).length) return []; const yr=TODAY.slice(0,4); return w.rows.map(r=>({t:r[0],iso:yr+"-"+r[0].slice(0,5).replace("/","-"),h:+r[0].slice(6,8),temp:r[1],hum:r[2],pop:r[3],mm:r[4],code:r[5],wind:r[6],uv:r[7]})); }
 function wxNowIdx(R){ const n=new Date(Date.now()+9*36e5); const key=n.toISOString().slice(0,10)+"T"+String(n.getUTCHours()).padStart(2,"0"); return Math.max(0,R.findIndex(r=>r.iso+"T"+String(r.h).padStart(2,"0")===key)); }
-function whCell(r,now){ return `<span class="wh${now?" now":""}"><small>${now?"いま":r.h+"時"}</small><span aria-hidden="true">${wmoIcon(r.code)}</span><b class="num">${Math.round(r.temp)}<i class="dc">${dC()}</i></b><span class="r num">☔${r.pop==null?"-":r.pop}%</span></span>`; }
-function wxStripHTML(){ let R=[]; try{ R=wxRows(); }catch(_){ return ""; } if(!R.length) return ""; const i=wxNowIdx(R); const loc=wxSrc()==="local"; return `${loc?`<span class="wh wh-pl"><small>📍</small><b>${esc(AL.wxl.place)}</b></span>`:""}`+R.slice(i,i+6).map((r,k)=>whCell(r,k===0)).join(""); }
+function wmoIconAt(c,h){ c=+c; return (h>=18||h<5)&&c<=2?(c===2?"☁️":"🌙"):wmoIcon(c); }
+function whCell(r,now){ return `<span class="wh${now?" now":""}"><small>${now?"いま":r.h+"時"}</small><span aria-hidden="true">${wmoIconAt(r.code,r.h)}</span><b class="num">${Math.round(r.temp)}<i class="dc">${dC()}</i></b><span class="r num">☔${r.pop==null?"-":r.pop}%</span></span>`; }
+function wxStripHTML(tab){ const t=tab==null?wxDef():tab; if(t==="wk") return ""; let R=[]; try{ const h=+jIso(Date.now()).slice(11,13); R=t===1?rowsOf(wxDayIso(1)).filter(r=>r.h>=6).map(r=>[r,0]):rowsOf(wxDayIso(0)).filter(r=>r.h>=h).concat(rowsOf(wxDayIso(1))).slice(0,15).map((r,k)=>[r,k===0]); }catch(_){ return ""; } return R.map(([r,n])=>whCell(r,n)).join(""); }
 
 // ===== 🗾 全国の天気(14都市・今日/明日)。alert.json の wxmap を、地図タブと同じ日本の形の上に出す =====
 // ラベルの位置(点からのずれ)は重ならないよう手で決めている。都市を足すときはここも足す
@@ -10418,6 +10468,7 @@ function openWxMap(day){ const M=AL.wxmap; const sh=document.getElementById("she
   sh.hidden=false; sh.scrollTop=0; document.body.style.overflow="hidden";
   sh.querySelector("#wmx").onclick=()=>{ sh.hidden=true; sh.innerHTML=""; document.body.style.overflow=""; };
   sh.querySelectorAll("[data-wmd]").forEach(b=>b.onclick=()=>openWxMap(+b.dataset.wmd));
+  loadWxMapLive().then(ok=>{ if(ok&&document.getElementById("wmx")) openWxMap(di); });
   if(!M) return; track("/weather/map","全国の天気");
   getWorld().then(world=>{ const box=document.getElementById("wxMapBox"); if(!box) return; const jp=world.features.filter(f=>f.id==="392"||+f.id===392);
     const W=358, H=Math.round(W*1.12); const proj=d3.geoMercator().fitExtent([[6,6],[W-6,H-6]],{type:"MultiPoint",coordinates:[[129.2,30.9],[146.0,45.6]]}); const path=d3.geoPath(proj);
@@ -10431,10 +10482,6 @@ function openWxMap(day){ const M=AL.wxmap; const sh=document.getElementById("she
 document.addEventListener("click",ev=>{ if(ev.target.closest("[data-wxmap]")) openWxMap(0); });
 // 自分で開け閉めしたときだけ覚える(最初から開いて描いたときの toggle では覚えない=かんたんモードで勝手に開きっぱなしにならない)
 document.addEventListener("click",ev=>{ const sm=ev.target.closest&&ev.target.closest("#wxNotes > summary"); if(sm) wxNotesOpen=!sm.parentElement.open; },true);
-document.addEventListener("click",ev=>{ const t=ev.target.closest("[data-wxtg]"); if(!t) return;
-  ev.preventDefault(); ev.stopPropagation(); LOOK.wxOpen=!(LOOK.wxOpen===true); saveLook();
-  const c=document.getElementById("wxCard"); if(c){ c.outerHTML=weatherCard();
-    if(!LOOK.wxOpen){ const n=document.getElementById("wxCard"); if(n) n.scrollIntoView({block:"nearest"}); } } });
 function openWx(day){ const R=wxRows(); const sh=document.getElementById("sheet");
   const ni0=R.length?wxNowIdx(R):0; const days=[...new Set(R.slice(ni0).map(r=>r.iso))]; const d=day||(R[ni0]&&R[ni0].iso)||days[0]||TODAY; const L=R.filter(r=>r.iso===d); const ni=wxNowIdx(R); const nowR=R[ni];
   const mx=L.length?L.reduce((a,b)=>b.temp>a.temp?b:a):null, mn=L.length?L.reduce((a,b)=>b.temp<a.temp?b:a):null; const rainy=L.filter(r=>(r.pop||0)>=50);
@@ -10448,16 +10495,16 @@ function openWx(day){ const R=wxRows(); const sh=document.getElementById("sheet"
      <li>☔ ${rainy.length?`雨が降りやすいのは <b>${rainy[0].h}時〜${rainy[rainy.length-1].h+1}時ごろ</b>(降水確率50%以上)`:"降水確率が50%をこえる時間はありません"}</li>
      <li>💧 湿度は ${Math.min(...L.map(r=>r.hum))}〜${Math.max(...L.map(r=>r.hum))}%</li></ul></div>`:""}
    <h3 style="margin:14px 0 4px;font-size:1rem">1時間ごと(横にスクロール)</h3>
-   <div class="wxs-list">${L.map(r=>`<span class="wh${r===nowR?" now":""}"><small>${r===nowR?"いま":r.h+"時"}</small><span aria-hidden="true" style="font-size:1.3rem">${wmoIcon(r.code)}</span><b class="num">${Math.round(r.temp)}<i class="dc">${dC()}</i></b><span class="r num">☔${r.pop==null?"-":r.pop}%</span><small class="num">💧${r.hum}%</small><small class="num">💨${Math.round((r.wind||0)/3.6)}m</small></span>`).join("")}</div>
+   <div class="wxs-list">${L.map(r=>`<span class="wh${r===nowR?" now":""}"><small>${r===nowR?"いま":r.h+"時"}</small><span aria-hidden="true" style="font-size:1.3rem">${wmoIconAt(r.code,r.h)}</span><b class="num">${Math.round(r.temp)}<i class="dc">${dC()}</i></b><span class="r num">☔${r.pop==null?"-":r.pop}%</span><small class="num">💧${r.hum}%</small><small class="num">💨${Math.round((r.wind||0)/3.6)}m</small></span>`).join("")}</div>
    <h3 style="margin:14px 0 0;font-size:1rem">🌡️ 気温の変化</h3><div class="wxs-chart"><canvas id="wxc1" aria-label="気温のグラフ"></canvas></div>
    <h3 style="margin:14px 0 0;font-size:1rem">☔ 降水確率と💧湿度</h3><div class="wxs-chart"><canvas id="wxc2" aria-label="降水確率と湿度のグラフ"></canvas></div>
-   <p class="hint" style="margin-top:10px">☔=降水確率 💧=湿度 💨=風の強さ(1秒に進むメートル)。数字は予報の目安で、上の天気(tenki.jp など)と少しちがうことがあります。<br>出典: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>(気象庁などの予報モデル・${(()=>{ const w=wxSrc()==="local"?AL.wxl:AL.wx; return w&&w.at?esc(w.place||"")+" "+qhm(w.at)+"に取得":""; })()})</p>`}</div>`;
+   <p class="hint" style="margin-top:10px">☔=降水確率 💧=湿度 💨=風の強さ(1秒に進むメートル)。数字は予報の目安で、天気カードの気象庁の予報と少しちがうことがあります。<br>出典: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>(気象庁などの予報モデル・${(()=>{ const w=wxSrc()==="local"?AL.wxl:AL.wx; return w&&w.at?esc(w.place||"")+" "+qhm(w.at)+"に取得":""; })()})</p>`}</div>`;
   sh.hidden=false; sh.scrollTop=0; document.body.style.overflow="hidden";
   const close=()=>{ charts.splice(0).forEach(c=>{try{c.destroy()}catch(_){}}); sh.hidden=true; sh.innerHTML=""; document.body.style.overflow=""; };
   sh.querySelector("#wxx").onclick=()=>{ close(); go(current||"today",{keepScroll:true}); };
   sh.querySelectorAll("[data-wxd]").forEach(b=>b.onclick=()=>{ charts.splice(0).forEach(c=>{try{c.destroy()}catch(_){}}); openWx(b.dataset.wxd); });
   sh.querySelectorAll("[data-wxp]").forEach(b=>b.onclick=()=>{ WXSRC=b.dataset.wxp==="tokyo"?"tokyo":"auto"; charts.splice(0).forEach(c=>{try{c.destroy()}catch(_){}}); openWx(); });
-  const ps=sh.querySelector("#wxPref"); if(ps) ps.onchange=()=>{ if(!ps.value) return; ME.pref=ps.value; saveMe(); WXSRC="auto"; toast(`📍 ${ps.value}を「わたしの街」にしました`); loadWxLocal(true).then(()=>{ charts.splice(0).forEach(c=>{try{c.destroy()}catch(_){}}); openWx(); const st=document.getElementById("wxStrip"); if(st) st.innerHTML=wxStripHTML(); }); };
+  const ps=sh.querySelector("#wxPref"); if(ps) ps.onchange=()=>{ if(!ps.value) return; ME.pref=ps.value; saveMe(); WXSRC="auto"; toast(`📍 ${ps.value}を「わたしの街」にしました`); loadWxLocal(true).then(()=>{ charts.splice(0).forEach(c=>{try{c.destroy()}catch(_){}}); openWx(); loadFc().then(()=>{ applyLiveWx(); wxRedraw(); }); }); };
   const nl=sh.querySelector(".wxs-list .now"); if(nl) nl.scrollIntoView({inline:"center",block:"nearest"});
   if(!L.length) return; track("/weather/hourly","1時間ごとの天気");
   const draw=()=>{ if(!document.getElementById("wxc1")) return; const muted=css("--muted"), line=css("--line"); Chart.defaults.font.family=css("--f-body"); Chart.defaults.color=muted;
@@ -10475,7 +10522,7 @@ async function loadAlerts(){
     tmo(fetch(P2P_URL,{cache:"no-store"}).then(r=>r.ok?r.json():null),8000).catch(()=>null)];
   const [a,p]=await Promise.all(jobs);
   const qs=[]; let ts=null, special=[];
-  if(a){ (a.quakes||[]).forEach(q=>qs.push(q)); ts=a.tsunami||null; special=a.special||[]; AL.checked=a.checked||null; if(a.wx) AL.wx=a.wx; if(a.wxmap) AL.wxmap=a.wxmap; if(a.radar) AL.radar=a.radar; if(a.world) AL.world=a.world; AL.warn=a.warn||[]; }
+  if(a){ (a.quakes||[]).forEach(q=>qs.push(q)); ts=a.tsunami||null; special=a.special||[]; AL.checked=a.checked||null; if(a.wx&&!(AL.wx&&AL.wx.at>a.wx.at)) AL.wx=a.wx; if(a.wxmap&&!(AL.wxmap&&AL.wxmap.at>a.wxmap.at)) AL.wxmap=a.wxmap; if(a.fc&&a.fc.wk&&!(AL.fc&&AL.fc.at>=a.fc.at)) AL.fc=a.fc; if(a.radar) AL.radar=a.radar; if(a.world) AL.world=a.world; AL.warn=a.warn||[]; }
   if(Array.isArray(p)){ p.forEach(r=>{
     if(r.code===551){ const e=r.earthquake||{}, h=e.hypocenter||{}; if((r.issue||{}).type==="Foreign") return; const at=p2pTime(e.time); if(!at) return;
       qs.push({id:"p"+at,at,place:h.name||"調査中",mag:h.magnitude>0?String(h.magnitude):null,depth:h.depth>0?h.depth:null,maxi:P2PS[e.maxScale]||null}); }
@@ -10486,10 +10533,10 @@ async function loadAlerts(){
   qs.sort((x,y)=>Date.parse(y.at)-Date.parse(x.at)); const merged=[];
   qs.forEach(q=>{ const t=Date.parse(q.at); if(isNaN(t)) return; const m=merged.find(o=>Math.abs(Date.parse(o.at)-t)<150000&&(o.place===q.place||o.place==="調査中"||q.place==="調査中"));
     if(!m) merged.push(Object.assign({},q)); else { if(qr(q.maxi)>qr(m.maxi)) m.maxi=q.maxi; if(!m.mag&&q.mag) m.mag=q.mag; if(m.place==="調査中"&&q.place!=="調査中") m.place=q.place; if(m.depth==null&&q.depth!=null) m.depth=q.depth; } });
-  AL.quakes=merged.filter(q=>Date.now()-Date.parse(q.at)<3*864e5).slice(0,15); AL.tsunami=ts; AL.special=special; AL.ok=!!(a||p);
-  drawAlertBand(); if(wxPlace()) await loadWxLocal();
+  AL.quakes=merged.filter(q=>Date.now()-Date.parse(q.at)<3*864e5).slice(0,15); AL.tsunami=ts; AL.special=special; AL.ok=!!(a||p); AL.tried=true;
+  drawAlertBand(); await Promise.all([wxPlace()?loadWxLocal():loadWxTokyo(),loadFc()]); applyLiveWx();
   // 天気カードはまるごと作り直す(よびかけ・持ち物・次の6時間・自動で開くかを、まとめてそろえる)
-  const wxc=document.getElementById("wxCard"); if(wxc) wxc.outerHTML=weatherCard();
+  wxRedraw();
   const b=document.querySelector("[data-quake] .qk-last"); if(b) b.outerHTML=qkLatestLabel();
   const sh=document.getElementById("sheet"); if(sh&&!sh.hidden&&document.getElementById("qkx")) openQuake(true); }
 function qhm(at){ const d=new Date(Date.parse(at)+9*36e5); return `${d.getUTCMonth()+1}/${d.getUTCDate()} ${d.getUTCHours()}:${String(d.getUTCMinutes()).padStart(2,"0")}`; }

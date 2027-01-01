@@ -46,14 +46,13 @@ const s1=await seg(); await p.evaluate(()=>document.querySelector('[data-len="sh
 const s2=await seg();
 ok("ニュース10: 短く⇄くわしくが往復する", s0.short&&!s1.short&&s2.short, JSON.stringify([s0.press,s1.press,s2.press]));
 
-// 3 天気の くわしく/とじる を往復 + 記憶
-const wx=async()=>p.evaluate(()=>document.getElementById("wxCard").classList.contains("open"));
-await p.evaluate(()=>document.querySelector("[data-wxtg]").click()); await p.waitForTimeout(400);
-const w1=await wx();
-await p.reload(); await p.waitForTimeout(2300);
-const w2=await wx();
-await p.evaluate(()=>document.querySelector("[data-wxtg]").click()); await p.waitForTimeout(400);
-ok("天気: くわしくが次に開いても残る", w1&&w2&&!(await wx()));
+// 3 天気: 今日/明日 の切りかえ と 街の選択
+const wxp=async()=>p.evaluate(()=>[...document.querySelectorAll("[data-wxday]")].filter(b=>b.getAttribute("aria-pressed")==="true").map(b=>b.dataset.wxday).join());
+await p.evaluate(()=>document.querySelector('[data-wxday="0"]').click()); await p.waitForTimeout(300); const w1=await wxp();
+await p.evaluate(()=>document.querySelector('[data-wxday="1"]').click()); await p.waitForTimeout(300); const w2=await wxp();
+await p.selectOption("#wxTown","大阪府"); await p.waitForTimeout(600); const w3=await p.evaluate(()=>document.getElementById("wxTown").value+"/"+JSON.parse(localStorage.getItem("nw-me")).pref);
+await p.selectOption("#wxTown","東京都"); await p.waitForTimeout(600);
+ok("天気: 今日⇄明日 と 街の選択", w1==="0"&&w2==="1"&&w3==="大阪府/大阪府", [w1,w2,w3].join());
 
 // 4 おたのしみ 開閉 + タブ往復後も残る
 const fun=async()=>p.evaluate(()=>{let n=0;document.querySelectorAll("#funSec .fun-t").forEach(e=>{if(e.getBoundingClientRect().height>4)n++;});return n;});
