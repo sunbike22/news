@@ -1,41 +1,60 @@
 name: 地震・津波・特別警報を見張る
-# 気象庁の公式データを10分ごとに見て、alerts ブランチの alert.json に書く(main には書かないので、ニュースの更新とぶつからない)。
+# 気象庁の公式データを5分ごとに見て、alerts ブランチの alert.json に書く(main には書かないので、ニュースの更新とぶつからない)。
 # 大きなもの(震度5弱以上・津波・特別警報)が出たら ntfy で知らせる。
+# GitHub の予約(schedule)は混みぐあいで間引かれ、実際は4〜9時間に1回しか動かなかった。
+# そこで、1回の作業を約5時間半 動かしつづけて中で5分ごとに見て、終わる前に次の回を自分で始める。予約は「止まっていたら起こす」役。
 on:
   schedule:
-    - cron: "3,13,23,33,43,53 * * * *"
+    - cron: "13,43 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/alerts.yml"]
 permissions:
   contents: write
+  actions: write   # 次の回を自分で始めるため(このリポジトリの中だけ)
 concurrency:
   group: alerts
   cancel-in-progress: false
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
-      - name: 前回の alert.json を読む
-        run: |
-          git fetch --depth=1 origin alerts:alerts 2>/dev/null && git show alerts:alert.json > /tmp/prev.json || echo '{}' > /tmp/prev.json
-      - name: 気象庁のデータを見る
-        id: run
-        run: |
-          mkdir -p /tmp/out
-          python3 tools/fetch_alerts.py /tmp/prev.json /tmp/out/alert.json | tee /tmp/log.txt
-          if grep -q '^CHANGED' /tmp/log.txt; then echo "changed=1" >> "$GITHUB_OUTPUT"; fi
+      - name: 5分ごとに見る(約5時間半)
         env:
           NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
-      - name: alerts ブランチに書く(いつも1コミットだけ)
-        if: steps.run.outputs.changed == '1'
+          PUSH_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
         run: |
-          cd /tmp/out
-          git init -q -b alerts
-          git config user.name "alert-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add alert.json
-          git commit -qm "地震・津波・特別警報の最新"
-          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" alerts
+          set +e
+          START=$(date +%s); END=$((START + 330*60))
+          mkdir -p /tmp/out
+          git fetch -q --depth=1 origin alerts && git show FETCH_HEAD:alert.json > /tmp/prev.json || echo '{}' > /tmp/prev.json
+          while [ "$(date +%s)" -lt "$END" ]; do
+            T0=$(date +%s)
+            # 見張りの中身が main で直されていたら、次の回を待たずに使う
+            git fetch -q --depth=1 origin main && git checkout -q FETCH_HEAD -- tools/fetch_alerts.py
+            if timeout 200 python3 tools/fetch_alerts.py /tmp/prev.json /tmp/out/alert.json > /tmp/log.txt 2>&1; then
+              head -1 /tmp/log.txt
+              OK=1
+              if grep -q '^CHANGED' /tmp/log.txt; then
+                # いつも1コミットだけに上書き
+                ( cd /tmp/out && rm -rf .git && git init -q -b alerts \
+                  && git config user.name "alert-bot" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" \
+                  && git add alert.json && git commit -qm "地震・津波・特別警報の最新" && git push -qf "$PUSH_URL" alerts ) || { echo "push できず(次の5分後にもう一度)"; OK=0; }
+              fi
+              # 「もう知らせた」の記録をなくさないよう、書けても書けなくても前回分として使う
+              cp /tmp/out/alert.json /tmp/prev.json
+            else
+              echo "失敗(次の5分後にもう一度)"; tail -3 /tmp/log.txt
+            fi
+            S=$((300 - ($(date +%s) - T0))); [ "$S" -gt 5 ] && sleep "$S"
+          done
+          exit 0
+      - name: 次の回を始める
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run alerts.yml -R "${{ github.repository }}" --ref main || echo "次の予約の回が引きつぎます"

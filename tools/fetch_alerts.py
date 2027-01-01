@@ -1,4 +1,4 @@
-"""気象庁の公式データから、地震・津波・特別警報を見張って alert.json を作る。GitHub Actions で10分ごとに動かす。キーは不要。
+"""気象庁の公式データから、地震・津波・特別警報を見張って alert.json を作る。GitHub Actions で5分ごとに動かす。キーは不要。
 - 地震: 気象庁(bosai の list.json)→ だめなら P2P地震情報(気象庁の発表を配るサービス)
 - 津波: P2P地震情報(code 552)と、気象庁の防災情報XML(eqvol)の題名
 - 特別警報・都道府県ごとの警報: 気象庁の防災情報XML(extra)
@@ -239,6 +239,20 @@ def wx_fetch(prev_wx):
                      (h.get("uv_index") or [None] * len(h["time"]))[i]])
     return {"at": iso(NOW), "place": "東京", "cols": ["時刻", "気温", "湿度", "降水確率", "降水量", "天気コード", "風速", "紫外線"], "rows": rows}
 
+# ---------- 気象庁の天気予報(東京地方。発表そのまま。5時・11時・17時に新しくなる) ----------
+def fc_fetch():
+    req = urllib.request.Request("https://www.jma.go.jp/bosai/forecast/data/forecast/130000.json", headers={"User-Agent": UA, "Origin": "https://sunbike22.github.io"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        cors = r.headers.get("Access-Control-Allow-Origin")
+        j = json.loads(r.read().decode("utf-8"))[0]
+    ts = j["timeSeries"]
+    def pick(t, code):
+        return next((a for a in t["areas"] if a["area"]["code"] == code), t["areas"][0])
+    return {"at": j["reportDatetime"], "cors": cors,
+            "sky": [[t[:10], w] for t, w in zip(ts[0]["timeDefines"], pick(ts[0], "130010")["weathers"])],
+            "pop": [[t[:13], p] for t, p in zip(ts[1]["timeDefines"], pick(ts[1], "130010")["pops"])],
+            "temp": [[t[:13], p] for t, p in zip(ts[2]["timeDefines"], pick(ts[2], "44132")["temps"])]}
+
 # ---------- 全国の天気(14都市・今日と明日。Open-Meteo を1回でまとめて) ----------
 CITIES = [("札幌", 43.06, 141.35), ("釧路", 42.98, 144.38), ("青森", 40.82, 140.74), ("仙台", 38.27, 140.87), ("新潟", 37.90, 139.02),
           ("金沢", 36.59, 136.63), ("東京", 35.69, 139.69), ("名古屋", 35.18, 136.91), ("大阪", 34.69, 135.52), ("広島", 34.40, 132.46),
@@ -417,6 +431,11 @@ try:
     wx = wx_fetch(prev.get("wx"))
 except Exception as e:  # noqa: BLE001
     errors["wx"] = f"{type(e).__name__}: {e}"[:200]
+fc = prev.get("fc")
+try:
+    fc = fc_fetch()
+except Exception as e:  # noqa: BLE001
+    errors["fc"] = f"{type(e).__name__}: {e}"[:200]
 wxm = prev.get("wxmap")
 try:
     wxm = wxmap_fetch(prev.get("wxmap"))
@@ -432,7 +451,7 @@ try:
     radar = radar_fetch()
 except Exception as e:  # noqa: BLE001
     errors["radar"] = f"{type(e).__name__}: {e}"[:200]
-out = {"quakes": quakes, "qsrc": qsrc, "tsunami": tsunami, "special": special, "warn": warn, "sent": sent, "wx": wx, "wxmap": wxm}
+out = {"quakes": quakes, "qsrc": qsrc, "tsunami": tsunami, "special": special, "warn": warn, "sent": sent, "wx": wx, "wxmap": wxm, "fc": fc}
 same = {k: prev.get(k) for k in out} == out
 # 雨雲は5分ごとに新しくなるので、変わったかどうかの判定には入れない(書くときは入れる)
 out["radar"] = radar or prev.get("radar")
