@@ -3834,3 +3834,201 @@ SNS・ネットサービス	Social media & online services
 📍 の街の名前を押すと、好きな都道府県の天気に変わります。	Tap the town name by 📍 to see the weather for any prefecture.
 天気は、アプリが気象庁の予報を自分で読んで新しくします。発表の時刻も出ます。	The app reads the JMA forecast by itself and keeps it fresh. The issue time is shown too.
 最新の予報	latest forecast
+# 📖 いっしょに読む(2027-01-01)
+よむ	Read
+ものしり度	Knowledge
+キャラのきずな	Character bonds
+きずな	Bonds
+いっしょに読む	Read together
+いっしょに読むの流れ	How reading together works
+いっしょに読む(知りたい・ものしり度・きずな)	Read together (wanted news, knowledge, bonds)
+説明を見る:いっしょに読む(知りたい・ものしり度・きずな)	See the explanation: Read together (wanted news, knowledge, bonds)
+ニュースを読むと{P}がかしこくなり、かしこくなった{P}が読むのをてつだいます。	Reading the news makes {P} smarter, and a smarter {P} helps you read.
+ニュースを読むとペットがかしこくなり、かしこくなったペットが読むのをてつだいます。	Reading the news makes your pet smarter, and a smarter pet helps you read.
+知りたい	Wants to know
+ペットがえらぶ	Your pet picks
+見出しを押す	Tap a headline
+おしえる	Teach
+たしかめに正解	Get the check right
+かしこくなる	Gets smarter
+ものしり度↑	Knowledge ↑
+てつだう	Helps
+読むのを助ける	Helps you read
+{P}が知りたいニュース	News {P} wants to know
+知りたいニュース	Wanted news
+#/#おしえた	#/# taught
+とくい	Favorite genre
+まだ知らない	New genre
+つづき	Follow-up
+地元	Local
+じっくり	In depth
+大きな話	Big story
+気になる	Curious
+2倍おぼえる	Counts double
+✓おしえた	✓ Taught
+おしえた	Taught
+{P}「ぼくのとくいなジャンルだよ。いっしょに読もう」	{P}: "This is my favorite genre. Let's read it together."
+{P}「このジャンルはまだあまり知らないんだ。おしえてほしいな」	{P}: "I don't know much about this genre yet. Will you teach me?"
+{P}「前におしえてもらった話のつづきみたい」	{P}: "This looks like a follow-up to a story you taught me."
+{P}「わたしの街のニュースだって。気になるな」	{P}: "It's news about your area. I'm curious."
+{P}「くわしい記事があるよ。じっくり読みたいな」	{P}: "There is an in-depth article. I'd like to read it carefully."
+{P}「きょうの大きなニュースだって。知っておきたいな」	{P}: "It's one of today's big stories. I want to know about it."
+{P}「これも気になるな。いっしょに読もう」	{P}: "I'm curious about this one too. Let's read it together."
+見出しを押して読み、「💡たしかめ」に正解すると、{P}におしえたことになります。ぜんぶおしえると💞なかよしがふえます。	Tap a headline, read it, and get the "💡 Check" right — that counts as teaching {P}. Teach them all for extra 💞 friendship.
+見出しを押して読み、「💡たしかめ」に正解すると、{P}におしえたことになります。きょうの分はおわりです。	Tap a headline, read it, and get the "💡 Check" right — that counts as teaching {P}. That's all for today.
+{P}のものしり度を見る	See {P}'s knowledge
+たまごから生まれると、ここに「知りたいニュース」が出ます。	After the egg hatches, "wanted news" will appear here.
+きょうのニュースが入ると、{P}の「知りたい」が出ます。	When today's news arrives, {P}'s wanted news will appear.
+たまごから生まれると、ものしり度がたまります。	After the egg hatches, knowledge starts to build up.
+たまごから生まれると、キャラとなかよくなれます。	After the egg hatches, you can bond with the characters.
+どんなニュース?	What kind of story?
+いま知る	Know it now
+何が起きたかをつかむニュースです。	A story for getting what happened.
+つづきもの	Ongoing story
+この話題#本のうち#本目。前のできごとを知るとわかりやすい話です(下の「🧵この話題のこれまで」)。	This topic has # stories; this is no. #. It is easier to follow if you know what came before (see "🧵 This topic so far" below).
+数字・背景・立場ごとの言い分までまとめた「くわしい記事」があります。	There is an in-depth article with the numbers, the background and each side's view.
+わたしの街に関係するニュースです。	A story about your area.
+くらしに関係	Affects daily life
+自分のくらしにどうひびくかを考えながら読むニュースです。	A story to read while thinking about how it affects your own life.
+つらい話	A hard story
+つらいできごとです。むりに読まなくてだいじょうぶ。たしかめ問題はありません。	This is a painful event. You don't have to read it. There is no check question.
+ひと息	A lighter read
+気らくに読める話です。	An easy, lighter story.
+{P}ははかせ	{P} is an expert
+✓{P}におしえました	✓ You taught {P}
+{P}におしえました	You taught {P}
+{P}の	{P}'s
+はじめて	Just starting
+すこし	A little
+くわしい	Well-read
+とてもくわしい	Very well-read
+はかせ	Expert
+つながりメモ	Connection memo
+道あんない	Reading guide
+ふかぼり	Deep dive
+おてつだい	Helpers
+先ぱい	Senior
+前にわかった、同じ話題のニュース	Stories on the same topic that you understood before
+前にわかった、同じジャンルのニュース	Stories in the same genre that you understood before
+この文をもう一度読んでみて。	Read this sentence once more.
+見出しをもう一度見てみて。同じことばがあります。	Look at the headline again. The same word is there.
+上の「📝なにがあった?」と「💡もう少しくわしく」に、同じ文があります。	The same sentence is in "📝 What happened?" and "💡 A bit more detail" above.
+のものしり度が	knowledge at
+になると(あと#)、{P}がもう一度読む文を教えてくれます。	(# to go) — then {P} will show you which sentence to reread.
+「これ、おしえて!ぼくも知りたいな」	"Teach me this one! I want to know too."
+つぎまであと#	# to the next level
+つぎのおてつだい:	Next helper:
+とのきずなレベル#・つぎまであと#	— bond level #, # to the next
+とのきずなレベル#	— bond level #
+きずなを見る	See the bond
+🔎は{P}が知りたいニュースです。	🔎 marks news {P} wants to know.
+は{P}が知りたいニュースです。	marks news {P} wants to know.
++#(知りたいニュースは#倍)	+# (wanted news counts ×#)
+ものしり度が上がりました:	Knowledge went up:
+使えるようになったおてつだい:	New helper unlocked:
+きょうの「知りたい」をぜんぶおしえました(💞なかよし+#)	You taught all of today's wanted news (💞 friendship +#)
+きょうの「知りたい」をぜんぶおしえました	You taught all of today's wanted news
+{P}のものしり度	{P}'s knowledge
+いちばん上	Top level
+ニュースの「💡たしかめ」に正解すると、そのジャンルがふえます(#回目で正解+#・読みなおして正解+#・「知りたい」ニュースは#倍)。🌱#→🌿#→🌳#→🎓#→👑#。はかせ#/#。押すとそのジャンルのニュースへ。	Get a news "💡 Check" right and that genre goes up (right on try #: +#, right after rereading: +#, wanted news: ×#). 🌱 # → 🌿 # → 🌳 # → 🎓 # → 👑 #. Expert in #/#. Tap a genre to see its news.
+{P}のおてつだい	{P}'s helpers
+すこしから	from "A little"
+くわしいから	from "Well-read"
+とてもくわしいから	from "Very well-read"
+はかせから	from "Expert"
+「💡たしかめ」でまちがえたとき、もう一度読む文を教えてくれます	When you miss a "💡 Check", it shows you which sentence to reread
+ニュースのページに、前にわかった同じ話のニュースを出してくれます	On a news page, it brings up earlier stories on the same topic that you understood
+「知りたい」に、くわしい記事のあるニュースをえらぶようになります	It starts picking stories with in-depth articles as wanted news
+ニュースのページに「はかせ」のしるしがつきます	News pages show an "Expert" mark
+使えるジャンル:	Works in:
+なかまの家の先ぱいがくわしいジャンルでは、先ぱいがかわりにてつだってくれます(新しいたまごにしても、おてつだいはなくなりません)。	In genres a senior pet knows well, the senior helps instead (you keep the helpers even after starting a new egg).
+新しいたまごをむかえても、前の子(先ぱい)のものしり度は残り、おてつだいをつづけてくれます。	Even with a new egg, your earlier pet (the senior) keeps its knowledge and goes on helping.
+きずなレベル#・あと#	Bond level # · # to go
+政治・経済・社会・IT・科学	Politics, economy, society, IT, science
+国際・旅行	World, travel
+都道府県のニュース	Prefecture news
+スポーツ・エンタメ・くらし	Sports, entertainment, daily life
+わかった#本	# understood
+そのキャラのとくいなニュースがわかると、きずなが+#。レベル#でかざり、レベル#で服、レベル#で手紙。押すと「思い出のことば」が読めます。	Understand a character's kind of news and the bond goes up +#. Level # gives a decoration, level # an outfit, level # a letter. Tap to read their "words to remember".
+とくいなニュースがわかる(+#):	Understand their kind of news (+#):
+・いままでに#本	· # so far
+知りたいニュースへ	To the wanted news
+「知りたい」ニュースをいっしょに読む(#/#)	Read the wanted news together (#/#)
+ペットの「知りたい」ニュース(いっしょに読む)	Your pet's wanted news (read together)
+ペットといっしょに読む	Read together with your pet
+「きょう」のあいさつの「🔎知りたい」。マイ→ペット→「📖よむ」にも	"🔎 Wants to know" in the greeting on Today. Also My page → Pet → "📖 Read"
+ペットがえらんだ#本を読んで「💡たしかめ」に正解すると、ペットのものしり度(#倍)と💞なかよしがふえます。ものしり度が上がると、まちがえたときもう一度読む文を教えてくれます	Read the # stories your pet picked and get the "💡 Check" right: your pet's knowledge (×#) and 💞 friendship go up. As knowledge rises, your pet shows you which sentence to reread when you miss
+ペットが、きょうのニュースから「知りたい」#本をえらびます(「きょう」のあいさつの🔎)。読んでたしかめに正解すると、ペットにおしえたことになります。	Your pet picks # "wanted" stories from today's news (🔎 in the greeting on Today). Read one and get the check right, and you have taught your pet.
+おしえると、ペットの「ものしり度」がジャンルごとに上がります。くわしくなったペットは、まちがえたとき「もう一度読む文」を教えてくれます。	Teaching raises your pet's "knowledge" genre by genre. A well-read pet shows you "the sentence to reread" when you miss.
+ニュースのページの上に「どんなニュース?」(つづきもの・じっくり・地元など)が出ます。ホー先生たちとのきずなも、とくいなニュースがわかると上がります。マイ→ペット→「📖よむ」。	News pages now start with "What kind of story?" (ongoing, in depth, local and so on). Bonds with Prof. Hoo and friends also grow when you understand their kind of news. My page → Pet → "📖 Read".
+読むこととペットが、おたがいを進めます	Reading and your pet move each other forward
+…ペットが、その日の確認ずみ(✅)のニュースから#本えらびます(とくいなジャンル・まだ知らないジャンル・前に読んだ話のつづき)。「きょう」のあいさつの「🔎知りたい」か、マイ→ペット→「📖よむ」で見られます。つらいできごとはえらびません。	… Your pet picks # stories from the day's confirmed (✅) news (a favorite genre, a genre it doesn't know yet, and a follow-up to something you read). See them from "🔎 Wants to know" in the greeting on Today, or My page → Pet → "📖 Read". Painful events are never picked.
+…見出しを押して読み、「💡たしかめ」に正解すると、ペットにおしえたことになります。まちがえても何もへりません。	… Tap a headline, read it, and get the "💡 Check" right — that counts as teaching your pet. Nothing is lost if you miss.
+…#のジャンルごとにたまります(#回目で正解+#・読みなおして正解+#・「知りたい」ニュースは#倍)。🌱はじめて→🌿すこし→🌳くわしい→🎓とてもくわしい→👑はかせ。	… It builds up in each of the # genres (right on try #: +#, right after rereading: +#, wanted news: ×#). 🌱 Just starting → 🌿 A little → 🌳 Well-read → 🎓 Very well-read → 👑 Expert.
+…🌿から、たしかめでまちがえたとき「もう一度読む文」を教えてくれます(道あんない)。🌳から、ニュースのページに前にわかった同じ話のニュースを出します(つながりメモ)。🎓から、くわしい記事のあるニュースを「知りたい」にえらびます。	… From 🌿, it shows "the sentence to reread" when you miss a check (reading guide). From 🌳, news pages bring up earlier stories on the same topic (connection memo). From 🎓, it picks stories with in-depth articles as wanted news.
+…ホー先生(政治・経済・社会・IT・科学)・ポリー(国際・旅行)・ぽっぽ(都道府県のニュース)・ともだち(スポーツ・エンタメ・くらし)は、とくいなニュースがわかるときずなが+#。レベル#でかざり、#で服、#で手紙。	… Prof. Hoo (politics, economy, society, IT, science), Polly (world, travel), Poppo (prefecture news) and your friend (sports, entertainment, daily life): the bond goes up +# when you understand their kind of news. Level # gives a decoration, # an outfit, # a letter.
+新しいたまごをむかえても、前の子(先ぱい)のものしり度は残り、おてつだいをつづけます。ニュースのページの上の「どんなニュース?」は、その記事の形(つづきもの・じっくり・地元・ひと息など)からの目安です。	Even with a new egg, your earlier pet (the senior) keeps its knowledge and goes on helping. "What kind of story?" at the top of a news page is a rough guide based on the form of the article (ongoing, in depth, local, lighter and so on).
+ふえるのはものしり度・なかよし・きずなだけ。🍙ごはん・そだち・🌰どんぐりの決まりは前と同じです。記録はこのスマホの中だけです。	Only knowledge, friendship and bonds go up. The rules for 🍙 food, growth and 🌰 acorns are the same as before. Your records stay on this phone only.
+？これは何?	? What is this?
+わかりました	Got it
+いっぱつでわかりました	Got it on the first try
+{P}「なるほど!おぼえたよ」	{P}: "I see! I'll remember that."
+{P}「…そうだったんだね。おぼえておくよ」	{P}: "...So that's what happened. I'll remember it."
+答えはまだ見せません。もう一度読んでからえらんでね(あと#回)。	The answer stays hidden for now. Read it again, then choose (# try left).
+📰とくいなニュースがわかる(+#):	📰 Understand their kind of news (+#):
+きずなの深め方	How to deepen the bond
+思い出のことば	Words to remember
+もっとなかよくなると聞けます	You will hear this when you are closer
+レベル#まであと#	Level # in # more
+いちばん高いレベルです!	This is the highest level!
+特別な手紙	A special letter
+くわしい解説を読む(+#)・クイズで満点(+#)	Read an explainer (+#) · Get a perfect quiz score (+#)
+ことばで世界一周でことばを覚える(+#)	Learn a word in Around the World in Words (+#)
+絵はがきを受けとる(+#)	Receive a postcard (+#)
+ごはん(+#)・おつかい(+#)・なでる(+#)	Food (+#) · Errand (+#) · Petting (+#)
+ホッホー。わからないことは、なんでも聞いてね。	Hoo-hoo. Ask me anything you don't understand.
+解説は「ひとことで言うと」から読むと、すっと入るよ。	Start an explainer from "In a nutshell" and it goes in easily.
+いつも読んでくれるお礼に、ふくろうの置物をどうぞ。部屋にかざってね。	Thank you for always reading. Here is an owl figurine for your room.
+ニュースは「いつ・どこで・だれが・なにを」で考えると、整理できるんだ。	Think "when, where, who, what" and the news falls into place.
+同じできごとでも、伝える会社によって書き方が少しちがうんだよ。	Even for the same event, each outlet writes it a little differently.
+わたしとおそろいの「ふくろうフード」をあげよう。よく似合うよ!	Here is an owl hood to match mine. It suits you!
+「✅」は2社以上がたしかめたしるし。ときどき気にして見てみてね。	"✅" means two or more outlets confirmed it. Keep an eye on it now and then.
+「わからない」と言えるのは、とてもえらいことなんだよ。	Being able to say "I don't know" is a fine thing.
+きみと読むニュースは、わたしも楽しいんだ。	I enjoy the news too when I read it with you.
+きみはもう、りっぱなニュースのなかまだ。これからもよろしくね。	You are a true news companion now. Let's keep going together.
+ハロー!わたしはポリー。ことばが大好き!	Hello! I'm Polly. I love words!
+英語のnewsは「新しいこと」がいっぱい、という意味なの。	The English word "news" means lots of "new things".
+オウムの置物をあげる!いっしょに旅した気分になれるよ。	Here is a parrot figurine! It feels like we traveled together.
+「ありがとう」は英語でサンキュー、韓国語でカムサハムニダ!	"Arigato" is "thank you" in English and "gamsahamnida" in Korean!
+ことばを1つ覚えると、世界が1つ近くなるの。	Learn one word and the world comes one step closer.
+わたしの羽をまねした「はねかざり」をどうぞ!カラフルでしょ?	Here is a feather ornament like my wings! Colorful, isn't it?
+世界のニュースの地名、言えるようになるとかっこいいよ!	It's cool to be able to say the place names in world news!
+ことばはね、毎日ちょっとずつがいちばん覚えられるの。	Words stick best a little at a time, every day.
+あなたの「ハロー」、とってもじょうずになったね!	Your "hello" has become really good!
+世界一周、まだまだつづけようね。ずっといっしょだよ!	Let's keep going around the world. We'll always be together!
+ポッポー!郵便でーす。きょうも届けにきたよ。	Coo-coo! Mail delivery. Here I am again today.
+はがきの場所は、きょうのニュースから選んでるんだ。	I choose the postcard places from today's news.
+ポストの置物をどうぞ!部屋がにぎやかになるよ。	Here is a mailbox figurine! It will liven up your room.
+47都道府県、ぜんぶ回るのがぽっぽのゆめなんだ。	Visiting all 47 prefectures is my dream.
+地図で場所を見ると、ニュースがぐっと身近になるよ。	See the place on a map and the news feels much closer.
+とっておきの「ひこうゴーグル」をあげる!空を飛ぶときのひつじゅひんさ。	Here are my best flying goggles! A must for the sky.
+遠い国の話も、だれかの町の話なんだよね。	A story from a faraway country is a story about someone's town.
+雨の日も風の日も、はがきは届けるよ!	Rain or wind, I deliver the postcards!
+きみの絵はがき帳、町いちばんかもしれないね。	Your postcard album may be the best in town.
+これからも、いろんな場所をいっしょに旅しよう!	Let's keep traveling to all sorts of places together!
+ぴよ!(よろしくね、と言っているようです)	Cheep! (It seems to be saying "nice to meet you")
+ぴよぴよ!(ごはん、おいしかったみたい)	Cheep cheep! (It seems the food was tasty)
+ぴよっ!(ひよこの置物をくれました。そっくり!)	Cheep! (It gave you a chick figurine. It looks just like it!)
+ぴよ〜(おつかい、楽しかったみたい)	Cheep~ (It seems the errand was fun)
+ぴよぴよぴよ!(きょうのおみやげの話をしてくれています)	Cheep cheep cheep! (It is telling you about today's souvenir)
+ぴよっ!(おそろいの「ひよこフード」をくれました)	Cheep! (It gave you a matching chick hood)
+ぴよ…ぴよ(となりでいっしょに新聞を見ています)	Cheep... cheep (It is looking at the paper beside you)
+ぴよー!(いつもありがとう、と言っているようです)	Cheep! (It seems to be saying "thank you as always")
+ぴよっ(あなたの肩にちょこんと乗りました)	Cheep (It hopped onto your shoulder)
+ぴよぴよー!(ずっとともだちだよ、と言っているようです)	Cheep cheep! (It seems to be saying "friends forever")
+知りたかったニュースをぜんぶおしえてもらった!うれしかったな。	You taught me all the news I wanted to know! That made me happy.
+きょう知りたいニュースがあるんだ。上の「🔎知りたい」を押してみて!	There is news I want to know today. Tap "🔎 Wants to know" above!
+知りたいニュース、ぜんぶおしえてくれてありがとう!	Thank you for teaching me all the news I wanted to know!
+押すと、その場所が開きます。ペットのページは「へや・よむ・しま・きろく」の4つの場所に分かれていて、中は上のボタンで切りかえます。	Tap to open that place. The pet page is split into four places, "Room, Read, Island, Records", and you switch inside with the buttons at the top.
+ペットのページの	On the pet page,
+には、ペットが知りたいニュースが#本出ます。読んでおしえると、ペットがかしこくなり、読むのをてつだってくれます(使い方ガイドの「いっしょに読む」)。	shows # stories your pet wants to know. Read and teach them, and your pet gets smarter and helps you read (see "Read together" in the guide).

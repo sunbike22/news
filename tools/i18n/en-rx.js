@@ -96,6 +96,10 @@
 [/^(\d+)時間・🌰(\d+)・うでまえ(★+☆*)(?:\(あと(\d+)回で★(\d+)\))?$/,function(m){ return m[1]+(m[1]==="1"?" hour":" hours")+" · 🌰 "+m[2]+" · Skill "+m[3]+(m[4]?" ("+m[4]+" more for ★"+m[5]+")":""); }],
 [/^・「(.+?)」まであと(\d+)$/,function(m,t){ return "\u00B7 "+m[2]+" more to \""+t(m[1])+"\""; }],
 [/^([^()]+)、こんにちは!$/,function(m){ return m[1].replace(/さん$/,"")+", hello!"; }],
-[/^、こんにちは!$/,function(){ return ", hello!"; }]
+[/^、こんにちは!$/,function(){ return ", hello!"; }],
+[/^(?:🤝)?(.+?)とのきずな$/,function(m,t){ return "🤝 Bond with "+t(m[1]); }],
+[/^(.+?)とのきずなレベル(\d+)$/,function(m,t){ return "Bond level "+m[2]+" with "+t(m[1]); }],
+[/^(.+?)に話しかける$/,function(m,t){ return "Talk to "+t(m[1]); }],
+[/^とくいな「(.+)」から$/,function(m,t){ return "from its favorite genre: "+t(m[1]); }]
 
 ]
