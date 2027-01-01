@@ -244,11 +244,18 @@ def fc_fetch():
     req = urllib.request.Request("https://www.jma.go.jp/bosai/forecast/data/forecast/130000.json", headers={"User-Agent": UA, "Origin": "https://sunbike22.github.io"})
     with urllib.request.urlopen(req, timeout=20) as r:
         cors = r.headers.get("Access-Control-Allow-Origin")
-        j = json.loads(r.read().decode("utf-8"))[0]
+        J = json.loads(r.read().decode("utf-8"))
+    j = J[0]
     ts = j["timeSeries"]
     def pick(t, code):
         return next((a for a in t["areas"] if a["area"]["code"] == code), t["areas"][0])
-    return {"at": j["reportDatetime"], "cors": cors,
+    wk = []
+    try:
+        w = J[1]["timeSeries"]; a = pick(w[0], "130010"); b = pick(w[1], "44132")
+        wk = [[d[:10], a["weatherCodes"][i], a["pops"][i], b["tempsMax"][i], b["tempsMin"][i]] for i, d in enumerate(w[0]["timeDefines"])]
+    except Exception as e:  # noqa: BLE001
+        errors["fc_week"] = f"{type(e).__name__}: {e}"[:200]
+    return {"at": j["reportDatetime"], "cors": cors, "area": pick(ts[0], "130010")["area"]["name"], "wk": wk,
             "sky": [[t[:10], w] for t, w in zip(ts[0]["timeDefines"], pick(ts[0], "130010")["weathers"])],
             "pop": [[t[:13], p] for t, p in zip(ts[1]["timeDefines"], pick(ts[1], "130010")["pops"])],
             "temp": [[t[:13], p] for t, p in zip(ts[2]["timeDefines"], pick(ts[2], "44132")["temps"])]}
