@@ -1736,6 +1736,28 @@ button.fu-i{cursor:pointer}.fu-i.on{border-color:var(--accent-btn,var(--accent))
 .pm4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 4px}.pm4>*{min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 2px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:1rem}.pm4 b{font-size:1.05rem}.pm4 small{font-size:.82rem;color:var(--muted);text-align:center}.pm4 button{cursor:pointer}.old-note{padding:8px 10px;border:1px dashed var(--line);border-radius:12px}
 :root[data-size="xl"] .pet-tabs,:root[data-size="xxl"] .pet-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ttl-chip{background:#fef3c7;color:#78350f;border-color:#f59e0b}
+/* 🔥 まいにちの 1本(2027-01-02) */
+.duty-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 10px;margin:0 0 12px;padding:10px 12px;border-radius:16px;border:2px solid var(--line);background:var(--surface)}
+.duty-bar.done{border-style:dashed}
+.duty-fl{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:52px;min-height:52px;padding:4px 6px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;line-height:1.1}
+.duty-fl span{font-size:1.2rem;opacity:.4}.duty-fl.on span{opacity:1}.duty-fl b{font-size:1.25rem;font-weight:800}.duty-fl small{font-size:.82rem;color:var(--muted)}
+.duty-fl.on{border-color:var(--accent-btn,var(--accent))}
+.duty-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.duty-week{display:flex;gap:3px}.duty-d{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:0;padding:2px 0;border-radius:8px;border:1px solid transparent;line-height:1.15}
+.duty-d i{font-style:normal;font-size:.82rem;color:var(--muted)}.duty-d b{font-size:.86rem;font-weight:800;min-height:1.1em}
+.duty-d.on{background:var(--accent-soft)}.duty-d.on b{color:var(--accent-ink,var(--accent))}.duty-d.now{border-color:var(--ink)}
+.duty-msg{grid-column:1/-1;margin:0;font-size:.9rem;line-height:1.55}.duty-tm{display:block;color:var(--muted);font-size:.84rem}
+.duty-go{flex:none;align-self:center}.duty-pri{background:var(--accent-btn,var(--accent));color:var(--on-accent);border-color:var(--accent-btn,var(--accent));font-weight:700}
+#dutyPage{display:flex;flex-direction:column;gap:12px}#dutyPage>.card{margin:0}
+:root[data-size="xl"] .duty-bar,:root[data-size="xxl"] .duty-bar{grid-template-columns:auto minmax(0,1fr)}:root[data-size="xl"] .duty-go,:root[data-size="xxl"] .duty-go{grid-column:1/-1;justify-content:center}
+.duty-top{text-align:center}.duty-big{display:flex;align-items:baseline;justify-content:center;gap:6px}.duty-big span{font-size:2rem;opacity:.4}.duty-big.on span{opacity:1}.duty-big b{font-size:2.6rem;font-weight:800;line-height:1.1}.duty-big small{font-size:1rem;color:var(--muted)}
+.duty-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:6px;font-size:.92rem}
+.duty-goal{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;font-size:.92rem;font-weight:700}
+.duty-cal-h,.duty-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.duty-cal-h span{text-align:center;font-size:.82rem;color:var(--muted)}.duty-cal{margin:4px 0 10px}
+.duty-c{min-height:44px;border-radius:10px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;background:var(--surface)}.duty-c.em{border:0;background:none}
+.duty-c i{font-style:normal;font-size:.82rem;color:var(--muted)}.duty-c b{font-size:.9rem;min-height:1.1em}.duty-c.on{background:var(--accent-soft);border-color:transparent}.duty-c.on b,.duty-c.on i{color:var(--accent-ink,var(--accent))}.duty-c.now{border:2px solid var(--ink)}.duty-c.ft{opacity:.55}
+.duty-tml{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;line-height:1.6}
+.duty-time{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.duty-time input{font:inherit;font-size:1rem;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px}
 /* 📖 いっしょに読む(2027-01-01) */
 .ym-face{margin:10px 0 0;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:6px}
 .ym-types{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.ym-fl{font-size:.82rem;font-weight:800;color:var(--muted)}.ym-type{font-weight:700}
@@ -2868,6 +2890,7 @@ function renderToday(){
   main.innerHTML = `<div class="view">
     ${genreBar("")}
     ${helloCard()}
+    ${dutyBarHTML()}
     ${vsCard()}
     ${LOOK.off.notes?seasonCard():""}
     ${awayCard()}
@@ -3527,6 +3550,8 @@ function keyText(raw,opt){ opt=opt||{}; const t=String(raw||""); if(!t) return "
 function srcSoft(h){ if(isEN()) return String(h); return String(h).replace(/[（(]([^（(）)<>]{1,60})[）)]/g,(m,x)=>{ try{ return ttsIsSrc(x)?`<span class="src-i">${m}</span>`:m; }catch(_){ return m; } }); }
 /* 2026-12-24 夜: 「ひとことで言うと」が 長いとき(太い 同じ 大きさの 文字が つづいて 読みにくい)→ 1文目だけ 大きく、のこりは 1文ずつ・日づけと 数字に 色。文は 変えない・切らない */
 function jaSents(t){ const out=[]; let d=0, cur=""; for(const ch of String(t||"")){ cur+=ch; if(ch==="("||ch==="（"||ch==="「") d++; else if(ch===")"||ch==="）"||ch==="」") d=Math.max(0,d-1); else if(ch==="。"&&d===0){ out.push(cur.trim()); cur=""; } } if(cur.trim()) out.push(cur.trim()); return out.filter(Boolean); }
+/* 文に 分ける: 「…。」や(…。)の 中の「。」では 切らない(かっこが とじていない ときは、とじかっこの 前だけ 切らない) */
+function sentsJa(t){ const s=String(t||""); const out=[]; let d=0, cur=""; for(const ch of s){ cur+=ch; if("「『（(".includes(ch)) d++; else if("」』）)".includes(ch)) d=Math.max(0,d-1); else if(ch==="。"&&d===0){ out.push(cur.trim()); cur=""; } } if(cur.trim()) out.push(cur.trim()); if(d>0) return s.split(/(?<=。)(?![」』）)])/).map(x=>x.trim()).filter(Boolean); return out.filter(Boolean); }
 function kidHTML(t){ if(isEN()) return `<h2>${esc(t)}</h2>`; const S=jaSents(t); if(S.length<2) return `<h2>${kn(esc(t))}</h2>`;
   const li=x=>{ const m=x.match(/^(寒くなった)?(\d{1,2}月\d{1,2}日(?:に)?|\d{1,2}月(?:上旬|中旬|下旬)(?:も)?|\d{1,2}\/\d{1,2})/); const h=kn(srcSoft(esc(x))); return `<li>${m&&!m[1]?h.replace(esc(m[2]),`<span class="kd-d">${esc(m[2])}</span>`):h}</li>`; };
   return `<h2>${kn(esc(S[0]))}</h2><div class="kd-l">📌 これまでの うごき</div><ul class="kd-more">${S.slice(1).map(li).join("")}</ul>`; }
@@ -3738,7 +3763,7 @@ function openNews(n,side){ if(!n) return; rdMark(n); if(side) SH_SIDE=true; trac
   sh.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>openEx(b.dataset.ex));
   sh.querySelectorAll(".nv-rel").forEach(b=>b.onclick=()=>{ const x=newsFind(b.dataset.nv); if(x) openNews(x,true); });
   let briefTxt=""; sh.querySelector("#nvSpeak").onclick=()=>isEN()?sayQueue([n.h,briefTxt].filter(Boolean).map(enEnd).join("\n"),1):sayJa(n.h+"。"+(briefTxt||""));
-  briefOf(n).then(b=>{ const box=sh.querySelector("#nvBrief"); if(!box) return; setTimeout(()=>{ try{ nvCkMount(n,b); }catch(_){} },0); try{ nvDeepMount(n,b); }catch(_){} if(b){ briefTxt=b; const bE=isEN()?TR(b):b; const S=bE!==b?enSent(bE):String(b).split(/(?<=。)/).map(x=>x.trim()).filter(Boolean);
+  briefOf(n).then(b=>{ const box=sh.querySelector("#nvBrief"); if(!box) return; setTimeout(()=>{ try{ nvCkMount(n,b); }catch(_){} },0); try{ nvDeepMount(n,b); }catch(_){} if(b){ briefTxt=b; const bE=isEN()?TR(b):b; const S=bE!==b?enSent(bE):sentsJa(b);
       box.innerHTML=`<div class="kid"><div class="l">📝 なにがあった?</div><h2>${esc(S[0]||b)}</h2></div>${S.length>1?`<div class="blk" id="nv-more"><h3>💡 もう少しくわしく</h3><ol class="nv-steps">${S.slice(1).map(x=>`<li>${exTxt(x)}</li>`).join("")}</ol></div>`:""}`; try{ applyRuby(); }catch(_){} }
     else box.innerHTML=`<div class="kid"><div class="l">📝 なにがあった?</div><p class="hint" style="margin:4px 0 0">このニュースの概要は、まだ書かれていません${n.d<"2026-10-28"?"(概要は 2026年10月28日以降の記録から順に足しています)":"(次の更新で入ります)"}。見出し・出典・同じ話題の記録・解説を見てください。</p></div>`; }); }
 /* ニュースの記録(見出しと日づけ)だけから、つながり(同じ話題)を見つける。新しい事実は作らない */
@@ -3791,7 +3816,7 @@ function nvThreadHTML(n,rel){ let t=null; try{ t=threadOf(n); }catch(_){}
   return ""; }
 /* 🔢 数字で見る: 見出しと概要に 書いてある 数字だけを 表にする(新しい 数字は 足さない) */
 const DX_NUM=/(?:約|およそ|最大|最大で|一時|計|のべ|延べ)?\d[\d,.]*(?:兆|億|万|千)?\d*(?:兆円|億円|万円|千円|円|ドル|ユーロ|元|%|％|ポイント|人|件|社|か国|カ国|機|隻|発|棟|戸|台|本|店|校|議席|票|歳|年ぶり|か月ぶり|日ぶり|か月|カ月|日間|時間|分間|km|キロ|メートル|トン|hPa|℃|度|倍|位|勝|敗|点|羽|頭|回|銭|種類|か所|カ所|区|両|便|品|組|枚|冊|作品|世帯|羽|匹)/g;
-function nvNumRows(text){ const out=[], seen=new Set(); String(text||"").split(/(?<=[。!?])/).forEach(s=>{ s.split(/[、,(（)）]/).forEach(c=>{ const m=c.match(DX_NUM); if(!m) return; m.forEach(v=>{ if(seen.has(v)||/^\d{1,2}(日|時|分)$/.test(v)) return; seen.add(v); let ctx=c.replace(/^[\s　「」『』・]+/,"").trim(); out.push([v,ctx]); }); }); }); return out.slice(0,7); }
+function nvNumRows(text){ const out=[], seen=new Set(); String(text||"").split(/(?<=[。!?])/).forEach(s=>{ s.split(/[、,(（)）]/).forEach(c=>{ const m=c.match(DX_NUM); if(!m) return; m.forEach(v=>{ if(seen.has(v)||/^\d{1,2}(日|時|分)$/.test(v)||c.includes("第"+v)) return; seen.add(v); let ctx=c.replace(/^[\s　「」『』・]+/,"").trim(); out.push([v,ctx]); }); }); }); return out.slice(0,7); }
 function nvNumsHTML(n,b){ const rows=nvNumRows(n.h.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"")+"。"+(b||"")); if(rows.length<2) return ""; return `<div class="blk"><h3>🔢 数字で見る</h3><table class="dx-tbl"><tbody>${rows.map(([v,c])=>`<tr><th>${esc(v)}</th><td>${esc(c)}</td></tr>`).join("")}</tbody></table><div class="hint">見出しと概要に出てくる数字をぬき出した表です。</div></div>`; }
 /* 📣 伝えた ところの 種類 */
 const OUT_KIND=[["通信社",/共同|時事|ロイター|^AP|AFP|ブルームバーグ|Bloomberg|聯合/],["テレビ",/NHK|ANN|TBS|JNN|FNN|NNN|日テレ|テレ朝|テレビ|テレ東|ABEMA|放送/],["海外",/CNN|BBC|NYT|WSJ|ガーディアン|アルジャジーラ|中央日報|朝鮮日報|新華|タイムズ|Times|Post|ポスト|CNBC|NBC|ABC|CBS|Axios|Politico|PBS|NPR|France|DW|Dawn|Hill|ヒル/],["役所・公的機関",/庁|省$|省 |警察|県警|裁判所|日銀|日本銀行|JAXA|NASA|ESA|WHO|国連|市$|県$|都$|府$|機構|委員会/],["専門のサイト",/ITmedia|Impress|クロステック|ナタリー|オリコン|ファミ通|GAME|Watch|WWD|繊研|スポニチ|スポーツ|日刊|報知|デイリー|サンスポ|ウェザー|tenki/],["新聞",/新聞|朝日|読売|毎日|日経|産経|新報|日報|タイムス|民報|民友/]];
@@ -4605,7 +4630,7 @@ function personalCards(){
   const out=[]; const s=streak(); const lv=level();
   const newCount=NEW_KEYS.size;
   out.push(`<section class="me-strip" aria-label="あなたの記録">
-    <button class="ms" data-tab="my">🔥 <b class="num">${s}日</b>連続${sgoalTxt()}</button>
+    <button class="ms" data-tab="my">📅 <b class="num">${s}日</b>つづけて 開いた${sgoalTxt()}</button>
     <button class="ms" data-tab="my">⭐ <b>レベル${lv.i+1}</b></button>
     ${newCount?`<button class="ms new" id="newBtn">🆕 ${NEW_LBL} <b class="num">+${newCount}件</b></button>`:`<button class="ms" id="weekBtn">📅 ふりかえり</button>`}
   </section>`);
@@ -6054,7 +6079,7 @@ function townT(){ ME.town=ME.town||{}; const T=ME.town; T.ac=+T.ac||0; T.tot=+T.
 function acSync(){ const a=townT().ac; document.querySelectorAll("[data-acn]").forEach(e=>e.textContent=a); } /* 画面のどんぐりの数をそろえる(毎日+3・お客さん・ひみつ でも上の札が古いままだった。2026-12-11) */
 function acAdd(n){ const T=townT(); T.ac+=n; T.tot+=n; saveMe(); acSync(); if(T.tot>=200) secGet("rich"); }
 /* 🌰 どんぐりの ねだん(2026-12-18・持ち主から「もらえる数に対して 何でも 買えてしまう。1こに 価値を」)。もらえる数を へらし、しまの物は 4倍・へやの かざりは 3倍に。数を 変えるときは ここだけ */
-const ECON={sellRate:.25,sellDay:20,bdRead:10,bdHelp:1,bdHelpMax:5,town:5,cropDay:6,dayCap:12,islDay:12,islStock:6,login:2,visit:[1,3],tower:[1,4],game:1,read3:2,quest:3,fav:5,facVisitMax:3,snack:3,priceX:4,shopX:3};
+const ECON={sellRate:.25,sellDay:20,bdRead:10,bdHelp:1,bdHelpMax:5,town:5,cropDay:6,dayCap:12,islDay:12,islStock:6,login:2,visit:[1,3],tower:[1,4],game:1,read3:2,quest:3,fav:5,facVisitMax:3,snack:3,priceX:4,shopX:3,duty:{bag:[1,3],wk:5,m:[[7,5],[15,10],[25,15]],fz:2}};
 function fishAc(f){ return Math.max(1,Math.round(f[5]/3)); }
 const AC_EARN={nv:1,ex:1,word:1,pq:1,tale:2,qa:1,game:1,walk:1,cook:1,card:1};
 function townEarn(k,n){ const v=AC_EARN[k]; if(!v) return; const T=townT(); if(!T.eD||T.eD.d!==TODAY) T.eD={d:TODAY,n:0}; const add=Math.min(v*(n||1),ECON.dayCap-T.eD.n); if(add>0){ T.eD.n+=add; acAdd(add); } }
@@ -6674,7 +6699,7 @@ function islDraw(){ const b=document.getElementById("islBody"); if(!b) return; b
 let PLACE="isl";
 function placeBody(){ if(PLACE==="town"){ try{ townT().vSeen=TODAY; saveMe(); }catch(_){} return petTownHTML().split('<section class="card" aria-label="ペットのしま"')[0]; } if(PLACE==="game") return mgHTML()||`<section class="card"><div class="hint">たまごから生まれると、ミニゲームで遊べます。</div></section>`;
   return `<div class="isl-top"><div class="chips">${[["isl","🏝️ しまづくり"],["job","💼 おしごと"+(jobState().s==="back"?" 🎁":jobState().s==="out"?" ⏳":"")],["say","💬 ことば"],["mus","🏛️ はくぶつかん"]].map(([k,l])=>`<button class="fchip" data-isltab="${k}" aria-pressed="${ISL_TAB===k}">${l}</button>`).join("")}</div></div><div id="islBody">${islBody()}</div>`; }
-function placeDraw(){ const b=document.getElementById("plBody"); if(!b) return; try{ mgStop(); }catch(_){} if(typeof FS!=="undefined"&&FS){ clearTimeout(FS.t); FS=null; } b.innerHTML=placeCast()+placeBody(); document.querySelectorAll("[data-place]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.place===PLACE))); const sh=document.getElementById("sheet"); if(sh) sh.scrollTop=0; if(PLACE==="isl") i3Mount(); track("/place/"+PLACE,"あそび場"); }
+function placeDraw(){ const b=document.getElementById("plBody"); if(!b) return; try{ mgStop(); }catch(_){} if(typeof FS!=="undefined"&&FS){ clearTimeout(FS.t); FS=null; } b.innerHTML=placeCast()+placeBody(); document.querySelectorAll("[data-place]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.place===PLACE))); const sh=document.getElementById("sheet"); if(sh) sh.scrollTop=0; if(PLACE==="isl") i3Mount(); /* まちを つり・塔の まま 開いたとき、池と 塔の 中身を 描く(前は 空の ままだった) */ if(PLACE==="town"){ try{ if(TOWNTAB==="fish") fsDraw(); if(TOWNTAB==="tower") twDraw(); }catch(_){} } track("/place/"+PLACE,"あそび場"); }
 function openPlace(k,tab){ PLACE=k||"isl"; if(tab) ISL_TAB=tab; islT(); const sh=document.getElementById("sheet"); const same=!sh.hidden&&document.getElementById("plBody"); if(same){ placeDraw(); return; }
   sh.innerHTML=`<div class="bar"><div class="wrap"><button class="iconbtn" id="islx" aria-label="もどる">← もどる</button><span class="ttl">🎪 あそび場</span>${acPill(true)}</div></div><div class="wrap body">
     <nav class="pl-nav" aria-label="あそび場の切りかえ">${[["isl","🏝️","しま"],["town","🏘️","まち"],["game","🕹️","ゲーム"]].map(([p,ic,l])=>`<button data-place="${p}" aria-pressed="${PLACE===p}"><span aria-hidden="true">${ic}</span>${l}</button>`).join("")}</nav>
@@ -7461,7 +7486,7 @@ function ckRefresh(key){ document.querySelectorAll("[data-ck]").forEach(b=>{ if(
 function ckKeep(key,it,f,days){ const R=ckR(); const old=R.uk[key]; R.uk[key]={d:TODAY,f:f,h:String(it.h||"").slice(0,80),g:it.g||"",th:it.th||"",q:{q:it.q.q,o:it.q.o,a:it.q.a,e:it.q.e||""},s:(old&&old.s)||0,nd:it.src==="head"?null:ckDay(days)};
   const ks=Object.keys(R.uk); if(ks.length>60) ks.sort((a,b)=>R.uk[a].d<R.uk[b].d?-1:1).slice(0,ks.length-60).forEach(k=>delete R.uk[k]); }
 // 数える(前は ページを 開いたときに 数えていた)
-function rdCount(it){ const R=rdR(); const g=it.g; if(GN[g]) R.g[g]=(R.g[g]||0)+1; R.day[TODAY]=(R.day[TODAY]||0)+1; ((it.n&&it.n.pf)||[]).forEach(p=>{ if(/[都道府県]$/.test(p)&&!R.pf[p]) R.pf[p]=TODAY; });
+function rdCount(it){ const R=rdR(); const g=it.g; if(GN[g]) R.g[g]=(R.g[g]||0)+1; R.day[TODAY]=(R.day[TODAY]||0)+1; try{ dutyMark(); }catch(_){} ((it.n&&it.n.pf)||[]).forEach(p=>{ if(/[都道府県]$/.test(p)&&!R.pf[p]) R.pf[p]=TODAY; });
   const ds=Object.keys(R.day).sort(); while(ds.length>60) delete R.day[ds.shift()];
   const c=R.g[g]; const t=RD_TIER.find(x=>x[0]===c); if(t) setTimeout(()=>toast(`${t[1]} 「${GN[g]}」のニュースが ${c}本 わかりました!`),1900);
   if(R.day[TODAY]===3){ try{ acAdd(ECON.read3); }catch(_){} ME.done=ME.done||{}; let g1=0; if(!ME.done[TODAY]){ ME.done[TODAY]=1; const ks=Object.keys(ME.done).sort(); if(ks.length>120) delete ME.done[ks[0]]; try{ g1=petEarn("done:"+TODAY,1); }catch(_){} try{ track("/done","読み終わり"); }catch(_){} }
@@ -7482,7 +7507,7 @@ const CK_NUM=/(?:約|およそ)?[0-9０-９][0-9０-９,，.．]*(?:(?:万|億|�
 function ckUnit(x){ return String(x).replace(/^(?:約|およそ)?[0-9０-９万億兆,，.．]+/,""); }
 function ckWords(t){ return (String(t).match(/[一-龥々]{3,}|[ァ-ヶー]{3,}/g)||[]).filter(w=>w.length<=(/^[ァ-ヶー]/.test(w)?12:7)); }   // ことばを とちゅうで 切らない
 const CK_STOP=/^(一部|影響|関係者|時刻|予定|開始|発表|今回|前回|以上|以下|場合|必要|可能|見通し|対象|結果|状態|実際|確認|最初|最大|最高|過去|現在|今後|昨年|今年|来年|午前|午後|同じ|全体|以来|内容|方針|考え|問題|理由|目的|中心|一方|期間|時点|可能性|関係|全国|各地|地域|世界|国内|海外|政府|会社|企業|社長|首相|大統領|選手|監督|チーム|ニュース)$/;
-function ckAuto(n,b){ try{ const S=String(b).split(/(?<=。)/).map(x=>x.trim()).filter(x=>x.length>=8&&!CK_SAD.test(x)); if(!S.length) return null; const r=seeded("ca"+nkey(n)); const pick=a=>a[Math.floor(r()*a.length)];
+function ckAuto(n,b){ try{ const S=sentsJa(b).filter(x=>x.length>=8&&!CK_SAD.test(x)); if(!S.length) return null; const r=seeded("ca"+nkey(n)); const pick=a=>a[Math.floor(r()*a.length)];
     const B=window.NEWS_BRIEF||{}; const same=NEWS.filter(x=>x!==n&&x.g===n.g).slice(0,160).map(x=>B[nkey(x)]).filter(Boolean); const all=same.concat(Object.values(B).filter(x=>x&&x!==b).slice(0,300));
     const take=(ans,pool)=>{ const o=[ans]; while(o.length<3&&pool.length){ const w=pool.splice(Math.floor(r()*Math.min(pool.length,8)),1)[0]; if(w&&!o.includes(w)) o.push(w); } return o; };
     for(const sen of S){ const ms=[...new Set(sen.match(CK_NUM)||[])].filter(x=>!n.h.includes(x.replace(/^(約|およそ)/,""))&&!/^[1１](人|社|台|店|校|件)$/.test(x)); if(!ms.length) continue; const ans=pick(ms); const u=ckUnit(ans);
@@ -8063,6 +8088,7 @@ function i3CastTap(){ const R=I3; if(!R.cast) return false; const c=R.cast.find(
 function todoNow(){ const L=[]; const add=(ic,t,attr)=>L.push([ic,t,attr]); const p=petInit(); const egg=petStage().i===0; const tr=f=>{ try{ f(); }catch(_){} };
   tr(()=>{ if(p.food>0) add("🍙",`ごはんを あげる(${p.food}こ)`,'data-ptgo="care"'); }); tr(()=>{ if(ppToday()) add("📮","ぽっぽの 絵はがきを 受けとる",'data-ptgo="care"'); }); if(egg) return L;
   tr(()=>{ const td=rdR().day[TODAY]||0; if(td<3) add("💡",`ニュースの たしかめ(きょう わかった ${td}/3本)`,'data-wgo="tab:today"'); });
+  tr(()=>{ if(dutyBagReady()) add("📦","きのうの ふくろを あける(🌰 どんぐり)",'data-dutybag="1"'); });
   tr(()=>{ const ab=ymWantN(); if(ab[1]&&ab[0]<ab[1]) add("🔎",`「知りたい」ニュースを いっしょに 読む(${ab[0]}/${ab[1]})`,'data-ymopen="1"'); });
   tr(()=>{ const n=ckDue().length; if(n) add("🔁",`おぼえてる?(${n}問)`,'data-recall="1"'); });
   tr(()=>{ if(p.pnDay!==TODAY&&petNewsPick()) add("📰","ニュース当番の 1本を いっしょに読む",'data-ptgo="care"'); });
@@ -8100,12 +8126,91 @@ const PET_ALIAS={care:["home",null,0],wear:["home",'section[aria-label="きが�
 function petNewsPick(){ try{ if(petStage().i===0||!NEWS.length) return null; const d=NEWS[0].d; let L=NEWS.filter(n=>n.d===d&&n.ok===1); const SL=L.filter(softNews); if(SL.length) L=SL; if(!L.length) return null; const top=(knTop(1)[0]||[])[0]; const G=top?L.filter(n=>n.g===top):[]; const from=G.length?G:L; const r=seeded("pn"+TODAY+(top||"")); return {n:from[Math.floor(r()*from.length)],g:G.length?top:null}; }catch(_){ return null; } }
 function petNewsHTML(){ const k=petNewsPick(); if(!k) return ""; const p=petInit(); const done=p.pnDay===TODAY; return `<div class="pn-card"><span class="pn-t">📰 ${esc(petName())}の ニュース当番${k.g?`<small>とくいな「${esc(GN[k.g])}」から</small>`:""}</span><span class="nv-h pn-h" data-nv="${esc(nkey(k.n))}" data-pnews="1">${esc(k.n.h)}</span><small class="hint">${done?"✓ きょうは いっしょに読みました":"押して いっしょに読むと 💞 なかよし +1(1日1回)"}</small></div>`; }
 document.addEventListener("click",e=>{ if(!e.target.closest("[data-pnews]")) return; const p=petInit(); if(p.pnDay===TODAY) return; p.pnDay=TODAY; saveMe(); try{ petLoveAdd(1); adv("pnews"); }catch(_){} toast(`📰 ${petName()}と いっしょに読みました 💞`); },true);
+/* ===== 🔥 まいにちの 1本(2027-01-02・持ち主から「毎日 開く 使命感・やらなくてはと 思わせる しくみを」) =====
+   にんむは 1つだけ: ニュースを 1本「わかる」。できた日が つながって 🔥 れんぞくに なる。
+   ①🔥 れんぞく(わかった日。🧊 おやすみ券が 休んだ日を 守る) ②📦 あしたの ふくろ(きょう やると、あした あく) ③📅 今月の スタンプ(7・15・25日)
+   ④ニュース係の ランク(わかった日の 合計。へらない) ⑤🔮 あしたの 予告(予定から) ⑥⏰ 読む 時間を 自分で 決める(カレンダーに 入れる)
+   休んでも、持っている 物・合計・ランクは へらない(切れるのは れんぞくの 数だけ)。数は ECON.duty。記録は ME.duty(スマホの 中だけ)。 */
+const DUTY_RANK=[[0,"🌱","ニュース係 見習い"],[7,"📰","ニュース係"],[30,"🖊️","しま記者"],[100,"🎙️","ベテラン記者"],[200,"📚","編集長"],[365,"👑","名誉編集長"]];
+const DUTY_WD=["月","火","水","木","金","土","日"]; const DUTY_WD_EN=["M","T","W","T","F","S","S"]; function dutyWD(){ return isEN()?DUTY_WD_EN:DUTY_WD; }
+function dutyD(){ const U=ME.duty=ME.duty||{}; U.days=U.days||{}; U.used=U.used||{}; U.got=U.got||{}; if(U.fz==null) U.fz=1;
+  if(!U.init){ U.init=1; try{ const R=rdR(); Object.keys(R.day||{}).forEach(d=>{ if(+R.day[d]>=1) U.days[d]=1; }); }catch(_){} const t0=Object.keys(U.days).length; let r0=0; DUTY_RANK.forEach((r,k)=>{ if(t0>=r[0]) r0=k; }); U.rk=r0; }
+  return U; }
+function dutyDone(d){ return !!dutyD().days[d||TODAY]; }
+function dutyChain(){ const U=dutyD(); let d=U.days[TODAY]?TODAY:isoAdd(TODAY,-1), c=0; for(let i=0;i<2000;i++){ if(U.days[d]) c++; else if(!U.used[d]) break; d=isoAdd(d,-1); } return c; }
+function dutyTotal(){ return Object.keys(dutyD().days).length; }
+function dutyRank(){ const t=dutyTotal(); let i=0; DUTY_RANK.forEach((r,k)=>{ if(t>=r[0]) i=k; }); return {i:i,r:DUTY_RANK[i],nx:DUTY_RANK[i+1]||null,t:t}; }
+function dutyMonthN(mk){ mk=mk||TODAY.slice(0,7); return Object.keys(dutyD().days).filter(x=>x.startsWith(mk)).length; }
+function dutyTodayN(){ try{ return +(rdR().day[TODAY])||0; }catch(_){ return 0; } }
+function dutyGoal(){ const g=+dutyD().goal; return [1,3,5].includes(g)?g:1; }
+/* その日 はじめて 開いたとき: 休んだ日(2日まで)を 🧊 おやすみ券で 守る。券が 足りなければ 何も 使わない */
+function dutyTick(){ try{ const U=dutyD(); if(U.tk===TODAY) return; U.tk=TODAY; let d=isoAdd(TODAY,-1); const gap=[]; for(let i=0;i<3;i++){ if(U.days[d]||U.used[d]) break; gap.push(d); d=isoAdd(d,-1); }
+    if(gap.length&&gap.length<=U.fz&&(U.days[d]||U.used[d])){ gap.forEach(x=>{ U.used[x]=1; }); U.fz-=gap.length; U.fzD=TODAY; U.fzN=gap.length; }
+    const uk=Object.keys(U.used).sort(); while(uk.length>120) delete U.used[uk.shift()]; saveMe(); }catch(_){} }
+function dutyBagReady(){ const b=dutyD().bag; return !!(b&&b.d<TODAY); }
+function dutyBagN(d){ const x=seeded("bag"+d+(ME.firstDay||""))(); const a=ECON.duty.bag; return x<.5?a[0]:x<.85?a[0]+1:a[1]; }
+function dutyBagOpen(silent){ const U=dutyD(); if(!dutyBagReady()) return 0; const n=dutyBagN(U.bag.d); U.bag=null; U.bagN=(+U.bagN||0)+1; try{ acAdd(n); }catch(_){} saveMe(); if(!silent){ toast(`📦 ふくろを あけました。🌰 どんぐり +${n}`); dutySync(); } try{ track("/duty/bag","ふくろ"); }catch(_){} return n; }
+/* きょう はじめて 1本 わかったとき(rdCount から) */
+function dutyMark(){ const U=dutyD(); if(U.days[TODAY]) return; let pre=""; if(dutyBagReady()){ const n=dutyBagOpen(true); pre=`<span>📦 きのうの ふくろ 🌰+${n}。</span> `; }
+  U.days[TODAY]=1; const ks=Object.keys(U.days).sort(); while(ks.length>800) delete U.days[ks.shift()];
+  const c=dutyChain(); U.best=Math.max(+U.best||0,c); U.bag={d:TODAY}; const L=[`🔥 ${c}日 れんぞく`]; let big="";
+  if(c>0&&c%7===0){ try{ acAdd(ECON.duty.wk); }catch(_){} L.push(`🌰+${ECON.duty.wk}`); if(U.fz<ECON.duty.fz){ U.fz++; L.push("🧊 おやすみ券 +1"); } big=`🔥 ${c}日 れんぞく!`; }
+  const mk=TODAY.slice(0,7), mn=dutyMonthN(mk); ECON.duty.m.forEach(([n,ac])=>{ if(mn>=n&&!U.got[mk+":"+n]){ U.got[mk+":"+n]=1; try{ acAdd(ac); }catch(_){} L.push(`📅 今月 ${n}日 🌰+${ac}`); } });
+  const rk=dutyRank(); if(U.rk!=null&&U.rk<rk.i){ L.push(`${rk.r[1]} ${rk.r[2]}に なりました`); big=big||`${rk.r[1]} ${rk.r[2]}に なりました`; } U.rk=rk.i;
+  saveMe(); try{ track("/duty/done","まいにちの1本"); }catch(_){}
+  const msg=`${pre}${L.map(x=>`<span>${x}</span>`).join(" ・ ")}<br><small>📦 あしたの ふくろを もらいました(あした あきます)</small>`;
+  setTimeout(()=>{ try{ if(big) celebrate(big,"まいにちの 1本が つづいています。",L.slice(1).join("・")); else toast(msg); dutySync(); }catch(_){} },4300); }
+function dutyTomorrow(){ try{ const tm=isoAdd(TODAY,1); return (D.schedule||[]).filter(s=>s[2]!=="pred"&&!/^(\(|（)中止/.test(s[3])&&s[0]<=tm&&(s[1]||s[0])>=tm).sort((a,b)=>(a[0]===tm?0:1)-(b[0]===tm?0:1)).slice(0,3); }catch(_){ return []; } }
+function dutyWeekHTML(){ const U=dutyD(); const wd=(new Date(Date.parse(TODAY)).getUTCDay()+6)%7; const mon=isoAdd(TODAY,-wd);
+  return `<span class="duty-week" aria-label="今週" data-noi18n="1">${dutyWD().map((w,i)=>{ const d=isoAdd(mon,i); const st=U.days[d]?"on":U.used[d]?"fz":d>TODAY?"ft":d===TODAY?"td":"no"; return `<span class="duty-d ${st}${d===TODAY?" now":""}" title="${+d.slice(5,7)}/${+d.slice(8,10)}"><i>${w}</i><b>${st==="on"?"✓":st==="fz"?"🧊":"・"}</b></span>`; }).join("")}</span>`; }
+function dutyMsg(){ const U=dutyD(); const c=dutyChain(); const done=dutyDone(); const n=dutyTodayN(), g=dutyGoal();
+  if(U.fzD===TODAY&&!done) return `🧊 おやすみ券 ${U.fzN}まいで、れんぞくを 守りました。きょうの 1本で ${c+1}日目。`;
+  if(!done) return c>0?`きょう 1本 わかると <b>${c+1}日目</b>`:`きょうの 1本から、れんぞくが はじまります。`;
+  const tm=dutyTomorrow()[0]; return `✓ きょうの にんむ おわり${g>1?`(きょう ${n}/${g}本)`:""}。📦 ふくろは あした あきます。${tm?`<span class="duty-tm"><span>あした:</span> <span>${esc(String(tm[3]))}</span></span>`:""}`; }
+function dutyBarHTML(){ try{ dutyTick(); const c=dutyChain(); const done=dutyDone(); const bag=dutyBagReady(); const hasW=(()=>{ try{ return ymOn()&&ymWants().length>0; }catch(_){ return false; } })();
+    const btn=bag?`<button class="fchip duty-pri duty-go" data-dutybag="1">📦 あける</button>`:done?`<button class="fchip duty-go" data-dutyopen="1">📅 きろく</button>`:`<button class="fchip duty-pri duty-go" ${hasW?'data-ymopen="1"':'data-dutyten="1"'}>📰 1本へ</button>`;
+    return `<section class="duty-bar${done?" done":""}" id="dutyBar" aria-label="まいにちの 1本"><button class="duty-fl${done?" on":""}" data-dutyopen="1" aria-label="れんぞくの 記録を 見る"><span aria-hidden="true">🔥</span><b class="num">${c}</b><small>日</small></button><div class="duty-mid">${dutyWeekHTML()}</div>${btn}<p class="duty-msg">${bag&&!done?"📦 きのうの ふくろが あけられます。":""}${dutyMsg()}</p></section>`; }catch(_){ return ""; } }
+function dutySync(){ try{ const b=document.getElementById("dutyBar"); if(b) b.outerHTML=dutyBarHTML(); const pg=document.getElementById("dutyPage"); if(pg) pg.innerHTML=dutyPageHTML(); }catch(_){} }
+function dutyCalHTML(){ const U=dutyD(); const mk=TODAY.slice(0,7); const y=+mk.slice(0,4), m=+mk.slice(5,7); const first=new Date(Date.UTC(y,m-1,1)); const lead=(first.getUTCDay()+6)%7; const days=new Date(Date.UTC(y,m,0)).getUTCDate(); const cells=[];
+  for(let i=0;i<lead;i++) cells.push(`<span class="duty-c em"></span>`);
+  for(let d=1;d<=days;d++){ const iso=`${mk}-${String(d).padStart(2,"0")}`; const st=U.days[iso]?"on":U.used[iso]?"fz":iso>TODAY?"ft":"no"; cells.push(`<span class="duty-c ${st}${iso===TODAY?" now":""}"><i>${d}</i><b>${st==="on"?"✓":st==="fz"?"🧊":""}</b></span>`); }
+  const mn=dutyMonthN(mk); return `<div class="duty-cal-h" data-noi18n="1">${dutyWD().map(w=>`<span>${w}</span>`).join("")}</div><div class="duty-cal">${cells.join("")}</div>
+    <ul class="pt-list">${ECON.duty.m.map(([n,ac])=>careRow(mn>=n?"✅":"📅",`今月 ${n}日`,`🌰 どんぐり +${ac}`,mn>=n?"":`あと ${n-mn}日`,mn>=n)).join("")}</ul>`; }
+function dutyPageHTML(){ const U=dutyD(); const c=dutyChain(); const done=dutyDone(); const rk=dutyRank(); const n=dutyTodayN(), g=dutyGoal(); const bag=dutyBagReady(); const T=dutyTomorrow(); const hasW=(()=>{ try{ return ymOn()&&ymWants().length>0; }catch(_){ return false; } })();
+  const to7=7-(c%7);
+  return `<section class="card duty-top"><div class="duty-big${done?" on":""}"><span aria-hidden="true">🔥</span><b class="num">${c}</b><small>日 れんぞく</small></div>
+      <div class="duty-stats"><span>いちばん 長い <b class="num">${Math.max(+U.best||0,c)}</b>日</span><span>ぜんぶで <b class="num">${rk.t}</b>日</span><span>${rk.r[1]} <b>${esc(rk.r[2])}</b></span></div>
+      ${rk.nx?`<p class="hint" style="margin:6px 0 0">つぎの ランク「${rk.nx[1]} ${esc(rk.nx[2])}」まで あと ${rk.nx[0]-rk.t}日(合計は 休んでも へりません)。</p>`:""}</section>
+    <section class="card"><div class="sec-h"><h2>🎯 きょうの にんむ</h2></div>
+      <ul class="pt-list">${careRow(done?"✅":"📰","ニュースを 1本 わかる",done?`きょうは ${n}本 わかりました。れんぞく ${c}日。`:`読んで「💡 たしかめ」に 正解すると、きょうの 分が つきます。${c>0?`わかると ${c+1}日目。`:""}`,done?"":`<button class="fchip duty-pri" ${hasW?'data-ymopen="1"':'data-dutyten="1"'}>きょうの 1本へ</button>`,done)}
+      ${careRow(bag?"📦":done?"🎁":"📦",bag?"ふくろが あけられます":"あしたの ふくろ",bag?"きのうの 分です。中は 🌰 どんぐり(1〜3こ)。":done?"きょうの 分を もらいました。あした あきます。":"きょうの にんむが おわると もらえます。あくのは あした。",bag?`<button class="fchip duty-pri" data-dutybag="1">あける</button>`:"",false)}</ul>
+      <div class="duty-goal"><span>きょうの 目標</span><span class="seg" role="group" aria-label="きょうの 目標">${[[1,"かるく 1本"],[3,"ふつう 3本"],[5,"しっかり 5本"]].map(([k,l])=>`<button data-dutygoal="${k}" aria-pressed="${g===k}">${l}</button>`).join("")}</span></div>
+      <p class="hint" style="margin:6px 0 0">れんぞくは 1本で つづきます。目標は、自分で 決める 読む 量の めやすです(きょう ${n}/${g}本)。</p></section>
+    <section class="card"><div class="sec-h"><h2>📅 今月の スタンプ</h2><span class="sub">${dutyMonthN()}日</span></div>${dutyCalHTML()}</section>
+    <section class="card"><div class="sec-h"><h2>🧊 おやすみ券</h2><span class="sub">${U.fz}/${ECON.duty.fz}まい</span></div><p class="hint" style="margin:0">休んだ日が あっても、券が 1まいずつ 自動で 使われて、れんぞくを 守ります(つづけて 2日まで)。7日 つづくたびに 1まい もらえます。${c>0?`つぎは あと ${to7}日。`:""}</p></section>
+    <section class="card"><div class="sec-h"><h2>🔮 あしたの 予告</h2></div><ul class="duty-tml">${T.map(s=>`<li><span class="chip ${esc(s[2])}">${esc(GN[s[2]]||"")}</span> ${esc(String(s[3]))}</li>`).join("")}<li>📦 きょうの ふくろが あきます${done?"":"(きょうの にんむが おわっていれば)"}</li><li>🔎 ペットの「知りたい」ニュースが 新しく なります</li></ul>${T.length?`<p class="hint" style="margin:6px 0 0">上の 予定は「予定」の ページから。あした 読むと、つづきが わかります。</p>`:""}</section>
+    <section class="card"><div class="sec-h"><h2>⏰ 読む 時間を 決める</h2></div><p class="hint" style="margin:0 0 8px">「毎日 この 時間に 読む」と 決めて おくと、つづけやすく なります。スマホの カレンダーに、毎日の 予定として 入れられます。</p>
+      <div class="duty-time"><label for="dutyTime">時間</label><input type="time" id="dutyTime" value="${esc(U.time||"07:00")}"><button class="fchip duty-pri" data-dutyics="1">📅 カレンダーに 入れる</button></div>
+      <div class="rm-tools"><button class="fchip" data-wgo="set:app">🔔 朝と 夕方の お知らせを 受けとる</button></div></section>
+    <p class="hint">休んでも、持っている 物・合計の 日数・ランクは へりません。切れるのは れんぞくの 数だけで、また 1本から 始められます。記録は この スマホの 中だけです。</p>`; }
+function openDuty(){ const sh=document.getElementById("sheet");
+  sh.innerHTML=`<div class="bar"><div class="wrap"><button class="iconbtn" id="dutyx" aria-label="もどる">← もどる</button><span class="ttl">🔥 まいにちの 1本</span></div></div><div class="wrap body"><div class="sec-h" style="margin:2px 0 8px"><span></span>${helpBtn("duty","これは何?")}</div><div id="dutyPage">${dutyPageHTML()}</div></div>`;
+  sh.querySelector("#dutyx").onclick=()=>{ sh.hidden=true; sh.innerHTML=""; document.body.style.overflow=""; }; sh.hidden=false; sh.scrollTop=0; document.body.style.overflow="hidden"; try{ track("/duty","まいにちの1本"); }catch(_){} }
+function dutyICS(){ const U=dutyD(); const el=document.getElementById("dutyTime"); const t=/^\d{2}:\d{2}$/.test((el&&el.value)||"")?el.value:"07:00"; U.time=t; saveMe(); const d=isoAdd(TODAY,1).replace(/-/g,""); const hm=t.replace(":","")+"00";
+  const body=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//mainichi-news//JA","BEGIN:VEVENT","UID:mainichi-daily@news",`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,"").slice(0,15)}Z`,`DTSTART:${d}T${hm}`,"DURATION:PT10M","RRULE:FREQ=DAILY","SUMMARY:📰 まいにちニュース帳を 読む(きょうの 1本)","DESCRIPTION:ニュースを 1本 わかると、れんぞくが つづきます。","URL:https://sunbike22.github.io/news/","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:まいにちニュース帳 きょうの 1本","TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  try{ const blob=new Blob([body],{type:"text/calendar"}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="mainichi-news-daily.ics"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),5000); toast(`📅 毎日 ${t} の 予定を 作りました。開いて カレンダーに 足して ください`); track("/duty/ics","読む時間"); }catch(_){ toast("カレンダーの ファイルを 作れませんでした"); } }
+document.addEventListener("click",e=>{ const t=e.target; if(!t.closest) return;
+  if(t.closest("[data-dutyopen]")){ e.preventDefault(); openDuty(); return; }
+  if(t.closest("[data-dutybag]")){ e.preventDefault(); dutyBagOpen(); return; }
+  if(t.closest("[data-dutyics]")){ e.preventDefault(); dutyICS(); return; }
+  const g=t.closest("[data-dutygoal]"); if(g){ dutyD().goal=+g.dataset.dutygoal; saveMe(); dutySync(); return; }
+  if(t.closest("[data-dutyten]")){ e.preventDefault(); try{ shCloseAll(); }catch(_){} go("today"); setTimeout(()=>{ const el=document.querySelector('section[aria-label="今日のニュース10"]'); if(el){ el.scrollIntoView({behavior:"smooth",block:"start"}); el.classList.add("sh-hit"); setTimeout(()=>el.classList.remove("sh-hit"),1600); } },200); } });
 /* ===== 📖 いっしょに読む(2027-01-01・持ち主から「キャラの要素×ニュースを読む。片方を やると もう片方も はかどる しくみに」) =====
    ①ペットが「知りたい」ニュースを 3本 出す(キャラ→読む) ②読んで「💡 たしかめ」に 正解=ペットに おしえた ③ペットの ものしり度(ジャンルごと)が 上がる
    ④ものしり度が 上がると、読むのを てつだう(道あんない・つながりメモ・ふかぼり)。キャラの きずなも、その キャラの とくいな ニュースが わかると 上がる。
    ごはん・そだち・どんぐりの 決まりは 変えない(ふえるのは なかよし・ものしり度・きずな だけ)。罰なし。せりふは 決まった 文だけ(ニュースの 中身は 言わせない)。 */
 const KN_IC=["・","🌱","🌿","🌳","🎓","👑"];
-const YM_SKILL=[[2,"🔦","道あんない","「💡 たしかめ」で まちがえたとき、もう一度 読む 文を 教えてくれます"],[3,"🧵","つながりメモ","ニュースの ページに、前に わかった 同じ話の ニュースを 出してくれます"],[4,"📚","ふかぼり","「知りたい」に、くわしい記事の ある ニュースを えらぶように なります"],[5,"👑","はかせ","ニュースの ページに「はかせ」の しるしが つきます"]];
+const YM_SKILL=[[2,"🔦","道あんない","「💡 たしかめ」で まちがえたとき、どの あたりを 読めば いいか ヒントを くれます"],[3,"🧵","つながりメモ","ニュースの ページに、前に わかった 同じ話の ニュースを 出してくれます"],[4,"📚","ふかぼり","「知りたい」に、くわしい記事の ある ニュースを えらぶように なります"],[5,"👑","はかせ","ニュースの ページに「はかせ」の しるしが つきます"]];
 const YM_CH={hoo:["pol","eco","soc","it","sci"],polly:["intl","trip"],piyo:["spo","ent","fas","home","food","life"]};
 const YM_CH_TX={hoo:"政治・経済・社会・IT・科学",polly:"国際・旅行",poppo:"都道府県の ニュース",piyo:"スポーツ・エンタメ・くらし"};
 const YM_WHY={tk:"ぼくの とくいな ジャンルだよ。いっしょに 読もう",nw:"この ジャンルは まだ あまり 知らないんだ。おしえて ほしいな",nx:"前に おしえて もらった 話の つづき みたい",hm:"わたしの街の ニュースだって。気になるな",dp:"くわしい 記事が あるよ。じっくり 読みたいな",bg:"きょうの 大きな ニュースだって。知っておきたいな",an:"これも 気になるな。いっしょに 読もう"};
@@ -8150,12 +8255,16 @@ function ymLearn(key,it,first){ const g=it.g; let msg=""; try{ if(!ymOn()){ knAd
 function ymNoCheck(n){ try{ const k=nkey(n); if(ymWantOf(k)<0||ymDone(k)) return; const p=petInit(); p.want.x=p.want.x||{}; p.want.x[k]=1; saveMe(); const fin=ymFinish(); toast(`🔎 ${esc(petName())}に おしえました${fin}`); ymSync(); }catch(_){} }
 /* 🔦 道あんない: まちがえた あと、もう一度 読む 文を 教える(その ジャンルが「すこし」から。先ぱいの ものしり度も 使う) */
 function ymBigram(s){ const o=new Set(); s=String(s).replace(/[\s、。「」『』()（）・!?*]/g,""); for(let i=0;i<s.length-1;i++) o.add(s.slice(i,i+2)); return o; }
+function ymHintKind(it){ const q=String(it.q.q||""), a=String(it.q.o[it.q.a]||""); if(/なぜ|どうして|理由|わけ/.test(q)) return "理由を 書いた 文(「〜ため」「〜から」)を さがしてみて。"; if(/いつ|何月|何日|何年/.test(q)) return "日づけの 出てくる 文を さがしてみて。"; if(/\d/.test(a)) return "数字の 出てくる 文を さがしてみて。"; if(/どうなる|これから|つぎ|次/.test(q)) return "これからの ことを 書いた 文を さがしてみて。"; if(/だれ|どこ/.test(q)) return "人や 場所の 名前が 出てくる 文を さがしてみて。"; return "問いと 同じ ことばが 出てくる 文を さがしてみて。"; }
+/* 🔦 道あんない(2027-01-02 から ヒントだけ・持ち主の 判断): 答えの 文は 見せない。どの あたりか(はじめ・まん中・おわり)と、さがす 文の 種類だけ */
 function ymGuide(it){ try{ if(!ymOn()||!GN[it.g]) return ""; const K=ymKn(it.g); const nm=esc(petName());
-    if(K.lv<2){ const need=KN_LV[2][0]-K.v; return `<div class="ym-guide lock">🔒 <i class="ym-gn">${esc(GN[it.g])}</i> <span>の ものしり度が</span> <b>${KN_IC[2]} ${esc(KN_LV[2][1])}</b> <span>に なると(あと ${need})、${nm}が もう一度 読む 文を 教えて くれます。</span></div>`; }
-    const by=`<small class="ym-by">${K.olv>=2?nm:`<span>先ぱい</span> <i class="ym-gn" data-noi18n="1">${esc(K.who)}</i>`}</small>`; let s="";
-    if(it.src==="ck"&&it.text){ const A=ymBigram((it.q.e||"")+it.q.o[it.q.a]); const S=[it.pt||"",...String(it.text).split(/(?<=。)|🆕|これまで:/)].map(x=>String(x).replace(/\*\*/g,"").trim()).filter(x=>x.length>=8); let bs=0; S.forEach(x=>{ const B=ymBigram(x); let c=0; A.forEach(t=>{ if(B.has(t)) c++; }); const sc=c/Math.sqrt(B.size+4); if(sc>bs){ bs=sc; s=x; } }); }
-    if(s) return `<div class="ym-guide"><span class="ym-gh"><b>🔦 道あんない</b>${by}</span><span>この 文を もう一度 読んでみて。</span><q>${srcSoft(esc(s))}</q></div>`;
-    return `<div class="ym-guide"><span class="ym-gh"><b>🔦 道あんない</b>${by}</span><span>${it.src==="head"?"見出しを もう一度 見てみて。同じ ことばが あります。":"上の「📝 なにがあった?」と「💡 もう少しくわしく」に、同じ 文が あります。"}</span></div>`; }catch(_){ return ""; } }
+    if(K.lv<2){ const need=KN_LV[2][0]-K.v; return `<div class="ym-guide lock">🔒 <i class="ym-gn">${esc(GN[it.g])}</i> <span>の ものしり度が</span> <b>${KN_IC[2]} ${esc(KN_LV[2][1])}</b> <span>に なると(あと ${need})、${nm}が 読む 場所の ヒントを くれます。</span></div>`; }
+    const by=`<small class="ym-by">${K.olv>=2?nm:`<span>先ぱい</span> <i class="ym-gn" data-noi18n="1">${esc(K.who)}</i>`}</small>`; const head=`<span class="ym-gh"><b>🔦 道あんない(ヒント)</b>${by}</span>`;
+    if(it.src==="ck"&&it.text){ const A=ymBigram((it.q.e||"")+it.q.o[it.q.a]); const S=String(it.text).split(/(?<=。)|🆕|これまで:/).map(x=>String(x).replace(/\*\*/g,"").trim()).filter(x=>x.length>=8); const sc=x=>{ const B=ymBigram(x); let c=0; A.forEach(t=>{ if(B.has(t)) c++; }); return c/Math.sqrt(B.size+4); };
+      let bi=-1, bs=0; S.forEach((x,i)=>{ const v=sc(x); if(v>bs){ bs=v; bi=i; } }); const inPt=it.pt&&sc(String(it.pt))>bs;
+      const pos=inPt?"「👉 ひとことで」":S.length<2||bi<0?"":S.length===2?(bi===0?"はじめの ほう":"おわりの ほう"):bi<S.length/3?"はじめの ほう":bi<S.length*2/3?"まん中 あたり":"おわりの ほう";
+      return `<div class="ym-guide">${head}${pos?`<span><span>手がかりは、上の まとめの</span> <b>${pos}</b> <span>に あります。</span></span>`:""}<span>${ymHintKind(it)}</span></div>`; }
+    return `<div class="ym-guide">${head}<span>${it.src==="head"?"見出しを もう一度 見てみて。同じ ことばが あります。":"上の「📝 なにがあった?」と「💡 もう少しくわしく」に、同じ 文が あります。"}</span></div>`; }catch(_){ return ""; } }
 /* 📰 記事の 顔: どんな ニュースか(読みどころ)と、ペットに とっての 意味。書いて あるのは 記事の 形だけ(中身の 新しい 事実は 書かない) */
 function ymTypes(n){ const T=[]; try{ const t=threadOf(n); if(t&&t.L.length>=3){ const i=t.L.indexOf(n); T.push(["🧵",`つづきもの`,`この話題 ${t.L.length}本の うち ${i+1}本目。前の できごとを 知ると わかりやすい 話です(下の「🧵 この話題の これまで」)。`]); } }catch(_){}
   try{ if(DX_KEYS&&DX_KEYS.has(nkey(n))) T.push(["📚","じっくり","数字・背景・立場ごとの 言い分まで まとめた「くわしい記事」が あります。"]); }catch(_){}
@@ -8621,7 +8730,7 @@ function openGenre(g,keep){ const sh=document.getElementById("sheet"); if(g!=="m
 // ☰ メニュー: どこで何ができるかを1まいに(ことばで探せる)
 function menuItems(){ const fun=FUN.map(f=>[f[1],f[2],"fun:"+f[0]]);
   return [["🧭 はじめに",[["🧭","どこで 何が できる?(やることガイド)","what"],["⭐","いま できること","petmap"],["📖","使い方ガイド","fn:help"]]],
-    ["📰 ニュースを読む",[["📰","きょうのニュース","tab:today"],["🎯","あなた向け","g:mine"],["💡","解説(くわしく)","tab:explain"],["🔎","さがす","tab:search"],["📅","日づけで見る(きのう・先週のニュース)","day"],["🔎","ペットの「知りたい」ニュース(いっしょに読む)","fn:wants"],["🧵","話題の つながり(はじまりから いままで)","fn:threads"],["🗺️","ニュースの地図","tab:map"],["📈","数字・グラフ","tab:numbers"],["📅","予定・予測","tab:plan"],["🗞️","新聞の形で読む","fn:shimen"],["📖","ことば辞典","tab:words"]]],
+    ["📰 ニュースを読む",[["📰","きょうのニュース","tab:today"],["🎯","あなた向け","g:mine"],["💡","解説(くわしく)","tab:explain"],["🔎","さがす","tab:search"],["📅","日づけで見る(きのう・先週のニュース)","day"],["🔥","まいにちの 1本(れんぞく・スタンプ・あしたの ふくろ)","fn:duty"],["🔎","ペットの「知りたい」ニュース(いっしょに読む)","fn:wants"],["🧵","話題の つながり(はじまりから いままで)","fn:threads"],["🗺️","ニュースの地図","tab:map"],["📈","数字・グラフ","tab:numbers"],["📅","予定・予測","tab:plan"],["🗞️","新聞の形で読む","fn:shimen"],["📖","ことば辞典","tab:words"]]],
     ["🗂️ ジャンルから読む",genreOrder().map(g=>[ROOM[g]||"●",GN[g],"g:"+g])],
     ["🔊 聞く",[["🔊","今日のニュースを聞く","fn:listen"],["🌙","寝る前ラジオ","fun:radio"],["▶️","1分で見る","fun:play"]]],
     ["🎮 あそぶ・まなぶ",[["🧠","今日の3問クイズ","fn:quiz"],["🔁","おぼえてる?(わかった ニュースを 思い出す)","fn:recall"]].concat(fun.filter(f=>!/^fun:(radio|play)$/.test(f[2])))],
@@ -8648,7 +8757,7 @@ function menuGo(act){ const [t,v]=String(act).split(":"); const close=shCloseAll
   else if(t==="set"){ close(); setGo(v); }
   else if(t==="town"){ ISL_GAME=0; TOWNTAB=v||"bbs"; openPlace("town"); } else if(t==="isl"){ ISL_GAME=0; openPlace("isl",v||"isl"); } else if(t==="fac"||t==="vil"||t==="hist"){ ISL_GAME=0; openPlace("isl","isl"); const sel={fac:"#facCard",vil:'[aria-label="村のみんな"]',hist:"#histCard"}[t]; setTimeout(()=>{ const e=document.querySelector(sel); if(e){ const br=document.querySelector("#sheet .bar"); e.style.scrollMarginTop=((br?br.offsetHeight:56)+10)+"px"; e.scrollIntoView({block:"start",behavior:"smooth"}); } },350); }
   else if(t==="what"){ openWhat(); } else if(t==="menu"){ shCloseAll(); openMenu(); }
-  else if(t==="fn"){ const F={islshop:()=>openIslShop(),wants:()=>openWants(),threads:()=>openThreads(),recall:()=>openRecall(),shimen:()=>openShimen(),listen:()=>{ close(); speak(listenText()); toast("🔊 読み上げています(止めるときは「きょう」の🔊ボタン)"); },quiz:()=>{ close(); goQuiz(); },nick:()=>openNick(),world:()=>openWorld(),quake:()=>openQuake(),radar:()=>openRadar(),bmap:()=>openBMap("flood"),
+  else if(t==="fn"){ const F={islshop:()=>openIslShop(),duty:()=>openDuty(),wants:()=>openWants(),threads:()=>openThreads(),recall:()=>openRecall(),shimen:()=>openShimen(),listen:()=>{ close(); speak(listenText()); toast("🔊 読み上げています(止めるときは「きょう」の🔊ボタン)"); },quiz:()=>{ close(); goQuiz(); },nick:()=>openNick(),world:()=>openWorld(),quake:()=>openQuake(),radar:()=>openRadar(),bmap:()=>openBMap("flood"),
       pop:()=>{ close(); document.getElementById("setBtn").click(); },look:()=>openLook(),forms:()=>openForms(),tabs:()=>openTabs(),install:()=>openInstall(),help:()=>openHelp("start"),reader:()=>openReader(),onboard:()=>{ close(); onboard(true); }}; (F[v]||(()=>{}))(); } }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-wgo]"); if(!b) return; e.preventDefault(); track("/what/"+b.dataset.wgo,"どこで何ができる"); menuGo(b.dataset.wgo); });
 document.addEventListener("click",e=>{ if(e.target.closest("[data-what]")){ e.preventDefault(); openWhat(); } });
@@ -8658,7 +8767,8 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-what]")){ e.pr
 const WHAT=[
   ["📖 ニュースを 読む",[
     ["📰","きょうのニュースを 読む","「きょう」の いちばん上から 下へ。見出しを 押すと くわしいページ","見出しの下の「❓ → 💡 答える」に 正解すると「わかった」1本(🌰+1・ニュース力)。開いただけでは ふえません","tab:today"],
-    ["🔎","ペットと いっしょに 読む","「きょう」の あいさつの「🔎 知りたい」。マイ → ペット →「📖 よむ」にも","ペットが えらんだ 3本を 読んで「💡 たしかめ」に 正解すると、ペットの ものしり度(2倍)と 💞なかよしが ふえます。ものしり度が 上がると、まちがえたとき もう一度 読む 文を 教えて くれます","fn:wants"],
+    ["🔥","毎日 1本 読んで つづける","「きょう」の あいさつの すぐ下の 帯(🔥 の 数字を 押すと 記録)","ニュースを 1本 わかると、その日の 分が ついて 🔥 れんぞくが のびます。あした あく 📦 ふくろ(🌰1〜3)、7日ごとに 🌰5 と 🧊 おやすみ券、今月 7・15・25日で 🌰。休んでも 合計と ランクは へりません","fn:duty"],
+    ["🔎","ペットと いっしょに 読む","「きょう」の あいさつの「🔎 知りたい」。マイ → ペット →「📖 よむ」にも","ペットが えらんだ 3本を 読んで「💡 たしかめ」に 正解すると、ペットの ものしり度(2倍)と 💞なかよしが ふえます。ものしり度が 上がると、まちがえたとき 読む 場所の ヒントを くれます","fn:wants"],
     ["🧵","1つの 話題を はじまりから 追う","☰ メニュー →「話題の つながり」。ニュースの ページの「🧵 この話題の これまで」からも","見出しの ことばが 近い 記録を 自動で つないで、グラフと 年表で 見られます","fn:threads"],
     ["📚","大きな ニュースを 深く 読む","ニュースの 見出しを 押した ページ(📚 くわしい記事の しるし)","数字の 表・グラフ・立場ごとの 言い分・各社を 見くらべて わかったこと が 読めます","tab:today"],
     ["🗂️","すきなジャンルだけ 読む","「きょう」の いちばん上の 色の帯(☰の右)","そのジャンルの 7日分が ならびます","g:mine"],
@@ -8789,7 +8899,7 @@ function helloLines(){ const L=helloLinesBase(); const ps=petPersona(); const w=
 function helloCard(){ if(LOOK.mascot===false) return ""; const st=petStage(); const mood=petMood(); const acc=petTopGenre(); const p=petInit();
   return `<section class="hello" aria-label="${esc(petName())}のあいさつ"><button class="hello-av pet-live" data-hello="0" aria-label="${esc(petName())}をなでる">${petSVG(st.i,mood,acc&&PET_ACC[acc][0],68,petWear()||"newsboy")}</button>
     <div class="hello-b"><b class="hello-h">${nickName()?`<span class="hello-nick">${esc(nickCall())}</span>、`:""}${esc(helloGreet())}</b><span class="hello-t">${esc(petLine(mood,st))}</span></div>
-      <div class="hello-go" role="group" aria-label="近道"><span data-jobchip="hello">${jobChipHTML("hello")}</span>${p.food>0&&st.i>0?`<button class="fchip pet-feed" data-feed="1">🍙 ×${p.food} あげる</button>`:""}${ymOn()&&ymWants().length?`<button class="fchip hl-go" data-ymopen="1">🔎 知りたい <span data-ymn="1">${ymWantN().join("/")}</span></button>`:""}<button class="fchip" data-tab="my">🏠 ${esc(petName())}のへや</button>${D.quiz&&D.quiz.length?`<button class="fchip hl-go" data-quizgo="1">🧠 きょうのクイズ ${quizScore()==null?`${D.quiz.length}問`:`${quizScore()}/${D.quiz.length}問 せいかい`}</button>`:""}${(()=>{ try{ const n=ckDue().length; return n?`<button class="fchip hl-go" data-recall="1">🔁 おぼえてる?(${n})</button>`:""; }catch(_){ return ""; } })()}<button class="fchip hl-go" data-hlisten="1">🔊 ニュースを聞く</button>${petStage().i>0?`<button class="fchip hl-go" data-island="">🎪 あそび場</button>`:""}${friendOn()&&tripState().s==="back"?`<button class="fchip" data-care="claim">🎁 ${esc(friendName())}のおみやげ</button>`:""}${nickName()?"":`<button class="fchip" data-nick="1">✏️ 呼び名をきめる</button>`}</div></section>`; }
+      <div class="hello-go" role="group" aria-label="近道"><span data-jobchip="hello">${jobChipHTML("hello")}</span>${p.food>0&&st.i>0?`<button class="fchip pet-feed" data-feed="1">🍙 ×${p.food} あげる</button>`:""}<button class="fchip" data-tab="my">🏠 ${esc(petName())}のへや</button>${D.quiz&&D.quiz.length?`<button class="fchip hl-go" data-quizgo="1">🧠 きょうのクイズ ${quizScore()==null?`${D.quiz.length}問`:`${quizScore()}/${D.quiz.length}問 せいかい`}</button>`:""}${(()=>{ try{ const n=ckDue().length; return n?`<button class="fchip hl-go" data-recall="1">🔁 おぼえてる?(${n})</button>`:""; }catch(_){ return ""; } })()}<button class="fchip hl-go" data-hlisten="1">🔊 ニュースを聞く</button>${petStage().i>0?`<button class="fchip hl-go" data-island="">🎪 あそび場</button>`:""}${friendOn()&&tripState().s==="back"?`<button class="fchip" data-care="claim">🎁 ${esc(friendName())}のおみやげ</button>`:""}${nickName()?"":`<button class="fchip" data-nick="1">✏️ 呼び名をきめる</button>`}</div></section>`; }
 document.addEventListener("click",e=>{ const b=e.target.closest(".hello-av"); if(!b) return; const L=helloLines(); const i=(+b.dataset.hello+1)%L.length; b.dataset.hello=i;
   const t=b.parentElement.querySelector(".hello-t"); if(t) t.textContent=L[i]; const sv=b.querySelector("svg"); if(sv){ sv.classList.remove("eat"); void sv.getBoundingClientRect(); sv.classList.add("eat"); } });
 function mascot(page){ if(LOOK.mascot===false) return ""; const m=MASCOT[page]; if(!m) return ""; const L=m[1].map(x=>typeof x==="function"?x():x); const st=petStage(); const i=(new Date().getMinutes())%L.length;
@@ -9612,7 +9722,8 @@ function openShimen(){ const sh=document.getElementById("sheet"); const w=D.weat
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-shimen]"); if(!b) return; e.preventDefault(); openShimen(); });
 // ===== お知らせ(新しくなったところ)。機能を足したら、いちばん上に1つ足す =====
 const UPDATES=[
-  {id:"2027-01-01b",d:"2027-01-01",t:"📖 ペットと いっしょに 読む",L:["ペットが、きょうの ニュースから「知りたい」3本を えらびます(「きょう」の あいさつの 🔎)。読んで たしかめに 正解すると、ペットに おしえた ことに なります。","おしえると、ペットの「ものしり度」が ジャンルごとに 上がります。くわしく なった ペットは、まちがえたとき「もう一度 読む 文」を 教えて くれます。","ニュースの ページの 上に「どんな ニュース?」(つづきもの・じっくり・地元 など)が 出ます。ホー先生たちとの きずなも、とくいな ニュースが わかると 上がります。マイ → ペット →「📖 よむ」。"]},
+  {id:"2027-01-02a",d:"2027-01-02",t:"🔥 まいにちの 1本",L:["「きょう」の あいさつの 下に、毎日の にんむの 帯が できました。ニュースを 1本 わかると 🔥 れんぞくが のび、あした あく 📦 ふくろが もらえます。","7日 つづくと 🌰 と 🧊 おやすみ券(休んだ日を 守る)。今月の スタンプ、ニュース係の ランク、あしたの 予告、読む 時間を カレンダーに 入れる ボタンも。🔥 の 数字を 押すと 見られます。","直したこと: つりの 池が 出ない ことが あったのを 直しました。ニュースの「もう少しくわしく」で、かぎかっこの 中の 文が 2つに 切れていたのも 直しました。ペットの 道あんないは、答えの 文を 見せず ヒントだけに。"]},
+  {id:"2027-01-01b",d:"2027-01-01",t:"📖 ペットと いっしょに 読む",L:["ペットが、きょうの ニュースから「知りたい」3本を えらびます(「きょう」の あいさつの 🔎)。読んで たしかめに 正解すると、ペットに おしえた ことに なります。","おしえると、ペットの「ものしり度」が ジャンルごとに 上がります。くわしく なった ペットは、まちがえたとき 読む 場所の ヒントを くれます。","ニュースの ページの 上に「どんな ニュース?」(つづきもの・じっくり・地元 など)が 出ます。ホー先生たちとの きずなも、とくいな ニュースが わかると 上がります。マイ → ペット →「📖 よむ」。"]},
   {id:"2027-01-01a",d:"2027-01-01",t:"🌤️ 天気を作り直しました",L:["開かなくても、1時間ごとの天気・傘・服装が見えます。「今日・明日・週間」は上のボタンで切りかえ。","📍 の街の名前を押すと、好きな都道府県の天気に変わります。","天気は、アプリが気象庁の予報を自分で読んで新しくします。発表の時刻も出ます。"]},
   {id:"2026-12-25a",d:"2026-12-25",t:"📊 くらべる所を、表とグラフにしました",L:["解説に「📊 表とグラフでくらべる」ができました(金利・原油・インフルエンザ・選挙など)。前といま、国どうしのちがいが、ひと目でわかります。","くわしい記事の「各社を見くらべて」は、伝え方のちがいと、まだわからないことを表にしました。","「不正アクセスとAI」の影響は、みんながすること5つと、使っているサービスごとの表にまとめ直しました。","気温の単位を ℃ にそろえました。"]},
   {id:"2026-12-24i",d:"2026-12-24",t:"📰 止まっていた 日の ニュースを 足しました",L:["更新が 止まっていた 12/21・22に、大きな ニュースを 8本 足しました(血管炎の 薬の 承認取り消し・全国体力テスト・気象庁の 3か月予報 など)。どれも 2社以上で 確かめています。","そのうち 3本は「📚 くわしい記事」に(流れの 表・グラフ・各社の 書き方の ちがい)。","「きょう」を 開くと、すぐ 天気と 今日の3行が 見えます(記録の 行は 下へ)。「🧵 話題の つながり」の 名前も 読みやすく しました。","新しい 解説「陸自の『私的な訓練』と 報告の 遅れ」を 作りました。どの 解説でも、下に 関係する ニュースが 出るように なりました。"]},
@@ -9866,7 +9977,8 @@ function updCard(){ const u=UPDATES[0]; const n=updUnread();
 const HELP=[
   ["start","🚀","まずはここから",["<b>どこに何があるか わからなくなったら、「きょう」のいちばん上の「☰ メニュー」</b>を押してください。このアプリでできることが、ぜんぶ並んでいます(上のらんに ことばを入れて探せます)。","「☰ メニュー」のとなりの<b>ジャンル(🎯 あなた向け・政治・経済・スポーツ…)</b>を押すと、そのジャンルのニュースだけを、この7日分まとめて読めます。","時間がない日は<b>☀️ 今日の3行</b>だけ読めばOKです。","<b>📰 今日のニュース10</b>は、その日に関心が高かった順のニュースです。見出しを押すと、くわしいページが開きます。","<b>🔊 聞く</b>を押すと、天気とニュースを声で読み上げます。","わからないことがあったら、画面の<b>「？ これは何?」</b>を押してください。その場所の説明が出ます。","上に重なった画面は、<b>画面を右へ指でなぞる</b>と、「← もどる」を押したのと同じように1つ前の画面にもどります。スマホの「もどる」でももどれます。"]],
   ["ck","💡","たしかめ(わかった)って 何?",["ニュースの 見出しの下に「❓ 問い」が 出ています。読むと わかる 問いです。<b>「💡 答える」</b>を押すと、そのニュースの文と 3つの答えが 出ます。","<b>1回目の 答えが 記録</b>に なります。まちがえても 答えは すぐ 見せません。もう一度 読んでから えらべます(2回まで)。2回 まちがえたら 答えを 出して、あした もう一度 聞きます。何も へりません。","正解すると「わかった」1本。<b>よんだ手帳・しまを ひろげる・どんぐり・ペットのニュース力・読み終わり</b>は、開いた数ではなく「わかった」数で ふえます(1日3本 わかると 読み終わり)。","わかった ニュースは、2日後と その5日後に「🔁 おぼえてる?」で もう一度 聞きます。2回とも 思い出せたら「🧠 知識に なった」。📒 わかったノート(よんだ手帳)に、話題ごとに つながって たまります。","今日の3問クイズも、1回目の 答えだけが 記録です(「もう一度」は れんしゅう)。","問いは、ニュース10と 今日の3行は 更新のときに 書いたもの、ほかのニュースは 概要から 自動で作った 穴うめです。つらい できごとは 問題に しません。"]],
-  ["yomu","📖","いっしょに読む(知りたい・ものしり度・きずな)",["ニュースを 読むと ペットが かしこく なり、かしこく なった ペットが 読むのを てつだいます。<b>読む ことと ペットが、おたがいを 進めます</b>。","<b>🔎 知りたい</b>…ペットが、その日の 確認ずみ(✅)の ニュースから 3本 えらびます(とくいな ジャンル・まだ 知らない ジャンル・前に 読んだ 話の つづき)。「きょう」の あいさつの「🔎 知りたい」か、マイ → ペット →「📖 よむ」で 見られます。つらい できごとは えらびません。","<b>💡 おしえる</b>…見出しを 押して 読み、「💡 たしかめ」に 正解すると、ペットに おしえた ことに なります。まちがえても 何も へりません。","<b>🧠 ものしり度</b>…13の ジャンルごとに たまります(1回目で 正解 +2・読みなおして 正解 +1・「知りたい」ニュースは 2倍)。🌱 はじめて → 🌿 すこし → 🌳 くわしい → 🎓 とても くわしい → 👑 はかせ。","<b>🔦 おてつだい</b>…🌿 から、たしかめで まちがえたとき「もう一度 読む 文」を 教えて くれます(道あんない)。🌳 から、ニュースの ページに 前に わかった 同じ話の ニュースを 出します(つながりメモ)。🎓 から、くわしい記事の ある ニュースを「知りたい」に えらびます。","<b>🤝 きずな</b>…ホー先生(政治・経済・社会・IT・科学)・ポリー(国際・旅行)・ぽっぽ(都道府県の ニュース)・ともだち(スポーツ・エンタメ・くらし)は、とくいな ニュースが わかると きずなが +1。レベル3で かざり、6で 服、10で 手紙。","新しい たまごを むかえても、前の子(先ぱい)の ものしり度は 残り、おてつだいを つづけます。ニュースの ページの 上の「どんな ニュース?」は、その 記事の 形(つづきもの・じっくり・地元・ひと息 など)からの 目安です。","ふえるのは ものしり度・なかよし・きずな だけ。🍙ごはん・そだち・🌰どんぐりの 決まりは 前と 同じです。記録は この スマホの 中だけです。"]],
+  ["duty","🔥","まいにちの 1本(れんぞく・ふくろ・スタンプ)",["毎日の にんむは 1つだけ。<b>ニュースを 1本 わかる</b>(読んで「💡 たしかめ」に 正解)と、その日の 分が つきます。","<b>🔥 れんぞく</b>…わかった 日が つづいた 数です。「きょう」の 帯の 曜日に ✓ が つきます。","<b>📦 あしたの ふくろ</b>…きょうの にんむが おわると もらえて、あした あけられます(🌰 どんぐり 1〜3こ)。あけるのが おくれても なくなりません。","<b>🧊 おやすみ券</b>…休んだ 日が あっても、券が 自動で 使われて れんぞくを 守ります(つづけて 2日まで・持てるのは 2まい)。7日 つづくたびに 1まいと 🌰5。","<b>📅 今月の スタンプ</b>…今月 わかった 日が 7・15・25日に なると 🌰 どんぐり。","<b>ランク</b>…わかった 日の 合計で、ニュース係 見習い → ニュース係(7日)→ しま記者(30日)→ ベテラン記者(100日)→ 編集長(200日)→ 名誉編集長(365日)。合計は 休んでも へりません。","<b>⏰ 読む 時間</b>…時間を 決めて「📅 カレンダーに 入れる」と、スマホの カレンダーに 毎日の 予定が 入ります(ファイルを 開いて 足します)。","休んでも、持っている 物・合計・ランクは へりません。切れるのは れんぞくの 数だけです。記録は この スマホの 中だけです。"]],
+  ["yomu","📖","いっしょに読む(知りたい・ものしり度・きずな)",["ニュースを 読むと ペットが かしこく なり、かしこく なった ペットが 読むのを てつだいます。<b>読む ことと ペットが、おたがいを 進めます</b>。","<b>🔎 知りたい</b>…ペットが、その日の 確認ずみ(✅)の ニュースから 3本 えらびます(とくいな ジャンル・まだ 知らない ジャンル・前に 読んだ 話の つづき)。「きょう」の あいさつの「🔎 知りたい」か、マイ → ペット →「📖 よむ」で 見られます。つらい できごとは えらびません。","<b>💡 おしえる</b>…見出しを 押して 読み、「💡 たしかめ」に 正解すると、ペットに おしえた ことに なります。まちがえても 何も へりません。","<b>🧠 ものしり度</b>…13の ジャンルごとに たまります(1回目で 正解 +2・読みなおして 正解 +1・「知りたい」ニュースは 2倍)。🌱 はじめて → 🌿 すこし → 🌳 くわしい → 🎓 とても くわしい → 👑 はかせ。","<b>🔦 おてつだい</b>…🌿 から、たしかめで まちがえたとき「どの あたりを 読めば いいか」の ヒントを くれます(道あんない。答えの 文は 見せません)。🌳 から、ニュースの ページに 前に わかった 同じ話の ニュースを 出します(つながりメモ)。🎓 から、くわしい記事の ある ニュースを「知りたい」に えらびます。","<b>🤝 きずな</b>…ホー先生(政治・経済・社会・IT・科学)・ポリー(国際・旅行)・ぽっぽ(都道府県の ニュース)・ともだち(スポーツ・エンタメ・くらし)は、とくいな ニュースが わかると きずなが +1。レベル3で かざり、6で 服、10で 手紙。","新しい たまごを むかえても、前の子(先ぱい)の ものしり度は 残り、おてつだいを つづけます。ニュースの ページの 上の「どんな ニュース?」は、その 記事の 形(つづきもの・じっくり・地元・ひと息 など)からの 目安です。","ふえるのは ものしり度・なかよし・きずな だけ。🍙ごはん・そだち・🌰どんぐりの 決まりは 前と 同じです。記録は この スマホの 中だけです。"]],
   ["marks","🔖","マークの意味",["<mark class=\"hl\">黄色い線</mark>…その話で、いちばん伝えたいところ。<b class=\"kn\">太字に下線</b>…大事な数字(金額・%・人数など)。","<b>✅ 確認ずみ</b>…別々の報道機関<b>2社以上</b>が伝えたニュース。","<b>⚠️</b>…まだ1社だけ・見出しだけのニュース。あとで確かめられたら✅に変わります。","<b>📌 話題</b>…レシピ・新商品・イベント・研究など、暮らしや趣味の話題。会社や役所の発表から集めています(ニュース10には入りません)。","✅や⚠️を<b>押すと</b>、どこが伝えたかが出ます。","<b>点線のことば</b>は、押すと意味が出ます。","<b>💗</b> あなたが選んだ「好きなこと」のニュース ／ <b>🙋</b> あなたのくらしに関係ありそう ／ <b>🏠</b> わたしの街のニュース ／ <b>🆕・NEW</b> 前に開いたあとに増えたもの。","📖 よんだ手帳: 見出しを押して くわしいページを開くと、1本 読んだ しるしが残ります(同じニュースは 1日1回)。きょう何本目か・ジャンルごとの本数(🥉5本・🥈15本・🥇30本・💎60本・👑100本)・読んだ都道府県の数が たまります。記録は このスマホの中だけ。メニューの「📖 よんだ手帳」で いつでも見られます。","📰 記事のページの下には、だれに関係しそうか(見出しの ことばからの目安)・ことばの意味・話してみよう(話す きっかけの問い)・おさらい1問(見出しの ことばを当てる)・前/次のニュース があります。"]],
   ["ten","📰","ニュース10の読み方",["上から順に、その日に大きく伝えられたニュースです。","右上の<b>「短く／くわしく」</b>で、見出しだけにするか、説明も出すかを切りかえられます。","<b>「くわしい解説 →」</b>があるものは、図や流れつきの解説ページが読めます。","<b>🏷️ 保存</b>で「マイ」にとっておけます。<b>📤 送る</b>で家族や友だちに見出しを送れます(あなたの記録は送りません)。"]],
   ["ex","💡","解説ページの読み方",["大きな話題を1つずつ、やさしく説明するページです。上から読めば全体がわかります。","<b>ひとことで言うと</b>…まずここだけ読めば大まかにわかります。","<b>目次</b>を押すと、その場所に飛びます。","<b>🙋 わたしたちへの影響</b>…くらしにどう関係するか。","<b>📅 流れ</b>…これまでに起きたことの年表。<b>🔭 これから</b>…次に注目する日。","<b>🔔 続きを追う</b>を押すと、新しい動きがあったとき「きょう」でお知らせします。","<b>💬 話しながら読む</b>・<b>📖 連載で読む</b>…同じ中身を、会話や1日1話の形で読めます。","画面を<b>左右にすべらせる</b>と、前後の解説に移ります。"]],
@@ -10966,7 +11078,7 @@ document.addEventListener("click",ev=>{ const x=ev.target.closest("[data-alx]");
 document.addEventListener("keydown",ev=>{ if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches(".al-band[data-quake]")){ ev.preventDefault(); openQuake(); } });
 try{ loadAlerts(); setInterval(()=>{ if(document.visibilityState==="visible") loadAlerts(); },3*60*1000); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") loadAlerts(); }); }catch(_){}
 // テスト用の手がかり(localhost で動かしたときだけ。本番では出さない)
-if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.NW_TEST={shCloseAll,openBond,ymWants,ymKn,ymLearn,ymGuide,openWants,nvFaceHTML,ymTypes,ymMark,ymWantN,ymDone,petReadHTML,ymSync,threads,openThreads,openThread,threadOf,nvNumRows,townT,ISL_NEW,ISL_OBJ,islShopPrice,islOrder,islSell,islSellPrice,islSnapTake,islSnapsHTML,islTown,islNet,islLinked,islBdTick,islBdBoost,islBdHelp,islBdStart,islSiteList,islBdMin,farmTap,farmState,islFarmHTML,islTownHTML,islSitesHTML,cropSell,islPaint,islCrop,islHomeN,facBuilt,islTownCheck,OBJ_FX,i3Decks,i3Top,i3Gnd,i3Step,i3Corners,islBridgeBad,islLv,i3LvDraw,ECON,islPrice,fishAc,jobChipHTML,jobClaimNow,jobState,islGuideHTML,islGridHTML,islStrokeBegin,islStrokeEnd,i3TileAt,i3SlopeOf,islGenData,islHFix,i3ObjTap,i3ObjFx,i3Talk,i3Burst,islTodSet:v=>{ islT().tod=v; },openIslShop,islLineup,islAuto,islBestSpot,facPend,facPlaceStart,islCanFit,i3Cam,islPlace:()=>ISL_PLACE,islToolGet:()=>ISL_TOOL,islGame,openVil,vilHomes,pairAdd,vilBuddy,islHomes,CK_ITEMS,ckState,ckAnswer,ckDue,ckAuto,ckHead,ckR,openRecall,rdR,quizF,drawQuiz,vilTalk,islVil,islMorn,facL,facUp,islHist,islName,i3Path,facState,facCheck,facOpen,facDone,goQuiz,quizScore,openWhat,menuGo,seedN,seedDaily,friendFeed,WHAT,openDay,freshShow,fsCycle,islBuy,islInv,islCell,islBonus,islScore,openReader,applyReader,openReadBook,todoNow,rdR,openNews,NEWS1:()=>NEWS.find(x=>x.ok===1),openPlace,openPetMap,petSecApply,PETSEC,MG,mgStart,openIsland,islT,islView,I3,islClick,i3Cam,i3Tod,i3Build,islDraw,islTool:v=>{ ISL_TOOL=v; },islPal:v=>{ ISL_PAL=v; islDraw(); },qaLink,qaRef,qaLinkBtn,qaLast:()=>QA_LAST,pv,friendSVG,FR_COLORS,FR_ACC,TRIP_DEST,tripState,tripClaim,petTabGo,openSettings,TH,TH_RULES,thumbOf,NEWS_ALL:()=>NEWS,genreArt,stopSpeak,openEx,openForms,applyForm,openGenre,openMenu,setGo,ttsPlan,ttsKey,listenText,sayQueue,openRadio,bgmStart,ttsChunks,ttsClean,bestJaVoice,openHelp,placeOf,localCard,get NEWS(){return NEWS;},petSVG,PET_KINDS,PET_COLORS,petColorsFor,WEAR,petStage,petXP,petKind,petHall,petName,petRestart,get ME(){return ME;},get LOOK(){return LOOK;},TOPIC_GROUPS,FUN,SECS,openFun,openEx,fillQs,hhNews,ktQs,serialChapters,go,openLife,trendWords,openShimen};
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.NW_TEST={dutyD,dutyChain,dutyMark,dutyTick,dutyBagOpen,dutyBagReady,openDuty,dutyBarHTML,sentsJa,nvNumRows,fsDraw,shCloseAll,openBond,ymWants,ymKn,ymLearn,ymGuide,openWants,nvFaceHTML,ymTypes,ymMark,ymWantN,ymDone,petReadHTML,ymSync,threads,openThreads,openThread,threadOf,nvNumRows,townT,ISL_NEW,ISL_OBJ,islShopPrice,islOrder,islSell,islSellPrice,islSnapTake,islSnapsHTML,islTown,islNet,islLinked,islBdTick,islBdBoost,islBdHelp,islBdStart,islSiteList,islBdMin,farmTap,farmState,islFarmHTML,islTownHTML,islSitesHTML,cropSell,islPaint,islCrop,islHomeN,facBuilt,islTownCheck,OBJ_FX,i3Decks,i3Top,i3Gnd,i3Step,i3Corners,islBridgeBad,islLv,i3LvDraw,ECON,islPrice,fishAc,jobChipHTML,jobClaimNow,jobState,islGuideHTML,islGridHTML,islStrokeBegin,islStrokeEnd,i3TileAt,i3SlopeOf,islGenData,islHFix,i3ObjTap,i3ObjFx,i3Talk,i3Burst,islTodSet:v=>{ islT().tod=v; },openIslShop,islLineup,islAuto,islBestSpot,facPend,facPlaceStart,islCanFit,i3Cam,islPlace:()=>ISL_PLACE,islToolGet:()=>ISL_TOOL,islGame,openVil,vilHomes,pairAdd,vilBuddy,islHomes,CK_ITEMS,ckState,ckAnswer,ckDue,ckAuto,ckHead,ckR,openRecall,rdR,quizF,drawQuiz,vilTalk,islVil,islMorn,facL,facUp,islHist,islName,i3Path,facState,facCheck,facOpen,facDone,goQuiz,quizScore,openWhat,menuGo,seedN,seedDaily,friendFeed,WHAT,openDay,freshShow,fsCycle,islBuy,islInv,islCell,islBonus,islScore,openReader,applyReader,openReadBook,todoNow,rdR,openNews,NEWS1:()=>NEWS.find(x=>x.ok===1),openPlace,openPetMap,petSecApply,PETSEC,MG,mgStart,openIsland,islT,islView,I3,islClick,i3Cam,i3Tod,i3Build,islDraw,islTool:v=>{ ISL_TOOL=v; },islPal:v=>{ ISL_PAL=v; islDraw(); },qaLink,qaRef,qaLinkBtn,qaLast:()=>QA_LAST,pv,friendSVG,FR_COLORS,FR_ACC,TRIP_DEST,tripState,tripClaim,petTabGo,openSettings,TH,TH_RULES,thumbOf,NEWS_ALL:()=>NEWS,genreArt,stopSpeak,openEx,openForms,applyForm,openGenre,openMenu,setGo,ttsPlan,ttsKey,listenText,sayQueue,openRadio,bgmStart,ttsChunks,ttsClean,bestJaVoice,openHelp,placeOf,localCard,get NEWS(){return NEWS;},petSVG,PET_KINDS,PET_COLORS,petColorsFor,WEAR,petStage,petXP,petKind,petHall,petName,petRestart,get ME(){return ME;},get LOOK(){return LOOK;},TOPIC_GROUPS,FUN,SECS,openFun,openEx,fillQs,hhNews,ktQs,serialChapters,go,openLife,trendWords,openShimen};
 const h=(location.hash||"").slice(1);
 if(h==="quake"){ go("today"); setTimeout(openQuake,50); } else if(h==="shimen"){ go("today"); setTimeout(openShimen,50); } else if(D.explainers[h]){ go("explain"); openEx(h); }
 else if(h.startsWith("t=")) openTHash(h);
